@@ -6,116 +6,85 @@ require_once __DIR__ . "/../config/upload_helper.php";
 require_once __DIR__ . "/../config/notification_helper.php";
 
 header("Content-Type: application/json; charset=UTF-8");
-$user=require_role(["ppic"]);
+$user = require_role(["ppic"]);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-
     http_response_code(405);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Method tidak diperbolehkan."
-    ]);
-
+    echo json_encode(["success" => false, "message" => "Method tidak diperbolehkan."]);
     exit;
 }
 
-$project_id = trim($_POST["project_id"] ?? "");
-$uploaded_by = trim($_POST["uploaded_by"] ?? "");
+$project_id = (int) ($_POST["project_id"] ?? 0);
+$note = mb_substr(trim((string) ($_POST["note"] ?? "")), 0, 255);
 
-if ($project_id === "") {
+if ($project_id <= 0) {
+    echo json_encode(["success" => false, "message" => "project_id wajib diisi."]);
+    exit;
+}
 
-    echo json_encode([
-        "success" => false,
-        "message" => "project_id wajib diisi."
-    ]);
+// Pastikan project ada (sekaligus ambil nama untuk notifikasi).
+$p = $conn->prepare("SELECT project_name, po_number FROM projects WHERE id = ? LIMIT 1");
+$p->bind_param("i", $project_id);
+$p->execute();
+$proj = $p->get_result()->fetch_assoc();
+$p->close();
 
+if (!$proj) {
+    echo json_encode(["success" => false, "message" => "Project tidak ditemukan."]);
     exit;
 }
 
 $upload = handle_file_upload(
     $_FILES["file"] ?? [],
-    "kok",
-    ["xlsx", "xls", "pdf"]
+    "warehouse_report",
+    ["xlsx", "xls", "pdf", "doc", "docx", "csv"]
 );
 
 if (!$upload["success"]) {
-
-    echo json_encode([
-        "success" => false,
-        "message" => $upload["message"]
-    ]);
-
+    echo json_encode(["success" => false, "message" => $upload["message"]]);
     exit;
 }
 
-$conn->begin_transaction();
+$file_name = $upload["original_name"];
+$file_path = $upload["path"];
+$uploaded_by = (int) $user["id"];
 
-try {
+$stmt = $conn->prepare(
+    "INSERT INTO warehouse_reports (project_id, file_name, file_path, note, uploaded_by)
+     VALUES (?, ?, ?, ?, ?)"
+);
 
-    $deactivate = $conn->prepare(
-        "UPDATE kok_files SET is_active = 0 WHERE project_id = ? AND is_active = 1"
-    );
-    $deactivate->bind_param("i", $project_id);
-    $deactivate->execute();
-    $deactivate->close();
-
-    $file_name = $upload["original_name"];
-    $file_path = $upload["path"];
-    $uploaded_by_val = (int)$user["id"];
-
-    $stmt = $conn->prepare("
-        INSERT INTO kok_files (project_id, file_name, file_path, is_active, uploaded_by)
-        VALUES (?, ?, ?, 1, ?)
-    ");
-
-    $stmt->bind_param("issi", $project_id, $file_name, $file_path, $uploaded_by_val);
-    $stmt->execute();
-
-    $newId = $stmt->insert_id;
-    $stmt->close();
-
-    $conn->commit();
-
-    $projLookup = $conn->prepare("SELECT project_name FROM projects WHERE id = ? LIMIT 1");
-    $projLookup->bind_param("i", $project_id);
-    $projLookup->execute();
-    $projRow = $projLookup->get_result()->fetch_assoc();
-    $projLookup->close();
-    $projectName = $projRow["project_name"] ?? ("Project #" . $project_id);
-
-    create_notification(
-        $conn,
-        "kok",
-        "KOK Baru",
-        "File KOK project \"" . $projectName . "\" telah diupload.",
-        ["drafter", "produksi", "nesting", "electrical"],
-        (int) $project_id,
-        "ppic"
-    );
-
-    echo json_encode([
-        "success" => true,
-        "message" => "File KOK berhasil diupload.",
-        "data" => [
-            "id" => $newId,
-            "project_id" => (int) $project_id,
-            "file_name" => $file_name,
-            "file_path" => $file_path,
-            "is_active" => 1
-        ]
-    ]);
-
-} catch (Exception $e) {
-
-    $conn->rollback();
-
+if (!$stmt || !$stmt->bind_param("isssi", $project_id, $file_name, $file_path, $note, $uploaded_by) || !$stmt->execute()) {
+    @unlink(__DIR__ . "/../" . $file_path);
     http_response_code(500);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Gagal menyimpan data KOK."
-    ]);
+    echo json_encode(["success" => false, "message" => "Gagal menyimpan data report."]);
+    exit;
 }
+
+$newId = $stmt->insert_id;
+$stmt->close();
+
+$projectName = $proj["project_name"] ?: ("Project #" . $project_id);
+
+create_notification(
+    $conn,
+    "warehouse_report",
+    "Report Baru",
+    "PPIC mengirim report untuk project \"" . $projectName . "\" (" . $file_name . ").",
+    ["warehouse", "produksi"],   // jenis dokumen: penerima akhir mengikuti notif_access_map (warehouse_report)
+    $project_id,
+    "ppic"
+);
+
+echo json_encode([
+    "success" => true,
+    "message" => "Report berhasil dikirim ke Warehouse dan Produksi.",
+    "data" => [
+        "id" => $newId,
+        "project_id" => $project_id,
+        "file_name" => $file_name,
+        "note" => $note
+    ]
+], JSON_UNESCAPED_UNICODE);
 
 $conn->close();

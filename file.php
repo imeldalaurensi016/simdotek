@@ -1,58 +1,47 @@
 <?php
-
+/**
+ * Menyajikan file drawing penawaran (PDF inline / Excel unduh).
+ * Customer tidak boleh mengakses: drawing penawaran bersifat internal sampai penawaran dirilis.
+ */
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/auth_helper.php";
 
-require_once __DIR__ . "/../config/doc_access.php";
+$user = require_role(["engineer", "drafter", "ppic"]);
 
-$user = require_login();
-doc_require_access($user, "nesting");
+$id   = (int) ($_GET["id"] ?? 0);
+$type = strtolower(trim($_GET["type"] ?? ""));
 
-$id = (int) ($_GET["id"] ?? 0);
+if ($id <= 0) { http_response_code(400); exit("ID tidak valid."); }
+if (!in_array($type, ["pdf", "dwg"], true)) { http_response_code(400); exit("Tipe file tidak valid."); }
 
-if ($id <= 0) {
-    http_response_code(400);
-    exit("ID file tidak valid.");
-}
-
-$st = $conn->prepare("SELECT file_path, file_name, is_active FROM nesting_files WHERE id = ? LIMIT 1");
+$st = $conn->prepare("SELECT pdf_path, pdf_name, dwg_path, dwg_name FROM work_order_files WHERE id = ? LIMIT 1");
 $st->bind_param("i", $id);
 $st->execute();
 $row = $st->get_result()->fetch_assoc();
 $st->close();
 
-if (!$row) {
-    http_response_code(404);
-    exit("File nesting tidak ditemukan.");
-}
+if (!$row) { http_response_code(404); exit("Berkas tidak ditemukan."); }
 
-if ((int) $row["is_active"] === 0 && $user["role"] !== "ppic") {
-    http_response_code(403);
-    exit("Versi lama nesting hanya dapat dibuka PPIC.");
-}
+$relative = $type === "pdf" ? $row["pdf_path"] : $row["dwg_path"];
+$name     = $type === "pdf" ? $row["pdf_name"] : $row["dwg_name"];
+if (!$relative) { http_response_code(404); exit("File " . strtoupper($type) . " tidak tersedia."); }
 
-$path = realpath(__DIR__ . "/../" . $row["file_path"]);
-$root = realpath(__DIR__ . "/../uploads/nesting");
-
-if (!$path || !$root || strpos($path, $root) !== 0 || !is_file($path)) {
+$path = realpath(__DIR__ . "/../" . $relative);
+$root = realpath(__DIR__ . "/../uploads/workorder");
+if (!$path || !$root || !is_file($path) || strpos($path, $root) !== 0) {
     http_response_code(404);
     exit("File tidak ditemukan di server.");
 }
 
-$ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-$mimes = [
-    "pdf" => "application/pdf",
-    "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "xls" => "application/vnd.ms-excel",
-    "zip" => "application/zip",
-];
-$mime = $mimes[$ext] ?? "application/octet-stream";
-$disposition = $ext === "pdf" ? "inline" : "attachment";
+$ext   = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+$mimes = ["pdf" => "application/pdf", "xls" => "application/vnd.ms-excel", "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "dwg" => "application/acad", "dxf" => "application/dxf"];
+$mime  = $mimes[$ext] ?? "application/octet-stream";
+$inline = ($ext === "pdf" && ($_GET["download"] ?? "") !== "1");
 
 header("X-Content-Type-Options: nosniff");
 header("Content-Type: " . $mime);
-header("Content-Disposition: " . $disposition . '; filename="' . addslashes(basename($row["file_name"])) . '"');
+header("Content-Disposition: " . ($inline ? "inline" : "attachment") . '; filename="' . addslashes(basename($name ?: $path)) . '"');
 header("Content-Length: " . filesize($path));
 header("Cache-Control: private, max-age=0, must-revalidate");
-
 readfile($path);
+exit;
