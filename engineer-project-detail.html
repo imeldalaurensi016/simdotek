@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Detail Project Engineer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:#f4f7fb;color:#1e293b;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.project-table,.po-number,.info-value{font-family:'Inter',sans-serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-text{line-height:1.25}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#023E8A;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#023E8A;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN + TOPBAR */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#0f172a;margin:0}
+.page-title p{font-size:13px;color:#56637a;margin:4px 0 0}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer;transition:all .25s ease}
+.notification:hover{color:#0466C8;border-color:#bfdbfe;background:#f8fbff}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;font-weight:700;border:2px solid #fff}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#8493a8;margin-top:1px}
+
+/* PROJECT HEAD */
+.project-head{position:relative;overflow:hidden;padding:24px 28px;border-radius:18px;background:linear-gradient(135deg,#001B48,#023E8A,#0466C8);color:#fff;margin-bottom:24px;box-shadow:0 12px 30px rgba(0,74,173,.18)}
+.project-head::after{content:'';position:absolute;width:220px;height:220px;right:-80px;top:-120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.project-head>*{position:relative;z-index:1}
+.project-head small{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;opacity:.85;letter-spacing:.3px}
+.project-head h2{font-size:21px;font-weight:600;margin:4px 0 4px}
+.project-head p{font-size:12.5px;opacity:.9;margin:0}
+.badge-status{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:20px;background:rgba(255,255,255,.18);font-size:11.5px;font-weight:600}
+
+/* SECTION */
+.section-card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.045);margin-bottom:24px}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid #edf1f7}
+.section-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#1e293b}
+.section-title i{color:#0466C8;font-size:13px}
+.section-link{color:#0466C8;font-size:12px;font-weight:600}
+.section-link:hover{text-decoration:underline}
+.section-body{padding:20px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-item{padding:15px;border:1px solid #e8eef5;border-radius:12px;background:#fbfdff}
+.info-label{font-size:11px;color:#8493a8;margin-bottom:5px}
+.info-value{font-size:13px;font-weight:600;color:#1e293b}
+
+/* FORM */
+.form-label{font-size:12.5px;font-weight:600;color:#1e293b;margin-bottom:6px}
+.form-label .req{color:#dc2626}
+.form-control{border:1px solid #dde6f0;border-radius:10px;padding:10px 13px;font-size:13px;color:#1e293b}
+.form-control::placeholder{color:#a3b0c2}
+.form-control:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+.form-hint{font-size:11.5px;color:#8493a8}
+.upload-box{border:1px dashed #bcd4ef;border-radius:13px;padding:18px;background:#f8fbff}
+.drop{border:2px dashed #cfdcee;background:#fff;border-radius:12px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s ease;height:100%}
+.drop:hover,.drop.over{border-color:#0466C8;background:#eef5ff}
+.drop i{font-size:22px;color:#0466C8;margin-bottom:6px}
+.drop .drop-title{font-size:12.5px;font-weight:600;color:#1e293b}
+.drop .drop-file{margin-top:4px;font-size:11.5px;color:#8493a8;word-break:break-all}
+.drop.filled{border-style:solid;border-color:#10b981;background:#f0fdf7}
+.drop.filled i{color:#059669}
+.btn-sim{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:0;border-radius:10px;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;font-size:13px;font-weight:600;box-shadow:0 6px 16px rgba(4,102,200,.22);transition:all .2s ease}
+.btn-sim:hover{color:#fff;transform:translateY(-1px);box-shadow:0 9px 20px rgba(4,102,200,.3)}
+.btn-sim:disabled{opacity:.65;transform:none;cursor:not-allowed}
+.btn-detail{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;transition:all .2s ease;white-space:nowrap;cursor:pointer}
+.btn-detail:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.btn-hapus{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s ease;white-space:nowrap}
+.btn-hapus:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn-hapus:disabled{opacity:.6;cursor:not-allowed}
+.progress{height:8px;border-radius:8px;background:#e8f1fd}
+.progress-bar{background:linear-gradient(90deg,#023E8A,#0466C8)}
+
+/* TABLE */
+.table-wrapper{overflow-x:auto}
+.project-table{width:100%;margin:0;border-collapse:collapse}
+.project-table th{padding:12px 20px;background:#f8fafc;color:#56637a;font-size:10.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;border-bottom:1px solid #e4eaf2;text-align:left}
+.project-table td{padding:14px 20px;color:#3b4759;font-size:12.5px;vertical-align:middle;border-bottom:1px solid #f1f5f9}
+.project-table tbody tr:last-child td{border-bottom:none}
+.project-table tbody tr:hover{background:#fbfdff}
+.cell-sub{display:block;margin-top:2px;color:#8493a8;font-size:11px}
+.empty-cell{text-align:center!important;color:#8493a8!important;padding:30px 20px!important}
+
+/* DRAWING DARI DRAFTER + KOMENTAR */
+.rev-chip{display:inline-block;padding:3px 9px;border-radius:20px;background:#fff4d6;color:#a16207;font-size:10.5px;font-weight:700}
+.new-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:20px;background:#e0ecff;color:#1d4ed8;font-size:10px;font-weight:700}
+.draw-search{height:38px;width:240px;border:1px solid #dde6f0;border-radius:20px;padding:0 14px;font-size:12.5px;outline:none}
+.draw-search:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+.btn-cmt{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s ease}
+.btn-cmt:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.btn-cmt .cnt{display:inline-block;min-width:18px;padding:1px 6px;border-radius:20px;background:#0466C8;color:#fff;font-size:10px;text-align:center}
+.btn-cmt:hover .cnt{background:#fff;color:#0466C8}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px}
+.pager span{font-size:11.5px;color:#8493a8}
+.cmt-item{padding:12px 14px;border:1px solid #e8eef5;border-radius:12px;margin-bottom:10px;background:#fbfdff}
+.cmt-item.mine{background:#eef5ff;border-color:#cfe0f7}
+.cmt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.cmt-who{font-size:12.5px;font-weight:600}
+.cmt-role{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:#e8f1fd;color:#0466C8;font-size:10px;font-weight:600;text-transform:capitalize}
+.cmt-time{font-size:11px;color:#8493a8}
+.cmt-text{font-size:13px;white-space:pre-wrap;word-break:break-word}
+.cmt-meta{margin-top:6px;font-size:10.5px;color:#a16207}
+.cmt-del{border:0;background:transparent;color:#dc2626;font-size:11px;cursor:pointer;padding:0}
+.cmt-del:hover{text-decoration:underline}
+.cmt-list{max-height:340px;overflow:auto;padding-right:2px}
+
+@media(max-width:992px){.sidebar{width:220px}.main-content{margin-left:220px;padding-left:22px;padding-right:22px}.profile-info{display:none}.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.sidebar{width:72px;padding:20px 10px}.brand{justify-content:center;padding-left:0;padding-right:0}.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}.menu-link,.logout-link{justify-content:center;padding:12px}.menu-link i,.logout-link i{margin:0}.sidebar-bottom{left:10px;right:10px}.main-content{margin-left:72px;padding:0 16px 25px}.topbar{height:70px}.page-title h1{font-size:19px}.page-title p{font-size:10px}}
+@media(max-width:576px){.profile-info{display:none}.info-grid{grid-template-columns:1fr}.draw-search{width:100%}}
+/* Dokumen Packing List dari QC */
+.pl-count{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;background:#fff;border:1px solid #d3e4fa;color:#0466C8;font-size:11.5px;font-weight:700;white-space:nowrap;margin-right:6px}
+.pl-subhead{display:flex;align-items:center;gap:8px;padding:14px 20px 10px;font-size:12px;font-weight:700;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.pl-subhead i{color:#0466C8}
+#plFilesWrap .pl-subhead,#plPdfWrap + #plFilesWrap .pl-subhead{border-top:1px solid #eef2f7}
+#plPdfBox{padding:0 20px 16px;display:grid;gap:10px}
+.pl-pdf{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1px solid #e3ebf5;border-radius:12px;background:#fff}
+.pl-pdf-ic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:11px;background:#fdecec;color:#dc2626;font-size:18px}
+.pl-pdf-main{flex:1;min-width:0}
+.pl-pdf-main b{display:block;font-size:13px;color:#0f172a;word-break:break-word}
+.pl-pdf-main > span{display:block;font-size:11.5px;color:#64748b;margin-top:3px}
+.pl-pdf-act{display:flex;gap:6px;flex-wrap:wrap}
+.pl-note{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:9px 12px;border-radius:10px;background:#fff8e6;border:1px solid #fde7b0;color:#5b4300;font-size:12.5px;line-height:1.45;white-space:normal}
+.pl-note > i{color:#d48a00;margin-top:2px}
+.pl-note small{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#a16a00;margin-bottom:1px}
+td .pl-note{margin-top:0}
+@media(max-width:640px){.pl-pdf{flex-wrap:wrap}.pl-pdf-act{width:100%}.pl-pdf-act .btn-detail{flex:1;justify-content:center}}
+</style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+    <div class="brand-text"><div class="brand-title">SIMDOTEK</div><div class="brand-subtitle">Document &amp; Drawing Management</div></div>
+  </div>
+  <div class="user-box">
+    <div class="user-avatar sideAvatar">E</div>
+    <div><div class="user-name sideName">Engineer</div><div class="user-role">Engineer Produksi</div></div>
+  </div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="engineer-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="engineer-workorder.html" class="menu-link"><i class="fa-solid fa-file-signature"></i><span>Work Order</span></a></li>
+    <li><a href="engineer-project.html" class="menu-link active"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="revisi-desain.html" class="menu-link"><i class="fa-solid fa-file-pen"></i><span>Revisi Desain</span></a></li>
+    <li><a href="engineer-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Detail Project</h1>
+      <p>Upload berkas customer (PDF &amp; DWG) dan pantau drawing dari Drafter</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton"><i class="fa-regular fa-bell"></i><span class="notification-badge"></span></div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar sideAvatar">E</div>
+        <div class="profile-info"><strong class="sideName">Engineer</strong><span>Engineer Produksi</span></div>
+      </div>
+    </div>
+  </header>
+
+  <a href="engineer-project.html" class="back-to-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Project</a>
+
+  <!-- kepala biru + kartu Informasi Project: sama dengan Detail Project role lain (gaya .pd-* di theme.css) -->
+  <div class="pd-head">
+    <div>
+      <small id="poLabel">-</small>
+      <h2 id="projectName">Memuat project...</h2>
+      <p id="projectDesc">Customer: -</p>
+    </div>
+    <span class="pd-status"><i class="fa-solid fa-spinner"></i><span id="statusLabel">-</span></span>
+  </div>
+
+  <!-- INFORMASI PROJECT -->
+  <section class="pd-card">
+    <div class="pd-card-header">
+      <div class="pd-card-title"><i class="fa-solid fa-circle-info"></i>Informasi Project</div>
+    </div>
+    <div class="pd-card-body">
+      <!-- bentuk sama dengan Detail Project PPIC (gaya .pinfo di theme.css) -->
+      <div class="info-grid pinfo">
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="info-label">Nomor PO</div><div class="info-value" id="infoPo">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-folder-open"></i></div><div><div class="info-label">Nama Project</div><div class="info-value" id="infoProject">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="info-label">Tanggal Project</div><div class="info-value" id="infoDate">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-flag-checkered"></i></div><div><div class="info-label">Target Produksi</div><div class="info-value" id="infoTarget">-</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPLOAD -->
+  <section class="section-card d-none" id="uploadSection">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-cloud-arrow-up"></i>Upload Berkas Customer</div>
+    </div>
+    <div class="section-body">
+      <div id="alertBox" class="alert d-none" role="alert" style="font-size:13px;border-radius:10px;"></div>
+
+      <div class="upload-box">
+        <form id="uploadForm" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Nama / No. Gambar Customer <span class="req">*</span></label>
+              <input type="text" class="form-control" id="title" maxlength="200" placeholder="contoh: BAK CRAWLER (MULTI)">
+            </div>
+
+            <div class="col-lg-6">
+              <label class="form-label">File PDF</label>
+              <div class="drop" id="dropPdf">
+                <i class="fa-solid fa-file-pdf"></i>
+                <div class="drop-title">Klik atau tarik file PDF ke sini</div>
+                <div class="drop-file" id="namePdf">Belum ada file</div>
+                <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <label class="form-label">File DWG / DXF</label>
+              <div class="drop" id="dropDwg">
+                <i class="fa-solid fa-drafting-compass"></i>
+                <div class="drop-title">Klik atau tarik file DWG / DXF ke sini</div>
+                <div class="drop-file" id="nameDwg">Belum ada file</div>
+                <input type="file" id="dwgFile" accept=".dwg,.dxf" hidden>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Catatan untuk Drafter</label>
+              <textarea class="form-control" id="note" rows="2" maxlength="500" placeholder="Opsional — spesifikasi, material, atau permintaan khusus customer"></textarea>
+            </div>
+
+            <div class="col-12 d-none" id="progWrap">
+              <div class="progress"><div class="progress-bar" id="progBar" style="width:0%"></div></div>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span class="form-hint"><i class="fa-solid fa-circle-info me-1"></i>Minimal satu file (PDF atau DWG/DXF), maksimal 10 MB per file. Drafter otomatis mendapat notifikasi.</span>
+              <button type="submit" class="btn-sim" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i>Kirim ke Drafter</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i>Riwayat Upload Project Ini</div>
+    </div>
+    <div id="autoDocSection" class="d-none" style="padding:12px 22px;background:#f8fbff;border-bottom:1px solid #e4eaf2">
+      <div id="autoDocText" class="cell-sub" style="margin:0;font-size:13px"></div>
+    </div>
+    <div class="table-wrapper">
+      <table class="project-table">
+        <thead><tr><th>GAMBAR</th><th>FILE</th><th>DIUPLOAD</th><th>AKSI</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="4" class="empty-cell">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DRAWING DARI DRAFTER -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-drafting-compass"></i>Drawing dari Drafter</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <input type="search" id="drawSearch" class="draw-search" placeholder="Telusuri drawing">
+        <span id="drawCount" class="cell-sub" style="margin:0">0 drawing</span>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="project-table">
+        <thead><tr><th>DRAWING</th><th>REVISI</th><th>FILE</th><th>DIUPLOAD</th><th>KOMENTAR</th></tr></thead>
+        <tbody id="drawBody"><tr><td colspan="5" class="empty-cell">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager" id="drawPager" style="display:none"></div>
+  </section>
+
+  <!-- REVISI DARI QC -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-clipboard-check"></i>Revisi dari QC</div>
+      <span id="qcCount" class="cell-sub" style="margin:0">0 revisi</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="project-table">
+        <thead><tr><th>DOKUMEN</th><th>CATATAN REVISI</th><th>PDF REVISI</th><th>DIKIRIM</th></tr></thead>
+        <tbody id="qcBody"><tr><td colspan="4" class="empty-cell">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DOKUMEN PACKING LIST DARI QC -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-folder-tree"></i>Dokumen Packing List</div>
+      <span id="plCount" class="pl-count">Memuat...</span>
+    </div>
+    <div id="plPdfWrap" style="display:none">
+      <div class="pl-subhead"><i class="fa-solid fa-file-pdf" style="color:#dc2626"></i>PDF Packing List</div>
+      <div id="plPdfBox"></div>
+    </div>
+    <div id="plFilesWrap" style="display:none">
+      <div class="pl-subhead"><i class="fa-regular fa-folder-open"></i>File Packing List</div>
+      <div class="table-wrapper">
+        <table class="project-table">
+          <thead><tr><th>DOKUMEN</th><th>CATATAN QC</th><th>UKURAN</th><th>FILE</th><th>DIKIRIM</th></tr></thead>
+          <tbody id="plBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="plEmpty" class="empty-cell" style="padding:34px 20px;text-align:center">Memuat data...</div>
+  </section>
+
+</main>
+
+<!-- MODAL KOMENTAR DRAWING -->
+<div class="modal fade" id="cmtModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:16px">
+      <div class="modal-header">
+        <div>
+          <h6 class="modal-title" style="font-weight:700" id="cmtTitle">Komentar</h6>
+          <div class="cell-sub" id="cmtSub"></div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex gap-2 flex-wrap mb-3" id="cmtFiles"></div>
+        <div id="cmtAlert" class="alert alert-danger d-none" style="font-size:12.5px;border-radius:10px"></div>
+        <div class="cmt-list" id="cmtList"></div>
+        <div class="mt-3">
+          <label class="form-label">Komentar untuk Drafter</label>
+          <textarea class="form-control" id="cmtInput" rows="3" maxlength="1000" placeholder="Tulis komentar / koreksi untuk gambar ini..."></textarea>
+          <div class="d-flex justify-content-between align-items-center mt-2 gap-2 flex-wrap">
+            <span class="form-hint" id="cmtHint">Maksimal 1000 karakter. Ctrl+Enter untuk kirim.</span>
+            <button type="button" class="btn-sim" id="cmtSend"><i class="fa-solid fa-paper-plane"></i>Kirim Komentar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (sessionStorage.getItem("trd_logged_in") !== "true" || sessionStorage.getItem("trd_user_role") !== "engineer") {
+    window.location.replace("index.html"); return;
+  }
+
+  var projectId = new URLSearchParams(window.location.search).get("id");
+  if (!projectId || !/^\d+$/.test(projectId)) { window.location.replace("engineer-project.html"); return; }
+
+  var projectPO = "";
+  var BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var BULAN_FULL = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ var d=document.createElement("div"); d.textContent = s==null ? "" : s; return d.innerHTML; }
+  function escAttr(s){ return esc(s).replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  function fmtDate(v){
+    if(!v) return "-";
+    var d = new Date(String(v).replace(" ","T")); if(isNaN(d)) return v;
+    return d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear()+" • "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  }
+  function fmtDateID(v){
+    if(!v || v==="0000-00-00") return "-";
+    var p = String(v).split(" ")[0].split("-"); if(p.length!==3) return v;
+    return parseInt(p[2],10)+" "+(BULAN_FULL[parseInt(p[1],10)-1]||p[1])+" "+p[0];
+  }
+  function goLogin(){ try{sessionStorage.clear();}catch(e){} window.location.replace("index.html"); }
+  async function api(url){
+    var res = await fetch(url,{credentials:"same-origin",cache:"no-store"});
+    var data=null; try{data=await res.json();}catch(e){}
+    if(res.status===401){ goLogin(); throw new Error("Sesi login berakhir."); }
+    if(!res.ok||!data||data.success===false) throw new Error((data&&data.message)||("Request gagal (HTTP "+res.status+")"));
+    return data;
+  }
+  function showAlert(type,msg){
+    var a=$("alertBox"); a.className="alert alert-"+type; a.textContent=msg;
+    clearTimeout(showAlert._t);
+    if(type==="success") showAlert._t=setTimeout(function(){ a.classList.add("d-none"); },6000);
+  }
+
+  var name = sessionStorage.getItem("trd_user_name") || "Engineer";
+  document.querySelectorAll(".sideName").forEach(function(e){ e.textContent = name; });
+  document.querySelectorAll(".sideAvatar").forEach(function(e){ e.textContent = name.trim().charAt(0).toUpperCase() || "E"; });
+
+  /* ---------- DETAIL PROJECT ---------- */
+  async function loadProject(){
+    try{
+      var r = await api("project/detail.php?id="+encodeURIComponent(projectId));
+      var p = r.data;
+      $("poLabel").textContent = (p.po_number || "-") + (p.so_number ? " \u2022 SO " + p.so_number : "");
+      $("projectName").textContent = p.project_name || "-";
+      $("projectDesc").textContent = "Customer: " + (p.customer_name || "-");
+      // Selesai = PPIC sudah Konfirmasi Project Selesai (projects.finished_at)
+      $("statusLabel").textContent = p.finished_at ? "Selesai" : (p.status === "READY" ? "Siap Produksi" : "On Process");
+      var stIc = $("statusLabel").previousElementSibling;
+      if (stIc && stIc.tagName === "I") stIc.className = p.finished_at ? "fa-solid fa-circle-check" : "fa-solid fa-spinner";
+      $("infoPo").textContent = p.po_number || "-";
+      $("infoProject").textContent = p.project_name || "-";
+      $("infoDate").textContent = fmtDateID(p.project_date);
+      $("infoTarget").textContent = fmtDateID(p.target_production);
+      document.title = "SIMDOTEK | " + (p.po_number || "Detail Project");
+      projectPO = p.po_number || "";
+      loadPackingList();
+    }catch(e){
+      $("projectName").textContent = "Project tidak ditemukan";
+      $("projectDesc").textContent = e.message;
+      showAlert("danger", e.message);
+      $("btnSubmit").disabled = true;
+    }
+  }
+
+  /* ---------- RIWAYAT ---------- */
+  async function loadFiles(){
+    try{
+      var r = await api("engineer/list.php?project_id="+encodeURIComponent(projectId));
+      var rows = r.data || [];
+      if(!rows.length){
+        $("tbody").innerHTML = '<tr><td colspan="4" class="empty-cell">Belum ada berkas diupload untuk project ini.</td></tr>';
+        return;
+      }
+      $("tbody").innerHTML = rows.map(function(f){
+        var files = (f.pdf_url ? '<a class="btn-detail me-1" target="_blank" href="'+f.pdf_url+'"><i class="fa-solid fa-file-pdf"></i> PDF</a>' : "") +
+                    (f.dwg_url ? '<a class="btn-detail" href="'+f.dwg_url+'&download=1"><i class="fa-solid fa-download"></i> DWG</a>' : "");
+        var noteTxt = String(f.note || ""), sender = f.uploaded_by_name || "";
+        var m = noteTxt.match(/\n?Dikirim oleh: (.+)$/);          // berkas otomatis dari Work Order
+        if(m){ sender = m[1].trim(); noteTxt = noteTxt.replace(m[0], "").trim(); }
+        return '<tr><td>'+esc(f.title)+(noteTxt ? '<span class="cell-sub" style="white-space:pre-line">'+esc(noteTxt)+'</span>' : "")+'</td>'+
+          '<td>'+(files||"-")+'</td>'+
+          '<td>'+fmtDate(f.uploaded_at)+'<span class="cell-sub">'+esc(sender)+'</span></td>'+
+          '<td><button type="button" class="btn-hapus" data-id="'+escAttr(f.id)+'" data-title="'+escAttr(f.title)+'"><i class="fa-solid fa-trash-can"></i> Hapus</button></td></tr>';
+      }).join("");
+    }catch(e){
+      $("tbody").innerHTML = '<tr><td colspan="4" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>';
+    }
+  }
+
+  /* ---------- HAPUS BERKAS ---------- */
+  $("tbody").addEventListener("click", async function(ev){
+    var btn = ev.target.closest(".btn-hapus");
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    var title = btn.getAttribute("data-title") || "berkas ini";
+    if(!await simConfirm('Hapus berkas "'+title+'"?\nTindakan ini tidak dapat dibatalkan.')) return;
+
+    btn.disabled = true;
+    try{
+      var fd = new FormData();
+      fd.append("id", id);
+      fd.append("project_id", projectId);
+      var res = await fetch("engineer/delete.php",{method:"POST",body:fd,credentials:"same-origin"});
+      var d = null; try{ d = await res.json(); }catch(err){}
+      if(res.status===401){ goLogin(); return; }
+      if(!res.ok || !d || d.success===false) throw new Error((d&&d.message)||("Hapus gagal (HTTP "+res.status+")"));
+      showAlert("success", d.message || "Berkas berhasil dihapus.");
+      loadFiles();
+    }catch(e){
+      btn.disabled = false;
+      showAlert("danger", e.message);
+    }
+  });
+
+  /* ---------- DRAWING DARI DRAFTER ---------- */
+  var PAGE_SIZE = 10, drawPage = 1;
+  var drawings = [];      // drawing aktif dari drawing/list.php
+  var cmtMap = {};        // nomor drawing (huruf kecil) -> daftar komentar
+  var openNum = null;     // drawing yang modal komentarnya sedang terbuka
+
+  function extOf(p){ var m = String(p||"").match(/\.([A-Za-z0-9]+)$/); return m ? m[1].toLowerCase() : ""; }
+  function dispName(number, path, fbExt){
+    var num = String(number), ext = extOf(path) || fbExt || "";
+    var base = String(path||"").split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/,"").replace(/_\d{14}_[0-9a-f]{6}$/i,"");
+    if(!base || base === num.replace(/[^A-Za-z0-9_-]/g,"_")) base = num;
+    return base + (ext ? "."+ext : "");
+  }
+  function cmtsOf(num){ return cmtMap[String(num).toLowerCase()] || []; }
+  function findDrawing(num){ return drawings.find(function(d){ return String(d.drawing_number).toLowerCase() === String(num).toLowerCase(); }); }
+
+  async function loadDrawings(){
+    try{
+      var r = await api("drawing/list.php?project_id="+encodeURIComponent(projectId)+"&role=engineer&sort=recent&store=1");
+      drawings = (r.data || []).filter(function(d){ return d && d.active; });
+      drawings.sort(function(a,b){ return String(b.active.uploaded_at||"").localeCompare(String(a.active.uploaded_at||"")); });
+      renderDrawings();
+    }catch(e){
+      $("drawBody").innerHTML = '<tr><td colspan="5" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>';
+      $("drawPager").style.display = "none";
+    }
+  }
+
+  async function loadComments(){
+    try{
+      var r = await api("drawing_comment/list.php?project_id="+encodeURIComponent(projectId));
+      var map = {};
+      (r.data || []).forEach(function(c){
+        var k = String(c.drawing_number).toLowerCase();
+        (map[k] = map[k] || []).push(c);
+      });
+      cmtMap = map;
+    }catch(e){ console.warn("komentar gagal dimuat:", e); }
+    renderDrawings();
+    if(openNum) renderThread();
+  }
+
+  function renderDrawings(){
+    var q = ($("drawSearch").value || "").trim().toLowerCase();
+    var list = drawings.filter(function(d){
+      if(!q) return true;
+      var a = d.active;
+      return String(d.drawing_number).toLowerCase().indexOf(q) >= 0 ||
+        dispName(d.drawing_number, a.pdf_path || a.dwg_path).toLowerCase().indexOf(q) >= 0 ||
+        String(a.folder_name||"").toLowerCase().indexOf(q) >= 0;
+    });
+    $("drawCount").textContent = drawings.length + " drawing";
+
+    if(!list.length){
+      $("drawBody").innerHTML = '<tr><td colspan="5" class="empty-cell">'+(q ? 'Tidak ada drawing yang cocok.' : 'Drafter belum mengupload drawing untuk project ini.')+'</td></tr>';
+      $("drawPager").style.display = "none";
+      return;
+    }
+
+    var pages = Math.ceil(list.length / PAGE_SIZE);
+    if(drawPage > pages) drawPage = pages;
+    if(drawPage < 1) drawPage = 1;
+
+    $("drawBody").innerHTML = list.slice((drawPage-1)*PAGE_SIZE, drawPage*PAGE_SIZE).map(function(d){
+      var a = d.active, n = cmtsOf(d.drawing_number).length;
+      var files = "";
+      if(a.pdf_url) files += '<a class="btn-detail me-1" target="_blank" href="'+escAttr(a.pdf_url)+'"><i class="fa-solid fa-eye"></i> Buka</a>';
+      if(a.dwg_url) files += '<a class="btn-detail" href="'+escAttr(a.dwg_url)+(a.dwg_url.indexOf("?")<0?"?":"&")+'download=1"><i class="fa-solid fa-download"></i> '+esc(a.cad_ext || "DWG")+'</a>';
+      return '<tr>'+
+        '<td><b style="font-size:13px">'+esc(dispName(d.drawing_number, a.pdf_path || a.dwg_path, a.pdf_url ? "pdf" : "dwg"))+'</b>'+
+          (a.badge ? '<span class="new-chip">'+(a.badge==="baru" ? "Baru" : "Diperbarui")+'</span>' : '')+
+          (a.folder_name ? '<span class="cell-sub"><i class="fa-regular fa-folder"></i> '+esc(a.folder_name)+'</span>' : '')+'</td>'+
+        '<td><span class="rev-chip">Rev.'+esc(a.revision_number)+'</span></td>'+
+        '<td>'+(files || "-")+'</td>'+
+        '<td>'+fmtDate(a.uploaded_at)+'<span class="cell-sub">'+esc(a.uploaded_by_name||"Drafter")+'</span></td>'+
+        // pintasan Folder Drafter bukan drawing project, jadi tidak punya komentar
+        '<td>'+(a.is_shortcut ? '<span class="cell-sub" style="margin:0"><i class="fa-solid fa-share"></i> Pintasan Folder Drafter</span>'
+          : '<button type="button" class="btn-cmt" data-num="'+escAttr(d.drawing_number)+'"><i class="fa-regular fa-comment-dots"></i> Komentar'+(n ? ' <span class="cnt">'+n+'</span>' : '')+'</button>')+'</td>'+
+      '</tr>';
+    }).join("");
+
+    var pg = $("drawPager");
+    if(pages > 1){
+      pg.style.display = "flex";
+      pg.innerHTML = '<button type="button" class="btn-detail" id="pgPrev" '+(drawPage<=1?'disabled':'')+'>&lsaquo; Sebelumnya</button>'+
+        '<span>Halaman '+drawPage+' dari '+pages+'</span>'+
+        '<button type="button" class="btn-detail" id="pgNext" '+(drawPage>=pages?'disabled':'')+'>Berikutnya &rsaquo;</button>';
+      $("pgPrev").onclick = function(){ drawPage--; renderDrawings(); };
+      $("pgNext").onclick = function(){ drawPage++; renderDrawings(); };
+    } else {
+      pg.style.display = "none";
+    }
+  }
+
+  $("drawSearch").addEventListener("input", function(){ drawPage = 1; renderDrawings(); });
+
+  /* ---------- MODAL KOMENTAR ---------- */
+  var cmtModal = null;
+  function getModal(){ if(!cmtModal) cmtModal = bootstrap.Modal.getOrCreateInstance($("cmtModal")); return cmtModal; }
+  function cmtError(msg){
+    var a = $("cmtAlert");
+    if(!msg){ a.classList.add("d-none"); return; }
+    a.textContent = msg; a.classList.remove("d-none");
+  }
+
+  $("drawBody").addEventListener("click", function(ev){
+    var b = ev.target.closest(".btn-cmt"); if(!b) return;
+    openComments(b.getAttribute("data-num"));
+  });
+
+  function openComments(num){
+    var d = findDrawing(num); if(!d) return;
+    openNum = d.drawing_number;
+    var a = d.active;
+    $("cmtTitle").textContent = "Komentar: " + dispName(d.drawing_number, a.pdf_path || a.dwg_path, a.pdf_url ? "pdf" : "dwg");
+    $("cmtSub").textContent = "Rev." + a.revision_number + " • diupload " + fmtDate(a.uploaded_at) + " oleh " + (a.uploaded_by_name || "Drafter");
+    var f = "";
+    if(a.pdf_url) f += '<a class="btn-detail" target="_blank" href="'+escAttr(a.pdf_url)+'"><i class="fa-solid fa-eye"></i> Buka gambar</a>';
+    if(a.dwg_url) f += '<a class="btn-detail" href="'+escAttr(a.dwg_url)+(a.dwg_url.indexOf("?")<0?"?":"&")+'download=1"><i class="fa-solid fa-download"></i> Unduh DWG</a>';
+    $("cmtFiles").innerHTML = f;
+    $("cmtInput").value = "";
+    cmtError("");
+    renderThread();
+    getModal().show();
+    setTimeout(function(){ $("cmtInput").focus(); }, 400);
+  }
+
+  function renderThread(){
+    var d = findDrawing(openNum);
+    var curRev = d ? Number(d.active.revision_number) : null;
+    var list = cmtsOf(openNum);
+    var box = $("cmtList");
+    if(!list.length){
+      box.innerHTML = '<div class="empty-cell" style="padding:24px 10px!important;color:#8493a8">Belum ada komentar untuk drawing ini.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(c){
+      var old = (curRev !== null && c.revision_number !== null && Number(c.revision_number) < curRev);
+      return '<div class="cmt-item'+(c.mine ? ' mine' : '')+'">'+
+        '<div class="cmt-head"><div><span class="cmt-who">'+esc(c.created_by_name || "-")+'</span><span class="cmt-role">'+esc(c.created_by_role || "")+'</span></div>'+
+        '<div><span class="cmt-time">'+fmtDate(c.created_at)+'</span>'+
+          (c.mine ? ' &nbsp;<button type="button" class="cmt-del" data-id="'+escAttr(c.id)+'"><i class="fa-solid fa-trash-can"></i> Hapus</button>' : '')+'</div></div>'+
+        '<div class="cmt-text">'+esc(c.comment)+'</div>'+
+        (c.revision_number !== null ? '<div class="cmt-meta"'+(old ? '' : ' style="color:#8493a8"')+'>Pada Rev.'+esc(c.revision_number)+(old ? ' (drawing sudah direvisi ke Rev.'+curRev+')' : '')+'</div>' : '')+
+      '</div>';
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendComment(){
+    var text = $("cmtInput").value.trim();
+    if(!text){ cmtError("Komentar tidak boleh kosong."); return; }
+    if(!openNum) return;
+    cmtError("");
+    var btn = $("cmtSend"); btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+    try{
+      var fd = new FormData();
+      fd.append("project_id", projectId);
+      fd.append("drawing_number", openNum);
+      fd.append("comment", text);
+      var res = await fetch("drawing_comment/add.php",{method:"POST",body:fd,credentials:"same-origin"});
+      var d = null; try{ d = await res.json(); }catch(e){}
+      if(res.status===401){ goLogin(); return; }
+      if(!res.ok || !d || d.success===false) throw new Error((d&&d.message)||("Gagal mengirim (HTTP "+res.status+")"));
+      $("cmtInput").value = "";
+      await loadComments();
+    }catch(e){
+      cmtError(e.message);
+    }finally{
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>Kirim Komentar';
+    }
+  }
+  $("cmtSend").addEventListener("click", sendComment);
+  $("cmtInput").addEventListener("keydown", function(e){ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); sendComment(); } });
+
+  $("cmtList").addEventListener("click", async function(ev){
+    var b = ev.target.closest(".cmt-del"); if(!b) return;
+    if(!await simConfirm("Hapus komentar ini?")) return;
+    b.disabled = true;
+    try{
+      var fd = new FormData(); fd.append("id", b.getAttribute("data-id"));
+      var res = await fetch("drawing_comment/delete.php",{method:"POST",body:fd,credentials:"same-origin"});
+      var d = null; try{ d = await res.json(); }catch(e){}
+      if(res.status===401){ goLogin(); return; }
+      if(!res.ok || !d || d.success===false) throw new Error((d&&d.message)||("Gagal menghapus (HTTP "+res.status+")"));
+      cmtError("");
+      await loadComments();
+    }catch(e){ b.disabled = false; cmtError(e.message); }
+  });
+
+  $("cmtModal").addEventListener("hidden.bs.modal", function(){ openNum = null; });
+
+  /* ---------- REVISI DARI QC ---------- */
+  var QC_SRC = {ppic:"PPIC", drafter:"Drafter", electrical:"Electrical", engineer:"Engineer"};
+  async function loadQcRevisions(){
+    try{
+      var r = await api("qc/list.php?project_id="+encodeURIComponent(projectId));
+      var rows = r.data || [];
+      $("qcCount").textContent = rows.length + " revisi";
+      if(!rows.length){
+        $("qcBody").innerHTML = '<tr><td colspan="4" class="empty-cell">Belum ada revisi dari QC untuk project ini.</td></tr>';
+        return;
+      }
+      $("qcBody").innerHTML = rows.map(function(q){
+        var file = q.file_url
+          ? '<a class="btn-detail me-1" target="_blank" href="'+esc(q.file_url)+'"><i class="fa-solid fa-file-pdf"></i> Lihat</a>'+
+            '<a class="btn-detail" href="'+esc(q.file_url)+'&download=1"><i class="fa-solid fa-download"></i> Unduh</a>'
+          : "-";
+        return '<tr><td>'+esc(q.type_label || q.document_type)+'<span class="cell-sub">Asal: '+esc(QC_SRC[q.document_source] || q.document_source || "-")+'</span></td>'+
+          '<td style="white-space:normal;min-width:220px">'+esc(q.revision_note)+'</td>'+
+          '<td>'+file+'<span class="cell-sub">'+esc(q.file_name || "")+'</span></td>'+
+          '<td>'+fmtDate(q.uploaded_at)+'<span class="cell-sub">'+esc(q.uploaded_by_name || "QC")+'</span></td></tr>';
+      }).join("");
+    }catch(e){
+      $("qcBody").innerHTML = '<tr><td colspan="4" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>';
+    }
+  }
+
+  /* ---------- DOKUMEN PACKING LIST DARI QC ---------- */
+  function fmtSizePL(b){ b = +b || 0; return b >= 1048576 ? (b/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(b/1024))+" KB"; }
+  /* catatan QC ditampilkan sebagai kotak tersendiri supaya terbaca */
+  function plNote(txt){
+    return txt ? '<div class="pl-note"><i class="fa-regular fa-comment-dots"></i><div><small>Catatan QC</small>'+esc(txt)+'</div></div>' : "";
+  }
+  /* PDF Packing List (info project + No. Peti + daftar dokumen + foto) yang dikirim QC ke Engineer */
+  function renderPlPdfs(rows){
+    $("plPdfWrap").style.display = rows.length ? "" : "none";
+    $("plPdfBox").innerHTML = rows.map(function(f){
+      var base = "qc/API.php?action=pdf_download&id=" + f.id;
+      var meta = fmtSizePL(f.file_size) + " \u2022 " + (+f.photo_count||0) + " foto \u2022 Dikirim " + fmtDate(f.sent_at) + (f.sent_by_name ? " oleh " + f.sent_by_name : "");
+      return '<div class="pl-pdf">'+
+        '<div class="pl-pdf-ic"><i class="fa-solid fa-file-pdf"></i></div>'+
+        '<div class="pl-pdf-main"><b>'+esc(f.original_name)+'</b><span>'+esc(meta)+'</span>'+plNote(f.note)+'</div>'+
+        '<div class="pl-pdf-act"><a class="btn-detail" target="_blank" href="'+base+'&inline=1"><i class="fa-solid fa-eye"></i> Lihat</a>'+
+        '<a class="btn-detail" href="'+base+'"><i class="fa-solid fa-download"></i> Unduh</a></div></div>';
+    }).join("");
+  }
+  async function loadPackingList(){
+    if(!projectPO) return;
+    var po = projectPO.trim().toLowerCase();
+    var res = await Promise.all([
+      api("qc/API.php?action=pdf_inbox&po=" + encodeURIComponent(projectPO)).then(function(r){ return r.data || []; }, function(){ return []; }),
+      api("qc/API.php?action=inbox").then(function(r){ return r.data || []; }, function(e){ return e; })
+    ]);
+    var pdfs = res[0], rows = Array.isArray(res[1]) ? res[1] : [];
+    renderPlPdfs(pdfs);
+    if(!Array.isArray(res[1])){
+      $("plEmpty").style.display = "";
+      $("plEmpty").innerHTML = '<span style="color:#dc2626">'+esc(res[1].message || "Gagal memuat Packing List")+'</span>';
+      return;
+    }
+    rows = rows.filter(function(f){ return String(f.po_no||"").trim().toLowerCase() === po; });
+    var total = pdfs.length + rows.length;
+    $("plCount").textContent = total ? (pdfs.length ? pdfs.length + " PDF" : "") + (pdfs.length && rows.length ? " \u2022 " : "") + (rows.length ? rows.length + " file" : "") : "Belum ada";
+    $("plFilesWrap").style.display = rows.length ? "" : "none";
+    $("plEmpty").style.display = total ? "none" : "";
+    $("plEmpty").innerHTML = '<i class="fa-regular fa-file-lines" style="display:block;font-size:30px;margin-bottom:10px;opacity:.5"></i>Belum ada Packing List dari QC untuk project ini.';
+    if(!rows.length) return;
+    $("plBody").innerHTML = rows.map(function(f){
+        var ext = String(f.file_ext||"").toLowerCase();
+        var base = "qc/API.php?action=download&id=" + f.id;
+        var view = ext === "pdf"
+          ? '<a class="btn-detail me-1" target="_blank" href="'+base+'&inline=1"><i class="fa-solid fa-file-pdf"></i> Lihat</a>' : "";
+        var catatan = [f.sent_note, f.note].filter(Boolean).join(" \u2022 ");
+        var sub = (f.rel_path && f.rel_path.indexOf("/") > 0) ? f.rel_path.split("/").slice(0,-1).join(" / ") : "";
+        var fpath = f.folder_name ? '<span class="cell-sub"><i class="fa-regular fa-folder"></i> '+esc(f.folder_name + (sub ? " / " + sub : ""))+'</span>' : "";
+        return '<tr><td>'+esc(f.title)+fpath+'<span class="cell-sub">'+esc(f.original_name)+'</span></td>'+
+          '<td style="white-space:normal;min-width:200px">'+(catatan ? plNote(catatan) : '<span class="cell-sub">-</span>')+'</td>'+
+          '<td>'+fmtSizePL(f.file_size)+'<span class="cell-sub">'+esc(ext.toUpperCase())+'</span></td>'+
+          '<td>'+view+'<a class="btn-detail" href="'+base+'"><i class="fa-solid fa-download"></i> Unduh</a></td>'+
+          '<td>'+fmtDate(f.sent_at)+'<span class="cell-sub">'+esc(f.uploaded_by_name || "QC")+'</span></td></tr>';
+    }).join("");
+  }
+
+  /* ---------- DROP ZONE ---------- */
+  function setupDrop(dropId, inputId, nameId, exts){
+    var drop=$(dropId), input=$(inputId), label=$(nameId);
+    drop.addEventListener("click", function(){ input.click(); });
+    ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function(e){
+      var f=e.dataTransfer.files[0]; if(!f) return;
+      var ext=f.name.split(".").pop().toLowerCase();
+      if(exts.indexOf(ext)===-1){ showAlert("warning","Format ."+ext+" tidak sesuai. Gunakan: "+exts.join(", ").toUpperCase()); return; }
+      var dt=new DataTransfer(); dt.items.add(f); input.files=dt.files; input.dispatchEvent(new Event("change"));
+    });
+    input.addEventListener("change", function(){
+      var f=input.files[0];
+      label.textContent = f ? f.name+" ("+(f.size/1048576).toFixed(2)+" MB)" : "Belum ada file";
+      drop.classList.toggle("filled", !!f);
+    });
+  }
+  setupDrop("dropPdf","pdfFile","namePdf",["pdf"]);
+  setupDrop("dropDwg","dwgFile","nameDwg",["dwg","dxf"]);
+
+  /* ---------- SUBMIT ---------- */
+  var BTN='<i class="fa-solid fa-paper-plane"></i>Kirim ke Drafter';
+  function resetBtn(){ $("btnSubmit").disabled=false; $("btnSubmit").innerHTML=BTN; $("progWrap").classList.add("d-none"); }
+
+  $("uploadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title=$("title").value.trim(), pdf=$("pdfFile").files[0], dwg=$("dwgFile").files[0];
+
+    if(!title) return showAlert("warning","Nama / nomor gambar wajib diisi.");
+    if(!pdf && !dwg) return showAlert("warning","Upload minimal satu file (PDF atau DWG/DXF).");
+    if((pdf&&pdf.size>10485760)||(dwg&&dwg.size>10485760)) return showAlert("warning","Ukuran file melebihi batas 10 MB.");
+
+    var fd=new FormData();
+    fd.append("project_id", projectId);
+    fd.append("title", title);
+    fd.append("note", $("note").value.trim());
+    if(pdf) fd.append("pdf_file", pdf);
+    if(dwg) fd.append("dwg_file", dwg);
+
+    $("btnSubmit").disabled=true;
+    $("btnSubmit").innerHTML='<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+    $("progWrap").classList.remove("d-none"); $("progBar").style.width="0%";
+
+    var xhr=new XMLHttpRequest();
+    xhr.open("POST","engineer/upload.php"); xhr.withCredentials=true;
+    xhr.upload.onprogress=function(ev){ if(ev.lengthComputable) $("progBar").style.width=Math.round(ev.loaded/ev.total*100)+"%"; };
+    xhr.onload=function(){
+      resetBtn();
+      if(xhr.status===401) return goLogin();
+      var d=null; try{d=JSON.parse(xhr.responseText);}catch(err){}
+      if(xhr.status>=200&&xhr.status<300&&d&&d.success){
+        showAlert("success", d.message);
+        $("uploadForm").reset();
+        ["dropPdf","dropDwg"].forEach(function(id){ $(id).classList.remove("filled"); });
+        $("namePdf").textContent="Belum ada file"; $("nameDwg").textContent="Belum ada file";
+        loadFiles();
+      }else{
+        showAlert("danger",(d&&d.message)||"Upload gagal (HTTP "+xhr.status+"). Cek batas upload_max_filesize di php.ini.");
+      }
+    };
+    xhr.onerror=function(){ resetBtn(); showAlert("danger","Koneksi ke server gagal."); };
+    xhr.send(fd);
+  });
+
+  /* Project dari Work Order: dokumen customer masuk otomatis (tanpa upload manual).
+     Project lama tanpa Work Order tetap memakai form upload. */
+  async function checkAutoDoc(){
+    var showUpload = true;
+    try{
+      var r = await api("workorder/flow.php?action=project_doc&project_id="+encodeURIComponent(projectId));
+      if(r.data){
+        showUpload = false;
+        $("autoDocSection").classList.remove("d-none");
+        var wo = (r.data.wo_number || "Work Order") + (r.data.wo_title ? " (" + r.data.wo_title + ")" : "");
+        $("autoDocText").innerHTML = (r.data.eng_count > 0)
+          ? '<i class="fa-solid fa-circle-check" style="color:#059669"></i> Dokumen customer dari ' + esc(wo) + ' sudah masuk ke project ini dan terkirim ke Drafter. Lihat di tabel berkas di bawah.'
+          : '<i class="fa-solid fa-hourglass-half" style="color:#f59e0b"></i> Dokumen customer dari ' + esc(wo) + ' belum dikirim ke Drafter. Buka <a href="engineer-workorder.html">Work Order &rarr; Riwayat</a> lalu tekan <b>Instruksi ke Tim Drawing</b>. Tidak perlu upload manual.';
+      }
+    }catch(e){ /* gagal cek -> tetap tampilkan form upload supaya tidak buntu */ }
+    $("uploadSection").classList.toggle("d-none", !showUpload);
+  }
+
+  loadProject();
+  checkAutoDoc();
+  loadFiles();
+  loadQcRevisions();
+  loadDrawings().then(loadComments);
+  setInterval(function(){
+    if(document.hidden) return;
+    loadFiles(); loadQcRevisions(); loadPackingList(); loadDrawings().then(loadComments);
+  }, 15000);
+
+  document.querySelector(".logout-link").addEventListener("click", function(ev){
+    ev.preventDefault();
+    fetch("auth/logout.php",{method:"POST",credentials:"same-origin"}).catch(function(){}).then(goLogin);
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SIMDOTEK | Detail Project Warehouse</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:#f4f7fb;color:#1e293b;font-size:14px}
+    a{text-decoration:none}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:255px;padding:28px 18px;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+    .brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+    .brand-title{font-size:16px;font-weight:700}.brand-subtitle{font-size:11px;opacity:.8;margin-top:3px}
+    .user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.1);border-radius:12px}
+    .user-avatar{width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#023E8A;border-radius:50%;font-weight:700}
+    .user-name{font-size:13px;font-weight:600}.user-role{font-size:11px;opacity:.8;margin-top:2px}
+    .menu-title{font-size:10.5px;font-weight:600;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+    .menu{list-style:none;padding:0;margin:0}.menu li{margin-bottom:5px}
+    .menu-link,.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500}
+    .menu-link:hover,.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .menu-link.active{background:#fff;color:#023E8A;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .menu-link i,.logout-link i{width:19px;text-align:center}.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:22px}
+    .main{margin-left:255px;min-height:100vh;padding:0 32px 40px}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+    .page-title h1{margin:0;font-size:24px;font-weight:700;color:#0f172a}.page-title p{margin:4px 0 0;font-size:13px;color:#56637a}
+    .topbar-right{display:flex;align-items:center;gap:16px}.notification{position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer}
+    .notification-badge{position:absolute;right:-4px;top:-4px;width:17px;height:17px;display:grid;place-items:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;border:2px solid #fff}
+    .profile-mini{display:flex;align-items:center;gap:9px}.profile-avatar{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+    .profile-info strong{display:block;font-size:13px}.profile-info span{display:block;font-size:11px;color:#8493a8}
+    .card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 5px 18px rgba(15,23,42,.045);overflow:hidden;margin-bottom:20px}
+    .card-header{padding:18px 22px;border-bottom:1px solid #edf1f7;display:flex;align-items:center;justify-content:space-between}
+    .card-title{font-size:14px;font-weight:700;color:#0f172a}.card-title i{color:#0466C8;margin-right:8px}
+    .card-body{padding:22px}
+    .project-head{background:linear-gradient(135deg,#001B48,#023E8A,#0466C8);color:#fff;padding:24px;border-radius:16px;margin-bottom:20px;position:relative;overflow:hidden}
+    .project-head small{opacity:.8}.project-head h2{font-size:23px;margin:4px 0 7px;font-weight:700}.project-head p{margin:0;opacity:.88;font-size:13px}
+    .badge-status{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:20px;background:rgba(255,255,255,.14);font-size:11px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-item{padding:15px;border:1px solid #e8eef5;border-radius:12px;background:#fbfdff}.info-label{font-size:11px;color:#8493a8;margin-bottom:5px}.info-value{font-size:13px;font-weight:600;color:#1e293b}
+    .doc-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f7}.doc-row:last-child{border-bottom:0}.doc-left{display:flex;align-items:center;gap:12px}.doc-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8}.doc-name{font-size:13px;font-weight:600}.doc-meta{font-size:11px;color:#8493a8;margin-top:2px}.doc-actions{display:flex;gap:8px}
+    .btn-custom{border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:9px;padding:8px 12px;font-size:11.5px;font-weight:600}.btn-custom.primary{background:#0466C8;color:#fff;border-color:#0466C8}.btn-custom:hover{background:#023E8A;color:#fff;border-color:#023E8A}
+    .upload-box{border:1px dashed #bcd4ef;border-radius:13px;padding:18px;background:#f8fbff}.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-label{font-size:12px;font-weight:600;color:#3b4759}.form-control,.form-select{height:44px;border:1px solid #d5e0ec;border-radius:10px;font-size:12px}
+    .revision{display:flex;align-items:flex-start;gap:13px;padding:13px 0;border-bottom:1px solid #edf1f7}.revision:last-child{border-bottom:0}.rev-badge{min-width:55px;text-align:center;padding:5px 7px;border-radius:8px;background:#e4f8ee;color:#05854e;font-size:10px;font-weight:700}.revision strong{font-size:12px}.revision span{display:block;color:#8493a8;font-size:11px;margin-top:3px}
+    .d-table{width:100%;border-collapse:collapse;font-size:12px}.d-table th{text-align:left;font-size:11px;font-weight:600;color:#8493a8;padding:9px 10px;border-bottom:1px solid #e4eaf2;white-space:nowrap}.d-table td{padding:10px;border-bottom:1px solid #f0f3f8;vertical-align:middle}.d-table tr:last-child td{border-bottom:0}.d-table tbody tr:hover{background:#f8fbff}
+    .d-muted{color:#8493a8;font-size:11px}.d-dash{color:#b8c3d2}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600}.chip.ok{background:#e4f8ee;color:#05854e}.chip.rev{background:#fff4d6;color:#a16207}.chip.bad{background:#fdecec;color:#b42318}
+    .result-box{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:14px 16px}
+    .btn-custom:disabled{opacity:.45;pointer-events:none}
+    @media(max-width:992px){.sidebar{width:220px}.main{margin-left:220px}.info-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.sidebar{position:relative;width:100%;height:auto}.sidebar-bottom{position:static;margin-top:20px}.main{margin-left:0;padding:0 18px 30px}.info-grid,.upload-grid{grid-template-columns:1fr}.topbar{height:auto;padding:18px 0;gap:12px}.topbar-right .profile-info{display:none}}
+    .thumb{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid #d3e4fa;vertical-align:middle;margin-right:10px;background:#f8fbff}
+    .thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#8493a8;font-size:15px}
+    .lock-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#8a5a00;background:#fff4d6;border-radius:999px;padding:2px 9px}
+    .doc-type{font-size:10px;font-weight:700;color:#0466C8;letter-spacing:.6px;margin-bottom:2px}
+    .doc-icon.off{background:#f1f5f9;color:#94a3b8}
+    .doc-name{word-break:break-all}
+    .no-text{color:#94a3b8}.ok-text{color:#05854e}
+    .chip.proc{background:#fff1e6;color:#c2410c}
+    /* Drawing Aktif per folder (sama dengan Produksi/PPIC) */
+    .dw-thumb{width:36px;height:36px;object-fit:cover;border-radius:7px;border:1px solid #dbe7f3;vertical-align:middle;margin-right:9px;background:#f8fbff}
+    .dw-thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;font-size:15px}
+    .dw-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700}
+    .dw-badge.new{background:#dbeafe;color:#1d4ed8}
+    .dw-badge.upd{background:#fef3c7;color:#92400e}
+    .dw-muted{color:#64748b;font-size:11px}
+    .dw-dash{color:#cbd5e1}
+    .dw-pager{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 0 4px}
+    .dw-folder-item{border:1px solid #e8eef5;border-radius:12px;margin-bottom:10px;background:#fbfdff;overflow:hidden}
+    .dw-folder-item:last-child{margin-bottom:0}
+    .dw-folder-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px}
+    .dw-folder-left{display:flex;align-items:center;gap:12px}
+    .dw-folder-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8;font-size:15px;flex-shrink:0}
+    .dw-folder-name{font-size:12.5px;font-weight:700;color:#1e293b}
+    .dw-folder-body{padding:6px 15px 14px;border-top:1px solid #edf1f7;background:#fff}
+    .btn-history{height:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;background:#f8fbff;border:1px solid #dbe7f3;color:#2563eb;border-radius:7px;font-size:10.5px;font-weight:600;cursor:pointer;transition:.2s}
+    .btn-history:hover{background:#0466C8;border-color:#0466C8;color:#fff}
+    .btn-history:disabled{opacity:.45;pointer-events:none}
+    a.btn-history{text-decoration:none}
+    .revision-table{width:100%;border-collapse:collapse}
+    .revision-table th{padding:10px 14px;background:#f1f6fc;color:#475569;font-size:10.5px;text-align:left;white-space:nowrap}
+    .revision-table td{padding:12px 14px;color:#334155;border-bottom:1px solid #eef2f7;font-size:11.5px;vertical-align:middle}
+    .revision-number{color:#0057b8;font-weight:700}
+    .state-box{padding:26px 0;text-align:center;color:#8493a8;font-size:12.5px}
+    .state-box.err{color:#b42318}
+    .readonly-note{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#56637a;background:#f1f5f9;border-radius:999px;padding:5px 12px}
+
+    /* REPORT DARI PPIC */
+    .wr-item{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f7}
+    .wr-item:last-child{border-bottom:0}
+    .wr-left{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+    .wr-note{margin-top:7px;padding:8px 11px;background:#f8fbff;border:1px solid #e4eaf2;border-radius:9px;font-size:11.5px;color:#475569;line-height:1.55;word-break:break-word}
+    .wr-note i{color:#0466C8;margin-right:6px}
+    .wr-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+    .wr-new{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:20px;background:#dbeafe;color:#1d4ed8;font-size:10px;font-weight:700;vertical-align:middle}
+    .wr-more{display:flex;justify-content:center;padding-top:12px}
+    @media(max-width:700px){.wr-item{flex-direction:column}}
+  .dw-cad-lock{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;border:1px dashed #cbd5e1;background:#f8fafc;color:#64748b;font-size:11px;font-weight:600;white-space:nowrap;cursor:not-allowed}
+</style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+  <!-- TEMA SIMDOTEK: harus paling akhir supaya menimpa style di atas -->
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+      <div class="brand-text">
+        <div class="brand-title">SIMDOTEK</div>
+        <div class="brand-subtitle">Document &amp; Drawing Management</div>
+      </div>
+    </div>
+
+    <div class="user-box">
+      <div class="user-avatar">W</div>
+      <div>
+        <div class="user-name">Warehouse</div>
+        <div class="user-role">Gudang</div>
+      </div>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <ul class="menu">
+      <li>
+        <a href="warehouse-dashboard.html" class="menu-link">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="warehouse-project.html" class="menu-link active">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Project</span>
+        </a>
+      </li>
+      <li>
+        <a href="warehouse-stock.html" class="menu-link">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Stok Barang</span>
+        </a>
+      </li>
+      <li>
+        <a href="warehouse-profile.html" class="menu-link">
+          <i class="fa-solid fa-user"></i>
+          <span>Profil</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="logout-link" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Detail Project</h1>
+      <p>Informasi lengkap project (read-only) untuk Divisi Warehouse</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar">W</div>
+        <div class="profile-info">
+          <strong>Warehouse</strong>
+          <span>Gudang</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <a href="warehouse-project.html" class="back-to-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Project</a>
+
+  <div class="project-head">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+      <div><small id="poLabel">-</small><h2 id="projectName">Memuat project...</h2><p id="projectDesc">Detail project dan dokumen yang berkaitan.</p></div>
+      <span class="badge-status"><i class="fa-solid fa-spinner"></i><span id="statusLabel">-</span></span>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-header"><div class="card-title"><i class="fa-solid fa-circle-info"></i>Informasi Project</div></div>
+    <div class="card-body">
+      <!-- bentuk sama dengan Detail Project PPIC (gaya .pinfo di theme.css) -->
+      <div class="info-grid pinfo">
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="info-label">Nomor PO</div><div class="info-value" id="infoPo">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-folder-open"></i></div><div><div class="info-label">Nama Project</div><div class="info-value" id="infoProject">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="info-label">Tanggal Project</div><div class="info-value" id="infoDate">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-flag-checkered"></i></div><div><div class="info-label">Target Produksi</div><div class="info-value" id="infoTarget">-</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><div class="card-title"><i class="fa-solid fa-folder-open"></i>Dokumen Project</div><span class="readonly-note"><i class="fa-solid fa-lock"></i> Read-only</span></div>
+    <div class="card-body" id="docList"><div class="state-box">Memuat dokumen...</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title"><i class="fa-solid fa-warehouse"></i>Report dari PPIC</div>
+        <div class="d-muted" style="margin-top:3px">Report project yang dikirim PPIC ke Warehouse dan Produksi.</div>
+      </div>
+      <span id="wrCount" class="chip proc">Memuat...</span>
+    </div>
+    <div class="card-body" id="wrList"><div class="state-box">Memuat report...</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title"><i class="fa-solid fa-file-excel"></i>Konsep dari PPIC</div>
+        <div class="d-muted" style="margin-top:3px">File Excel Konsep yang dikirim PPIC ke Warehouse dan QC.</div>
+      </div>
+      <span id="knCount" class="chip proc">Memuat...</span>
+    </div>
+    <div class="card-body" id="knList"><div class="state-box">Memuat Konsep...</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title"><i class="fa-solid fa-boxes-stacked"></i>Pemakaian Barang</div>
+        <div class="d-muted" style="margin-top:3px">Barang yang diambil dari gudang untuk project ini.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="usCount" class="chip proc">Memuat...</span>
+        <button type="button" class="btn-custom" id="usExport"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
+      </div>
+    </div>
+    <div class="card-body" id="usList"><div class="state-box">Memuat pemakaian barang...</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-file-lines"></i>Drawing Aktif</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <input id="drawSearch" class="form-control" type="search" placeholder="Cari no. drawing..." style="height:36px;width:190px">
+        <select id="drawFilter" class="form-select" style="height:36px;width:auto">
+          <option value="all">Semua drawing aktif</option>
+          <option value="updated">Hanya yang baru / diperbarui</option>
+        </select>
+        <span id="drawCount" class="badge bg-success-subtle text-success">0 drawing</span>
+      </div>
+    </div>
+    <div class="card-body" id="drawList"><div class="state-box">Memuat drawing...</div></div>
+  </section>
+
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="usage-export.js"></script>
+<script src="api-client.js"></script>
+<script>
+/* LOGIN PROTECTION */
+trdRequireRole("warehouse");
+
+var params = new URLSearchParams(window.location.search);
+var poParam = params.get("po") || "";
+var idParam = params.get("id") || "";
+var project = null;
+var PAGE_SIZE = 10;
+var drawPage = 1;
+var esc = escapeHtmlTRD;
+
+var reports = [];
+var reportsError = "";
+var reportsShowAll = false;
+var WR_PREVIEW = 5;
+
+var usageRows = [];
+var usageError = "";
+var usageSupported = true;
+
+var konsepFiles = [];
+var konsepError = "";
+var konsepShowAll = false;
+
+function showToast(msg, type){
+  TRDToast.show({ type: type, message: msg });   // toast.js (jenis ditebak dari pesan bila kosong)
+}
+
+function fmtTarget(s){
+  if(!s) return "-";
+  var d = new Date(s);
+  return isNaN(d) ? s : d.toLocaleDateString("id-ID", {day:"2-digit", month:"long", year:"numeric"});
+}
+
+/* ---------- LOAD ---------- */
+async function loadProject(quiet){
+  var q = idParam ? ("id=" + encodeURIComponent(idParam)) : ("po=" + encodeURIComponent(poParam));
+  if(!idParam && !poParam){
+    if(!quiet) showFatal("Project belum dipilih. Silakan pilih project dari halaman Project.");
+    return false;
+  }
+  try{
+    var res = await trdFetchJSON("project/detail.php?" + q);
+    project = res.data;
+  }catch(e){
+    if(!quiet) showFatal(e.message || "Gagal memuat detail project.");
+    return false;
+  }
+
+  // sama seperti api-client: tentukan file aktif per jenis
+  project.kok = project.kok || [];
+  project.nesting = project.nesting || [];
+  project.time_schedule = project.time_schedule || [];
+  project.drawings = project.drawings || [];
+  project.activeKok = project.kok[0] || null;
+  project.activeNesting = project.nesting[0] || null;
+  project.activeTs = project.time_schedule[0] || null;
+  project.activeDrawings = project.drawings.filter(function(d){
+    return d.is_active === 1 && (d.pdf_path || d.dwg_path);
+  });
+
+  document.title = "SIMDOTEK | " + project.po_number;
+  document.getElementById("poLabel").textContent = project.po_number;
+  document.getElementById("projectName").textContent = project.project_name;
+  document.getElementById("projectDesc").textContent = "Customer: " + (project.customer_name || "-");
+  // Selesai kalau PPIC sudah Konfirmasi Project Selesai (aturan bersama di api-client.js)
+  var stEl = document.getElementById("statusLabel");
+  stEl.textContent = trdProjectStatusLabel(project);
+  var stIc = stEl.previousElementSibling;
+  if(stIc) stIc.className = trdProjectFinished(project) ? "fa-solid fa-circle-check" : "fa-solid fa-spinner";
+  document.getElementById("infoPo").textContent = project.po_number;
+  document.getElementById("infoProject").textContent = project.project_name;
+  document.getElementById("infoDate").textContent = fmtTarget(project.project_date);
+  document.getElementById("infoTarget").textContent = fmtTarget(project.target_production);
+  return true;
+}
+
+function showFatal(msg){
+  document.getElementById("projectName").textContent = "Project tidak dapat dimuat";
+  document.getElementById("projectDesc").textContent = msg;
+  document.getElementById("docList").innerHTML = '<div class="state-box err"><i class="fa-solid fa-triangle-exclamation me-1"></i>' + esc(msg) + '</div>';
+  document.getElementById("wrList").innerHTML = '<div class="state-box err">-</div>';
+  document.getElementById("knList").innerHTML = '<div class="state-box err">-</div>';
+  document.getElementById("knCount").textContent = "-";
+  document.getElementById("wrCount").textContent = "-";
+  document.getElementById("drawList").innerHTML = '<div class="state-box err">-</div>';
+}
+
+/* ---------- DOKUMEN (KOK, Time Schedule, Nesting) ---------- */
+function docRow(icon, type, file, meta, kind, label, emptyHtml){
+  var has = !!file;
+  return '<div class="doc-row">' +
+    '<div class="doc-left"><div class="doc-icon' + (has ? '' : ' off') + '"><i class="' + icon + '"></i></div>' +
+    '<div><div class="doc-type">' + type + '</div>' +
+    '<div class="doc-name">' + (has ? esc(file.file_name || "-") : (emptyHtml || '<span class="chip proc"><i class="fa-solid fa-spinner"></i> On Process</span>')) + '</div>' +
+    '<div class="doc-meta">' + (has ? meta : "-") + '</div></div></div>' +
+    (has ? '<button type="button" class="btn-custom" data-kind="' + kind + '" data-label="' + esc(label) + '"><i class="fa-solid fa-eye"></i> Lihat</button>' : '') +
+    '</div>';
+}
+
+function renderDocs(){
+  var p = project;
+
+  /* Nesting: ada file diupload = Selesai, belum ada file = On Process (sama dengan dokumen lain) */
+  var nestingStatus = p.activeNesting
+    ? ' <span class="chip ok">Selesai</span>'
+    : '';
+
+  var html =
+    docRow("fa-solid fa-file-lines", "KOK", p.activeKok,
+      p.activeKok ? esc(trdUploadMeta("Dokumen KOK", p.activeKok)) : "", "kok", "KOK") +
+    docRow("fa-solid fa-calendar-days", "TIME SCHEDULE", p.activeTs,
+      p.activeTs ? esc(trdUploadMeta("Time Schedule", p.activeTs)) : "", "time_schedule", "Time Schedule") +
+    docRow("fa-solid fa-scissors", "NESTING", p.activeNesting,
+      p.activeNesting ? esc(trdUploadMeta("File Nesting", p.activeNesting)) + nestingStatus : "", "nesting", "Nesting");
+
+  var box = document.getElementById("docList");
+  box.innerHTML = html;
+  box.querySelectorAll("button[data-kind]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var kind = btn.dataset.kind;
+      var file = kind === "kok" ? p.activeKok : kind === "nesting" ? p.activeNesting : p.activeTs;
+      trdOpenFile(kind, file, btn.dataset.label);
+    });
+  });
+}
+
+/* ---------- REPORT DARI PPIC ---------- */
+function wrUrl(id, download){
+  return "warehouse_report/file.php?id=" + encodeURIComponent(id) + (download ? "&download=1" : "");
+}
+
+function wrIcon(name){
+  var ext = String(name || "").split(".").pop().toLowerCase();
+  if(ext === "pdf") return "fa-solid fa-file-pdf";
+  if(ext === "xlsx" || ext === "xls" || ext === "csv") return "fa-solid fa-file-excel";
+  if(ext === "doc" || ext === "docx") return "fa-solid fa-file-word";
+  return "fa-solid fa-file";
+}
+
+function wrIsNew(value){
+  if(!value) return false;
+  var d = new Date(String(value).replace(" ", "T"));
+  if(isNaN(d.getTime())) return false;
+  return (Date.now() - d.getTime()) <= 7 * 24 * 60 * 60 * 1000;
+}
+
+async function loadReports(){
+  if(!project || !project.id) return;
+  try{
+    var res = await trdFetchJSON("warehouse_report/list.php?project_id=" + encodeURIComponent(project.id));
+    reports = Array.isArray(res.data) ? res.data : [];
+    reportsError = "";
+  }catch(e){
+    // gagal memuat report tidak boleh menggagalkan halaman
+    reports = [];
+    reportsError = e.message || "Report dari PPIC tidak dapat dimuat.";
+  }
+  renderReports();
+}
+
+function renderReports(){
+  var box = document.getElementById("wrList");
+  var count = document.getElementById("wrCount");
+
+  if(reportsError){
+    count.className = "chip bad";
+    count.textContent = "Gagal Dimuat";
+    box.innerHTML = '<div class="state-box err"><i class="fa-solid fa-triangle-exclamation me-1"></i>' + esc(reportsError) + '</div>';
+    return;
+  }
+
+  if(!reports.length){
+    count.className = "chip proc";
+    count.innerHTML = '<i class="fa-solid fa-spinner"></i> On Process';
+    box.innerHTML = '<div class="state-box">On Process — menunggu report dari PPIC untuk project ini.</div>';
+    return;
+  }
+
+  count.className = "chip ok";
+  count.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + reports.length + ' Report';
+
+  var list = reports.slice().sort(function(a, b){
+    return String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || ""));
+  });
+  var shown = reportsShowAll ? list : list.slice(0, WR_PREVIEW);
+
+  var html = shown.map(function(r){
+    var meta = esc(trdFormatDate(r.uploaded_at)) + ' &bull; Dikirim oleh <b>' + esc(r.uploaded_by_name || "PPIC") + '</b>';
+    var rev = Number(r.rev_no) || 0;   // > 0 = sudah diperbarui Produksi (Upload Update); yang tampil = versi terbaru
+    return '<div class="wr-item">' +
+      '<div class="wr-left">' +
+        '<div class="doc-icon"><i class="' + wrIcon(r.file_name) + '"></i></div>' +
+        '<div style="min-width:0">' +
+          '<div class="doc-type">REPORT PPIC' + (rev > 0 ? ' <span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#fff4d6;color:#a16207;font-size:10px">Report ' + rev + '</span>' : '') + '</div>' +
+          '<div class="doc-name">' + esc(r.file_name || "-") + (wrIsNew(r.updated_at || r.uploaded_at) ? '<span class="wr-new">' + (rev > 0 ? 'Diperbarui' : 'Baru') + '</span>' : '') + '</div>' +
+          '<div class="doc-meta">' + meta + '</div>' +
+          (r.note ? '<div class="wr-note"><i class="fa-solid fa-comment-dots"></i>' + esc(r.note) + '</div>' : '') +
+          (rev > 0 ? '<div class="doc-meta" style="color:#05854e;margin-top:6px"><i class="fa-solid fa-pen-to-square"></i> Diperbarui Produksi &bull; ' + esc(trdFormatDate(r.updated_at)) +
+            (r.update_note ? ' &bull; ' + esc(r.update_note) : '') + '</div>' : '') +
+          (r.done_at ? '<div class="doc-meta" style="color:#05854e;margin-top:4px"><i class="fa-solid fa-circle-check"></i> Selesai diupdate Produksi &bull; ' + esc(trdFormatDate(r.done_at)) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="wr-actions">' +
+        '<a class="btn-custom" href="' + esc(wrUrl(r.id)) + '" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Lihat</a>' +
+        '<a class="btn-custom" href="' + esc(wrUrl(r.id, true)) + '" download><i class="fa-solid fa-download"></i> Download</a>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  if(list.length > WR_PREVIEW){
+    html += '<div class="wr-more"><button type="button" class="btn-custom" onclick="toggleReports()">' +
+      (reportsShowAll
+        ? '<i class="fa-solid fa-chevron-up"></i> Tampilkan lebih sedikit'
+        : '<i class="fa-solid fa-chevron-down"></i> Tampilkan semua (' + list.length + ')') +
+      '</button></div>';
+  }
+
+  box.innerHTML = html;
+}
+
+function toggleReports(){
+  reportsShowAll = !reportsShowAll;
+  renderReports();
+}
+
+/* ---------- PEMAKAIAN BARANG PER PROJECT ---------- */
+function usFmt(n){
+  return (Number(n) || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+}
+
+/* hanya mencatat barang yang diambil dari gudang untuk project (KELUAR di stok) */
+async function loadUsage(){
+  if(!project || !project.id) return;
+  try{
+    var res = await trdFetchJSON("warehouse_stock/API.php?action=project_usage&project_id=" + encodeURIComponent(project.id));
+    usageRows = Array.isArray(res.data) ? res.data : [];
+    usageSupported = res.supported !== false;
+    usageError = "";
+  }catch(e){
+    // gagal memuat pemakaian barang tidak boleh menggagalkan halaman
+    usageRows = [];
+    usageError = e.message || "Pemakaian barang tidak dapat dimuat.";
+  }
+  renderUsage();
+}
+
+function renderUsage(){
+  var box = document.getElementById("usList");
+  var count = document.getElementById("usCount");
+
+  if(usageError){
+    count.className = "chip bad";
+    count.textContent = "Gagal Dimuat";
+    box.innerHTML = '<div class="state-box err"><i class="fa-solid fa-triangle-exclamation me-1"></i>' + esc(usageError) + '</div>';
+    return;
+  }
+
+  if(!usageSupported){
+    count.className = "chip proc";
+    count.textContent = "Belum Aktif";
+    box.innerHTML = '<div class="state-box">Fitur project di stok barang belum diaktifkan (jalankan sql/stock_movements_project.sql).</div>';
+    return;
+  }
+
+  if(!usageRows.length){
+    count.className = "chip proc";
+    count.innerHTML = '<i class="fa-solid fa-spinner"></i> On Process';
+    box.innerHTML = '<div class="state-box">On Process — menunggu pengambilan barang dari gudang untuk project ini.</div>';
+    return;
+  }
+
+  count.className = "chip ok";
+  count.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + usageRows.length + ' Barang';
+
+  var rows = usageRows.map(function(r){
+    return '<tr>' +
+      '<td><div style="font-weight:600;color:#0f172a">' + esc(r.name) + '</div><div class="d-muted">' + esc(r.code) + '</div></td>' +
+      '<td class="text-end" style="font-weight:700;color:#05854e">' + usFmt(r.out_qty) + ' ' + esc(r.unit) + '</td>' +
+      '<td>' + esc(trdFormatDate(r.last_at)) + '</td>' +
+    '</tr>';
+  }).join("");
+
+  box.innerHTML = '<div class="table-responsive"><table class="table table-sm align-middle mb-0" style="font-size:12.5px">' +
+    '<thead><tr><th>Barang</th><th class="text-end">Jumlah</th><th>Update Terakhir</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody></table></div>';
+}
+
+/* ---------- EXPORT EXCEL: BARANG KELUAR ---------- */
+function usFileSafe(t){
+  return String(t || "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "project";
+}
+
+function usStamp(v){
+  var m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  return m ? m[3] + "/" + m[2] + "/" + m[1] + " " + m[4] + ":" + m[5] : String(v || "");
+}
+
+function usNowParts(){
+  var d = new Date(), z = function(n){ return String(n).padStart(2, "0"); };
+  var date = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  return { date: date, text: z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " " + z(d.getHours()) + ":" + z(d.getMinutes()) };
+}
+
+async function exportUsage(){
+  if(!project || !project.id) return;
+  var btn = document.getElementById("usExport");
+  btn.disabled = true;
+
+  try{
+    var res = await trdFetchJSON("warehouse_stock/API.php?action=project_out&project_id=" + encodeURIComponent(project.id));
+    if(res.supported === false){ showToast("Fitur project di stok barang belum aktif."); return; }
+
+    var rows = Array.isArray(res.data) ? res.data : [];
+    if(!rows.length){ showToast("Belum ada barang yang diambil untuk project ini."); return; }
+
+    /* ringkasan: total keluar per barang */
+    var sum = {}, order = [];
+    rows.forEach(function(r){
+      if(!sum[r.code]){ sum[r.code] = { code: r.code, name: r.name, unit: r.unit, qty: 0, last: "" }; order.push(r.code); }
+      sum[r.code].qty = Math.round((sum[r.code].qty + Number(r.qty)) * 100) / 100;
+      if(String(r.created_at || "") > sum[r.code].last) sum[r.code].last = String(r.created_at || "");
+    });
+    var summary = order.map(function(k){ return sum[k]; }).sort(function(a, b){ return b.qty - a.qty || a.name.localeCompare(b.name); });
+
+    var now = usNowParts();
+    var fname = "Pemakaian-Barang_" + usFileSafe(project.po_number) + "_" + now.date;
+
+    /* Excel bergaya (usage-export.js / ExcelJS) */
+    if(window.trdExportUsageExcel && await trdExportUsageExcel({
+      project: project, summary: summary, rows: rows, nowText: now.text, fname: fname, stamp: usStamp
+    })){
+      showToast("File Excel berhasil dibuat.");
+      return;
+    }
+
+    /* cadangan: Excel polos (.xlsx) kalau ExcelJS gagal dimuat */
+    if(typeof XLSX !== "undefined"){
+      var s1 = [
+        ["PEMAKAIAN BARANG - " + (project.project_name || "")],
+        ["PO", project.po_number || ""],
+        ["Diexport", now.text],
+        [],
+        ["No", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Update Terakhir"]
+      ];
+      summary.forEach(function(r, i){ s1.push([i + 1, r.code, r.name, r.qty, r.unit, usStamp(r.last)]); });
+      s1.push([]);
+      s1.push(["", "", "Total jenis barang", summary.length]);
+
+      var s2 = [["No", "Tanggal & Waktu", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Dicatat Oleh"]];
+      rows.forEach(function(r, i){ s2.push([i + 1, usStamp(r.created_at), r.code, r.name, Number(r.qty), r.unit, r.user_name]); });
+
+      var ws1 = XLSX.utils.aoa_to_sheet(s1), ws2 = XLSX.utils.aoa_to_sheet(s2);
+      ws1["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 38 }, { wch: 15 }, { wch: 10 }, { wch: 17 }];
+      ws2["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 18 }, { wch: 38 }, { wch: 15 }, { wch: 10 }, { wch: 20 }];
+
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws1, "Ringkasan");
+      XLSX.utils.book_append_sheet(wb, ws2, "Detail Transaksi");
+      XLSX.writeFile(wb, fname + ".xlsx");
+      showToast("File Excel berhasil dibuat.");
+      return;
+    }
+
+    /* cadangan: CSV (bisa dibuka di Excel) kalau pustaka Excel gagal dimuat */
+    var q = function(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = [["No", "Tanggal & Waktu", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Dicatat Oleh"].map(q).join(";")];
+    rows.forEach(function(r, i){
+      lines.push([i + 1, usStamp(r.created_at), r.code, r.name, String(r.qty).replace(".", ","), r.unit, r.user_name].map(q).join(";"));
+    });
+    var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    showToast("Pustaka Excel tidak termuat, file dibuat dalam format CSV.");
+  }catch(e){
+    showToast(e.message || "Gagal membuat file Excel.");
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("usExport").addEventListener("click", exportUsage);
+
+/* ---------- KONSEP DARI PPIC ---------- */
+function knUrl(id){
+  return "konsep/API.php?action=file&id=" + encodeURIComponent(id);
+}
+
+async function loadKonsep(){
+  if(!project || !project.id) return;
+  try{
+    var res = await trdFetchJSON("konsep/API.php?action=list&project_id=" + encodeURIComponent(project.id));
+    konsepFiles = Array.isArray(res.data) ? res.data : [];
+    konsepError = "";
+  }catch(e){
+    // gagal memuat Konsep tidak boleh menggagalkan halaman
+    konsepFiles = [];
+    konsepError = e.message || "Konsep dari PPIC tidak dapat dimuat.";
+  }
+  renderKonsep();
+}
+
+function renderKonsep(){
+  var box = document.getElementById("knList");
+  var count = document.getElementById("knCount");
+
+  if(konsepError){
+    count.className = "chip bad";
+    count.textContent = "Gagal Dimuat";
+    box.innerHTML = '<div class="state-box err"><i class="fa-solid fa-triangle-exclamation me-1"></i>' + esc(konsepError) + '</div>';
+    return;
+  }
+
+  if(!konsepFiles.length){
+    count.className = "chip proc";
+    count.innerHTML = '<i class="fa-solid fa-spinner"></i> On Process';
+    box.innerHTML = '<div class="state-box">On Process — menunggu file Konsep dari PPIC untuk project ini.</div>';
+    return;
+  }
+
+  count.className = "chip ok";
+  count.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + konsepFiles.length + ' Konsep';
+
+  var list = konsepFiles.slice().sort(function(a, b){
+    return String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || ""));
+  });
+  var shown = konsepShowAll ? list : list.slice(0, WR_PREVIEW);
+
+  var html = shown.map(function(r){
+    var meta = esc(trdFormatDate(r.uploaded_at)) + ' &bull; Dikirim oleh <b>' + esc(r.uploaded_by_name || "PPIC") + '</b>';
+    return '<div class="wr-item">' +
+      '<div class="wr-left">' +
+        '<div class="doc-icon"><i class="fa-solid fa-file-excel"></i></div>' +
+        '<div style="min-width:0">' +
+          '<div class="doc-type">KONSEP PPIC</div>' +
+          '<div class="doc-name">' + esc(r.file_name || "-") + (wrIsNew(r.uploaded_at) ? '<span class="wr-new">Baru</span>' : '') + '</div>' +
+          '<div class="doc-meta">' + meta + '</div>' +
+          (r.note ? '<div class="wr-note"><i class="fa-solid fa-comment-dots"></i>' + esc(r.note) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="wr-actions">' +
+        '<a class="btn-custom" href="' + esc(knUrl(r.id)) + '" download><i class="fa-solid fa-download"></i> Download</a>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  if(list.length > WR_PREVIEW){
+    html += '<div class="wr-more"><button type="button" class="btn-custom" onclick="toggleKonsep()">' +
+      (konsepShowAll
+        ? '<i class="fa-solid fa-chevron-up"></i> Tampilkan lebih sedikit'
+        : '<i class="fa-solid fa-chevron-down"></i> Tampilkan semua (' + list.length + ')') +
+      '</button></div>';
+  }
+
+  box.innerHTML = html;
+}
+
+function toggleKonsep(){
+  konsepShowAll = !konsepShowAll;
+  renderKonsep();
+}
+
+/* =====================================================
+   DRAWING AKTIF — sama dengan PPIC & Produksi: dikelompokkan per folder/subfolder
+   persis seperti yang diupload Drafter (nama tampil = nama file terbaru).
+   Read-only: Lihat PDF/gambar/HTML dan unduh DWG/DXF/DRW (ber-Control Copy).
+   Sumber: drawing/list.php; jika gagal, jatuh ke data drawing dari project/detail.php.
+===================================================== */
+var drawingGroups = [];
+var batches = [];
+var dwPage = 1;
+var DW_PAGE_SIZE = 10;
+var NONE_KEY = "__none__";
+var MAX_DEPTH = 8;
+var openFolder = new Set();
+var folderPage = {};
+var nodeReg = [];
+var assignCache = new Map();
+var lc = function(s){ return String(s).toLowerCase(); };
+
+function fmtDT(value){
+  if(!value) return "-";
+  var d = new Date(String(value).replace(" ", "T"));
+  if(isNaN(d.getTime())) return value;
+  return d.toLocaleDateString("id-ID", {day:"2-digit", month:"long", year:"numeric"}) + " • " +
+         d.toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"});
+}
+
+function groupsFromFlat(){
+  var map = {}, order = [];
+  (project.drawings || []).forEach(function(d){
+    if(!(Number(d.is_active) === 1 && (d.pdf_path || d.dwg_path || d.cad_ext))) return;
+    var a = Object.assign({}, d, {
+      pdf_url: d.pdf_url || (d.pdf_path ? "drawing/file.php?id=" + Number(d.id) + "&type=pdf" : null),
+      dwg_url: d.dwg_url || (d.dwg_path ? "drawing/file.php?id=" + Number(d.id) + "&type=dwg" : null)
+    });
+    var k = String(d.drawing_number);
+    if(!map[k]){ map[k] = { drawing_number: d.drawing_number, active: a, history: [] }; order.push(k); }
+  });
+  return order.map(function(k){ return map[k]; });
+}
+
+async function loadDrawings(){
+  try{
+    var r = await trdFetchJSON("drawing/list.php?project_id=" + encodeURIComponent(project.id) + "&sort=recent&store=1");
+    drawingGroups = Array.isArray(r.data) ? r.data : [];
+  }catch(e){
+    drawingGroups = groupsFromFlat();
+  }
+  batches = [];   // riwayat upload (drawing/history.php) khusus PPIC & Drafter; drawing tanpa folder masuk "Drawing lainnya"
+}
+
+function visibleGroups(){
+  return drawingGroups.filter(function(g){ return g.active && (g.active.pdf_url || g.active.dwg_url || g.active.cad_ext); });
+}
+
+function dwThumb(row){
+  if(row && row.is_image && row.pdf_url){
+    return '<a href="' + esc(row.pdf_url) + '" target="_blank" rel="noopener"><img class="dw-thumb" loading="lazy" src="' + esc(row.pdf_url) + '" alt=""></a>';
+  }
+  if(row && row.pdf_url) return '<span class="dw-thumb dw-thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>';
+  if(row && (row.dwg_url || row.cad_ext)) return '<span class="dw-thumb dw-thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>';
+  return '<span class="dw-thumb dw-thumb-ico"><i class="fa-regular fa-image"></i></span>';
+}
+
+function dwBadge(row){
+  if(!row || !row.badge) return "";
+  return row.badge === "baru"
+    ? '<span class="dw-badge new">Baru</span>'
+    : '<span class="dw-badge upd">Diperbarui</span>';
+}
+
+/* Nama tampil = nama file yang diupload paling baru (sama dengan PPIC) */
+function dwName(number, row){
+  var num = String(number), r = row || {};
+  var ps = [r.pdf_path, r.dwg_path].filter(Boolean);
+  if(!ps.length) return num;
+  var stamp = function(x){ var m = String(x).match(/_(\d{14})_[0-9a-f]{6}\.[A-Za-z0-9]+$/i); return m ? m[1] : ""; };
+  ps.sort(function(x, y){ return stamp(y).localeCompare(stamp(x)); });
+  var base = String(ps[0]).split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/, "").replace(/_\d{14}_[0-9a-f]{6}$/i, "");
+  return (!base || base === num.replace(/[^A-Za-z0-9_-]/g, "_")) ? num : base;
+}
+
+function dwViewLink(url){
+  if(!url) return '<span class="dw-dash">–</span>';
+  return '<a class="btn-history" href="' + esc(url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Lihat</a>';
+}
+// file CAD (DWG/DXF/DRW) tidak bisa dibuka di browser -> diunduh; label mengikuti jenis filenya
+function dwCadLink(a){
+  if(!a || (!a.dwg_url && !a.cad_ext)) return '<span class="dw-dash">–</span>';
+  var ext = String(a.cad_ext || String(a.dwg_path || "").split(".").pop()).toUpperCase();
+  if(!/^[A-Z0-9]{2,5}$/.test(ext)) ext = "DWG";   // pintasan Folder Drafter bisa berisi STEP, XLSX, dll.
+  // divisi ini hanya melihat: file CAD tetap ditampilkan, tapi tidak bisa diunduh
+  if(!a.dwg_url) return '<span class="dw-cad-lock" title="File CAD hanya bisa diunduh PPIC, Drafter, dan Engineer"><i class="fa-solid fa-lock"></i> ' + ext + '</span>';
+  return '<a class="btn-history" href="' + esc(a.dwg_url) + (a.dwg_url.indexOf("?") < 0 ? "?" : "&") + 'download=1"><i class="fa-solid fa-download"></i> ' + ext + '</a>';
+}
+
+function batchKey(b){ return "batch:" + String(b.id != null ? b.id : b.started_at); }
+function gotoFolderPage(ni, p){ var e = nodeReg[ni]; if(!e) return; folderPage[e.ns + e.node.key] = p; renderDrawings(); }
+function toggleFolder(ni){ var e = nodeReg[ni]; if(!e) return; var k = e.ns + e.node.key; if(openFolder.has(k)) openFolder.delete(k); else openFolder.add(k); renderDrawings(); }
+function dwGoto(p){ dwPage = p; renderDrawings(); }
+
+function pagerHtml(fn, total, page){
+  var pages = Math.ceil(total / DW_PAGE_SIZE);
+  if(pages <= 1) return "";
+  return '<div class="dw-pager">' +
+    '<button type="button" class="btn-history" ' + (page <= 1 ? 'disabled' : '') + ' onclick="' + fn(page - 1) + '">&lsaquo; Sebelumnya</button>' +
+    '<span class="dw-muted">Halaman ' + page + ' dari ' + pages + '</span>' +
+    '<button type="button" class="btn-history" ' + (page >= pages ? 'disabled' : '') + ' onclick="' + fn(page + 1) + '">Berikutnya &rsaquo;</button></div>';
+}
+
+function buildAssign(){
+  var m = new Map();
+  batches.forEach(function(b){
+    var key = batchKey(b);
+    (b.items || []).forEach(function(it){
+      if(!it.is_active) return;
+      var n = lc(it.drawing_number);
+      if(!m.has(n)) m.set(n, key);
+    });
+  });
+  assignCache = m;
+}
+
+function homeKey(g){
+  var fn = g.active && g.active.folder_name;
+  if(fn) return fn;
+  return assignCache.get(lc(g.drawing_number)) || NONE_KEY;
+}
+
+/* Pohon folder dari drawing aktif */
+function buildTree(list){
+  var nodes = new Map(), roots = [];
+  var ensure = function(key){
+    var n = nodes.get(key); if(n) return n;
+    if(key === NONE_KEY){
+      n = { key: key, name: "Drawing lainnya (tanpa folder)", legacy: null, children: [], ds: [], latest: "" };
+      nodes.set(key, n); roots.push(n); return n;
+    }
+    if(key.indexOf("batch:") === 0){
+      var b = batches.filter(function(x){ return batchKey(x) === key; })[0] || null;
+      n = { key: key, name: b ? fmtDT(b.started_at) : "Upload", legacy: b, children: [], ds: [], latest: "" };
+      nodes.set(key, n); roots.push(n); return n;
+    }
+    var i = key.lastIndexOf("/"), pk = i > 0 ? key.slice(0, i) : null;
+    n = { key: key, name: key.slice(i + 1), legacy: null, children: [], ds: [], latest: "" };
+    nodes.set(key, n);
+    if(pk) ensure(pk).children.push(n); else roots.push(n);
+    return n;
+  };
+  list.forEach(function(g){ ensure(homeKey(g)).ds.push(g); });
+  var walk = function(n){
+    n.children.sort(function(a, b){ return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }); });
+    var l = "";
+    n.ds.forEach(function(g){ var t = String(g.active.uploaded_at || ""); if(t > l) l = t; });
+    n.children.forEach(function(c){ walk(c); if(c.latest > l) l = c.latest; });
+    n.latest = l;
+  };
+  roots.forEach(walk);
+  roots.sort(function(a, b){
+    if(a.key === NONE_KEY) return 1; if(b.key === NONE_KEY) return -1;
+    return String(b.latest).localeCompare(String(a.latest));
+  });
+  return { nodes: nodes, roots: roots };
+}
+
+function countNode(n){ return n.ds.length + n.children.reduce(function(s, c){ return s + countNode(c); }, 0); }
+
+function drawingRowHtml(g){
+  var a = g.active;
+  return '<tr>' +
+    '<td style="white-space:nowrap">' + dwThumb(a) + '<b>' + esc(dwName(g.drawing_number, a)) + '</b>' + dwBadge(a) + '</td>' +
+    '<td><span class="revision-number">Rev.' + Number(a.revision_number || 0) + '</span></td>' +
+    '<td>' + esc(fmtDT(a.uploaded_at)) + (a.uploaded_by_name ? '<br><span class="dw-muted">' + esc(a.uploaded_by_name) + '</span>' : '') + '</td>' +
+    '<td>' + dwViewLink(a.pdf_url) + '</td>' +
+    '<td>' + dwCadLink(a) + '</td></tr>';
+}
+
+function folderBody(n, o, ni, okey){
+  var inner = "";
+  if(n.children.length) inner += n.children.map(function(c){ return renderFolder(c, o); }).join("");
+  if(n.ds.length){
+    var fp = Math.min(Math.max(folderPage[okey] || 1, 1), Math.ceil(n.ds.length / DW_PAGE_SIZE));
+    folderPage[okey] = fp;
+    var rows = n.ds.slice((fp - 1) * DW_PAGE_SIZE, fp * DW_PAGE_SIZE).map(drawingRowHtml).join("");
+    inner += '<div class="table-responsive" style="margin-top:' + (n.children.length ? 10 : 0) + 'px"><table class="revision-table"><thead><tr>' +
+      '<th>NO. DRAWING</th><th>REVISI</th><th>DIUPLOAD</th><th>GAMBAR / PDF</th><th>DWG / DXF</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="dw-muted" style="margin-top:8px">Menampilkan ' + ((fp - 1) * DW_PAGE_SIZE + 1) + '–' + Math.min(fp * DW_PAGE_SIZE, n.ds.length) + ' dari ' + n.ds.length + ' drawing di folder ini</div>' +
+      pagerHtml(function(p){ return "gotoFolderPage(" + ni + "," + p + ")"; }, n.ds.length, fp);
+  } else if(!n.children.length){
+    inner += '<div class="dw-muted">Tidak ada drawing aktif di folder ini.</div>';
+  }
+  return '<div class="dw-folder-body">' + inner + '</div>';
+}
+
+function renderFolder(n, o){
+  if(o.depth > MAX_DEPTH) return "";
+  var ni = nodeReg.length; nodeReg.push({ node: n, ns: "" });
+  var okey = n.key, open = o.forceOpen || openFolder.has(okey);
+  var b = n.legacy, total = countNode(n), nsub = n.children.length;
+  var sub = (b ? esc(b.uploaded_by_name || "Drafter") + " &bull; " : "") + total + " drawing aktif" +
+    (nsub ? " &bull; " + nsub + " subfolder" : "");
+  var head = '<div class="dw-folder-head">' +
+    '<div class="dw-folder-left"><div class="dw-folder-ico"><i class="fa-solid fa-folder' + (open ? "-open" : "") + '"></i></div>' +
+      '<div><span class="dw-folder-name">' + esc(n.name) + '</span><div class="dw-muted">' + sub + '</div></div></div>' +
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<button type="button" class="btn-history" onclick="toggleFolder(' + ni + ')"><i class="fa-solid fa-chevron-' + (open ? "up" : "down") + '"></i> ' + (open ? "Tutup" : "Buka isi folder") + '</button>' +
+    '</div></div>';
+  var body = open ? folderBody(n, { depth: o.depth + 1, forceOpen: o.forceOpen }, ni, okey) : "";
+  return '<div class="dw-folder-item">' + head + body + '</div>';
+}
+
+function renderDrawings(){
+  var box = document.getElementById("drawList");
+  if(!box || !project) return;
+
+  var filter = document.getElementById("drawFilter").value;
+  var q = (document.getElementById("drawSearch").value || "").trim().toLowerCase();
+
+  var actives = visibleGroups();
+  var list = filter === "updated" ? actives.filter(function(g){ return g.active.badge; }) : actives;
+  if(q) list = list.filter(function(g){
+    return String(g.drawing_number).toLowerCase().indexOf(q) > -1 ||
+           dwName(g.drawing_number, g.active).toLowerCase().indexOf(q) > -1;
+  });
+
+  // belum ada drawing aktif = status On Process (sama dengan dokumen lain)
+  var dc = document.getElementById("drawCount");
+  if(actives.length){
+    dc.className = "badge bg-success-subtle text-success";
+    dc.textContent = actives.length + " drawing";
+  }else{
+    dc.className = "chip proc";
+    dc.innerHTML = '<i class="fa-solid fa-spinner"></i> On Process';
+  }
+
+  buildAssign();
+  var tree = buildTree(list);
+  nodeReg = [];
+
+  if(!tree.roots.length){
+    box.innerHTML = '<div class="state-box">' +
+      (q ? 'Tidak ada drawing yang cocok dengan "' + esc(q) + '".' :
+       filter === "updated" ? "Tidak ada drawing yang baru / diperbarui dalam 24 jam terakhir." :
+       "On Process — menunggu drawing dari Drafter untuk project ini.") + '</div>';
+    return;
+  }
+
+  var pages = Math.ceil(tree.roots.length / DW_PAGE_SIZE);
+  if(dwPage > pages) dwPage = pages;
+  if(dwPage < 1) dwPage = 1;
+  var slice = tree.roots.slice((dwPage - 1) * DW_PAGE_SIZE, dwPage * DW_PAGE_SIZE);
+  var o = { depth: 0, forceOpen: !!q };   /* saat mencari, folder yang cocok otomatis terbuka */
+
+  box.innerHTML = slice.map(function(n){ return renderFolder(n, o); }).join("") +
+    '<div class="dw-muted" style="margin-top:8px">Menampilkan folder ' + ((dwPage - 1) * DW_PAGE_SIZE + 1) + '–' + Math.min(dwPage * DW_PAGE_SIZE, tree.roots.length) + ' dari ' + tree.roots.length + ' folder</div>' +
+    pagerHtml(function(p){ return "dwGoto(" + p + ")"; }, tree.roots.length, dwPage);
+}
+
+document.getElementById("drawSearch").addEventListener("input", function(){ dwPage = 1; renderDrawings(); });
+document.getElementById("drawFilter").addEventListener("change", function(){ dwPage = 1; renderDrawings(); });
+
+/* ---------- LOGOUT ---------- */
+document.getElementById("logoutBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  trdLogout(["warehouse_selected_project"]);
+});
+
+/* ---------- INIT ---------- */
+(async function init(){
+  if(!(await loadProject())) return;
+  if(params.get("filter") === "updated") document.getElementById("drawFilter").value = "updated";
+  await loadDrawings();
+  renderDocs();
+  renderDrawings();
+  await loadReports();
+  await loadKonsep();
+  await loadUsage();
+
+  // segarkan otomatis tiap 30 detik (tanpa mengubah posisi halaman/filter)
+  setInterval(async function(){
+    if(document.hidden) return;
+    var keepFilter = document.getElementById("drawFilter").value;
+    if(await loadProject(true)){
+      document.getElementById("drawFilter").value = keepFilter;
+      await loadDrawings();
+      renderDocs(); renderDrawings();
+      await loadReports();
+      await loadKonsep();
+      await loadUsage();
+    }
+  }, 30000);
+})();
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="notifications/notification-manager.js"></script>
+  <script src="datetime.js"></script>
+</body>
+</html>

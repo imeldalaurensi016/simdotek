@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SIMDOTEK | Project PPIC</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+  >
+
+  <!-- Google Font - Poppins & Inter (Inter untuk angka/data agar lebih tajam di ukuran kecil) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f4f7fb;
+      color: #1e293b;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Angka & data pakai Inter -> lebih tajam dibaca di ukuran kecil */
+    .project-po,
+    .meta-value,
+    .document-available,
+    .document-empty,
+    .pagination-info,
+    .page-btn,
+    .updated {
+      font-family: 'Inter', sans-serif;
+    }
+
+
+    /* =====================================================
+       SIDEBAR
+    ===================================================== */
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      width: 255px;
+      height: 100vh;
+
+      background:
+        linear-gradient(
+          180deg,
+          #001B48 0%,
+          #023E8A 60%,
+          #0466C8 100%
+        );
+
+      padding: 28px 18px;
+
+      color: #ffffff;
+
+      z-index: 1000;
+
+      box-shadow:
+        5px 0 25px rgba(0, 27, 72, 0.14);
+    }
+
+
+    /* =====================================================
+       BRAND
+    ===================================================== */
+
+    .brand {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 0 10px 25px;
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.16);
+
+      margin-bottom: 25px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(255, 255, 255, 0.16);
+
+      border-radius: 12px;
+
+      font-size: 18px;
+    }
+
+    .brand-text {
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+
+      letter-spacing: 0.4px;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+
+      opacity: 0.8;
+
+      margin-top: 3px;
+    }
+
+
+    /* =====================================================
+       USER
+    ===================================================== */
+
+    .user-box {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 10px;
+
+      margin-bottom: 22px;
+
+      background: rgba(255, 255, 255, 0.10);
+
+      border-radius: 12px;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #ffffff;
+
+      color: #023E8A;
+
+      border-radius: 50%;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+
+    /* =====================================================
+       MENU
+    ===================================================== */
+
+    .menu-title {
+      font-size: 10.5px;
+      font-weight: 600;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.2px;
+
+      opacity: 0.6;
+
+      padding: 0 12px;
+
+      margin-bottom: 10px;
+    }
+
+    .menu {
+      list-style: none;
+
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li {
+      margin-bottom: 5px;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 12px 13px;
+
+      border-radius: 10px;
+
+      color: rgba(255, 255, 255, 0.85);
+
+      font-size: 13.5px;
+      font-weight: 500;
+
+      transition: all 0.25s ease;
+    }
+
+    .menu-link i {
+      width: 19px;
+
+      text-align: center;
+
+      font-size: 14px;
+    }
+
+    .menu-link:hover {
+      color: #ffffff;
+
+      background:
+        rgba(255, 255, 255, 0.12);
+
+      transform: translateX(2px);
+    }
+
+    .menu-link.active {
+      color: #023E8A;
+
+      background: #ffffff;
+
+      font-weight: 600;
+
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+
+    /* =====================================================
+       SIDEBAR BOTTOM
+    ===================================================== */
+
+    .sidebar-bottom {
+      position: absolute;
+
+      bottom: 22px;
+
+      left: 18px;
+      right: 18px;
+    }
+
+    .logout-link {
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 12px 13px;
+
+      color: rgba(255, 255, 255, 0.8);
+
+      font-size: 13.5px;
+      font-weight: 500;
+
+      border-radius: 10px;
+
+      transition: all 0.25s ease;
+    }
+
+    .logout-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+
+      color: #ffffff;
+    }
+
+
+    /* =====================================================
+       MAIN
+    ===================================================== */
+
+    .main-content {
+      margin-left: 255px;
+
+      min-height: 100vh;
+
+      padding: 0 32px 35px;
+    }
+
+
+    /* =====================================================
+       TOPBAR
+    ===================================================== */
+
+    .topbar {
+      height: 78px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      border-bottom:
+        1px solid #e4eaf2;
+
+      margin-bottom: 28px;
+    }
+
+    .page-title h1 {
+      font-size: 24px;
+
+      font-weight: 600;
+
+      color: #0f172a;
+
+      margin: 0;
+    }
+
+    .page-title p {
+      font-size: 13px;
+      font-weight: 400;
+
+      color: #56637a;
+
+      margin: 4px 0 0;
+    }
+
+
+    /* =====================================================
+       TOPBAR RIGHT
+    ===================================================== */
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+
+      gap: 16px;
+    }
+
+    .notification {
+      position: relative;
+
+      width: 40px;
+      height: 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid #dde6f0;
+
+      background: #ffffff;
+
+      color: #475569;
+
+      border-radius: 11px;
+
+      cursor: pointer;
+
+      transition: all 0.25s ease;
+    }
+
+    .notification:hover {
+      color: #0466C8;
+
+      border-color: #bfdbfe;
+
+      background: #f8fbff;
+    }
+
+    .notification-badge {
+      position: absolute;
+
+      top: -4px;
+      right: -4px;
+
+      width: 17px;
+      height: 17px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #0466C8;
+
+      color: #ffffff;
+
+      border-radius: 50%;
+
+      font-size: 9px;
+      font-weight: 700;
+
+      border: 2px solid #ffffff;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+
+      gap: 9px;
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          #023E8A,
+          #0466C8
+        );
+
+      color: #ffffff;
+
+      border-radius: 50%;
+
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .profile-info strong {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-info span {
+      display: block;
+
+      font-size: 11px;
+
+      color: #8493a8;
+
+      margin-top: 1px;
+    }
+
+
+    /* =====================================================
+       PAGE TOOLBAR
+    ===================================================== */
+
+    .page-toolbar {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      margin-bottom: 22px;
+    }
+
+    .toolbar-left {
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      flex: 1;
+    }
+
+
+    /* =====================================================
+       SEARCH
+    ===================================================== */
+
+    .search-box {
+      position: relative;
+
+      max-width: 350px;
+
+      width: 100%;
+    }
+
+    .search-box i {
+      position: absolute;
+
+      left: 14px;
+
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      color: #8493a8;
+
+      font-size: 13px;
+    }
+
+    .search-box input {
+      width: 100%;
+
+      height: 44px;
+
+      border: 1px solid #d5e0ec;
+
+      border-radius: 11px;
+
+      background: #ffffff;
+
+      padding: 0 15px 0 40px;
+
+      color: #1e293b;
+
+      font-size: 13px;
+
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-box input:focus {
+      border-color: #0466C8;
+
+      box-shadow:
+        0 0 0 3px rgba(4, 102, 200, 0.09);
+    }
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    .filter-select {
+      height: 44px;
+
+      min-width: 155px;
+
+      border: 1px solid #d5e0ec;
+
+      border-radius: 11px;
+
+      background: #ffffff;
+
+      padding: 0 12px;
+
+      color: #3b4759;
+
+      font-size: 12.5px;
+      font-weight: 500;
+
+      outline: none;
+    }
+
+
+    /* =====================================================
+       BUTTON PRIMARY
+    ===================================================== */
+
+    .btn-primary-custom {
+      height: 44px;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 0 18px;
+
+      border: none;
+
+      border-radius: 11px;
+
+      background: #0466C8;
+
+      color: #ffffff;
+
+      font-size: 12.5px;
+
+      font-weight: 600;
+
+      box-shadow:
+        0 6px 15px rgba(4, 102, 200, 0.2);
+
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary-custom:hover {
+      background: #023E8A;
+
+      color: #ffffff;
+
+      transform: translateY(-1px);
+    }
+
+
+    /* =====================================================
+       PROJECT CARD
+    ===================================================== */
+
+    .project-card {
+      height: 100%;
+
+      background: #ffffff;
+
+      border: 1px solid #e4eaf2;
+
+      border-radius: 17px;
+
+      padding: 20px;
+
+      box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.045);
+
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+
+      border-color: #cfe1fa;
+
+      box-shadow:
+        0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+
+    /* =====================================================
+       CARD HEADER
+    ===================================================== */
+
+    .project-header {
+      display: flex;
+
+      align-items: flex-start;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      margin-bottom: 17px;
+    }
+
+    .project-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      background: #e8f1fd;
+
+      color: #0466C8;
+
+      border-radius: 11px;
+
+      font-size: 15px;
+    }
+
+    .project-po {
+      margin-top: 10px;
+
+      color: #023E8A;
+
+      font-size: 12px;
+      font-weight: 700;
+
+      letter-spacing: 0.2px;
+    }
+
+    .project-name {
+      margin-top: 4px;
+
+      color: #0f172a;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+      line-height: 1.4;
+    }
+
+
+    /* =====================================================
+       STATUS
+    ===================================================== */
+
+    .status {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 5px 10px;
+
+      border-radius: 20px;
+
+      font-size: 10.5px;
+      font-weight: 600;
+
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: '';
+
+      width: 6px;
+      height: 6px;
+
+      border-radius: 50%;
+    }
+
+    .status-ready {
+      background: #e4f8ee;
+
+      color: #05854e;
+    }
+
+    .status-ready::before {
+      background: #10b981;
+    }
+
+    .status-process {
+      background: #fff1e6;
+
+      color: #c2410c;
+    }
+
+    .status-process::before {
+      background: #f97316;
+    }
+
+    .status-done {
+      background: #e0ecff;
+
+      color: #1d4ed8;
+    }
+
+    .status-done::before {
+      background: #2563eb;
+    }
+
+
+    /* =====================================================
+       PROJECT INFO
+    ===================================================== */
+
+    .project-meta {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 9px;
+
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      padding: 10px 11px;
+
+      background: #f8fafc;
+
+      border-radius: 10px;
+    }
+
+    .meta-label {
+      display: block;
+
+      color: #8493a8;
+
+      font-size: 10.5px;
+      font-weight: 500;
+
+      margin-bottom: 4px;
+
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .meta-value {
+      display: block;
+
+      color: #3b4759;
+
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       DOCUMENT STATUS
+    ===================================================== */
+
+    .document-list {
+      padding-top: 15px;
+
+      border-top: 1px solid #edf1f7;
+
+      margin-bottom: 17px;
+    }
+
+    .document-row {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 7px 0;
+    }
+
+    .document-name {
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      color: #56637a;
+
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .document-name i {
+      width: 16px;
+
+      color: #8493a8;
+
+      text-align: center;
+    }
+
+    .document-available {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      color: #05854e;
+
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .document-empty {
+      color: #8493a8;
+
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .document-process{display:inline-flex;align-items:center;gap:4px;color:#c2410c;font-size:11px;font-weight:600}   /* dokumen belum ada = On Process (semua halaman project) */
+    /* Dokumen sudah tersedia -> nama & ikon ikut hijau */
+    .document-row.is-available .document-name,
+    .document-row.is-available .document-name i {
+      color: #05854e;
+    }
+
+
+    /* =====================================================
+       CARD FOOTER
+    ===================================================== */
+
+    .project-footer {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding-top: 14px;
+
+      border-top: 1px solid #edf1f7;
+    }
+
+    .updated {
+      color: #8493a8;
+
+      font-size: 10.5px;
+      font-weight: 400;
+    }
+
+    .btn-detail {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 7px 12px;
+
+      border: 1px solid #d3e4fa;
+
+      background: #f8fbff;
+
+      color: #0466C8;
+
+      border-radius: 8px;
+
+      font-size: 11px;
+      font-weight: 600;
+
+      transition: all 0.2s ease;
+    }
+
+    .btn-detail:hover {
+      background: #0466C8;
+
+      color: #ffffff;
+
+      border-color: #0466C8;
+    }
+
+
+    /* =====================================================
+       PAGINATION
+    ===================================================== */
+
+    .pagination-wrapper {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      margin-top: 25px;
+    }
+
+    .pagination-info {
+      color: #8493a8;
+
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .pagination-custom {
+      display: flex;
+
+      gap: 5px;
+    }
+
+    .page-btn {
+      width: 33px;
+      height: 33px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid #dde6f0;
+
+      background: #ffffff;
+
+      color: #56637a;
+
+      border-radius: 8px;
+
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .page-btn.active {
+      background: #0466C8;
+
+      color: #ffffff;
+
+      border-color: #0466C8;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 992px) {
+
+      .sidebar {
+        width: 220px;
+      }
+
+      .main-content {
+        margin-left: 220px;
+
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .profile-info {
+        display: none;
+      }
+
+    }
+
+
+    @media (max-width: 768px) {
+
+      .sidebar {
+        width: 72px;
+
+        padding: 20px 10px;
+      }
+
+      .brand {
+        justify-content: center;
+
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .brand-text,
+      .user-box,
+      .menu-title,
+      .menu-link span,
+      .logout-link span {
+        display: none;
+      }
+
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .menu-link,
+      .logout-link {
+        justify-content: center;
+
+        padding: 12px;
+      }
+
+      .main-content {
+        margin-left: 72px;
+
+        padding: 0 16px 25px;
+      }
+
+      .page-toolbar {
+        align-items: stretch;
+
+        flex-direction: column;
+      }
+
+      .toolbar-left {
+        width: 100%;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .btn-primary-custom {
+        width: 100%;
+
+        justify-content: center;
+      }
+
+    }
+
+
+    @media (max-width: 576px) {
+
+      .toolbar-left {
+        flex-direction: column;
+      }
+
+      .filter-select {
+        width: 100%;
+      }
+
+      .pagination-wrapper {
+        flex-direction: column;
+
+        gap: 12px;
+
+        align-items: flex-start;
+      }
+
+    }
+
+
+    /* ===== FILTER TAHUN & BULAN ===== */
+    .toolbar-left {
+      flex-wrap: wrap;
+    }
+
+    .filter-date {
+      min-width: 130px;
+    }
+
+  
+    /* ===== PPIC FONT READABILITY ===== */
+    body {
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .main-content {
+      font-size: 14px;
+    }
+    .page-title {
+      font-size: 25px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.2px;
+      color: #0f172a !important;
+    }
+    .page-subtitle {
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      color: #475569 !important;
+    }
+    .project-card h3, .project-card .project-title {
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+    .project-card, .project-card p, .project-card span,
+    .project-card label, .project-card .text-muted {
+      font-size: 13px;
+    }
+    .project-card strong {
+      font-weight: 700 !important;
+      color: #334155;
+    }
+    .toolbar input, .toolbar select {
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      color: #1e293b !important;
+    }
+    .toolbar input::placeholder {
+      color: #64748b !important;
+      opacity: 1;
+    }
+    .btn, button {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sidebar, .sidebar a, .sidebar span {
+      -webkit-font-smoothing: antialiased;
+    }
+</style>
+
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       SIDEBAR
+  ===================================================== -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <div class="brand-icon">
+        <i class="fa-solid fa-file-lines"></i>
+      </div>
+
+      <div class="brand-text">
+
+        <div class="brand-title">
+          SIMDOTEK
+        </div>
+
+        <div class="brand-subtitle">Document &amp; Drawing Management</div>
+
+      </div>
+
+    </div>
+
+
+    <div class="user-box">
+
+      <div class="user-avatar">
+        P
+      </div>
+
+      <div>
+
+        <div class="user-name">
+          PPIC
+        </div>
+
+        <div class="user-role">
+          Production Planning
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="menu-title">
+      MENU UTAMA
+    </div>
+
+
+    <ul class="menu">
+
+      <li>
+        <a href="ppic-dashboard.html?v=3" class="menu-link">
+
+          <i class="fa-solid fa-house"></i>
+
+          <span>
+            Dashboard
+          </span>
+
+        </a>
+      </li>
+
+
+      <li>
+        <a href="ppic-workorder.html?v=3" class="menu-link">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Work Order &amp; PO/SO</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="ppic-project.html?v=3" class="menu-link active">
+
+          <i class="fa-solid fa-folder-open"></i>
+
+          <span>
+            Project
+          </span>
+
+        </a>
+      </li>
+      <li>
+        <a href="ppic-stock.html?v=3" class="menu-link">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Stok Barang</span>
+        </a>
+      </li>
+      <li>
+        <a href="ppic-berita-acara.html?v=3" class="menu-link">
+          <i class="fa-solid fa-file-pen"></i>
+          <span>Form Permintaan</span>
+        </a>
+      </li>
+      <li>
+        <a href="ppic-monitoring.html?v=3" class="menu-link">
+
+          <i class="fa-solid fa-chart-column"></i>
+
+          <span>
+            Monitoring
+          </span>
+
+        </a>
+      </li>
+
+
+      <li>
+        <a href="ppic-profile.html?v=3" class="menu-link">
+
+          <i class="fa-solid fa-user"></i>
+
+          <span>
+            Profil
+          </span>
+
+        </a>
+      </li>
+
+    </ul>
+
+
+    <div class="sidebar-bottom">
+
+      <a href="index.html" class="logout-link">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        <span>
+          Keluar
+        </span>
+
+      </a>
+
+    </div>
+
+  </aside>
+
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ===================================================== -->
+
+  <main class="main-content">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+      <div class="page-title">
+
+        <h1>
+          Project
+        </h1>
+
+        <p>
+          Kelola dan pantau seluruh project produksi
+        </p>
+
+      </div>
+
+
+      <div class="topbar-right">
+
+        <div class="notification-wrapper">
+            <div class="notification" id="notificationButton">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-badge"></span>
+            </div>
+            <div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div>
+        </div>
+
+
+        <div class="profile-mini">
+
+          <div class="profile-avatar">
+            P
+          </div>
+
+          <div class="profile-info">
+
+            <strong>
+              PPIC
+            </strong>
+
+            <span>
+              Production Planning
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         TOOLBAR
+    ===================================================== -->
+
+    <section class="page-toolbar">
+
+      <div class="toolbar-left">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="searchProject"
+            placeholder="Cari nomor PO atau nama project..."
+          >
+
+        </div>
+
+
+        <!-- Filter -->
+
+        <select
+          class="filter-select"
+          id="filterStatus"
+        >
+
+          <option value="all">
+            Semua Status
+          </option>
+
+          <option value="ready">
+            Siap
+          </option>
+
+          <option value="process">
+            On Process
+          </option>
+
+          <option value="done">
+            Selesai
+          </option>
+
+        </select>
+
+
+        <!-- Filter Tahun -->
+
+        <select
+          class="filter-select filter-date"
+          id="filterYear"
+          title="Filter berdasarkan tahun tanggal project"
+        >
+
+          <option value="all">
+            Semua Tahun
+          </option>
+
+        </select>
+
+
+        <!-- Filter Bulan -->
+
+        <select
+          class="filter-select filter-date"
+          id="filterMonth"
+          title="Filter berdasarkan bulan tanggal project"
+        >
+
+          <option value="all">Semua Bulan</option>
+          <option value="01">Januari</option>
+          <option value="02">Februari</option>
+          <option value="03">Maret</option>
+          <option value="04">April</option>
+          <option value="05">Mei</option>
+          <option value="06">Juni</option>
+          <option value="07">Juli</option>
+          <option value="08">Agustus</option>
+          <option value="09">September</option>
+          <option value="10">Oktober</option>
+          <option value="11">November</option>
+          <option value="12">Desember</option>
+
+        </select>
+
+        <button type="button" class="btn-reset" id="resetFilter" title="Reset semua filter">
+          <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
+
+      </div>
+
+
+      <!-- Add Project -->
+
+      <button
+        class="btn-primary-custom"
+        data-bs-toggle="modal"
+        data-bs-target="#projectModal"
+      >
+
+        <i class="fa-solid fa-plus"></i>
+
+        Input Project
+
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PROJECT LIST
+    ===================================================== -->
+
+    <section>
+
+      <div
+        class="row g-4"
+        id="projectList"
+      >
+
+        <div class="col-12 text-center text-muted py-5" id="projectListLoading">
+          <i class="fa-solid fa-spinner fa-spin me-2"></i>
+          Memuat data project...
+        </div>
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PAGINATION
+    ===================================================== -->
+
+    <div class="pagination-wrapper">
+
+      <div class="pagination-info" id="paginationInfo">
+        Memuat data...
+      </div>
+
+
+      <div class="pagination-custom">
+
+        <button class="page-btn">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="page-btn active">
+          1
+        </button>
+
+        <button class="page-btn">
+          2
+        </button>
+
+        <button class="page-btn">
+          3
+        </button>
+
+        <button class="page-btn">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       INPUT PROJECT MODAL
+  ===================================================== -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4">
+
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" style="font-size: 17px; font-weight: 600; color: #0f172a;">
+              Input Project
+            </h5>
+            <small style="color: #8493a8; font-size: 11.5px;">
+              Buat Project / PO baru dari Work Order yang sudah disetujui
+            </small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body p-4">
+
+          <div class="mb-3">
+            <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+              Work Order <span class="text-danger">*</span>
+            </label>
+            <select
+              id="inputWorkOrder"
+              class="form-select"
+              onchange="onWorkOrderChange()"
+              style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+            >
+              <option value="">Memuat Work Order...</option>
+            </select>
+            <div id="woHint" style="color: #8493a8; font-size: 11.5px; margin-top: 6px;"></div>
+            <div id="woPreview" style="display:none; margin-top:10px; padding:12px 14px; background:#f8fafc; border:1px solid #edf1f7; border-radius:10px; font-size:12px; color:#3b4759; line-height:1.7;"></div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+                Nomor PO <span style="color:#8493a8;font-weight:400">(opsional)</span>
+              </label>
+              <input
+                type="text"
+                id="inputPoNumber"
+                class="form-control"
+                maxlength="60"
+                placeholder="Contoh: PO-025"
+                style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+              >
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+                Nomor SO <span style="color:#8493a8;font-weight:400">(opsional)</span>
+              </label>
+              <input
+                type="text"
+                id="inputSoNumber"
+                class="form-control"
+                maxlength="60"
+                placeholder="Contoh: SO-025"
+                style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+              >
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+              Nama Project <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputProjectName"
+              class="form-control"
+              maxlength="255"
+              placeholder="Masukkan nama project"
+              style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+              Customer
+            </label>
+            <input
+              type="text"
+              id="inputCustomerName"
+              class="form-control"
+              maxlength="255"
+              placeholder="Nama customer (opsional)"
+              style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+            >
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+                Tanggal Project
+              </label>
+              <input
+                type="date"
+                id="inputProjectDate"
+                class="form-control"
+                style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+              >
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" style="font-size: 12.5px; color: #3b4759; font-weight: 600;">
+                Target Selesai
+              </label>
+              <input
+                type="date"
+                id="inputTargetProduction"
+                class="form-control"
+                style="height: 44px; border-radius: 10px; font-size: 13px; border-color: #d5e0ec;"
+              >
+            </div>
+          </div>
+
+          <div class="mt-3 p-3 rounded-3" style="background: #f8fafc; border: 1px solid #edf1f7;">
+            <div style="color: #56637a; font-size: 11.5px; line-height: 1.7;">
+              <i class="fa-solid fa-circle-info me-1" style="color:#0466C8;"></i>
+              Setelah Project dibuat, Engineer menerima notifikasi untuk mengupload
+              dokumen customer di project ini. Drafter, SPV Produksi, Divisi Nesting,
+              Electrical, QC, dan Warehouse juga diberi tahu. Drafter baru bisa
+              mengupload drawing project setelah Engineer mengupload dokumen customer.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-light"
+            data-bs-dismiss="modal"
+            style="font-size: 12.5px; font-weight: 500; border-radius: 9px;"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            id="btnSaveProject"
+            class="btn"
+            onclick="saveProject()"
+            style="background:#0466C8; color:#ffffff; font-size:12.5px; font-weight:600; border-radius:9px; padding:9px 16px;"
+          >
+            <i class="fa-solid fa-check me-1"></i>
+            Buat Project
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       EDIT PROJECT MODAL
+  ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="editProjectModal"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 rounded-4">
+
+        <div class="modal-header">
+
+          <div>
+
+            <h5
+              class="modal-title"
+              style="
+                font-size: 17px;
+                font-weight: 600;
+                color: #0f172a;
+              "
+            >
+              Edit Project
+            </h5>
+
+            <small
+              style="
+                color: #8493a8;
+                font-size: 11.5px;
+              "
+            >
+              Ubah informasi Project / PO
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <input type="hidden" id="editProjectId">
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              style="
+                font-size: 12.5px;
+                color: #3b4759;
+                font-weight: 600;
+              "
+            >
+              Nomor PO
+            </label>
+
+            <input
+              type="text"
+              id="editPoNumber"
+              class="form-control"
+              placeholder="Contoh: PO-025"
+              style="
+                height: 44px;
+                border-radius: 10px;
+                font-size: 13px;
+                border-color: #d5e0ec;
+              "
+            >
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              style="
+                font-size: 12.5px;
+                color: #3b4759;
+                font-weight: 600;
+              "
+            >
+              Nomor SO
+            </label>
+
+            <input
+              type="text"
+              id="editSoNumber"
+              class="form-control"
+              maxlength="60"
+              placeholder="Contoh: SO-025"
+              style="
+                height: 44px;
+                border-radius: 10px;
+                font-size: 13px;
+                border-color: #d5e0ec;
+              "
+            >
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              style="
+                font-size: 12.5px;
+                color: #3b4759;
+                font-weight: 600;
+              "
+            >
+              Nama Project
+            </label>
+
+            <input
+              type="text"
+              id="editProjectName"
+              class="form-control"
+              placeholder="Masukkan nama project"
+              style="
+                height: 44px;
+                border-radius: 10px;
+                font-size: 13px;
+                border-color: #d5e0ec;
+              "
+            >
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              style="
+                font-size: 12.5px;
+                color: #3b4759;
+                font-weight: 600;
+              "
+            >
+              Customer
+            </label>
+
+            <input
+              type="text"
+              id="editCustomerName"
+              class="form-control"
+              placeholder="Nama customer (opsional)"
+              style="
+                height: 44px;
+                border-radius: 10px;
+                font-size: 13px;
+                border-color: #d5e0ec;
+              "
+            >
+
+          </div>
+
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+
+              <label
+                class="form-label"
+                style="
+                  font-size: 12.5px;
+                  color: #3b4759;
+                  font-weight: 600;
+                "
+              >
+                Tanggal Project
+              </label>
+
+              <input
+                type="date"
+                id="editProjectDate"
+                class="form-control"
+                style="
+                  height: 44px;
+                  border-radius: 10px;
+                  font-size: 13px;
+                  border-color: #d5e0ec;
+                "
+              >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+              <label
+                class="form-label"
+                style="
+                  font-size: 12.5px;
+                  color: #3b4759;
+                  font-weight: 600;
+                "
+              >
+                Target Selesai
+              </label>
+
+              <input
+                type="date"
+                id="editTargetProduction"
+                class="form-control"
+                style="
+                  height: 44px;
+                  border-radius: 10px;
+                  font-size: 13px;
+                  border-color: #d5e0ec;
+                "
+              >
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light"
+            data-bs-dismiss="modal"
+            style="
+              font-size: 12.5px;
+              font-weight: 500;
+              border-radius: 9px;
+            "
+          >
+            Batal
+          </button>
+
+          <button
+            type="button"
+            class="btn"
+            onclick="updateProject()"
+            style="
+              background:#0466C8;
+              color:#ffffff;
+              font-size:12.5px;
+              font-weight:600;
+              border-radius:9px;
+              padding:9px 16px;
+            "
+          >
+            <i class="fa-solid fa-check me-1"></i>
+            Simpan Perubahan
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+  <script>
+
+    /* =====================================================
+       STATE
+    ===================================================== */
+
+    let allProjects = [];
+
+    const projectListEl =
+      document.getElementById("projectList");
+
+    const searchInput =
+      document.getElementById("searchProject");
+
+    const filterStatus =
+      document.getElementById("filterStatus");
+
+    const filterYear =
+      document.getElementById("filterYear");
+
+    const filterMonth =
+      document.getElementById("filterMonth");
+
+    const paginationInfo =
+      document.getElementById("paginationInfo");
+
+
+    /* =====================================================
+       HELPERS
+    ===================================================== */
+
+    function formatDateID(dateStr) {
+
+      if (!dateStr || dateStr === "0000-00-00") {
+        return "-";
+      }
+
+      const bulan = [
+        "Januari", "Februari", "Maret", "April",
+        "Mei", "Juni", "Juli", "Agustus",
+        "September", "Oktober", "November", "Desember"
+      ];
+
+      const parts = dateStr.split(" ")[0].split("-");
+
+      if (parts.length !== 3) {
+        return dateStr;
+      }
+
+      const [y, m, d] = parts;
+
+      return (
+        parseInt(d, 10) + " " +
+        bulan[parseInt(m, 10) - 1] + " " +
+        y
+      );
+
+    }
+
+
+    // Selesai = PPIC sudah menekan "Konfirmasi Project Selesai" (projects.finished_at terisi).
+    // Selesai diutamakan di atas Lengkap / On Process.
+    function statusInfo(p) {
+
+      if (p && p.finished_at) {
+
+        return {
+          key: "done",
+          label: "Selesai"
+        };
+
+      }
+
+      if (p && p.status === "READY") {
+
+        return {
+          key: "ready",
+          label: "Lengkap"
+        };
+
+      }
+
+      return {
+        key: "process",
+        label: "On Process"
+      };
+
+    }
+
+
+    function escapeHtml(str) {
+
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+
+    }
+
+
+    /* =====================================================
+       FILTER TAHUN & BULAN
+       Berdasarkan Tanggal Project (project_date);
+       kalau kosong memakai tanggal dibuat (created_at).
+    ===================================================== */
+
+    function projectYearMonth(p) {
+
+      const raw = String(
+        (p.project_date && p.project_date !== "0000-00-00")
+          ? p.project_date
+          : (p.created_at || "")
+      );
+
+      return {
+        year: raw.slice(0, 4),
+        month: raw.slice(5, 7)
+      };
+
+    }
+
+    function populateYearFilter() {
+
+      const selected = filterYear.value;
+
+      const years = Array.from(
+        new Set(
+          allProjects
+            .map(function(p) { return projectYearMonth(p).year; })
+            .filter(function(y) { return /^\d{4}$/.test(y) && y !== "0000"; })
+        )
+      ).sort().reverse();
+
+      filterYear.innerHTML =
+        '<option value="all">Semua Tahun</option>' +
+        years.map(function(y) {
+          return '<option value="' + y + '">' + y + '</option>';
+        }).join("");
+
+      filterYear.value =
+        years.includes(selected) ? selected : "all";
+
+    }
+
+
+    /* =====================================================
+       LOAD PROJECTS FROM SERVER
+    ===================================================== */
+
+    async function loadProjects() {
+
+      try {
+
+        const response = await fetch("project/list.php", {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+          console.error(data.message);
+          return;
+        }
+
+        allProjects = data.data || [];
+        populateYearFilter();
+        renderProjects();
+
+      } catch (error) {
+
+        console.error("Gagal mengambil project:", error);
+
+        projectListEl.innerHTML =
+          '<div class="col-12 text-center text-danger py-5">' +
+          '<i class="fa-solid fa-triangle-exclamation me-2"></i>' +
+          'Gagal memuat data project.' +
+          '</div>';
+
+        paginationInfo.textContent = "Gagal memuat data";
+
+      }
+
+    }
+
+
+    /* =====================================================
+       RENDER PROJECT CARDS
+    ===================================================== */
+
+    function renderProjects() {
+
+      const keyword =
+        searchInput.value.toLowerCase().trim();
+
+      const status =
+        filterStatus.value;
+
+      const yearValue =
+        filterYear.value;
+
+      const monthValue =
+        filterMonth.value;
+
+      const filtered = allProjects.filter(function(p) {
+
+        const st = statusInfo(p);
+
+        const searchData = (
+          p.po_number + " " + p.project_name
+        ).toLowerCase();
+
+        const matchSearch =
+          searchData.includes(keyword);
+
+        const matchStatus =
+          status === "all" || st.key === status;
+
+        const ym = projectYearMonth(p);
+
+        const matchYear =
+          yearValue === "all" || ym.year === yearValue;
+
+        const matchMonth =
+          monthValue === "all" || ym.month === monthValue;
+
+        return matchSearch && matchStatus && matchYear && matchMonth;
+
+      });
+
+      if (filtered.length === 0) {
+
+        projectListEl.innerHTML =
+          '<div class="col-12 text-center text-muted py-5">' +
+          '<i class="fa-solid fa-folder-open me-2"></i>' +
+          'Belum ada project yang cocok.' +
+          '</div>';
+
+        paginationInfo.textContent =
+          "Menampilkan 0 dari " + allProjects.length + " project";
+
+        return;
+
+      }
+
+      projectListEl.innerHTML = filtered.map(function(p) {
+
+        const st = statusInfo(p);
+
+        const poSafe = escapeHtml(p.po_number);
+        const nameSafe = escapeHtml(p.project_name);
+
+        return `
+          <div
+            class="col-xl-4 col-lg-6 project-item"
+            data-status="${st.key}"
+            data-search="${poSafe} ${nameSafe}"
+          >
+            <div class="project-card">
+
+              <div class="project-header">
+                <div>
+                  <div class="project-icon">
+                    <i class="fa-solid fa-industry"></i>
+                  </div>
+                  <div class="project-po">${poSafe}</div>
+                  <div class="project-name">${nameSafe}</div>
+                </div>
+
+                <span class="status status-${st.key}">
+                  ${st.label}
+                </span>
+              </div>
+
+              <div class="project-meta">
+                <div class="meta-box">
+                  <span class="meta-label">Tanggal Project</span>
+                  <span class="meta-value">
+                    ${formatDateID(p.project_date)}
+                  </span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Target Selesai</span>
+                  <span class="meta-value">
+                    ${formatDateID(p.target_production)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="document-list">
+                <div class="document-row ${(p.drawings && p.drawings.length > 0 || Number(p.shortcut_drawing_count) > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-drafting-compass"></i>
+                    Drawing
+                  </div>
+                  ${
+                    (p.drawings && p.drawings.length > 0 || Number(p.shortcut_drawing_count) > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(p.kok && p.kok.length > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Kartu Order Kerja
+                  </div>
+                  ${
+                    (p.kok && p.kok.length > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(p.nesting && p.nesting.length > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Nesting
+                  </div>
+                  ${
+                    (p.nesting && p.nesting.length > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(p.time_schedule && p.time_schedule.length > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Time Schedule
+                  </div>
+                  ${
+                    (p.time_schedule && p.time_schedule.length > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(p.s_curve && p.s_curve.length > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-chart-line"></i>
+                    S-Curve
+                  </div>
+                  ${
+                    (p.s_curve && p.s_curve.length > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(Number(p.report_count) > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Report
+                  </div>
+                  ${
+                    (Number(p.report_count) > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+                <div class="document-row ${(Number(p.konsep_count) > 0) ? 'is-available' : ''}">
+                  <div class="document-name">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Konsep
+                  </div>
+                  ${
+                    (Number(p.konsep_count) > 0)
+                      ? '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>'
+                      : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+                  }
+                </div>
+              </div>
+
+              <div class="project-footer">
+                <span class="updated">
+                  Dibuat: ${formatDateID(p.created_at)}
+                  ${durationBadge(p)}
+                </span>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn-detail"
+                    onclick="openProjectDetail('${poSafe}')"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                    Lihat Detail
+                  </button>
+                  ${
+                    p.finished_at ? "" : `<button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary"
+                    title="Edit Project"
+                    onclick="openEditProject(${Number(p.id)})"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>`
+                  }
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+
+      }).join("");
+
+      paginationInfo.textContent =
+        "Menampilkan " + filtered.length +
+        " dari " + allProjects.length + " project";
+
+    }
+
+
+    // Durasi sejak Work Order dikirim customer sampai PPIC konfirmasi selesai (berjalan kalau belum selesai)
+    function formatDuration(sec) {
+      sec = Number(sec);
+      if (!Number.isFinite(sec) || sec < 0) return "-";
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+      if (d > 0) return d + " hari" + (h ? " " + h + " jam" : "");
+      if (h > 0) return h + " jam" + (m ? " " + m + " menit" : "");
+      return m > 0 ? m + " menit" : "< 1 menit";
+    }
+    function durationBadge(p) {
+      if (p.duration_seconds === null || p.duration_seconds === undefined) return "";
+      const run = !!p.duration_running;
+      return '<div style="margin-top:3px;font-weight:600;color:' + (run ? "#a16207" : "#05854e") + ';">' +
+        '<i class="fa-solid fa-stopwatch"></i> ' + (run ? "Berjalan: " : "Durasi: ") + formatDuration(p.duration_seconds) + '</div>';
+    }
+
+    searchInput.addEventListener("input", renderProjects);
+    filterStatus.addEventListener("change", renderProjects);
+    filterYear.addEventListener("change", renderProjects);
+    filterMonth.addEventListener("change", renderProjects);
+    document.getElementById("resetFilter").addEventListener("click", function () {
+      searchInput.value = "";
+      filterStatus.value = "all";
+      filterYear.value = "all";
+      filterMonth.value = "all";
+      renderProjects();
+    });
+
+
+    /* =====================================================
+       DETAIL PROJECT
+    ===================================================== */
+
+    function openProjectDetail(poNumber) {
+
+      window.location.href =
+        "ppic-project-detail.html?po=" +
+        encodeURIComponent(poNumber);
+
+    }
+
+
+    /* =====================================================
+       EDIT PROJECT (oleh PPIC)
+       Membuka popup edit yang sudah terisi data project,
+       lalu menyimpan perubahan ke database lewat
+       project/update.php
+    ===================================================== */
+
+    function dateOnly(value) {
+
+      if (!value || value === "0000-00-00") {
+        return "";
+      }
+
+      return String(value).split(" ")[0];
+
+    }
+
+
+    function openEditProject(projectId) {
+
+      const project = allProjects.find(function(p) {
+        return Number(p.id) === Number(projectId);
+      });
+
+      if (!project) {
+        alert("Project tidak ditemukan.");
+        return;
+      }
+
+      document.getElementById("editProjectId").value =
+        project.id;
+
+      document.getElementById("editPoNumber").value =
+        project.po_number || "";
+
+      document.getElementById("editSoNumber").value =
+        project.so_number || "";
+
+      document.getElementById("editProjectName").value =
+        project.project_name || "";
+
+      document.getElementById("editCustomerName").value =
+        project.customer_name || "";
+
+      document.getElementById("editProjectDate").value =
+        dateOnly(project.project_date);
+
+      document.getElementById("editTargetProduction").value =
+        dateOnly(project.target_production);
+
+      const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("editProjectModal")
+      );
+
+      modal.show();
+
+    }
+
+
+    async function updateProject() {
+
+      const projectId =
+        document.getElementById("editProjectId").value;
+
+      const poNumber =
+        document.getElementById("editPoNumber").value.trim();
+
+      const soNumber =
+        document.getElementById("editSoNumber").value.trim();
+
+      const projectName =
+        document.getElementById("editProjectName").value.trim();
+
+      const customerName =
+        document.getElementById("editCustomerName").value.trim();
+
+      const projectDate =
+        document.getElementById("editProjectDate").value;
+
+      const targetProduction =
+        document.getElementById("editTargetProduction").value;
+
+
+      // Validasi
+      if (poNumber === "" || projectName === "") {
+
+        alert("Nomor PO dan Nama Project wajib diisi.");
+        return;
+
+      }
+
+
+      const formData = new FormData();
+
+      formData.append("id", projectId);
+      formData.append("po_number", poNumber);
+      formData.append("so_number", soNumber);
+      formData.append("project_name", projectName);
+      formData.append("customer_name", customerName);
+      formData.append("project_date", projectDate);
+      formData.append("target_production", targetProduction);
+
+
+      try {
+
+        const response = await fetch("project/update.php", {
+
+          method: "POST",
+
+          body: formData
+
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+          alert(data.message || "Project gagal diperbarui.");
+
+          return;
+
+        }
+
+        alert(data.message || "Project berhasil diperbarui.");
+
+        // Tutup modal
+        const modal = bootstrap.Modal.getInstance(
+          document.getElementById("editProjectModal")
+        );
+
+        if (modal) {
+          modal.hide();
+        }
+
+        // Ambil ulang data terbaru dari DATABASE
+        await loadProjects();
+
+      } catch (error) {
+
+        console.error("Error edit project:", error);
+
+        alert("Terjadi kesalahan saat memperbarui project.");
+
+      }
+
+    }
+
+
+      /* =====================================================
+       INPUT PROJECT DARI WORK ORDER
+    ===================================================== */
+
+    let readyWorkOrders = [];
+    let savingProject = false;
+    let pendingWoId = new URLSearchParams(window.location.search).get("wo");
+
+    function resetProjectForm() {
+      document.getElementById("inputPoNumber").value = "";
+      document.getElementById("inputSoNumber").value = "";
+      document.getElementById("inputProjectName").value = "";
+      document.getElementById("inputCustomerName").value = "";
+      document.getElementById("inputProjectDate").value = "";
+      document.getElementById("inputTargetProduction").value = "";
+    }
+
+        function renderWoPreview(wo) {
+      const box = document.getElementById("woPreview");
+      if (!wo) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      const items = [
+        ["Nama pemohon", wo.nama_pemohon],
+        ["Pemohon / cabang", wo.pemohon],
+        ["Email pemohon", wo.requester_email],
+        ["Email atasan", wo.boss_email],
+        ["Kategori unit", wo.unit_category],
+        ["Jenis permintaan gambar", wo.request_type],
+        ["Jenis output", wo.output_type],
+        ["Deadline permintaan", formatDateID(wo.deadline)]
+      ];
+      box.innerHTML = items.map(function(it) {
+        return '<div><span style="color:#8493a8;">' + it[0] + ':</span> ' +
+          '<strong style="font-weight:600;">' + escapeHtml(it[1] || "-") + '</strong></div>';
+      }).join("");
+      box.style.display = "block";
+    }
+
+    // Work Order yang siap dibuat project:
+    // sudah disetujui Engineer, sudah punya drawing penawaran, belum punya project.
+    async function loadReadyWorkOrders() {
+      const select = document.getElementById("inputWorkOrder");
+      const hint = document.getElementById("woHint");
+
+      select.innerHTML = '<option value="">Memuat Work Order...</option>';
+      hint.textContent = "";
+      renderWoPreview(null);
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(function() { ctrl.abort(); }, 8000);
+      let failMsg = "";
+
+      try {
+        const response = await fetch("workorder/flow.php?action=wo_list", {
+          credentials: "same-origin",
+          cache: "no-store",
+          signal: ctrl.signal
+        });
+        const data = await response.json().catch(function() { return null; });
+        if (!data || data.success === false) {
+          throw new Error((data && data.message) || ("HTTP " + response.status));
+        }
+        // hanya WO yang drawing penawarannya sudah FIX (Drafter selesai + disetujui Engineer)
+        readyWorkOrders = (data.data || []).filter(function(r) {
+          return !r.project_id && r.drawing_fix;
+        });
+      } catch (error) {
+        console.error(error);
+        readyWorkOrders = [];
+        failMsg = (error && error.name === "AbortError")
+          ? "Server tidak merespons dalam 8 detik. Buka workorder/flow.php?action=wo_list di tab baru untuk melihat error-nya."
+          : (error && error.message) || "Tidak diketahui";
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (failMsg) {
+        select.innerHTML = '<option value="">Gagal memuat Work Order</option>';
+        hint.textContent = "Gagal memuat Work Order: " + failMsg;
+        return;
+      }
+
+      if (!readyWorkOrders.length) {
+        select.innerHTML = '<option value="">Belum ada Work Order yang siap</option>';
+        hint.textContent =
+          "Work Order harus punya drawing penawaran yang sudah fix (Drafter tandai selesai dan disetujui Engineer).";
+        return;
+      }
+
+      select.innerHTML =
+        '<option value="">— Pilih Work Order —</option>' +
+        readyWorkOrders.map(function(r) {
+          const label = (r.wo_number || ("#" + r.id)) + " — " + (r.title || "-");
+          return '<option value="' + r.id + '">' + escapeHtml(label) + "</option>";
+        }).join("");
+
+      hint.textContent = readyWorkOrders.length + " Work Order siap dibuat project.";
+
+      // Datang dari tombol "Input PO/SO" di halaman Work Order & PO/SO
+      if (pendingWoId) {
+        select.value = String(pendingWoId);
+        onWorkOrderChange();
+        pendingWoId = null;
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", "ppic-project.html");
+        }
+      }
+    }
+
+    // Pilih Work Order -> ringkasan muncul, form terisi otomatis (semua masih bisa diubah)
+    function onWorkOrderChange() {
+      const id = parseInt(document.getElementById("inputWorkOrder").value, 10);
+      const wo = readyWorkOrders.find(function(r) { return r.id === id; });
+
+      renderWoPreview(wo || null);
+      if (!wo) return;
+
+      document.getElementById("inputProjectName").value = wo.title || "";
+
+      let customer = wo.nama_pemohon || "";
+      if (wo.pemohon) {
+        customer = customer ? (customer + " (" + wo.pemohon + ")") : wo.pemohon;
+      }
+      document.getElementById("inputCustomerName").value = customer;
+
+      const projectDate = document.getElementById("inputProjectDate");
+      if (!projectDate.value) {
+        projectDate.value = new Date().toISOString().slice(0, 10);
+      }
+
+      const dl = String(wo.deadline || "").slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dl) && dl !== "0000-00-00") {
+        document.getElementById("inputTargetProduction").value = dl;
+      }
+    }
+    /* =====================================================
+       SAVE PROJECT
+    ===================================================== */
+
+    async function saveProject() {
+      if (savingProject) return;
+
+      const woId = document.getElementById("inputWorkOrder").value;
+      const poNumber = document.getElementById("inputPoNumber").value.trim();
+      const soNumber = document.getElementById("inputSoNumber").value.trim();
+      const projectName = document.getElementById("inputProjectName").value.trim();
+      const customerName = document.getElementById("inputCustomerName").value.trim();
+      const projectDate = document.getElementById("inputProjectDate").value;
+      const targetProduction = document.getElementById("inputTargetProduction").value;
+
+      // Validasi
+      if (woId === "") {
+        alert("Pilih Work Order terlebih dahulu.");
+        return;
+      }
+            if (projectName === "") {
+        alert("Nama Project wajib diisi.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("action", "create_project");
+      formData.append("work_order_id", woId);
+      formData.append("po_number", poNumber);
+      formData.append("so_number", soNumber);
+      formData.append("project_name", projectName);
+      formData.append("customer_name", customerName);
+      formData.append("project_date", projectDate);
+      formData.append("target_production", targetProduction);
+
+      const btn = document.getElementById("btnSaveProject");
+      savingProject = true;
+      btn.disabled = true;
+
+      try {
+        const response = await fetch("workorder/flow.php", {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData
+        });
+        const data = await response.json().catch(function() { return null; });
+
+        if (!data) {
+          throw new Error("HTTP " + response.status);
+        }
+        if (!data.success) {
+          alert(data.message || "Project gagal disimpan.");
+          return;
+        }
+
+        alert(data.message || "Project berhasil dibuat.");
+
+        resetProjectForm();
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById("projectModal"));
+        if (modal) {
+          modal.hide();
+        }
+
+        // Ambil ulang data dari database
+        await loadProjects();
+
+      } catch (error) {
+        console.error(error);
+        alert("Terjadi kesalahan saat menghubungkan ke database.");
+      } finally {
+        savingProject = false;
+        btn.disabled = false;
+      }
+    }
+        /* =====================================================
+       INIT
+    ===================================================== */
+
+    // Muat daftar Work Order setiap modal dibuka.
+    // Dipasang langsung (tidak menunggu DOMContentLoaded) dan diberi penjaga waktu.
+    (function() {
+      const modalEl = document.getElementById("projectModal");
+
+      modalEl.addEventListener("show.bs.modal", function() {
+        resetProjectForm();
+
+        const select = document.getElementById("inputWorkOrder");
+        const hint = document.getElementById("woHint");
+
+        const guard = setTimeout(function() {
+          if (select.options.length && select.options[0].text === "Memuat Work Order...") {
+            hint.textContent =
+              "Server belum merespons. Buka workorder/flow.php?action=wo_list di tab baru untuk melihat error-nya.";
+          }
+        }, 10000);
+
+        loadReadyWorkOrders().finally(function() {
+          clearTimeout(guard);
+        });
+      });
+    })();
+
+    document.addEventListener("DOMContentLoaded", function() {
+      loadProjects();
+
+      // Dari halaman Work Order & PO/SO: ppic-project.html?wo=<id> -> modal langsung terbuka
+      if (pendingWoId) {
+        bootstrap.Modal.getOrCreateInstance(
+          document.getElementById("projectModal")
+        ).show();
+      }
+    });
+
+      </script>
+
+
+  <!-- Bootstrap JS -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

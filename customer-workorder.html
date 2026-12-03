@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Work Order Engineering</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:#fbf4f4;color:#3b1e20;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.wo-table,.wo-no{font-family:'Inter',sans-serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#480005 0%,#8a020b 60%,#c80411 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(72,0,5,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#8a020b;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease;cursor:pointer}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#8a020b;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ede9e9;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#2a0f11;margin:0}
+.page-title p{font-size:13px;color:#7a5658;margin:4px 0 0}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8a020b,#c80411);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#a88486;margin-top:1px}
+
+/* CARDS */
+.section-card{background:#fff;border:1px solid #ede9e9;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(42,15,17,.045);margin-bottom:24px}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid #f4f0f1}
+.section-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#3b1e20}
+.section-title i{color:#c80411;font-size:13px}
+/* kode lacak (customer tanpa login) */
+.track-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.track-form{display:flex;gap:8px;flex:0 1 400px}
+.track-form input{text-transform:uppercase;letter-spacing:.08em;font-weight:600;height:40px;border-radius:10px}
+.track-form input::placeholder{letter-spacing:.04em;font-weight:400;text-transform:none}
+.code-pill{display:inline-block;margin-top:4px;padding:2px 7px;border:1px dashed #f69ba1;border-radius:7px;background:#f9f4f4;color:#d00b18;font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.06em}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:11px 14px;border:1px dashed #f69ba1;border-radius:12px;background:#faf7f7;font-size:12.5px;color:#553335}
+.code-box b{font-family:Consolas,monospace;font-size:14px;letter-spacing:.08em;color:#d00b18}
+.code-ok{width:58px;height:58px;margin:0 auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;background:linear-gradient(160deg,#053b2b 0%,#0b6b4b 45%,#22a06b 100%);box-shadow:0 10px 22px -8px rgba(11,107,75,.6)}
+.code-big{margin:18px auto 14px;padding:14px 10px;border:2px dashed #f69ba1;border-radius:14px;background:#faf7f7;font-family:Consolas,monospace;font-size:clamp(20px,6vw,28px);font-weight:800;letter-spacing:.12em;color:#d00b18;user-select:all}
+.section-body{padding:22px}
+.intro-box{background:linear-gradient(135deg,#480005,#8a020b,#c80411);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:24px;box-shadow:0 12px 30px rgba(173,0,12,.18)}
+.intro-box h2{font-size:19px;font-weight:600;margin-bottom:6px}
+.intro-box p{font-size:12.5px;opacity:.92;margin:0}
+.intro-list{margin:10px 0 0;padding-left:18px;font-size:12.5px;opacity:.95}
+.warn-note{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600}
+
+/* STEPPER */
+.stepper{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.step-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:#f6f4f4;color:#7a5658;font-size:12px;font-weight:600}
+.step-pill .num{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e9e4e4;font-size:11px}
+.step-pill.active{background:#f6eff0;color:#c80411}
+.step-pill.active .num{background:#c80411;color:#fff}
+.step-pill.done{background:#e4f8ee;color:#05854e}
+.step-pill.done .num{background:#10b981;color:#fff}
+
+/* FORM */
+.form-label{font-size:12.5px;font-weight:600;color:#3b1e20;margin-bottom:6px}
+.req{color:#dc2626}
+.form-hint{font-size:11.5px;color:#a88486}
+.form-control,.form-select{border:1px solid #e9e4e4;border-radius:10px;padding:10px 13px;font-size:13px;color:#3b1e20}
+.form-control:focus,.form-select:focus{border-color:#c80411;box-shadow:0 0 0 3px rgba(200,4,17,.12)}
+.form-check{margin-bottom:6px;font-size:13px}
+.form-check-input:checked{background-color:#c80411;border-color:#c80411}
+.fld.invalid .form-control,.fld.invalid .form-select{border-color:#dc2626}
+.fld-err{display:none;margin-top:5px;font-size:11.5px;color:#dc2626;font-weight:500}
+.fld.invalid .fld-err{display:block}
+.file-name{margin-top:6px;font-size:12px;color:#05854e;font-weight:600;word-break:break-all}
+.info-block{background:#fff8f8;border:1px solid #ebe3e4;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#553335}
+.info-block ol{margin:8px 0 0;padding-left:18px}
+.info-block li{margin-bottom:6px}
+.illus{background:#fff8f8;border:1px solid #ebe3e4;border-radius:12px;padding:12px;text-align:center}
+.illus svg{width:100%;max-width:620px;height:auto}
+.btn-sim{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:0;border-radius:10px;background:linear-gradient(135deg,#8a020b,#c80411);color:#fff;font-size:13px;font-weight:600;box-shadow:0 6px 16px rgba(200,4,17,.22);transition:all .2s ease}
+.btn-sim:hover{color:#fff;transform:translateY(-1px)}
+.btn-sim:disabled{opacity:.65;transform:none;cursor:not-allowed}
+.btn-soft{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border:1px solid #ece1e1;background:#fff8f8;color:#c80411;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.btn-soft:hover{background:#c80411;color:#fff}
+.btn-detail{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid #ece1e1;background:#fff8f8;color:#c80411;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-detail:hover{background:#c80411;color:#fff}
+
+/* TABLE */
+.table-wrapper{overflow-x:auto}
+.wo-table{width:100%;border-collapse:collapse}
+.wo-table th{padding:12px 18px;background:#fcf8f8;color:#7a5658;font-size:10.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;border-bottom:1px solid #ede9e9;text-align:left}
+.wo-table td{padding:14px 18px;color:#593b3d;font-size:12.5px;vertical-align:middle;border-bottom:1px solid #f6f4f4}
+.wo-table tbody tr:hover{background:#fffbfb}
+.wo-no{color:#8a020b;font-weight:700}
+.cell-sub{display:block;margin-top:2px;color:#a88486;font-size:11px}
+.empty-cell{text-align:center!important;color:#a88486!important;padding:30px 20px!important}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.chip-baru{background:#f6f4f4;color:#7a5658}
+.chip-proses{background:#fff1e6;color:#c2410c}
+.chip-selesai{background:#e4f8ee;color:#05854e}
+.chip-setuju{background:#e8f1fd;color:#0452a3}
+.chip-kembali{background:#fee4e2;color:#b42318}
+.alert-return{background:#fef2f2;border:1px solid #fecaca;color:#7a1d16;border-radius:12px;padding:12px 14px;font-size:12.5px;margin-bottom:14px}
+.alert-return b{display:block;margin-bottom:3px}
+.alert-wait{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px;font-size:12.5px;margin-bottom:14px}
+.alert-ok{background:#ecfdf3;border:1px solid #abefc6;color:#05603a;border-radius:12px;padding:12px 14px;font-size:12.5px;margin-bottom:14px}
+.resub-banner{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.draw-search{height:38px;width:240px;border:1px solid #e9e4e4;border-radius:20px;padding:0 14px;font-size:12.5px;outline:none}
+.draw-search:focus{border-color:#c80411;box-shadow:0 0 0 3px rgba(200,4,17,.12)}
+.det-row{display:grid;grid-template-columns:220px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f6f4f4;font-size:13px}
+.det-row:last-child{border-bottom:0}
+.det-row .k{color:#a88486;font-size:12px}
+.det-row .v{font-weight:600;white-space:pre-wrap;word-break:break-word}
+
+@media(max-width:992px){.sidebar{width:220px}.main-content{margin-left:220px;padding-left:22px;padding-right:22px}.profile-info{display:none}}
+@media(max-width:768px){.sidebar{width:72px;padding:20px 10px}.brand{justify-content:center;padding-left:0;padding-right:0}.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}.menu-link,.logout-link{justify-content:center;padding:12px}.menu-link i,.logout-link i{margin:0}.sidebar-bottom{left:10px;right:10px}.main-content{margin-left:72px;padding:0 16px 25px}.topbar{height:70px}.page-title h1{font-size:19px}.page-title p{font-size:10px}.det-row{grid-template-columns:1fr;gap:2px}}
+@media(max-width:576px){.profile-info{display:none}.draw-search{width:100%}}
+
+/* NOTIFIKASI + RIWAYAT (tambahan) */
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #e9e4e4;background:#fff;color:#694749;border-radius:11px;cursor:pointer;transition:all .25s ease}
+.notification:hover{color:#c80411;border-color:#f0cdcf;background:#fff8f8}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#c80411;color:#fff;border-radius:50%;font-size:9px;font-weight:600;border:2px solid #fff}
+.menu-badge{margin-left:auto;min-width:19px;height:19px;padding:0 6px;border-radius:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.rw-card{background:#fff;border:1px solid #ede9e9;border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 3px 12px rgba(42,15,17,.035)}
+.rw-head{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;flex-wrap:wrap}
+.rw-head:hover{background:#fff8f8}
+.rw-main{flex:1;min-width:200px}
+.rw-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rw-rev{font-size:10.5px;font-weight:700;color:#a3040f;background:#f6eff0;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.rw-caret{color:#a88486;transition:transform .2s}
+.rw-card.open .rw-caret{transform:rotate(180deg)}
+.rw-body{display:none;padding:6px 18px 16px;border-top:1px solid #f4f0f1}
+.rw-card.open .rw-body{display:block}
+.rw-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.rw-empty{background:#fff;border:1px solid #ede9e9;border-radius:14px;text-align:center;color:#a88486;padding:34px 20px}
+/* ===== PRODUCT TRACKING ===== */
+.trk-wrap{padding:18px 20px;display:grid;gap:12px}
+.trk-card{border:1px solid #ede9e9;border-radius:12px;background:#fff;padding:16px 20px}
+.trk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.trk-title{font-size:15px;font-weight:600;color:#3b1e20}
+.trk-sub{font-size:12px;color:#8b6467;margin-top:3px}
+.trk-right{text-align:right}
+.trk-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#f4ebeb;color:#c80411}
+.trk-badge.ok{background:#dcfce7;color:#15803d}
+.trk-badge.warn{background:#fee2e2;color:#b91c1c}
+.trk-dur{font-size:12px;color:#8b6467;margin-top:5px}
+.trk-bar{height:6px;border-radius:99px;background:#f4f0f1;margin-top:12px;overflow:hidden}
+.trk-bar>span{display:block;height:100%;background:#c80411;border-radius:99px}
+.trk-bar-txt{font-size:12px;color:#8b6467;margin-top:4px}
+.trk-steps{display:flex;margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.trk-step{flex:1 1 0;min-width:72px;text-align:center;position:relative}
+.trk-step::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:#dcd0d1}
+.trk-step:first-child::before{display:none}
+.trk-step.st-done::before,.trk-step.st-current::before,.trk-step.st-warn::before{background:#c80411}
+.trk-dot{position:relative;z-index:1;width:30px;height:30px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background:#fff;border:1.5px solid #dcd0d1;color:#b89496}
+.st-done .trk-dot{background:#c80411;border-color:#c80411;color:#fff}
+.st-current .trk-dot{border-color:#c80411;color:#c80411}
+.st-warn .trk-dot{border-color:#d97706;color:#d97706}
+.trk-lbl{font-size:11px;line-height:1.3;margin-top:6px;color:#a88486;padding:0 2px}
+.st-done .trk-lbl,.st-current .trk-lbl{color:#3b1e20}
+.st-warn .trk-lbl{color:#b45309}
+.trk-actions{margin-top:14px}
+.trk-card .btn-detail{background:#fff;border:1px solid #dcd0d1;color:#c80411;font-size:12px;font-weight:500}
+.trk-card .btn-detail:hover{background:#faf6f6;color:#c80411}
+.trk-detail{border-top:1px dashed #dcd0d1;margin-top:14px;padding-top:14px}
+.trk-tl{list-style:none;margin:0;padding:0}
+.trk-tl li{display:flex;gap:12px;padding-bottom:12px;position:relative}
+.trk-tl li:not(:last-child)::before{content:"";position:absolute;left:5px;top:14px;bottom:0;width:1.5px;background:#dcd0d1}
+.trk-tl .tdot{flex:0 0 12px;width:12px;height:12px;border-radius:50%;margin-top:4px;background:#dcd0d1}
+.trk-tl .st-done .tdot{background:#c80411}
+.trk-tl .st-current .tdot{background:#fff;border:3px solid #c80411}
+.trk-tl .st-warn .tdot{background:#d97706}
+.trk-tl .tt{font-size:13px;font-weight:600;color:#3b1e20}
+.trk-tl .tn{font-size:12px;color:#8b6467;margin-top:1px}
+.trk-tl .td{font-size:11px;color:#a88486;margin-top:1px}
+.trk-tl .st-pending .tt{color:#a88486;font-weight:400}
+.trk-tl .st-pending .tn{color:#a88486}
+.trk-wrap > *{min-width:0}   /* kartu tracking tidak melebar keluar layar (langkah-langkahnya digeser di dalam kartu) */
+@media (max-width:768px){
+  .trk-wrap{padding:12px !important}
+  .trk-card{padding:14px !important}
+  #viewStatus .section-header > .d-flex,#viewRiwayat .section-header > .d-flex{width:100%}
+  #viewStatus .section-header > .d-flex > *,#viewRiwayat .section-header > .d-flex > *{flex:1 1 100%;width:100% !important;max-width:100% !important;height:44px !important;font-size:14px !important}
+}
+/* catatan QC pada Packing List */
+.pl-note{display:flex;gap:8px;align-items:flex-start;margin-top:6px;padding:8px 11px;border-radius:10px;background:#fff8e6;border:1px solid #fde7b0;color:#5b4300;font-size:12.5px;line-height:1.45;white-space:normal}
+.pl-note > i{color:#d48a00;margin-top:2px}
+.pl-note small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#a16a00}
+</style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme-rutan.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-rutan-icon.png">
+<link rel="apple-touch-icon" href="logo-rutan-icon.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+    <div class="brand-text"><div class="brand-title">SIMDOTEK</div><div class="brand-subtitle">Document &amp; Drawing Management</div></div>
+  </div>
+  <div class="user-box">
+    <div class="user-avatar sideAvatar">C</div>
+    <div><div class="user-name sideName">Customer PT RUTAN</div><div class="user-role">Pemohon</div></div>
+  </div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a class="menu-link active" id="menuBuat" data-view="buat"><i class="fa-solid fa-file-circle-plus"></i><span>Buat Work Order</span></a></li>
+    <li><a class="menu-link" id="menuStatus" data-view="status"><i class="fa-solid fa-list-check"></i><span>Status Work Order</span><span class="menu-badge d-none" id="badgeKembali" title="Work order dikembalikan"></span></a></li>
+    <li><a class="menu-link" id="menuRiwayat" data-view="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Revisi</span></a></li>
+    <li><a class="menu-link" id="menuTracking" data-view="tracking"><i class="fa-solid fa-route"></i><span>Product Tracking</span></a></li>
+    <li><a href="customer-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1 id="pageTitle">Buat Work Order</h1>
+      <p id="pageDesc">Ajukan permintaan gambar / teknis ke tim Engineering</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+    <div class="profile-mini">
+      <div class="profile-avatar sideAvatar">C</div>
+      <div class="profile-info"><strong class="sideName">Customer PT RUTAN</strong><span>Pemohon</span></div>
+    </div>
+  </div>
+  </header>
+
+  <div id="msgBox" class="alert d-none" role="alert" style="font-size:13px;border-radius:10px"></div>
+
+  <!-- ================= VIEW: BUAT WORK ORDER ================= -->
+  <div id="viewBuat">
+
+    <div class="intro-box">
+      <h2>WORK ORDER ENGINEERING</h2>
+      <p>Sarana komunikasi standar untuk setiap kebutuhan visual / teknis perusahaan.</p>
+      <ul class="intro-list">
+        <li><b>Standarisasi informasi:</b> data teknis lengkap (dimensi, skala, format) sejak awal.</li>
+        <li><b>Efisiensi alur kerja:</b> meminimalkan salah komunikasi dan revisi yang tidak perlu.</li>
+        <li><b>Transparansi status:</b> lacak antrean pekerjaan dan tenggat waktu yang disepakati.</li>
+        <li><b>Jaminan kualitas:</b> hasil konsisten dengan standar dan identitas visual perusahaan.</li>
+      </ul>
+      <div class="warn-note"><i class="fa-solid fa-triangle-exclamation me-1"></i>Isi semua kolom bertanda (*). Gunakan bahasa spesifik (hindari "bebas" / "terserah" pada dimensi / warna). Dilarang keras mengisi form ini dengan asal dan tidak bertanggung jawab.</div>
+    </div>
+
+    <div class="resub-banner d-none" id="resubBanner">
+      <span><i class="fa-solid fa-rotate-left me-1"></i><b>Mode perbaikan:</b> <span id="resubInfo"></span></span>
+      <button type="button" class="btn-soft" id="btnCancelResub">Batalkan perbaikan</button>
+    </div>
+
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-pen-to-square"></i><span id="stepTitle">-</span></div>
+        <span class="form-hint" id="stepCounter"></span>
+      </div>
+      <div class="section-body">
+        <div class="stepper" id="stepper"></div>
+        <div id="formBody"></div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4">
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-soft" id="btnBack"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+            <button type="button" class="btn-soft" id="btnClear" style="color:#b42318;border-color:#fecaca;background:#fef2f2"><i class="fa-solid fa-eraser"></i> Bersihkan</button>
+          </div>
+          <button type="button" class="btn-sim" id="btnNext">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= VIEW: STATUS WORK ORDER ================= -->
+  <div id="viewStatus" class="d-none">
+    <section class="section-card" id="trackCard" style="margin-bottom:16px">
+      <div class="section-body" style="padding:16px 20px">
+        <div class="track-row">
+          <div>
+            <div class="section-title"><i class="fa-solid fa-magnifying-glass-location"></i>Lacak dengan Kode</div>
+            <div class="form-hint mt-1">Masukkan kode lacak (misalnya <b>7F3K-92QX-LM4P</b>) atau tempel link lacak yang Anda terima saat mengirim Work Order. Work Order yang pernah dilacak <b>di browser ini</b> otomatis tampil di bawah; orang lain di perangkat lain tidak bisa melihatnya tanpa kode.</div>
+            <button type="button" class="btn-detail mt-2 d-none" id="btnForgetAll" style="color:#b42318"><i class="fa-solid fa-eye-slash"></i> Lupakan semua dari perangkat ini</button>
+          </div>
+          <form class="track-form" id="trackForm" autocomplete="off">
+            <input type="text" id="trackInput" class="form-control" placeholder="Kode lacak" maxlength="20" aria-label="Kode lacak">
+            <button type="submit" class="btn-sim" id="trackBtn"><i class="fa-solid fa-magnifying-glass"></i> Lacak</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-list-check"></i>Work Order Saya</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <input type="search" id="woSearch" class="draw-search" placeholder="Cari no. WO / judul">
+          <select id="woStatus" class="form-select" style="width:auto;height:38px;font-size:12.5px;border-radius:20px">
+            <option value="">Semua Status</option>
+            <option value="MENUNGGU_ENGINEER">Menunggu Engineer</option>
+            <option value="DIKEMBALIKAN">Dikembalikan</option>
+            <option value="DISETUJUI">Disetujui</option>
+            <option value="DIPROSES">Diproses</option>
+            <option value="SELESAI">Selesai</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="wo-table m-cards">
+          <thead><tr><th>NO. WO</th><th>PEKERJAAN</th><th>JENIS PERMINTAAN</th><th>OUTPUT</th><th>DEADLINE</th><th>STATUS</th><th>DIAJUKAN</th><th>AKSI</th></tr></thead>
+          <tbody id="woBody"><tr><td colspan="8" class="empty-cell">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= VIEW: RIWAYAT REVISI ================= -->
+  <div id="viewRiwayat" class="d-none">
+    <section class="section-card" style="margin-bottom:16px">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i>Riwayat Revisi Work Order</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <input type="search" id="rwSearch" class="draw-search" placeholder="Cari no. WO / judul">
+          <select id="rwStatus" class="form-select" style="width:auto;height:38px;font-size:12.5px;border-radius:20px">
+            <option value="">Semua Status</option>
+            <option value="DIKEMBALIKAN">Dikembalikan</option>
+            <option value="MENUNGGU_ENGINEER">Menunggu Engineer</option>
+            <option value="DISETUJUI">Disetujui</option>
+            <option value="DIPROSES">Diproses</option>
+            <option value="SELESAI">Selesai</option>
+          </select>
+        </div>
+      </div>
+      <div class="section-body" style="padding:14px 20px;font-size:12px;color:#7a5658">
+        Klik sebuah work order untuk melihat tiap pengiriman (Rev 0, 1, 2, ...), komentar Engineer, dan PDF-nya.
+      </div>
+    </section>
+    <div id="rwList"><div class="rw-empty">Memuat data...</div></div>
+  </div>
+
+  <!-- ================= VIEW: PRODUCT TRACKING ================= -->
+  <div id="viewTracking" class="d-none">
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-route"></i>Product Tracking</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="trkCount" style="font-size:12px;color:#7a5658">0 project</span>
+          <button type="button" class="btn-detail" id="trkRefresh"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+        </div>
+      </div>
+      <div class="trk-wrap" id="trkList"><div class="empty-cell">Memuat data...</div></div>
+    </section>
+  </div>
+
+</main>
+
+<!-- MODAL KODE LACAK (setelah Work Order terkirim) -->
+<div class="modal fade" id="codeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:18px">
+      <div class="modal-body" style="padding:28px 24px 24px;text-align:center">
+        <div class="code-ok"><i class="fa-solid fa-check"></i></div>
+        <h5 style="font-weight:700;margin:14px 0 4px">Work Order berhasil dikirim</h5>
+        <div class="form-hint" id="codeSub"></div>
+        <div class="code-big" id="codeValue">-</div>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <button type="button" class="btn-soft" data-copy="code"><i class="fa-regular fa-copy"></i> Salin Kode</button>
+          <button type="button" class="btn-soft" data-copy="link"><i class="fa-solid fa-link"></i> Salin Link</button>
+        </div>
+        <div class="warn-note mt-3" style="text-align:left;background:#fff7e6;border:1px solid #fbd78a;color:#92400e;font-weight:500"><i class="fa-solid fa-triangle-exclamation me-1"></i>Simpan kode ini (salin, catat, atau foto). Kode ini satu-satunya cara melihat status Work Order Anda dari perangkat lain. Jangan bagikan ke orang yang tidak berkepentingan.</div>
+        <button type="button" class="btn-sim mt-3" data-bs-dismiss="modal">Mengerti, lihat status</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal fade" id="detModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" style="border-radius:16px">
+      <div class="modal-header">
+        <div>
+          <h6 class="modal-title" style="font-weight:700" id="detTitle">Detail Work Order</h6>
+          <div class="cell-sub" id="detSub"></div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="detBody"></div>
+      <div class="modal-footer" id="detFooter" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* Customer TIDAK login: work order dibuka lewat kode lacak yang disimpan di browser ini.
+     Admin (berganti peran menjadi Customer) melihat semua work order. Server tetap memeriksa keduanya. */
+  var isAdmin = sessionStorage.getItem("trd_logged_in") === "true" &&
+                sessionStorage.getItem("trd_user_division") === "admin" &&
+                sessionStorage.getItem("trd_user_role") === "customer";
+
+  var API = "workorder/API.php";
+  var BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ var d=document.createElement("div"); d.textContent = s==null ? "" : s; return d.innerHTML; }
+  function escAttr(s){ return esc(s).replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  function fmtDate(v){
+    if(!v) return "-";
+    var d = new Date(String(v).replace(" ","T")); if(isNaN(d)) return v;
+    return d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear()+" • "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  }
+  function fmtDay(v){
+    if(!v || v==="0000-00-00") return "-";
+    var p = String(v).split(" ")[0].split("-"); if(p.length!==3) return v;
+    return parseInt(p[2],10)+" "+(BULAN[parseInt(p[1],10)-1]||p[1])+" "+p[0];
+  }
+  function goLogin(){ try{sessionStorage.clear();}catch(e){} window.location.replace("index.html"); }
+  function showMsg(type, msg){
+    var a = $("msgBox"); a.className = "alert alert-"+type; a.textContent = msg;
+    clearTimeout(showMsg._t);
+    if(type === "success") showMsg._t = setTimeout(function(){ a.classList.add("d-none"); }, 7000);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  /* ---------- KODE LACAK (disimpan di browser ini) ---------- */
+  var CODES_KEY = "simdotek_wo_codes";
+  /** terima kode ("7f3k-92qx-lm4p") ATAU link lacak utuh ("http://.../customer-workorder.html?kode=7F3K92QXLM4P#status") */
+  function normCode(s){
+    s = String(s || "");
+    var m = /[?&]kode=([A-Za-z0-9-]+)/i.exec(s);
+    if(m) s = m[1];
+    return s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  function fmtCode(s){ var c = normCode(s); return c ? c.match(/.{1,4}/g).join("-") : ""; }
+  function getCodes(){
+    try{
+      var a = JSON.parse(localStorage.getItem(CODES_KEY) || "[]");
+      return Array.isArray(a) ? a.filter(function(c){ return /^[A-Z0-9]{12}$/.test(c); }) : [];
+    }catch(e){ return []; }
+  }
+  function saveCodes(a){
+    try{ localStorage.setItem(CODES_KEY, JSON.stringify(a.slice(0, 50))); }catch(e){}
+    var fb = $("btnForgetAll"); if(fb) fb.classList.toggle("d-none", isAdmin || !a.length);
+  }
+  function addCode(c){ c = normCode(c); if(c.length !== 12) return; saveCodes([c].concat(getCodes().filter(function(x){ return x !== c; }))); }
+  function removeCode(c){ c = normCode(c); saveCodes(getCodes().filter(function(x){ return x !== c; })); }
+  function trackLink(c){ return location.origin + location.pathname + "?kode=" + normCode(c) + "#status"; }
+  /** semua request ke server membawa kode-kode milik browser ini (Admin tidak perlu) */
+  function withCodes(url){
+    var c = isAdmin ? [] : getCodes();
+    return c.length ? url + (url.indexOf("?") < 0 ? "?" : "&") + "codes=" + c.join(",") : url;
+  }
+  function copyText(t, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+      ta.remove();
+      TRDToast.show({ type: ok ? "success" : "warning", message: ok ? okMsg : "Tidak bisa menyalin otomatis. Silakan catat secara manual: " + t });
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){ TRDToast.show({ type:"success", message: okMsg }); }, fallback);
+    } else fallback();
+  }
+
+  async function call(url, opts){
+    var res = await fetch(withCodes(url), Object.assign({credentials:"same-origin", cache:"no-store"}, opts || {}));
+    var data = null; try{ data = await res.json(); }catch(e){}
+    if(res.status === 401 && isAdmin){ goLogin(); throw new Error("Sesi login berakhir."); }
+    if(!res.ok || !data || data.success === false) throw new Error((data && data.message) || ("Request gagal (HTTP "+res.status+")"));
+    return data;
+  }
+
+  /* ---------- tampilan Customer tanpa login vs Admin ---------- */
+  var uname = isAdmin ? (sessionStorage.getItem("trd_user_name") || "Administrator") : "Customer";
+  document.querySelectorAll(".sideName").forEach(function(e){ e.textContent = uname; });
+  document.querySelectorAll(".sideAvatar").forEach(function(e){ e.textContent = uname.trim().charAt(0).toUpperCase() || "C"; });
+  var roleSub = document.querySelector(".profile-mini .profile-info span");
+  if(roleSub) roleSub.textContent = isAdmin ? "Admin (sebagai Customer)" : "Tanpa login";
+  var profLink = document.querySelector('.menu a[href="customer-profile.html"]');
+  if(isAdmin){
+    $("trackCard").classList.add("d-none");   // Admin sudah melihat semua work order
+    if(profLink) profLink.parentNode.innerHTML = '<a href="admin-dashboard.html" class="menu-link"><i class="fa-solid fa-user-shield"></i><span>Panel Admin</span></a>';
+  } else {
+    if(profLink) profLink.parentNode.remove();
+    var nw = document.querySelector(".notification-wrapper"); if(nw) nw.remove();
+    var lo = document.querySelector(".sidebar-bottom"); if(lo) lo.remove();
+  }
+
+  /* =====================================================
+     DEFINISI FORMULIR  (sumber: Google Form WORK ORDER ENGINEERING, halaman 1-5)
+     Menambah pertanyaan = menambah objek di bawah ini.
+     type: text | email | date | number | textarea | select | radio | checkbox | file | info
+     radio + other:true  => ada pilihan "Other:" dengan isian bebas
+     file + kinds:[...]  => jenis file yang boleh: pdf, document, spreadsheet, image, drawing
+     info + html:"..."   => blok teks / ilustrasi statis (bukan isian)
+  ===================================================== */
+  var MAX_FILE_MB = 10;
+  var FILE_KINDS = {
+    pdf:         { label:"PDF",         ext:["pdf"] },
+    document:    { label:"document",    ext:["doc","docx","txt","rtf","odt"] },
+    spreadsheet: { label:"spreadsheet", ext:["xls","xlsx","csv","ods"] },
+    image:       { label:"image",       ext:["jpg","jpeg","png","gif","webp","bmp","heic"] },
+    drawing:     { label:"drawing",     ext:["dwg","dxf","dwf"] }
+  };
+
+    var BOSS_EMAILS = [
+    "atasan1@contoh.co.id",
+    "atasan2@contoh.co.id",
+    "atasan3@contoh.co.id",
+    "atasan4@contoh.co.id"
+  ];
+  var PEMOHON = [
+    "Engineering PT TRD - RND (INTERNAL)",
+    "RUTAN - Divisi AGE", "RUTAN - Divisi AAI", "RUTAN - HO (Head Office)",
+    "RUTAN - MAKASSAR", "RUTAN - MEDAN", "RUTAN - JAKARTA", "RUTAN - SEMARANG",
+    "RUTAN - SURABAYA", "RUTAN - LAMPUNG", "RUTAN - SIDRAP", "RUTAN - BIREUN",
+    "RUTAN - BANJARBARU", "RUTAN - PALEMBANG", "RUTAN - SUBANG", "UMUM"
+  ];
+
+  var COMBINE_HINT = "Jika terdapat lebih dari 1 file silahkan digabungkan terlebih dahulu kemudian upload atau isikan pada kolom Data Pelengkap";
+
+  /* Ilustrasi dimensi gedung (halaman 3) */
+  var ILLUS_SVG =
+    '<div class="illus"><svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif" font-size="10" fill="#553335">' +
+      '<g stroke="#553335" fill="none" stroke-width="1">' +
+        '<polygon points="30,80 120,10 210,80"/><rect x="40" y="80" width="160" height="150"/>' +
+        '<rect x="300" y="10" width="290" height="220"/><line x1="300" y1="80" x2="590" y2="80"/>' +
+        '<rect x="300" y="270" width="290" height="60"/>' +
+      '</g>' +
+      '<g stroke="#a51d26" fill="#a51d26" stroke-width="1">' +
+        '<line x1="14" y1="10" x2="14" y2="230"/><line x1="40" y1="255" x2="200" y2="255"/>' +
+        '<line x1="256" y1="80" x2="256" y2="230"/><line x1="300" y1="250" x2="590" y2="250"/>' +
+        '<line x1="300" y1="262" x2="445" y2="262"/><line x1="445" y1="262" x2="590" y2="262"/>' +
+        '<line x1="278" y1="270" x2="278" y2="330"/>' +
+      '</g>' +
+      '<g fill="#a51d26" font-weight="600" text-anchor="middle">' +
+        '<text x="120" y="270">Lebar</text><text x="445" y="244">Panjang</text>' +
+        '<text x="372" y="258">Jarak Kolom</text><text x="518" y="258">Jarak Kolom</text>' +
+        '<text x="14" y="125" transform="rotate(-90 14 125)">Tinggi Puncak</text>' +
+        '<text x="256" y="160" transform="rotate(-90 256 160)">Tinggi dinding</text>' +
+        '<text x="268" y="300" transform="rotate(-90 268 300)">Jarak Kolom</text>' +
+      '</g>' +
+      '<g text-anchor="middle"><text x="120" y="160">Tampak Samping</text><text x="445" y="150">Tampak Depan</text><text x="445" y="304">Tampak Atas</text></g>' +
+    '</svg></div>';
+
+  var TERMS_HTML =
+    '<div class="info-block"><b>Syarat, Ketentuan Validasi Data dan Persetujuan</b><br>' +
+    'Dengan mengirimkan formulir ini, Pemohon dianggap telah membaca, memahami, dan menyetujui ketentuan berikut:' +
+    '<ol>' +
+    '<li><b>Validitasi Data:</b> Pemohon menjamin bahwa seluruh data teknis (ukuran, koordinat, teks, dan spesifikasi) yang dicantumkan adalah benar dan telah diperiksa ulang. Kesalahan hasil gambar yang disebabkan oleh kesalahan input data merupakan tanggung jawab Pemohon.</li>' +
+    '<li><b>Kelengkapan Referensi:</b> Permintaan hanya akan diproses jika dokumen pendukung (sketsa/referensi/logika teknis) telah dilampirkan secara lengkap. Tim teknis berhak menunda pengerjaan jika data dianggap tidak mencukupi.</li>' +
+    '<li><b>Batas Revisi:</b> Setiap permintaan mendapatkan maksimal [3] kali revisi minor. Perubahan konsep total secara mendadak setelah proses pengerjaan dimulai akan dianggap sebagai "Permintaan Baru" dan memerlukan pengisian form ulang.</li>' +
+    '<li><b>Persetujuan Tenggat Waktu (Deadline):</b> Estimasi waktu pengerjaan dihitung sejak form dinyatakan Valid oleh tim teknis, bukan sejak form dikirim. Permintaan urgent (mendadak) harus mendapatkan persetujuan khusus dari atasan terkait.</li>' +
+    '<li><b>Finalisasi &amp; Approval:</b> Gambar yang telah dikirimkan untuk diperiksa harus segera ditinjau oleh Pemohon. Status gambar dianggap "Final/Selesai" jika tidak ada tanggapan dalam waktu 3x24 jam setelah pengiriman hasil.</li>' +
+    '<li><b>Hak Kekayaan Intelektual:</b> Seluruh hasil gambar yang diproduksi melalui form ini adalah milik perusahaan dan hanya boleh digunakan untuk kepentingan kedinasan/proyek resmi.</li>' +
+    '</ol></div>';
+
+  /* Data Pelengkap 1-10 */
+  var PELENGKAP = [];
+  for (var pi = 1; pi <= 10; pi++){
+    PELENGKAP.push({ key:"data_pelengkap_" + pi, label:"Data Pelengkap " + pi, type:"file",
+      kinds: pi === 1 ? ["pdf","document","image","spreadsheet"] : ["pdf","document","drawing","image","spreadsheet"] });
+  }
+
+  var STEPS = [
+    /* ---------- Halaman 1 ---------- */
+    { title: "Data Pemohon", fields: [
+      { key:"email", label:"Email", type:"email", required:true, placeholder:"Your email" },
+      { key:"boss_email", label:"Email Atasan Pemohon", type:"select", required:true, options:BOSS_EMAILS,
+        hint:"Input alamat email atasan pemohon (tidak diperkenankan mengisi alamat email yang sama dengan pemohon)" },
+      { key:"pemohon", label:"Pemohon", type:"select", required:true, options:PEMOHON },
+      { key:"nama_pemohon", label:"Nama Pemohon", type:"text", required:true, placeholder:"Your answer" },
+      { key:"kategori_unit", label:"Kategori Unit", type:"radio", required:true, other:true, options:[
+        "Rice Milling plant (RMP)", "Rice To Rice (RTR)", "Traktor (4-Wheel / 2-Wheel)",
+        "Combine Harvester (Pemanen Padi)", "Implement (Bajak, Rotary, dll.)", "Plant pompa" ] },
+      { key:"jenis_permintaan", label:"Jenis Permintaan Gambar", type:"radio", required:true, other:true, options:[
+        "RND New design: Pengembangan model dari nol.",
+        "Modifikasi (Modification): Perbaikan atau perubahan pada desain yang sudah ada",
+        "Redraw (Reverse Engineering): Penggambaran ulang dari sampel fisik" ] },
+      { key:"jenis_output", label:"Jenis Output", type:"radio", required:true, other:true, options:[
+        "Penawaran", "Layout Plant / unit", "Model 3D Render (untuk manual book,dll)",
+        "Simulasi/Analisis (Kekuatan Struktur,dll)" ] }
+    ]},
+
+    /* ---------- Halaman 2 ---------- */
+    { title: "Data Project", fields: [
+      { key:"nama_project", label:"Nama Project", type:"text", required:true, placeholder:"Your answer" },
+      { key:"lokasi_project", label:"Lokasi Project", type:"text", required:true, placeholder:"Your answer" },
+      { key:"kota", label:"Kota", type:"text", required:false, placeholder:"Your answer" },
+      { key:"alamat_detail", label:"Alamat Detail", type:"textarea", required:true, placeholder:"Your answer" }
+    ]},
+
+    /* ---------- Halaman 3 ---------- */
+    { title: "Dimensi Lokasi / Gedung", fields: [
+      { type:"info", html: '<div class="form-label">Ilustrasi Gedung</div>' + ILLUS_SVG },
+      { key:"panjang", label:"Panjang (meter)", type:"number", required:false },
+      { key:"lebar", label:"Lebar (meter)", type:"number", required:false },
+      { key:"tinggi_dinding", label:"Tinggi Dinding (meter)", type:"number", required:false },
+      { key:"tinggi_puncak", label:"Tinggi Puncak Gedung (meter)", type:"number", required:false },
+      { key:"jarak_kolom", label:"Jarak Antar kolom (meter)", type:"number", required:false },
+      { key:"sketsa", label:"Sketsa tangan / drawing dwg", type:"file", required:true, kinds:["pdf","drawing","image"],
+        hint:"Silahkan isi dengan berupa foto sketsa tangan sebagai gambaran kasar sebagai dasar pembuatan Gambar. " + COMBINE_HINT },
+      { key:"foto_lokasi", label:"Foto lokasi (gudang,area sekitar,dll)", type:"file", required:false, kinds:["pdf","drawing","image"],
+        hint:"Silahkan isi dengan berupa foto sebagai gambaran kondisi area lokasi terkini. " + COMBINE_HINT }
+    ]},
+
+    /* ---------- Halaman 4 ---------- */
+    { title: "Data Unit / Plant", fields: [
+      { key:"model_drawing", label:"Model Drawing", type:"radio", required:true, other:true, options:[
+        "AGE - Single Frame PLANT (Per-Unit)", "AGE - Full Frame PLANT (Panggung)", "AAI - UNIT", "AAI - PLANT" ] },
+      { key:"tabel_data_unit", label:"Tabel Data Unit", type:"file", required:true, kinds:["pdf","document","spreadsheet"],
+        hintHtml:'Form dapat di download di <a href="https://docs.google.com/spreadsheets/d/1CF_8rFJY0ztJExlQ6hbFT30fMjjOj5Ce/edit?gid=1851455349#gid=1851455349" target="_blank" rel="noopener">Tabel Data Unit</a> (berwarna biru). ' + esc(COMBINE_HINT) },
+      { key:"flowchart_unit", label:"Flowchart Unit", type:"file", kinds:["pdf","document","drawing","image","spreadsheet"] },
+      { key:"wiring_electrical", label:"Wiring Electrical", type:"file", kinds:["pdf","document","drawing","image","spreadsheet"] },
+      { key:"test_report", label:"Test Report yang berlaku / Expired", type:"file", kinds:["pdf","drawing","image","spreadsheet"] },
+      { key:"sni", label:"SNI yang berlaku / Expired", type:"file", kinds:["pdf","document","drawing","image","spreadsheet"] },
+      { key:"brosur", label:"Brosur", type:"file", kinds:["pdf","document","image","spreadsheet"] },
+      { key:"buku_manual", label:"Buku Manual", type:"file", kinds:["pdf","drawing","image","spreadsheet"] },
+      { key:"partlist", label:"Partlist", type:"file", kinds:["pdf","document","image","spreadsheet"] }
+    ].concat(PELENGKAP).concat([
+      { key:"note", label:"Note", type:"textarea", required:false, placeholder:"Your answer" }
+    ])},
+
+    /* ---------- Halaman 5 ---------- */
+    { title: "Persetujuan", fields: [
+      { type:"info", html: TERMS_HTML },
+      { key:"persetujuan", type:"checkbox", required:true,
+        label:"\"Dengan menekan tombol 'Submit/Kirim', saya menyatakan bahwa seluruh data yang saya berikan adalah benar dan dapat dipertanggungjawabkan. Pernyataan ini berfungsi sebagai pengganti tanda tangan fisik saya secara sah.\"",
+        text:"Saya menyatakan bahwa semua data yang saya isi sudah benar dan saya menyetujui syarat & ketentuan yang berlaku." },
+      { key:"tanda_tangan", label:"Tanda Tangan Pemohon", type:"file", required:true, kinds:["image"],
+        hint:"Upload Tanda Tangan Pemohon berupa file foto (jpeg) - tanda tangan pada kertas kosong dan foto tanda tangan tersebut kemudian upload." }
+    ]}
+  ];
+
+  /* ---------- STATE FORMULIR ---------- */
+  var ans = {};        // key -> nilai teks (untuk file: nama file)
+  var files = {};      // key -> objek File yang baru dipilih
+  var step = 0;
+  var submitting = false;
+  var resubmitId = null;   // terisi saat Customer memperbaiki work order yang dikembalikan
+  var resubmitNo = "";
+  var staged = {};         // key -> {file, url}: lampiran yang sudah masuk Google Drive (menunggu Submit)
+  var resubOld = {};       // isian revisi sebelumnya (untuk memastikan file lama tidak diganti)
+  var resubImgKeys = [];   // field yang punya salinan gambar di server
+  var resubRev = 0;        // nomor revisi yang akan dikirim
+
+  function fieldId(f){ return "f_" + f.key; }
+  function isInput(f){ return f.type !== "info"; }
+
+  function kindsExt(f){
+    var out = [];
+    (f.kinds || []).forEach(function(k){ FILE_KINDS[k].ext.forEach(function(e){ out.push(e); }); });
+    return out;
+  }
+  function kindsLabel(f){
+    return (f.kinds || []).map(function(k){ return FILE_KINDS[k].label; }).join(", ").replace(/, ([^,]*)$/, ", atau $1");
+  }
+
+  function fieldHtml(f){
+    if(f.type === "info") return '<div class="mb-3">' + f.html + '</div>';
+    var id = fieldId(f), h = '<div class="mb-3 fld" data-key="'+escAttr(f.key)+'">';
+    if(f.type !== "checkbox"){
+      h += '<label class="form-label">'+esc(f.label)+(f.required ? ' <span class="req">*</span>' : '')+'</label>';
+    } else {
+      h += '<div class="form-label" style="font-weight:500">'+esc(f.label)+(f.required ? ' <span class="req">*</span>' : '')+'</div>';
+    }
+    if(f.hint) h += '<div class="form-hint mb-1">'+esc(f.hint)+'</div>';
+    if(f.hintHtml) h += '<div class="form-hint mb-1">'+f.hintHtml+'</div>';
+
+    if(f.type === "select"){
+      h += '<select class="form-select" id="'+id+'"><option value="">Choose</option>'+
+        f.options.map(function(o){ return '<option value="'+escAttr(o)+'">'+esc(o)+'</option>'; }).join("")+'</select>';
+    } else if(f.type === "textarea"){
+      h += '<textarea class="form-control" id="'+id+'" rows="4" maxlength="2000" placeholder="'+escAttr(f.placeholder||"")+'"></textarea>';
+    } else if(f.type === "radio"){
+      h += f.options.map(function(o, i){
+        return '<div class="form-check"><input class="form-check-input" type="radio" name="'+id+'" id="'+id+'_'+i+'" value="'+escAttr(o)+'">'+
+               '<label class="form-check-label" for="'+id+'_'+i+'">'+esc(o)+'</label></div>';
+      }).join("");
+      if(f.other){
+        h += '<div class="form-check d-flex align-items-center gap-2"><input class="form-check-input" type="radio" name="'+id+'" id="'+id+'_other" value="__other__">'+
+             '<label class="form-check-label" for="'+id+'_other">Other:</label>'+
+             '<input type="text" class="form-control form-control-sm" id="'+id+'_othertxt" maxlength="150" style="max-width:300px"></div>';
+      }
+    } else if(f.type === "checkbox"){
+      h += '<div class="form-check"><input class="form-check-input" type="checkbox" id="'+id+'" value="Ya">'+
+           '<label class="form-check-label" for="'+id+'">'+esc(f.text || "Ya")+'</label></div>';
+    } else if(f.type === "file"){
+      h += '<div class="form-hint mb-1">Upload 1 file yang didukung: '+esc(kindsLabel(f))+'. Maks '+MAX_FILE_MB+' MB.</div>'+
+           '<input type="file" class="form-control" id="'+id+'" accept="'+escAttr(kindsExt(f).map(function(e){ return "."+e; }).join(","))+'">'+
+           '<div class="file-name" id="'+id+'_name"></div>';
+    } else if(f.type === "number"){
+      h += '<input type="number" class="form-control" id="'+id+'" min="0" step="any" inputmode="decimal" placeholder="'+escAttr(f.placeholder||"Your answer")+'">';
+    } else {
+      h += '<input type="'+f.type+'" class="form-control" id="'+id+'" maxlength="190" placeholder="'+escAttr(f.placeholder||"")+'"'+
+           (f.type === "date" ? ' min="'+new Date().toISOString().slice(0,10)+'"' : '')+'>';
+    }
+    return h + '<div class="fld-err"></div></div>';
+  }
+
+  function readField(f){
+    var id = fieldId(f);
+    if(f.type === "radio"){
+      var c = document.querySelector('input[name="'+id+'"]:checked');
+      if(!c) return "";
+      if(c.value === "__other__"){
+        var t = ($(id+"_othertxt").value || "").trim();
+        return t ? "Lainnya: " + t : "__other__";
+      }
+      return c.value;
+    }
+    if(f.type === "checkbox"){ var cb = $(id); return cb && cb.checked ? "Ya" : ""; }
+    if(f.type === "file"){ return files[f.key] ? files[f.key].name : (ans[f.key] || ""); }
+    var el = $(id);
+    return el ? (el.value || "").trim() : "";
+  }
+
+  function restoreField(f){
+    var id = fieldId(f), v = ans[f.key];
+    if(v == null || v === "") return;
+    if(f.type === "radio"){
+      if(v === "__other__" || String(v).indexOf("Lainnya: ") === 0){
+        var o = $(id+"_other"); if(o){ o.checked = true; $(id+"_othertxt").value = v === "__other__" ? "" : String(v).slice(9); }
+        return;
+      }
+      document.querySelectorAll('input[name="'+id+'"]').forEach(function(r){ if(r.value === v) r.checked = true; });
+    } else if(f.type === "checkbox"){
+      var cb = $(id); if(cb) cb.checked = true;
+    } else if(f.type === "file"){
+      var nm = $(id+"_name");
+      if(nm) nm.innerHTML = '<i class="fa-solid fa-paperclip me-1"></i>' + esc(v);
+    } else {
+      var el = $(id); if(el) el.value = v;
+    }
+  }
+
+  function saveStep(){
+    STEPS[step].fields.forEach(function(f){ if(isInput(f)) ans[f.key] = readField(f); });
+  }
+
+  function setErr(f, msg){
+    var box = document.querySelector('.fld[data-key="'+f.key+'"]');
+    if(!box) return;
+    box.classList.toggle("invalid", !!msg);
+    box.querySelector(".fld-err").textContent = msg || "";
+  }
+
+  function validateStep(){
+    var ok = true, firstBad = null;
+    STEPS[step].fields.forEach(function(f){
+      if(!isInput(f)) return;
+      var v = readField(f), msg = "";
+      if(f.required && (!v || v === "__other__")){
+        msg = v === "__other__" ? "Isi pilihan Other."
+            : f.type === "file" ? "Wajib upload file."
+            : f.type === "checkbox" ? "Anda harus menyetujui pernyataan ini."
+            : "Wajib diisi.";
+      }
+      else if(f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Format email tidak valid.";
+      else if(f.type === "number" && v !== "" && (isNaN(Number(v)) || Number(v) < 0)) msg = "Isi dengan angka 0 atau lebih.";
+      if(!msg && f.key === "boss_email"){
+        var own = (ans.email || "").toLowerCase();
+        if(v && own && v.toLowerCase() === own) msg = "Email atasan tidak boleh sama dengan email pemohon.";
+      }
+      setErr(f, msg);
+      if(msg){ ok = false; if(!firstBad) firstBad = f; }
+    });
+    if(firstBad){
+      var el = document.querySelector('.fld[data-key="'+firstBad.key+'"]');
+      if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    return ok;
+  }
+
+  function renderStep(){
+    var s = STEPS[step];
+    $("stepTitle").textContent = s.title;
+    $("stepCounter").textContent = "Langkah " + (step+1) + " dari " + STEPS.length;
+    $("stepper").innerHTML = STEPS.map(function(x, i){
+      var cls = i === step ? "active" : (i < step ? "done" : "");
+      return '<div class="step-pill '+cls+'"><span class="num">'+(i < step ? '<i class="fa-solid fa-check" style="font-size:9px"></i>' : (i+1))+'</span>'+esc(x.title)+'</div>';
+    }).join("");
+    $("formBody").innerHTML = s.fields.map(fieldHtml).join("");
+    s.fields.forEach(function(f){ if(isInput(f)) restoreField(f); });
+    $("btnBack").style.visibility = step === 0 ? "hidden" : "visible";
+    $("btnNext").innerHTML = step === STEPS.length - 1
+      ? '<i class="fa-solid fa-paper-plane"></i> ' + (resubmitId !== null ? 'Kirim Ulang Work Order' : 'Kirim Work Order')
+      : 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
+  }
+
+  function findField(key){
+    var out = null;
+    STEPS.forEach(function(s){ s.fields.forEach(function(f){ if(f.key === key) out = f; }); });
+    return out;
+  }
+
+  $("formBody").addEventListener("input", function(e){
+    var box = e.target.closest(".fld"); if(box) box.classList.remove("invalid");
+    var t = e.target;
+    // mengetik di kolom "Other:" otomatis memilih radio Other
+    if(t.id && /_othertxt$/.test(t.id)){ var r = $(t.id.replace("_othertxt", "_other")); if(r) r.checked = true; }
+  });
+
+  // pilih file: cek jenis & ukuran langsung saat dipilih
+  $("formBody").addEventListener("change", function(e){
+    var t = e.target;
+    if(!t || t.type !== "file") return;
+    var key = t.id.replace(/^f_/, ""), f = findField(key); if(!f) return;
+    var file = t.files && t.files[0], msg = "";
+    if(file){
+      var ext = (file.name.split(".").pop() || "").toLowerCase();
+      if(kindsExt(f).indexOf(ext) < 0) msg = "Jenis file tidak didukung. Gunakan: " + kindsLabel(f) + ".";
+      else if(file.size > MAX_FILE_MB * 1024 * 1024) msg = "Ukuran file melebihi " + MAX_FILE_MB + " MB.";
+    }
+    var nm = $(t.id + "_name");
+    if(msg || !file){
+      t.value = "";
+      delete files[key];
+      if(msg){ if(nm) nm.textContent = ""; setErr(f, msg); }
+      else if(nm) nm.innerHTML = ans[key] ? '<i class="fa-solid fa-paperclip me-1"></i>' + esc(ans[key]) : "";
+      return;
+    }
+    files[key] = file;
+    setErr(f, "");
+    if(nm) nm.innerHTML = '<i class="fa-solid fa-paperclip me-1"></i>' + esc(file.name);
+  });
+
+  $("btnBack").addEventListener("click", function(){ if(step > 0){ saveStep(); step--; renderStep(); window.scrollTo({top:0,behavior:"smooth"}); } });
+
+  $("btnClear").addEventListener("click", async function(){
+    if(!await simConfirm("Bersihkan seluruh isian formulir?")) return;
+    ans = {}; files = {}; step = 0; renderStep();
+  });
+
+  $("btnNext").addEventListener("click", async function(){
+    if(submitting) return;
+    // email dipakai pembanding email atasan, jadi simpan dulu sebelum validasi
+    saveStep();
+    if(!validateStep()) return;
+    if(step < STEPS.length - 1){ step++; renderStep(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+
+    submitting = true;
+    var btn = $("btnNext"); btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+    try{
+      var isResub = resubmitId !== null;
+
+      // 1) upload lampiran baru ke Google Drive (link-nya dipakai di PDF)
+      var newKeys = Object.keys(files);
+      if(newKeys.length){
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengupload lampiran...';
+        var sf = new FormData(); sf.append("action", "stage_files");
+        newKeys.forEach(function(k){ sf.append("file_" + k, files[k], files[k].name); });
+        var sr = await call(API, {method:"POST", body:sf});
+        newKeys.forEach(function(k){
+          var it = sr.data && sr.data[k];
+          if(!it) throw new Error("Lampiran \"" + files[k].name + "\" gagal diproses server. Coba lagi.");
+          ans[k] = it.url; staged[k] = {file:files[k], url:it.url}; delete files[k];
+        });
+      }
+
+      // 2) generate PDF: seluruh data + gambar tampil langsung
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Membuat PDF...';
+      var urls = [];
+      function imageSrc(k){
+        var st = staged[k];
+        if(st && ans[k] === st.url){
+          if(!WOPDF.isImageName(st.file.name)) return null;
+          var u = URL.createObjectURL(st.file); urls.push(u); return u;
+        }
+        if(isResub && resubImgKeys.indexOf(k) >= 0 && ans[k] && ans[k] === resubOld[k]){
+          return withCodes(API + "?action=img&id=" + encodeURIComponent(resubmitId) + "&key=" + encodeURIComponent(k));
+        }
+        return null;
+      }
+      var hasSig = !!imageSrc("tanda_tangan");
+      var doc = await WOPDF.make(ans, {
+        tanggal: WOPDF.fmtFull(new Date()), revNo: isResub ? resubRev : 0,
+        imgKeys: hasSig ? ["tanda_tangan"] : [], imageSrc: imageSrc
+      });
+      var pdfBlob = doc.output("blob");
+      urls.forEach(function(u){ URL.revokeObjectURL(u); });
+
+      // 3) kirim data + PDF ke server (otomatis diteruskan ke Engineer)
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Mengirim...';
+      var fd = new FormData();
+      fd.append("action", isResub ? "resubmit" : "create");
+      if(isResub) fd.append("id", resubmitId);
+      fd.append("title", ans.nama_project || "");
+      fd.append("answers", JSON.stringify(ans));
+      fd.append("pdf_file", pdfBlob, "work-order.pdf");
+      var r = await call(API, {method:"POST", body:fd});
+      var no = r.data && r.data.wo_number ? r.data.wo_number : "";
+      var newCode = !isResub && r.data && r.data.track_code ? r.data.track_code : "";
+      if(newCode && !isAdmin) addCode(newCode);
+      endResubmit();
+      ans = {}; files = {}; staged = {}; step = 0; renderStep();
+      showView("status");
+      showMsg("success", "Work order " + no + (isResub ? " berhasil dikirim ulang. PDF terbaru sudah diteruskan ke Engineer." : " berhasil dikirim. PDF otomatis dibuat dan diteruskan ke Engineer.") + " Engineer akan mereview maksimal 1x24 jam.");
+      if(newCode) showCodeModal(newCode, no);
+    }catch(e){
+      showMsg("danger", e.message);
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ' + (resubmitId !== null ? 'Kirim Ulang Work Order' : 'Kirim Work Order');
+    }finally{
+      submitting = false; btn.disabled = false;
+    }
+  });
+
+  /* ---------- STATUS WORK ORDER ---------- */
+  var rows = [];
+  var EMPTY_TXT = isAdmin
+    ? 'Belum ada work order dari customer.'
+    : 'Belum ada work order di perangkat ini. Buat lewat menu Buat Work Order, atau masukkan kode lacak di atas.';
+
+  /* ---------- LACAK DENGAN KODE ---------- */
+  async function trackAdd(raw){
+    var c = normCode(raw);
+    if(c.length !== 12){ showMsg("warning", "Kode lacak terdiri dari 12 huruf/angka, misalnya 7F3K-92QX-LM4P."); return false; }
+    try{
+      var r = await call(API + "?action=track&code=" + c);
+      addCode(c);
+      showMsg("success", "Work order " + (r.data.wo_number || "") + " (" + (r.data.title || "-") + ") ditambahkan ke daftar di perangkat ini.");
+      await loadList();
+      return true;
+    }catch(e){ showMsg("danger", e.message); return false; }
+  }
+  $("trackForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var btn = $("trackBtn"); if(btn.disabled) return;
+    btn.disabled = true;
+    if(await trackAdd($("trackInput").value)) $("trackInput").value = "";
+    btn.disabled = false;
+  });
+  $("btnForgetAll").addEventListener("click", async function(){
+    if(!await simConfirm("Hapus semua Work Order dari daftar di browser ini?\n\nCocok dilakukan di komputer yang dipakai bersama. Work Order TIDAK dihapus dan tetap bisa dibuka lagi dengan kode lacaknya.")) return;
+    saveCodes([]);
+    rows = []; renderList(); renderRiwayat(); updateBadge();
+    showMsg("success", "Daftar Work Order di browser ini sudah dikosongkan.");
+  });
+  saveCodes(getCodes());   // tampilkan tombol "Lupakan semua" kalau ada kode tersimpan
+  $("trackInput").addEventListener("input", function(){
+    // rapikan otomatis jadi XXXX-XXXX-XXXX saat diketik / ditempel (link lacak utuh juga diterima)
+    var c = normCode(this.value).slice(0, 12);
+    var f = fmtCode(c);
+    if(this.value !== f) this.value = f;
+  });
+
+  var codeModal = null, codeShown = "";
+  function showCodeModal(code, woNo){
+    codeShown = normCode(code);
+    $("codeValue").textContent = fmtCode(code);
+    $("codeSub").textContent = (woNo ? "Nomor " + woNo + ". " : "") + "Kode lacak Work Order Anda:";
+    if(!codeModal) codeModal = bootstrap.Modal.getOrCreateInstance($("codeModal"));
+    codeModal.show();
+  }
+  $("codeModal").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-copy]"); if(!b) return;
+    if(b.getAttribute("data-copy") === "code") copyText(fmtCode(codeShown), "Kode lacak disalin.");
+    else copyText(trackLink(codeShown), "Link lacak disalin.");
+  });
+  var STATUS = {
+    MENUNGGU_ENGINEER: {cls:"chip-baru",    icon:"fa-clock",          label:"Menunggu Engineer"},
+    DIKEMBALIKAN:      {cls:"chip-kembali", icon:"fa-rotate-left",    label:"Dikembalikan"},
+    DISETUJUI:         {cls:"chip-setuju",  icon:"fa-thumbs-up",      label:"Disetujui"},
+    DIPROSES:          {cls:"chip-proses",  icon:"fa-spinner",        label:"Diproses"},
+    SELESAI:           {cls:"chip-selesai", icon:"fa-circle-check",   label:"Selesai"}
+  };
+  STATUS.BARU = STATUS.MENUNGGU_ENGINEER;   // data lama
+  function chip(st){
+    var s = STATUS[st] || STATUS.MENUNGGU_ENGINEER;
+    return '<span class="chip '+s.cls+'"><i class="fa-solid '+s.icon+'"></i>'+s.label+'</span>';
+  }
+
+  async function loadList(){
+    try{
+      var r = await call(API + "?action=list");
+      rows = r.data || [];
+      renderList(); renderRiwayat(); updateBadge();
+    }catch(e){
+      $("woBody").innerHTML = '<tr><td colspan="8" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>';
+    }
+  }
+
+  function renderList(){
+    var q = ($("woSearch").value || "").trim().toLowerCase(), st = $("woStatus").value;
+    var list = rows.filter(function(r){
+      if(st && r.status !== st) return false;
+      if(!q) return true;
+      return String(r.wo_number||"").toLowerCase().indexOf(q) >= 0 || String(r.title||"").toLowerCase().indexOf(q) >= 0;
+    });
+    if(!list.length){
+      $("woBody").innerHTML = '<tr><td colspan="8" class="empty-cell">'+(rows.length ? 'Tidak ada work order yang cocok.' : EMPTY_TXT)+'</td></tr>';
+      return;
+    }
+    $("woBody").innerHTML = list.map(function(r){
+      return '<tr>'+
+        '<td><span class="wo-no">'+esc(r.wo_number || ("#"+r.id))+'</span>'+(r.track_label ? '<br><span class="code-pill" title="Kode lacak">'+esc(r.track_label)+'</span>' : '')+'</td>'+
+        '<td><b style="font-size:13px">'+esc(r.title || "-")+'</b><span class="cell-sub">'+esc(r.unit_category)+'</span></td>'+
+        '<td style="max-width:230px;white-space:normal">'+esc(r.request_type)+'</td>'+
+        '<td style="max-width:200px;white-space:normal">'+esc(r.output_type)+'</td>'+
+        '<td>'+fmtDay(r.deadline)+'</td>'+
+        '<td>'+chip(r.status)+(r.status === "DIKEMBALIKAN" && r.return_type === "AUTO" ? '<span class="cell-sub">otomatis (lewat 24 jam)</span>' : '')+'</td>'+
+        '<td>'+fmtDate(r.created_at)+'</td>'+
+        '<td><button type="button" class="btn-detail" data-id="'+escAttr(r.id)+'"><i class="fa-solid fa-eye"></i> Detail</button></td>'+
+      '</tr>';
+    }).join("");
+  }
+  $("woSearch").addEventListener("input", renderList);
+  $("woStatus").addEventListener("change", renderList);
+
+  function startResubmit(d){
+    resubmitId = d.id; resubmitNo = d.wo_number || ("#" + d.id);
+    ans = {}; files = {}; var a = d.answers || {}; Object.keys(a).forEach(function(k){ ans[k] = a[k]; });
+    resubOld = Object.assign({}, a); resubImgKeys = d.img_keys || []; resubRev = (parseInt(d.resubmit_count, 10) || 0) + 1;
+    step = 0; renderStep();
+    $("resubInfo").textContent = resubmitNo + " dikembalikan. Perbaiki isian lalu kirim ulang (file lama tetap dipakai jika tidak diganti).";
+    $("resubBanner").classList.remove("d-none");
+    if(detModal) detModal.hide();
+    showView("buat");
+  }
+  function endResubmit(){
+    resubmitId = null; resubmitNo = ""; resubOld = {}; resubImgKeys = []; resubRev = 0;
+    $("resubBanner").classList.add("d-none");
+  }
+  $("btnCancelResub").addEventListener("click", async function(){
+    if(!await simConfirm("Batalkan perbaikan? Isian formulir akan dibersihkan.")) return;
+    endResubmit(); ans = {}; files = {}; step = 0; renderStep();
+  });
+
+  var detModal = null;
+  var lastDetail = null;
+  $("woBody").addEventListener("click", async function(ev){
+    var b = ev.target.closest(".btn-detail"); if(!b) return;
+    try{
+      var r = await call(API + "?action=detail&id=" + encodeURIComponent(b.getAttribute("data-id")));
+      showDetail(r.data);
+    }catch(e){ showMsg("danger", e.message); }
+  });
+
+  function showDetail(d){
+    var a = d.answers || {}, used = {}, h = "";
+    lastDetail = d;
+    if(d.track_label){
+      h += '<div class="code-box"><span><i class="fa-solid fa-key me-1" style="color:#d00b18"></i>Kode lacak: <b>'+esc(d.track_label)+'</b></span>'+
+        '<span class="d-flex gap-2 flex-wrap">'+
+          '<button type="button" class="btn-detail" data-det="code"><i class="fa-regular fa-copy"></i> Salin kode</button>'+
+          '<button type="button" class="btn-detail" data-det="link"><i class="fa-solid fa-link"></i> Salin link</button>'+
+          (!isAdmin ? '<button type="button" class="btn-detail" data-det="forget" style="color:#b42318"><i class="fa-solid fa-eye-slash"></i> Hapus dari perangkat ini</button>' : '')+
+        '</span></div>';
+    }
+    h += '<div class="mb-3">'+chip(d.status)+(d.resubmit_count > 0 ? ' <span class="cell-sub" style="display:inline;margin-left:6px">Dikirim ulang '+esc(d.resubmit_count)+'x</span>' : '')+'</div>';
+    if(d.status === "DIKEMBALIKAN"){
+      h += '<div class="alert-return"><b><i class="fa-solid fa-circle-exclamation me-1"></i>'+(d.return_type === "AUTO" ? 'Dikembalikan otomatis' : 'Dikembalikan oleh Engineer'+(d.reviewed_by_name ? ' ('+esc(d.reviewed_by_name)+')' : ''))+'</b>'+esc(d.return_reason || "-")+'</div>';
+    } else if(d.status === "MENUNGGU_ENGINEER"){
+      h += '<div class="alert-wait"><i class="fa-solid fa-hourglass-half me-1"></i>Menunggu review Engineer. Batas review: <b style="display:inline">'+esc(fmtDate(d.review_deadline))+'</b> (maksimal 1x24 jam).</div>';
+    } else if(d.status === "DISETUJUI" || d.status === "DIPROSES" || d.status === "SELESAI"){
+      h += '<div class="alert-ok"><i class="fa-solid fa-circle-check me-1"></i>Disetujui Engineer'+(d.reviewed_by_name ? ' ('+esc(d.reviewed_by_name)+')' : '')+' pada '+esc(fmtDate(d.reviewed_at))+'.'+(d.engineer_note ? '<br>Catatan: '+esc(d.engineer_note) : '')+'</div>';
+    }
+    STEPS.forEach(function(s){
+      h += '<div class="form-label mt-3" style="color:#c80411">'+esc(s.title)+'</div>';
+      s.fields.forEach(function(f){
+        if(!isInput(f)) return;
+        used[f.key] = true;
+        var v = a[f.key];
+        if(v == null || v === "") v = "-";
+        else if(f.type === "date") v = fmtDay(v);
+        else if(f.type === "number") v = v + " m";
+        else if(f.type === "checkbox") v = "Ya, menyetujui";
+        h += '<div class="det-row"><div class="k">'+esc(f.label || f.text || f.key)+'</div><div class="v">'+esc(v)+'</div></div>';
+      });
+    });
+    // isian lama yang tidak ada di definisi formulir saat ini tetap ditampilkan
+    var extra = Object.keys(a).filter(function(k){ return !used[k]; });
+    if(extra.length){
+      h += '<div class="form-label mt-3" style="color:#c80411">Isian Lainnya</div>';
+      extra.forEach(function(k){ h += '<div class="det-row"><div class="k">'+esc(k)+'</div><div class="v">'+esc(a[k])+'</div></div>'; });
+    }
+    h += '<div id="custPLWrap" style="display:none"><div class="form-label mt-3" style="color:#c80411">Packing List dari QC</div><div id="custPL"></div></div>';
+    h += '<div class="form-label mt-3" style="color:#c80411">Riwayat Revisi &amp; PDF</div><div id="custRev"><div class="cell-sub">Memuat...</div></div>';
+    $("detTitle").textContent = (d.wo_number || ("WO #"+d.id)) + " — " + (d.title || "Work Order");
+    $("detSub").textContent = "Diajukan " + fmtDate(d.created_at);
+    $("detBody").innerHTML = h;
+    var ft = $("detFooter");
+    if(d.status === "DIKEMBALIKAN"){
+      ft.style.display = "flex";
+      ft.innerHTML = '<button type="button" class="btn-sim" id="btnResub"><i class="fa-solid fa-pen-to-square"></i> Perbaiki &amp; Kirim Ulang</button>';
+      $("btnResub").addEventListener("click", function(){ startResubmit(lastDetail); });
+    } else { ft.style.display = "none"; ft.innerHTML = ""; }
+    if(!detModal) detModal = bootstrap.Modal.getOrCreateInstance($("detModal"));
+    detModal.show();
+    loadCustRev(d.id);
+    loadCustPL(d.id);
+  }
+
+  // PDF Packing List yang dikirim QC; bagian ini hanya muncul kalau sudah ada kiriman
+  async function loadCustPL(id){
+    var wrap = $("custPLWrap"), box = $("custPL"); if(!wrap || !box) return;
+    try{
+      var list = (await call(API + "?action=packing_list&id=" + encodeURIComponent(id))).data || [];
+      if(!list.length){ wrap.style.display = "none"; return; }
+      box.innerHTML = list.map(function(p, i){
+        return '<div class="det-row"><div class="k"><i class="fa-solid fa-file-pdf me-1" style="color:#dc2626"></i>' + esc(p.name) + (i === 0 ? ' <span class="cell-sub" style="display:inline">(terbaru)</span>' : '') + '</div>' +
+          '<div class="v">Dikirim ' + esc(fmtDate(p.sent_at)) + (p.sent_by_name ? ' oleh ' + esc(p.sent_by_name) : '') +
+          (p.note ? '<div class="pl-note"><i class="fa-regular fa-comment-dots"></i><div><small>Catatan dari QC</small>' + esc(p.note) + '</div></div>' : '') +
+          '<div class="mt-1"><a class="btn-detail" target="_blank" rel="noopener" href="' + escAttr(p.view_url) + '"><i class="fa-solid fa-eye"></i> Lihat PDF</a> <a class="btn-detail" href="' + escAttr(p.download_url) + '"><i class="fa-solid fa-download"></i> Unduh</a></div>' +
+          '</div></div>';
+      }).join("");
+      wrap.style.display = "";
+    }catch(e){ wrap.style.display = "none"; }
+  }
+
+  $("detBody").addEventListener("click", async function(ev){
+    var b = ev.target.closest("[data-det]"); if(!b || !lastDetail) return;
+    var kind = b.getAttribute("data-det"), c = lastDetail.track_code;
+    if(kind === "code") copyText(fmtCode(c), "Kode lacak disalin.");
+    else if(kind === "link") copyText(trackLink(c), "Link lacak disalin.");
+    else if(kind === "forget"){
+      if(!await simConfirm("Hapus " + (lastDetail.wo_number || "work order ini") + " dari daftar di perangkat ini?\n\nWork order TIDAK dihapus. Anda bisa menampilkannya lagi dengan kode " + fmtCode(c) + ".")) return;
+      removeCode(c);
+      if(detModal) detModal.hide();
+      loadList();
+    }
+  });
+
+  async function loadCustRev(id, boxEl){
+    var box = boxEl || $("custRev"); if(!box) return;
+    try{
+      var list = (await call(API + "?action=revisions&id=" + encodeURIComponent(id))).data || [];
+      if(!list.length){ box.innerHTML = '<div class="cell-sub">Belum ada riwayat revisi.</div>'; return; }
+      box.innerHTML = list.map(function(r, i){
+        var dec = r.status === "MENUNGGU_ENGINEER" ? 'Menunggu review Engineer' :
+          (r.return_type === "AUTO" ? 'Dikembalikan otomatis (lewat 24 jam)' : (r.status === "DISETUJUI" ? 'Disetujui' : 'Dikembalikan') + (r.decided_by_name ? ' oleh ' + esc(r.decided_by_name) : '')) + ' \u2022 ' + esc(fmtDate(r.decided_at));
+        if(r.status === "MENUNGGU_ENGINEER") dec = 'Menunggu review Engineer';
+        return '<div class="det-row"><div class="k">Rev ' + esc(r.rev_no) + (i === 0 ? ' (terbaru)' : '') + '<br>' + chip(r.status) + '</div>' +
+          '<div class="v">Dikirim ' + esc(fmtDate(r.submitted_at)) + '<br><span class="cell-sub">' + dec + '</span>' +
+          (r.decision_note ? '<div class="cell-sub" style="color:#7a1d16"><b>Komentar revisi:</b> ' + esc(r.decision_note) + '</div>' : '') +
+          (r.pdf_url ? '<div class="mt-1"><a class="btn-detail" target="_blank" rel="noopener" href="' + esc(r.pdf_url) + '"><i class="fa-solid fa-eye"></i> Lihat PDF</a> <a class="btn-detail" href="' + esc(r.download_url) + '"><i class="fa-solid fa-download"></i> Unduh</a></div>' : '') +
+          '</div></div>';
+      }).join("");
+    }catch(e){ box.innerHTML = '<div class="cell-sub" style="color:#dc2626">' + esc(e.message) + '</div>'; }
+  }
+
+  /* ---------- BADGE "DIKEMBALIKAN" DI MENU ---------- */
+  function updateBadge(){
+    var n = rows.filter(function(r){ return r.status === "DIKEMBALIKAN"; }).length;
+    var b = $("badgeKembali");
+    b.textContent = n; b.classList.toggle("d-none", n === 0);
+  }
+  function rowsSig(){
+    return rows.map(function(r){ return [r.id, r.status, r.resubmit_count, r.reviewed_at].join("|"); }).join(";");
+  }
+  async function refreshRows(){
+    try{
+      var before = rowsSig();
+      rows = (await call(API + "?action=list")).data || [];
+      updateBadge();
+      if(rowsSig() !== before){ renderList(); renderRiwayat(); }
+    }catch(e){}
+  }
+
+  /* ---------- RIWAYAT REVISI ---------- */
+  var rwCache = {};   // id -> {sig, html}
+  function rwSig(r){ return [r.status, r.resubmit_count, r.reviewed_at].join("|"); }
+  function renderRiwayat(){
+    var box = $("rwList"); if(!box) return;
+    var q = ($("rwSearch").value || "").trim().toLowerCase(), st = $("rwStatus").value;
+    var open = {};
+    box.querySelectorAll(".rw-card.open").forEach(function(c){ open[c.getAttribute("data-id")] = true; });
+    var list = rows.filter(function(r){
+      if(st && r.status !== st) return false;
+      if(!q) return true;
+      return String(r.wo_number||"").toLowerCase().indexOf(q) >= 0 || String(r.title||"").toLowerCase().indexOf(q) >= 0;
+    });
+    if(!list.length){
+      box.innerHTML = '<div class="rw-empty">' + (rows.length ? 'Tidak ada work order yang cocok.' : EMPTY_TXT) + '</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(r){
+      var ret = r.status === "DIKEMBALIKAN";
+      return '<div class="rw-card" data-id="' + escAttr(r.id) + '">' +
+        '<div class="rw-head">' +
+          '<div class="rw-main"><span class="wo-no">' + esc(r.wo_number || ("#" + r.id)) + '</span> ' +
+            '<b style="font-size:13px">' + esc(r.title || "-") + '</b>' +
+            '<span class="cell-sub">' + esc(r.unit_category) + ' \u2022 Diajukan ' + esc(fmtDate(r.created_at)) + '</span></div>' +
+          '<div class="rw-meta">' + chip(r.status) + '<span class="rw-rev">Rev ' + esc(parseInt(r.resubmit_count, 10) || 0) + '</span></div>' +
+          '<i class="fa-solid fa-chevron-down rw-caret"></i>' +
+        '</div>' +
+        '<div class="rw-body">' +
+          (ret ? '<div class="alert-return mt-3"><b><i class="fa-solid fa-circle-exclamation me-1"></i>' + (r.return_type === "AUTO" ? 'Dikembalikan otomatis' : 'Dikembalikan oleh Engineer' + (r.reviewed_by_name ? ' (' + esc(r.reviewed_by_name) + ')' : '')) + '</b>' + esc(r.return_reason || "-") + '</div>' : '') +
+          '<div class="rw-actions">' +
+            '<button type="button" class="btn-detail btn-rw-detail" data-id="' + escAttr(r.id) + '"><i class="fa-solid fa-eye"></i> Detail</button>' +
+            (ret ? '<button type="button" class="btn-sim btn-rw-resub" data-id="' + escAttr(r.id) + '" style="padding:7px 14px;font-size:11.5px"><i class="fa-solid fa-pen-to-square"></i> Perbaiki &amp; Kirim Ulang</button>' : '') +
+          '</div>' +
+          '<div class="rw-rev-box"></div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    list.forEach(function(r){
+      if(!open[r.id]) return;
+      var card = box.querySelector('.rw-card[data-id="' + r.id + '"]');
+      if(card){ card.classList.add("open"); fillRwBody(card, r); }
+    });
+  }
+  function fillRwBody(card, r){
+    var target = card.querySelector(".rw-rev-box");
+    var c = rwCache[r.id], sig = rwSig(r);
+    if(c && c.sig === sig){ target.innerHTML = c.html; return; }
+    target.innerHTML = '<div class="cell-sub">Memuat...</div>';
+    loadCustRev(r.id, target).then(function(){ rwCache[r.id] = {sig: sig, html: target.innerHTML}; });
+  }
+  $("rwSearch").addEventListener("input", renderRiwayat);
+  $("rwStatus").addEventListener("change", renderRiwayat);
+  $("rwList").addEventListener("click", async function(ev){
+    var bd = ev.target.closest(".btn-rw-detail"), br = ev.target.closest(".btn-rw-resub");
+    if(bd || br){
+      try{
+        var d = (await call(API + "?action=detail&id=" + encodeURIComponent((bd || br).getAttribute("data-id")))).data;
+        if(bd) showDetail(d); else startResubmit(d);
+      }catch(e){ showMsg("danger", e.message); }
+      return;
+    }
+    var head = ev.target.closest(".rw-head"); if(!head) return;
+    var card = head.parentNode, id = card.getAttribute("data-id");
+    var opened = card.classList.toggle("open");
+    if(opened){
+      var r = rows.filter(function(x){ return String(x.id) === id; })[0];
+      if(r) fillRwBody(card, r);
+    }
+  });
+
+  /* ---------- NAVIGASI MENU ---------- */
+  /* ---------- PRODUCT TRACKING ---------- */
+  function fmtDT(v){
+    if(!v) return "-";
+    var t = String(v).split(" ")[1] || "";
+    return fmtDate(v) + (t ? ", " + t.substring(0,5) : "");
+  }
+  function fmtDur(s){
+    if(s == null) return "-";
+    s = Math.floor(+s);
+    var d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60);
+    if(d > 0) return d + " hari " + h + " jam";
+    if(h > 0) return h + " jam " + m + " menit";
+    return Math.max(m,1) + " menit";
+  }
+  function trkCard(it, idx){
+    var name = it.project_name || it.title || it.wo_number || ("WO #" + it.wo_id);
+    var ids = [];
+    if(it.wo_number) ids.push("WO " + it.wo_number);
+    if(it.po_number) ids.push("PO " + it.po_number);
+    if(it.so_number) ids.push("SO " + it.so_number);
+    var finished = !!it.finished_at;
+    var back = it.wo_status === "DIKEMBALIKAN";
+    var badgeCls = finished ? "ok" : (back ? "warn" : "");
+    var badgeTxt = finished ? "Selesai" : (back ? "Perlu revisi" : it.current_label);
+    var pct = it.total_stages ? Math.round(it.done_count / it.total_stages * 100) : 0;
+
+    var steps = it.stages.map(function(s){
+      var ico = s.state === "done" ? "fa-check" : s.icon;
+      return '<div class="trk-step st-' + s.state + '"><div class="trk-dot"><i class="fa-solid ' + ico + '"></i></div>' +
+             '<div class="trk-lbl">' + esc(s.label) + '</div></div>';
+    }).join("");
+
+    var tl = it.stages.map(function(s){
+      return '<li class="st-' + s.state + '"><span class="tdot"></span><div>' +
+             '<div class="tt">' + esc(s.label) + '</div>' +
+             '<div class="tn">' + esc(s.note) + '</div>' +
+             (s.at ? '<div class="td">' + fmtDT(s.at) + '</div>' : '') + '</div></li>';
+    }).join("");
+
+    var isOpen = (idx === 0);   // kartu paling atas terbuka, sisanya tertutup
+    var actions = '<button type="button" class="btn-detail trk-toggle">' +
+      (isOpen ? '<i class="fa-solid fa-chevron-up"></i> Sembunyikan rincian' : '<i class="fa-solid fa-list-ul"></i> Lihat rincian') + '</button>';
+
+    return '<div class="trk-card" data-id="' + it.wo_id + '">' +
+      '<div class="trk-head"><div><div class="trk-title">' + esc(name) + '</div>' +
+        '<div class="trk-sub">' + (ids.length ? esc(ids.join("  \u2022  ")) : "Menunggu project dibuat") + '</div></div>' +
+        '<div class="trk-right"><span class="trk-badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+        '<div class="trk-dur">' + (finished ? "Durasi total: " : "Berjalan: ") + fmtDur(it.duration_seconds) + '</div></div></div>' +
+      '<div class="trk-bar"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="trk-bar-txt">' + it.done_count + ' dari ' + it.total_stages + ' tahap selesai</div>' +
+      '<div class="trk-steps">' + steps + '</div>' +
+      '<div class="trk-actions">' + actions + '</div>' +
+      '<div class="trk-detail' + (isOpen ? '' : ' d-none') + '"><ul class="trk-tl">' + tl + '</ul></div>' +
+    '</div>';
+  }
+  async function loadTracking(){
+    var box = $("trkList");
+    try{
+      var r = await call("tracking/list.php");
+      var rows = r.data || [];
+      $("trkCount").textContent = rows.length + " project";
+      if(!rows.length){
+        box.innerHTML = '<div class="empty-cell">' + (isAdmin ? 'Belum ada Work Order dari customer.' : 'Belum ada Work Order di perangkat ini. Tracking muncul setelah Anda mengirim Work Order atau memasukkan kode lacak di menu Status Work Order.') + '</div>';
+        return;
+      }
+      box.innerHTML = rows.map(trkCard).join("");
+    }catch(e){
+      box.innerHTML = '<div class="empty-cell" style="color:#dc2626!important">' + esc(e.message) + '</div>';
+    }
+  }
+  $("trkRefresh").addEventListener("click", loadTracking);
+  $("trkList").addEventListener("click", function(ev){
+    var tg = ev.target.closest(".trk-toggle");
+    if(tg){
+      var d = tg.closest(".trk-card").querySelector(".trk-detail");
+      var hide = d.classList.toggle("d-none");
+      tg.innerHTML = hide ? '<i class="fa-solid fa-list-ul"></i> Lihat rincian' : '<i class="fa-solid fa-chevron-up"></i> Sembunyikan rincian';
+      return;
+    }
+  });
+
+  var TITLES = {
+    buat:    ["Buat Work Order", "Ajukan permintaan gambar / teknis ke tim Engineering"],
+    status:  ["Status Work Order", "Pantau antrean dan progres work order yang sudah Anda ajukan"],
+    riwayat: ["Riwayat Revisi", "Lihat setiap pengiriman, komentar Engineer, dan PDF tiap revisi work order"],
+    tracking:["Product Tracking", "Pantau tahapan pengerjaan project Anda dari Work Order sampai selesai"]
+  };
+  var VIEWS = ["buat", "status", "riwayat", "tracking"];
+  function showView(v){
+    if(VIEWS.indexOf(v) < 0) v = "buat";
+    $("viewBuat").classList.toggle("d-none", v !== "buat");
+    $("viewStatus").classList.toggle("d-none", v !== "status");
+    $("viewRiwayat").classList.toggle("d-none", v !== "riwayat");
+    $("viewTracking").classList.toggle("d-none", v !== "tracking");
+    $("menuTracking").classList.toggle("active", v === "tracking");
+    $("menuBuat").classList.toggle("active", v === "buat");
+    $("menuStatus").classList.toggle("active", v === "status");
+    $("menuRiwayat").classList.toggle("active", v === "riwayat");
+    $("pageTitle").textContent = TITLES[v][0];
+    $("pageDesc").textContent = TITLES[v][1];
+    if(v === "status" || v === "riwayat") loadList();
+    if(v === "tracking") loadTracking();
+    if(location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+  }
+  document.querySelectorAll(".menu-link[data-view]").forEach(function(a){
+    a.addEventListener("click", function(){ $("msgBox").classList.add("d-none"); showView(a.getAttribute("data-view")); });
+  });
+
+  // tombol Keluar hanya ada untuk Admin (Customer tanpa login tidak punya sesi)
+  var logoutLink = document.querySelector(".logout-link");
+  if(logoutLink) logoutLink.addEventListener("click", function(ev){
+    ev.preventDefault();
+    fetch("auth/logout.php",{method:"POST",credentials:"same-origin"}).catch(function(){}).then(goLogin);
+  });
+
+  // klik notifikasi -> buka Status Work Order
+  var nList = $("notificationList");
+  if(nList) nList.addEventListener("click", function(ev){
+    if(ev.target.closest(".notification-item")){ $("msgBox").classList.add("d-none"); showView("status"); }
+  });
+
+  renderStep();
+  // dibuka dari link lacak (…/customer-workorder.html?kode=XXXX): tambahkan kodenya lalu tampilkan Status
+  var linkCode = new URLSearchParams(location.search).get("kode");
+  if(linkCode){
+    history.replaceState(null, "", location.pathname + "#status");
+    showView("status");
+    if(!isAdmin) trackAdd(linkCode);
+  } else {
+    showView(location.hash.replace("#", ""));
+  }
+  refreshRows();   // isi badge "dikembalikan" walau menu Status belum dibuka
+  setInterval(function(){
+    if(document.hidden) return;
+    if(!$("viewStatus").classList.contains("d-none") || !$("viewRiwayat").classList.contains("d-none")) loadList();
+    else refreshRows();
+  }, 20000);
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="workorder-pdf.js"></script>
+<script>
+  // lonceng notifikasi hanya untuk Admin; Customer tanpa login melihat kabar di halaman Status
+  if (sessionStorage.getItem("trd_user_division") === "admin") document.write('<script src="notifications/notification-manager.js"><\/script>');
+</script>
+<script src="datetime.js"></script>
+</body>
+</html>

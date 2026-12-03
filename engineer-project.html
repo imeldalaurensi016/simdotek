@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Project Engineer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:#f4f7fb;color:#1e293b;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.project-po,.meta-value,.document-available,.document-empty,.updated,.pagination-info{font-family:'Inter',sans-serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-text{line-height:1.25}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#023E8A;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#023E8A;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN + TOPBAR */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#0f172a;margin:0}
+.page-title p{font-size:13px;color:#56637a;margin:4px 0 0}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer;transition:all .25s ease}
+.notification:hover{color:#0466C8;border-color:#bfdbfe;background:#f8fbff}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;font-weight:700;border:2px solid #fff}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#8493a8;margin-top:1px}
+
+/* TOOLBAR */
+.page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex:1;flex-wrap:wrap}
+.search-box{position:relative;max-width:350px;width:100%}
+.search-box i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8493a8;font-size:13px}
+.search-box input{width:100%;height:44px;border:1px solid #d5e0ec;border-radius:11px;background:#fff;padding:0 15px 0 40px;color:#1e293b;font-size:13px;outline:none}
+.search-box input::placeholder{color:#94a3b8}
+.search-box input:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.10)}
+.filter-select{height:44px;min-width:170px;border:1px solid #d5e0ec;border-radius:11px;background:#fff;padding:0 12px;color:#3b4759;font-size:12.5px;font-weight:500;outline:none}
+
+/* PROJECT CARD */
+.project-card{height:100%;background:#fff;border:1px solid #e4eaf2;border-radius:17px;padding:20px;box-shadow:0 5px 18px rgba(15,23,42,.045);transition:all .25s ease}
+.project-card:hover{transform:translateY(-3px);border-color:#cfe1fa;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.project-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:17px}
+.project-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#e8f1fd;color:#0466C8;border-radius:11px;font-size:15px}
+.project-po{margin-top:10px;color:#023E8A;font-size:12px;font-weight:700;letter-spacing:.2px}
+.project-name{margin-top:4px;color:#0f172a;font-size:15px;font-weight:600;line-height:1.4}
+.project-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.meta-box{padding:10px 11px;background:#f8fafc;border-radius:10px}
+.meta-label{display:block;color:#8493a8;font-size:10.5px;font-weight:500;margin-bottom:4px}
+.meta-value{display:block;color:#3b4759;font-size:12px;font-weight:600}
+.document-list{padding-top:15px;border-top:1px solid #edf1f7;margin-bottom:17px}
+.document-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+.document-name{display:flex;align-items:center;gap:8px;color:#56637a;font-size:12px;font-weight:500}
+.document-name i{width:16px;color:#8493a8;text-align:center}
+.document-available{display:inline-flex;align-items:center;gap:4px;color:#05854e;font-size:11px;font-weight:600}
+.document-empty{color:#8493a8;font-size:11px;font-weight:500}
+    .document-process{display:inline-flex;align-items:center;gap:4px;color:#c2410c;font-size:11px;font-weight:600}   /* dokumen belum ada = On Process (semua halaman project) */
+.project-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid #edf1f7}
+.updated{color:#8493a8;font-size:10.5px}
+.btn-detail{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;transition:all .2s ease;cursor:pointer}
+.btn-detail:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.status::before{content:'';width:6px;height:6px;border-radius:50%}
+.status-ready{background:#e4f8ee;color:#05854e}.status-ready::before{background:#10b981}
+.status-process{background:#fff1e6;color:#c2410c}.status-process::before{background:#f97316}
+.status-info{background:#e8f1fd;color:#0452a3}.status-info::before{background:#0466C8}
+.status-wait{background:#f1f5f9;color:#56637a}.status-wait::before{background:#94a3b8}
+.status-done{background:#e0ecff;color:#1d4ed8}.status-done::before{background:#2563eb}
+.project-card .status-done{background:#fff;color:#1d4ed8}
+.pagination-info{margin-top:22px;color:#8493a8;font-size:12px}
+
+@media(max-width:992px){
+.sidebar{width:220px}
+.main-content{margin-left:220px;padding-left:22px;padding-right:22px}
+.profile-info{display:none}
+}
+@media(max-width:768px){
+.sidebar{width:72px;padding:20px 10px}
+.brand{justify-content:center;padding-left:0;padding-right:0}
+.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}
+.menu-link,.logout-link{justify-content:center;padding:12px}
+.menu-link i,.logout-link i{margin:0}
+.sidebar-bottom{left:10px;right:10px}
+.main-content{margin-left:72px;padding:0 16px 25px}
+.topbar{height:70px}
+.page-title h1{font-size:19px}
+.page-title p{font-size:10px}
+}
+@media(max-width:576px){
+.profile-info{display:none}
+.search-box{max-width:none}
+}
+</style>
+
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+
+  <div class="user-box">
+    <div class="user-avatar sideAvatar">E</div>
+    <div>
+      <div class="user-name sideName">Engineer</div>
+      <div class="user-role">Engineer Produksi</div>
+    </div>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="engineer-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="engineer-workorder.html" class="menu-link"><i class="fa-solid fa-file-signature"></i><span>Work Order</span></a></li>
+    <li><a href="engineer-project.html" class="menu-link active"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="revisi-desain.html" class="menu-link"><i class="fa-solid fa-file-pen"></i><span>Revisi Desain</span></a></li>
+    <li><a href="engineer-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Project</h1>
+      <p>Project yang diinput PPIC — pilih project untuk upload berkas customer</p>
+    </div>
+
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+
+      <div class="profile-mini">
+        <div class="profile-avatar sideAvatar">E</div>
+        <div class="profile-info">
+          <strong class="sideName">Engineer</strong>
+          <span>Engineer Produksi</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-toolbar">
+    <div class="toolbar-left">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchProject" placeholder="Cari nomor PO, project, atau customer...">
+      </div>
+
+      <select class="filter-select" id="filterStatus">
+        <option value="all">Semua Project</option>
+        <option value="NONE">Belum ada berkas</option>
+        <option value="BARU">Menunggu Drafter</option>
+        <option value="DIPROSES">Sedang diproses</option>
+        <option value="SELESAI">Selesai</option>
+        <option value="FINISHED">Project Selesai (PPIC)</option>
+      </select>
+
+      <select class="filter-select" id="filterYear" style="min-width:125px" title="Filter berdasarkan tahun tanggal project">
+        <option value="all">Semua Tahun</option>
+      </select>
+
+      <select class="filter-select" id="filterMonth" style="min-width:125px" title="Filter berdasarkan bulan tanggal project">
+        <option value="all">Semua Bulan</option>
+        <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+        <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+        <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+        <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+      </select>
+
+      <button type="button" class="btn-reset" id="resetFilter" title="Reset semua filter">
+        <i class="fa-solid fa-rotate-left"></i> Reset
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="row g-4" id="projectList">
+      <div class="col-12 text-center text-muted py-5">
+        <i class="fa-solid fa-spinner fa-spin me-2"></i>Memuat data project...
+      </div>
+    </div>
+    <div class="pagination-info" id="paginationInfo"></div>
+  </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (
+    sessionStorage.getItem("trd_logged_in") !== "true" ||
+    sessionStorage.getItem("trd_user_role") !== "engineer"
+  ) {
+    window.location.replace("index.html");
+    return;
+  }
+
+  var BULAN = [
+    "Januari","Februari","Maret","April","Mei","Juni",
+    "Juli","Agustus","September","Oktober","November","Desember"
+  ];
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : s;
+    return d.innerHTML;
+  }
+
+  function fmtDateID(v) {
+    if (!v || v === "0000-00-00") return "-";
+
+    var p = String(v).split(" ")[0].split("-");
+    if (p.length !== 3) return v;
+
+    return parseInt(p[2], 10) + " " +
+      (BULAN[parseInt(p[1], 10) - 1] || p[1]) +
+      " " + p[0];
+  }
+
+  function goLogin() {
+    try {
+      sessionStorage.clear();
+    } catch(e) {}
+
+    window.location.replace("index.html");
+  }
+
+  async function api(url) {
+    var res = await fetch(url, {
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+
+    var data = null;
+    try {
+      data = await res.json();
+    } catch(e) {}
+
+    if (res.status === 401) {
+      goLogin();
+      throw new Error("Sesi login berakhir.");
+    }
+
+    if (!res.ok || !data || data.success === false) {
+      throw new Error(
+        (data && data.message) ||
+        ("Request gagal (HTTP " + res.status + ")")
+      );
+    }
+
+    return data;
+  }
+
+  var name = sessionStorage.getItem("trd_user_name") || "Engineer";
+
+  document.querySelectorAll(".sideName").forEach(function(e) {
+    e.textContent = name;
+  });
+
+  document.querySelectorAll(".sideAvatar").forEach(function(e) {
+    e.textContent = name.trim().charAt(0).toUpperCase() || "E";
+  });
+
+  var projects = [];
+  var byProject = {};
+
+  function stateOf(p) {
+    var a = byProject[p.id];
+    return a && a.length ? a[0].status : "NONE";
+  }
+
+  function chip(s) {
+    if (s === "SELESAI")
+      return '<span class="status status-ready">Selesai</span>';
+
+    if (s === "DIPROSES")
+      return '<span class="status status-info">Diproses</span>';
+
+    if (s === "BARU")
+      return '<span class="status status-process">Menunggu Drafter</span>';
+
+    return '<span class="status status-wait">Belum ada berkas</span>';
+  }
+
+  /* ---------- FILTER TAHUN & BULAN (tanggal project dibuat, sama dengan halaman Project lain) ---------- */
+  function dateParts(p) {
+    var v = p.created_at;
+    if (!v || v === "0000-00-00") return null;
+    var parts = String(v).split(" ")[0].split("-");
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+    return (isNaN(y) || isNaN(m) || y <= 0) ? null : { y: y, m: m };
+  }
+
+  function buildYearFilter() {
+    var sel = $("filterYear"), current = sel.value || "all", years = [];
+    projects.forEach(function(p) {
+      var d = dateParts(p);
+      if (d && years.indexOf(d.y) === -1) years.push(d.y);
+    });
+    years.sort(function(a, b) { return b - a; });   // terbaru di atas
+    sel.innerHTML = '<option value="all">Semua Tahun</option>' +
+      years.map(function(y) { return '<option value="' + y + '">' + y + '</option>'; }).join("");
+    sel.value = (current === "all" || years.indexOf(parseInt(current, 10)) > -1) ? current : "all";
+  }
+
+  function render() {
+    var q = $("searchProject").value.toLowerCase().trim();
+    var f = $("filterStatus").value;
+    var yr = $("filterYear").value;
+    var mo = $("filterMonth").value;
+
+    var list = projects.filter(function(p) {
+      var hay = [
+        p.po_number,
+        p.so_number,
+        p.project_name,
+        p.customer_name
+      ].filter(Boolean).join(" ").toLowerCase();
+
+      if (hay.indexOf(q) === -1) return false;
+      if (f === "FINISHED") { if (!p.finished_at) return false; }
+      else if (f !== "all" && stateOf(p) !== f) return false;
+      if (yr !== "all" || mo !== "all") {
+        var d = dateParts(p);
+        if (!d) return false;
+        if (yr !== "all" && d.y !== parseInt(yr, 10)) return false;
+        if (mo !== "all" && d.m !== parseInt(mo, 10)) return false;
+      }
+      return true;
+    });
+
+    if (!list.length) {
+      $("projectList").innerHTML =
+        '<div class="col-12 text-center text-muted py-5">' +
+        '<i class="fa-solid fa-folder-open fa-2x mb-3"></i>' +
+        '<div>Belum ada project yang sesuai.</div></div>';
+
+      $("paginationInfo").textContent =
+        "Menampilkan 0 dari " + projects.length + " project";
+
+      return;
+    }
+
+    $("projectList").innerHTML = list.map(function(p) {
+      var files = byProject[p.id] || [];
+      var last = files[0];
+
+      return '<div class="col-xl-4 col-lg-6">' +
+        '<div class="project-card">' +
+
+        '<div class="project-header">' +
+          '<div>' +
+            '<div class="project-icon">' +
+              '<i class="fa-solid fa-folder-open"></i>' +
+            '</div>' +
+            '<div class="project-po">' + esc(p.po_number) + (p.so_number ? ' \u2022 SO ' + esc(p.so_number) : '') + '</div>' +
+            '<div class="project-name">' + esc(p.project_name) + '</div>' +
+          '</div>' +
+          // project yang sudah dikonfirmasi selesai PPIC tampil "Project Selesai"; selain itu status berkas ke Drafter
+          (p.finished_at ? '<span class="status status-done">Project Selesai</span>' : chip(stateOf(p))) +
+        '</div>' +
+
+        '<div class="project-meta">' +
+          '<div class="meta-box">' +
+            '<span class="meta-label">Customer</span>' +
+            '<span class="meta-value">' + (esc(p.customer_name) || "-") + '</span>' +
+          '</div>' +
+          '<div class="meta-box">' +
+            '<span class="meta-label">Target Produksi</span>' +
+            '<span class="meta-value">' + fmtDateID(p.target_production) + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="document-list">' +
+
+          /* BARIS PROJECT PPIC DIHILANGKAN */
+
+          '<div class="document-row">' +
+            '<div class="document-name">' +
+              '<i class="fa-solid fa-cloud-arrow-up"></i> Berkas Customer' +
+            '</div>' +
+
+            (
+              files.length
+                ? '<span class="document-available"><i class="fa-solid fa-circle-check"></i> Tersedia</span>'
+                : '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>'
+            ) +
+
+          '</div>' +
+        '</div>' +
+
+        '<div class="project-footer">' +
+          '<span class="updated">' +
+            (last
+              ? "Upload terakhir: " + fmtDateID(last.uploaded_at)
+              : "Dibuat: " + fmtDateID(p.created_at)) +
+          '</span>' +
+
+          '<a class="btn-detail" href="engineer-project-detail.html?id=' +
+            encodeURIComponent(p.id) + '">' +
+            '<i class="fa-solid fa-eye"></i> Lihat Detail' +
+          '</a>' +
+        '</div>' +
+
+        '</div></div>';
+    }).join("");
+
+    $("paginationInfo").textContent =
+      "Menampilkan " + list.length +
+      " dari " + projects.length + " project";
+  }
+
+  async function load() {
+    try {
+      var r = await Promise.all([
+        api("project/list.php"),
+        api("engineer/list.php")
+      ]);
+
+      projects = r[0].data || [];
+      byProject = {};
+
+      (r[1].data || []).forEach(function(f) {
+        (byProject[f.project_id] = byProject[f.project_id] || []).push(f);
+      });
+
+      buildYearFilter();
+      render();
+
+    } catch(e) {
+      $("projectList").innerHTML =
+        '<div class="col-12"><div class="alert alert-danger">' +
+        '<i class="fa-solid fa-triangle-exclamation me-2"></i>' +
+        'Gagal memuat data project: ' + esc(e.message) +
+        '</div></div>';
+    }
+  }
+
+  $("searchProject").addEventListener("input", render);
+  $("filterStatus").addEventListener("change", render);
+  $("filterYear").addEventListener("change", render);
+  $("filterMonth").addEventListener("change", render);
+  $("resetFilter").addEventListener("click", function() {
+    $("searchProject").value = "";
+    $("filterStatus").value = "all";
+    $("filterYear").value = "all";
+    $("filterMonth").value = "all";
+    render();
+  });
+
+  load();
+
+  setInterval(function() {
+    if (!document.hidden) load();
+  }, 15000);
+
+  document.querySelector(".logout-link").addEventListener("click", function(ev) {
+    ev.preventDefault();
+
+    fetch("auth/logout.php", {
+      method: "POST",
+      credentials: "same-origin"
+    }).catch(function() {}).then(goLogin);
+  });
+
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

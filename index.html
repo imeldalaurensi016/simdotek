@@ -1,0 +1,867 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRD EDMS | Login</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Notification -->
+    <link rel="stylesheet" href="notifications/notification-style.css">
+
+    <style>
+        :root {
+            --navy: #071b35;
+            --navy-light: #102d50;
+            --blue: #1677d2;
+            --blue-light: #42a5ff;
+            --text: #172b45;
+            --muted: #7b8ba1;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            overflow-x: hidden;
+            position: relative;
+            background: #071b35;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(120deg, rgba(3, 15, 31, .72), rgba(7, 31, 58, .50)),
+                url("bg-login.jpeg") center/cover no-repeat;
+            filter: blur(2px);
+            transform: scale(1.025);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(37, 137, 235, .20), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(0, 92, 180, .20), transparent 35%);
+            z-index: -1;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            border-radius: 25px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, .96);
+            box-shadow:
+                0 35px 90px rgba(0, 0, 0, .38),
+                0 0 0 1px rgba(255, 255, 255, .25);
+            animation: appear .8s ease forwards;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(25px) scale(.985); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .brand-panel {
+            position: relative;
+            padding: 55px 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(5, 25, 49, .98), rgba(9, 48, 88, .94));
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(95, 177, 255, .15);
+            border-radius: 50%;
+            top: -210px;
+            right: -220px;
+            box-shadow:
+                0 0 0 35px rgba(95, 177, 255, .035),
+                0 0 0 75px rgba(95, 177, 255, .025);
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(25, 132, 226, .12);
+            filter: blur(75px);
+            bottom: -160px;
+            left: -100px;
+        }
+
+        .brand-content, .brand-footer { position: relative; z-index: 2; }
+
+        .brand-top { display: flex; align-items: center; gap: 15px; }
+
+        .logo-box {
+            width: 65px;
+            height: 65px;
+            padding: 8px;
+            border-radius: 15px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+        }
+
+        .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 2.4px;
+            color: #9fc9f1;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .brand-main { margin-top: 75px; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            border: 1px solid rgba(114, 187, 255, .3);
+            border-radius: 30px;
+            background: rgba(46, 143, 231, .13);
+            color: #a9d5ff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            background: #40b8ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #40b8ff;
+            animation: dotPulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1);   box-shadow: 0 0 6px #40b8ff; }
+            50%      { transform: scale(1.5); box-shadow: 0 0 16px #40b8ff; }
+        }
+
+        .brand-main h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(32px, 3.2vw, 43px);
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: -.8px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== TULISAN BERGERAK =====
+           Baris 1: kata muncul satu per satu dari bawah.
+           Baris 2: diketik dan dihapus bergantian (kata-katanya diatur di
+           array "words" di bagian script paling bawah), dengan kilau
+           gradasi biru yang berjalan di atas hurufnya. */
+        .brand-main h1 .line { display: block; }
+
+        .brand-main h1 .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: wordIn .75s cubic-bezier(.2, .8, .2, 1) forwards;
+            animation-delay: calc(var(--i) * .13s + .3s);
+        }
+
+        @keyframes wordIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-main h1 .rotator {
+            display: block;
+            min-height: 1.25em;          /* supaya layout tidak loncat saat teks diketik */
+            white-space: nowrap;
+            animation: wordIn .75s cubic-bezier(.2, .8, .2, 1) .55s both;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .brand-main h1 .typed {
+            background: linear-gradient(90deg, #4aa9f5 0%, #b8e3ff 35%, #58b5ff 55%, #4aa9f5 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: shimmer 3.2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from { background-position: 120% 0; }
+            to   { background-position: -120% 0; }
+        }
+
+        .brand-main h1 .caret {
+            display: inline-block;
+            width: 3px;
+            height: .92em;
+            margin-left: 4px;
+            vertical-align: -.08em;
+            border-radius: 2px;
+            background: #58b5ff;
+            box-shadow: 0 0 10px rgba(88, 181, 255, .8);
+            animation: caretBlink 1s steps(1) infinite;
+        }
+
+        @keyframes caretBlink {
+            0%, 50%   { opacity: 1; }
+            50.01%, 100% { opacity: 0; }
+        }
+
+        .brand-description {
+            max-width: 410px;
+            color: #b9cce0;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            opacity: 0;
+            animation: fadeUp .8s ease 1s forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-list { display: grid; gap: 17px; }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #e0edfa;
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeUp .7s ease forwards;
+        }
+        .feature-item:nth-child(1) { animation-delay: 1.25s; }
+        .feature-item:nth-child(2) { animation-delay: 1.45s; }
+        .feature-item:nth-child(3) { animation-delay: 1.65s; }
+
+        .feature-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #68bdff;
+            background: rgba(64, 158, 245, .15);
+            border: 1px solid rgba(103, 183, 255, .18);
+            transition: transform .25s ease, background .25s ease;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: translateY(-2px) scale(1.06);
+            background: rgba(64, 158, 245, .28);
+        }
+
+        .brand-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            color: #8daac7;
+            font-size: 10px;
+        }
+
+        .brand-footer strong { color: #d9eaff; font-weight: 600; }
+
+        .form-panel {
+            padding: 65px 65px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-top-label {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 17px;
+        }
+
+        .form-panel h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            color: #8391a4;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .form-label {
+            color: #30445d;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-group-custom { position: relative; margin-bottom: 22px; }
+
+        .input-group-custom .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 17px;
+            transform: translateY(-50%);
+            color: #8da1b9;
+            font-size: 14px;
+            z-index: 3;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            height: 53px;
+            border: 1px solid #e2e9f1;
+            border-radius: 11px;
+            background: #f8fafd;
+            padding: 0 45px;
+            color: #203650;
+            font-size: 12px;
+            outline: none;
+            transition: .25s ease;
+        }
+
+        .form-control-custom::placeholder { color: #a6b2c1; }
+
+        .form-control-custom:focus {
+            background: #fff;
+            border-color: #3898ed;
+            box-shadow: 0 0 0 4px rgba(35, 135, 225, .10);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #91a0b2;
+            cursor: pointer;
+            z-index: 4;
+        }
+
+        .password-toggle:hover { color: var(--blue); }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 3px 0 27px;
+        }
+
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #77869a;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .remember-label input { accent-color: var(--blue); }
+
+        .forgot-link {
+            color: #1677d2;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover { color: #0758a5; text-decoration: underline; }
+
+        .login-button {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(110deg, #1266bb, #218fe8);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            box-shadow: 0 8px 20px rgba(22, 119, 210, .23);
+            transition: .25s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(22, 119, 210, .32);
+            background: linear-gradient(110deg, #0c58a7, #167bd0);
+        }
+
+        .login-button:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+
+        .login-button i { margin-left: 8px; }
+
+        .login-error {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            background: #fff0f0;
+            border: 1px solid #ffd6d6;
+            color: #cf3434;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        .login-bottom {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #edf1f6;
+            text-align: center;
+            color: #9aa7b7;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .login-bottom strong { color: #52677f; }
+
+        .security-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #8293a8;
+            margin-top: 13px;
+            font-size: 10px;
+        }
+
+        .security-note i { color: #1d9b69; }
+
+        @media (max-width: 900px) {
+            .login-wrapper { max-width: 600px; grid-template-columns: 1fr; }
+            .brand-panel { padding: 35px 40px; }
+            .brand-main { margin-top: 40px; }
+            .brand-main h1 { font-size: 32px; }
+            .brand-description { margin-bottom: 25px; }
+            .feature-list { grid-template-columns: 1fr 1fr; }
+            .brand-footer { margin-top: 35px; }
+            .form-panel { padding: 45px 40px; }
+        }
+
+        /* HP: panel merek diringkas (logo + nama + judul) supaya form login langsung terlihat tanpa banyak menggulir */
+        @media (max-width: 520px) {
+            body { padding: 12px; }
+            .login-wrapper { border-radius: 18px; }
+            .brand-panel { padding: 22px 20px; }
+            .logo-box { width: 48px; height: 48px; }
+            .brand-name { font-size: 15px; }
+            .brand-main { margin-top: 18px; }
+            .brand-main h1 { font-size: 23px; margin-bottom: 0; }
+            .eyebrow, .brand-description, .feature-list, .brand-footer { display: none; }
+            .form-panel { padding: 26px 20px 28px; }
+            .form-panel h2 { font-size: 24px; }
+            .form-description { margin-bottom: 18px; }
+            .form-control-custom { font-size: 16px; }   /* >=16px: iPhone tidak zoom otomatis saat mengetik */
+            .login-button { min-height: 50px; }
+        }
+    </style>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+
+        <!-- LEFT BRAND PANEL -->
+        <section class="brand-panel">
+
+            <div class="brand-content">
+
+                <div class="brand-top">
+                    <div class="logo-box">
+                        <img src="triratnadiesel.png" alt="Logo Tri Ratna Diesel">
+                    </div>
+
+                    <div>
+                        <h3 class="brand-name">TRI RATNA DIESEL INDONESIA</h3>
+                        <div class="brand-subtitle">ENGINEERING DOCUMENT SYSTEM</div>
+                    </div>
+                </div>
+
+                <div class="brand-main">
+
+                    <div class="eyebrow">
+                        <span></span>
+                        DIGITAL ENGINEERING PLATFORM
+                    </div>
+
+                    <h1 aria-label="Sistem Manajemen Dokumen Teknik">
+                        <span class="line" aria-hidden="true">
+                            <span class="word" style="--i:0">Sistem</span>
+                            <span class="word" style="--i:1">Manajemen</span>
+                        </span>
+                        <span class="rotator" aria-hidden="true"><span class="typed" id="typed">Dokumen Teknik</span><span class="caret"></span></span>
+                    </h1>
+
+                    <p class="brand-description">
+                        Platform pengelolaan dokumen teknik yang terintegrasi
+                        untuk mendukung proses kerja, kolaborasi, dan
+                        pengendalian dokumen secara lebih efektif.
+                    </p>
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <span>Pengelolaan dan kontrol dokumen terpusat</span>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-code-branch"></i>
+                            </div>
+                            <span>Riwayat revisi dan version control</span>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <span>Informasi dan notifikasi secara real-time</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                <span><strong>SIMDOTEK</strong> · TRD EDMS</span>
+                <span>INTEGRATED DOCUMENT SYSTEM</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN PANEL -->
+        <section class="form-panel">
+
+            <div class="form-top-label">
+                ACCOUNT AUTHENTICATION
+            </div>
+
+            <h2>Selamat Datang</h2>
+
+            <p class="form-description">
+                Silakan masuk menggunakan akun yang telah terdaftar
+                untuk mengakses sistem manajemen dokumen teknik.
+            </p>
+
+            <div id="loginError" class="login-error">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                <span id="loginErrorText">Username atau password salah.</span>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="mb-1">
+                    <label for="username" class="form-label">Username</label>
+
+                    <div class="input-group-custom">
+                        <i class="fa-solid fa-user input-icon"></i>
+
+                        <input
+                            type="text"
+                            class="form-control-custom"
+                            id="username"
+                            name="username"
+                            placeholder="Masukkan username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="mb-1">
+                    <label for="password" class="form-label">Password</label>
+
+                    <div class="input-group-custom">
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            class="form-control-custom"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="showPassword()"
+                            aria-label="Tampilkan password"
+                        >
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember-label">
+                        <input type="checkbox" id="remember">
+                        Ingat saya
+                    </label>
+
+                    <!-- Tidak ada "Lupa password": staf yang lupa password menghubungi Admin langsung -->
+
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    Masuk ke Sistem
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <a href="customer-workorder.html" class="customer-link"
+               style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:11px 14px;border:1px dashed #9bbdf6;border-radius:12px;background:#f4f8fd;color:#0b57d0;font-size:13px;font-weight:600;text-decoration:none">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                Customer? Kirim / lacak Work Order tanpa login
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <div class="login-bottom">
+                <strong>TRD EDMS</strong> · Engineering Document Management System
+                <div>© 2026 Tri Ratna Diesel Indonesia. All rights reserved.</div>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure access for authorized users only
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- NOTIFICATION -->
+    <script src="notifications/notification-manager.js"></script>
+
+    <script>
+
+        /* ROUTE DASHBOARD PER ROLE */
+        const routes = {
+            ppic: "ppic-dashboard.html?v=3",   // ?v=3: paksa browser mengambil versi terbaru (menu Form Permintaan)
+            drafter: "drafter-dashboard.html",
+            produksi: "produksi-dashboard.html",
+            nesting: "nesting-dashboard.html",
+            electrical: "electrical-dashboard.html",
+            engineer: "engineer-dashboard.html",
+            qc: "qc-dashboard.html",
+            warehouse: "warehouse-dashboard.html",
+            customer: "customer-workorder.html"
+        };
+
+        /* JIKA SUDAH LOGIN (SESI MASIH AKTIF), LANGSUNG KE DASHBOARD */
+        fetch("auth/me.php", { credentials: "same-origin", cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (res) {
+                if (res && res.success && res.data && routes[res.data.role]) {
+                    window.location.replace(res.data.division === "admin" ? "admin-dashboard.html" : routes[res.data.role]);
+                }
+            })
+            .catch(function () {});
+
+
+        /* TULISAN BERGERAK (efek ketik di judul)
+           Ganti / tambah kata di array "words" sesuai selera. */
+        (function () {
+            var words = [
+                "Dokumen Teknik",
+                "Drawing & Revisi",
+                "Work Order",
+                "Project Produksi",
+                "Kontrol Kualitas"
+            ];
+            var el = document.getElementById("typed");
+            if (!el) { return; }
+
+            var w = 0;                      /* kata ke berapa */
+            var i = words[0].length;        /* mulai dengan kata pertama sudah tampil penuh */
+            var deleting = true;
+
+            function tick() {
+                var full = words[w];
+
+                if (!deleting) {
+                    i++;
+                    el.textContent = full.slice(0, i);
+                    if (i === full.length) {
+                        deleting = true;
+                        return setTimeout(tick, 2000);     /* jeda setelah selesai diketik */
+                    }
+                    return setTimeout(tick, 85);            /* kecepatan mengetik */
+                }
+
+                i--;
+                el.textContent = full.slice(0, i);
+                if (i === 0) {
+                    deleting = false;
+                    w = (w + 1) % words.length;
+                    return setTimeout(tick, 350);           /* jeda sebelum kata berikutnya */
+                }
+                return setTimeout(tick, 42);                /* kecepatan menghapus */
+            }
+
+            setTimeout(tick, 3200);   /* biarkan kata pertama tampil dulu sebentar */
+        })();
+
+
+        /* SHOW / HIDE PASSWORD */
+        function showPassword() {
+            const password = document.getElementById("password");
+            const eyeIcon = document.getElementById("eyeIcon");
+
+            if (password.type === "password") {
+                password.type = "text";
+                eyeIcon.classList.remove("fa-eye");
+                eyeIcon.classList.add("fa-eye-slash");
+            } else {
+                password.type = "password";
+                eyeIcon.classList.remove("fa-eye-slash");
+                eyeIcon.classList.add("fa-eye");
+            }
+        }
+
+
+        /* LOGIN PROCESS */
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const username = document.getElementById("username").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const loginError = document.getElementById("loginError");
+            const loginErrorText = document.getElementById("loginErrorText");
+            const loginButton = document.getElementById("loginButton");
+
+            loginError.style.display = "none";
+
+            if (!username || !password) {
+                loginErrorText.textContent = "Username dan password wajib diisi.";
+                loginError.style.display = "block";
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+
+            try {
+
+                const formData = new FormData();
+                formData.append("username", username);
+                formData.append("password", password);
+
+                const response = await fetch("auth/login.php", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Username atau password salah.");
+                }
+
+                /* data user dikirim login.php di dalam result.data */
+                const user = result.data;
+                
+
+                sessionStorage.setItem("trd_logged_in", "true");
+                sessionStorage.setItem("trd_user_role", user.role);
+                sessionStorage.setItem("trd_user_username", user.username);
+                sessionStorage.setItem("trd_user_name", user.name);
+                sessionStorage.setItem("trd_user_division", user.division || user.role);
+
+                /* langsung ke dashboard sesuai role; cadangan: index.html */
+                window.location.href = user.is_admin ? "admin-dashboard.html" : (routes[user.role] || "index.html");
+
+            } catch (error) {
+
+                loginErrorText.textContent = error.message || "Terjadi kesalahan saat login.";
+                loginError.style.display = "block";
+
+                loginButton.disabled = false;
+                loginButton.innerHTML = 'Masuk ke Sistem <i class="fa-solid fa-arrow-right"></i>';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

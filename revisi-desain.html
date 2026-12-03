@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Form Revisi Design Produk</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notifications/notification-style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:#f4f7fb;color:#1e293b;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-text{line-height:1.25}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#023E8A;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#023E8A;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN + TOPBAR */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#0f172a;margin:0}
+.page-title p{font-size:13px;color:#56637a;margin:4px 0 0}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification-wrapper{position:relative}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer}
+.notification:hover{color:#0466C8;border-color:#bfdbfe;background:#f8fbff}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;font-weight:600}
+.notification-panel{position:absolute;right:0;top:50px;width:340px;background:#fff;border:1px solid #e4eaf2;border-radius:14px;box-shadow:0 15px 40px rgba(15,23,42,.14);display:none;z-index:2000}
+.notification-panel.show{display:block}
+.notification-header{padding:13px 14px;font-size:13px;font-weight:700;border-bottom:1px solid #eef2f7}
+.notification-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #f1f5f9}
+.notification-item i{color:#0466C8;margin-top:2px}
+.notification-item strong{display:block;font-size:12px}
+.notification-item span{display:block;margin-top:3px;color:#56637a;font-size:11px}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:600}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#94a3b8;margin-top:1px}
+
+/* CARD, FORM, TABLE */
+.section-card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.045);margin-bottom:24px}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid #edf1f7}
+.section-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#1e293b}
+.section-title i{color:#0466C8;font-size:13px}
+.form-body{padding:22px 20px}
+.f-label{display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px}
+.f-label small{font-weight:400;color:#8493a8}
+.f-input{width:100%;padding:10px 12px;border:1px solid #d6dfeb;border-radius:10px;font-size:13px;background:#fff;color:#0f172a;transition:border-color .2s,box-shadow .2s}
+.f-input:focus{outline:none;border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+textarea.f-input{resize:vertical;min-height:84px}
+.sig-wrap{border:1px dashed #9db4d3;border-radius:12px;background:#fbfdff;padding:8px;max-width:440px}
+.sig-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:500/180;background:#fff;border-radius:8px;cursor:crosshair}
+.sig-tools{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;color:#8493a8}
+.btn-main{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:none;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(4,102,200,.25)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-main:disabled{opacity:.6;cursor:not-allowed}
+.btn-light{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid #d6dfeb;background:#fff;color:#475569;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-light:hover{background:#f1f5f9}
+.btn-detail{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-detail:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.btn-sign{border-color:#fcd9b8;background:#fff7ed;color:#c2410c}
+.btn-sign:hover{background:#ea580c;color:#fff;border-color:#ea580c}
+.btn-del{border-color:#fecaca;background:#fef2f2;color:#dc2626}
+.btn-del:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn-resend{border-color:#bfdbfe;background:#eff6ff;color:#0466C8}
+.btn-resend:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.resent-note{display:block;margin-top:6px;max-width:260px;padding:6px 9px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:11px;line-height:1.5}
+.rd-rev{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-size:10.5px;font-weight:700;background:#eef5ff;color:#0466C8}
+.rd-rev.up{background:#fff7ed;color:#c2410c}
+.rd-hist{margin-top:6px;font-size:11.5px;color:#475569}
+.rd-hist summary{cursor:pointer;font-weight:600;color:#0466C8;list-style:none}
+.rd-hist summary::-webkit-details-marker{display:none}
+.rd-hist-row{margin-top:6px;padding:6px 9px;border-left:2px solid #d3e4fa;background:#f8fbff;border-radius:0 8px 8px 0;line-height:1.5}
+.rd-hist-note{display:block;color:#7a1d16}
+.resubmit-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#fff7ed;border:1px solid #fcd9b8;color:#7c2d12;font-size:12.5px;line-height:1.55}
+.resubmit-bar b{color:#9a3412}
+.resubmit-bar .rs-note{display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.table-wrapper{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:12px 20px;background:#f8fafc;color:#56637a;font-size:10.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;border-bottom:1px solid #e4eaf2;text-align:left}
+.data-table td{padding:14px 20px;color:#3b4759;font-size:12.5px;vertical-align:middle;border-bottom:1px solid #f1f5f9}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table tbody tr:hover{background:#fbfdff}
+.doc-no{font-family:'Inter',sans-serif;color:#023E8A;font-weight:700}
+.cell-sub{display:block;margin-top:2px;color:#8493a8;font-size:11px}
+.empty-cell{text-align:center!important;color:#8493a8!important;padding:30px 20px!important}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.status::before{content:'';width:6px;height:6px;border-radius:50%}
+.status-ready{background:#e4f8ee;color:#05854e}.status-ready::before{background:#10b981}
+.status-process{background:#fff1e6;color:#c2410c}.status-process::before{background:#f97316}
+.status-reject{background:#fee2e2;color:#b91c1c}.status-reject::before{background:#ef4444}
+.btn-approve{border-color:#bfe6d2;background:#f3fbf7;color:#05854e}
+.btn-approve:hover{background:#05854e;color:#fff;border-color:#05854e}
+.btn-reject{border-color:#fecaca;background:#fef2f2;color:#dc2626}
+.btn-reject:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn-danger{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:none;border-radius:9px;background:#dc2626;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-danger:hover{background:#b91c1c}.btn-danger:disabled{opacity:.6;cursor:not-allowed}
+.reject-note{display:block;margin-top:6px;max-width:260px;padding:6px 9px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* MODAL + TOAST */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:3000;padding:16px}
+.modal-bg.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 25px 60px rgba(15,23,42,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #edf1f7;font-weight:600}
+.modal-head button{border:none;background:none;font-size:18px;color:#64748b;cursor:pointer}
+.modal-body{padding:18px 20px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid #edf1f7}
+.sum-row{display:flex;gap:8px;font-size:12.5px;margin-bottom:6px}
+.sum-row b{min-width:110px;color:#475569}
+.sum-box{background:#f8fafc;border:1px solid #e4eaf2;border-radius:10px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap;margin:4px 0 10px}
+
+@media(max-width:992px){.sidebar{width:220px}.main-content{margin-left:220px;padding-left:22px;padding-right:22px}.profile-info{display:none}}
+@media(max-width:768px){.sidebar{width:72px;padding:20px 10px}.brand{justify-content:center;padding-left:0;padding-right:0}.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}.menu-link,.logout-link{justify-content:center;padding:12px}.menu-link i,.logout-link i{margin:0}.sidebar-bottom{left:10px;right:10px}.main-content{margin-left:72px;padding:0 16px 25px}.topbar{height:70px}.page-title h1{font-size:19px}.page-title p{font-size:10px}.notification-panel{right:-100px;width:300px}}
+</style>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+/* HP: tabel daftar form jadi kartu (mobile.css + mobile.js); nomor dokumen & riwayat revisinya selebar kartu */
+@media(max-width:768px){
+  table.m-cards tbody td[data-label="No. Dokumen"]{grid-column:1 / -1;font-size:14px}
+  .form-body{padding:16px !important}
+}
+</style>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+  <div class="user-box">
+    <div class="user-avatar" id="sideAvatar">U</div>
+    <div>
+      <div class="user-name" id="sideName">User</div>
+      <div class="user-role" id="sideRole"></div>
+    </div>
+  </div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu" id="sideMenu"></ul>
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Form Revisi Design Produk</h1>
+      <p id="pageSub"></p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar" id="topAvatar">U</div>
+        <div class="profile-info"><strong id="topName">User</strong><span id="topRole"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FORM (hanya Produksi) -->
+  <section class="section-card" id="formCard" style="display:none">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-file-pen"></i>Buat Form Revisi Design Produk</div>
+    </div>
+    <div class="form-body">
+      <div class="row g-3">
+        <div class="col-12" id="resubmitBar" style="display:none">
+          <div class="resubmit-bar">
+            <div id="resubmitInfo"></div>
+            <button type="button" class="btn-light" id="resubmitCancel">Batal perbaiki</button>
+          </div>
+        </div>
+        <div class="col-md-6"><label class="f-label" for="fEmail">Email</label><input class="f-input" id="fEmail" type="email" maxlength="190" placeholder="nama@email.com"></div>
+        <div class="col-md-6"><label class="f-label" for="fNama">Nama Pemohon</label><input class="f-input" id="fNama" type="text" maxlength="190"></div>
+        <div class="col-md-6"><label class="f-label" for="fProduk">Nama Produk</label><input class="f-input" id="fProduk" type="text" maxlength="255" placeholder="mis. elevator 8 inch"></div>
+        <div class="col-md-6"><label class="f-label" for="fBagian">Bagian Produk</label><input class="f-input" id="fBagian" type="text" maxlength="255" placeholder="mis. drive pulley elevator 8"></div>
+        <div class="col-12"><label class="f-label" for="fMasalah">Permasalahan</label><textarea class="f-input" id="fMasalah" maxlength="3000"></textarea></div>
+        <div class="col-12"><label class="f-label" for="fTindakan">Tindakan</label><textarea class="f-input" id="fTindakan" maxlength="3000"></textarea></div>
+        <div class="col-12"><label class="f-label" for="fKet">Keterangan <small>(opsional)</small></label><textarea class="f-input" id="fKet" maxlength="3000" style="min-height:64px"></textarea></div>
+        <div class="col-12">
+          <label class="f-label">Tanda Tangan Pemohon</label>
+          <div id="savedSigBox" style="display:none">
+            <div class="sig-wrap" style="padding:10px;text-align:center"><img id="savedSigImg" alt="Tanda tangan tersimpan" style="max-width:100%;max-height:120px;background:#fff"></div>
+            <div class="sig-tools" style="margin-top:6px"><span><i class="fa-solid fa-circle-check" style="color:#05854e"></i> Tanda tangan tersimpan, dipakai otomatis untuk setiap form.</span><a href="#" id="changeSig" style="color:#0466C8;font-weight:600">Ganti tanda tangan</a></div>
+          </div>
+          <div class="sig-wrap" id="sigPadWrap">
+            <canvas id="padPemohon" width="500" height="180"></canvas>
+            <div class="sig-tools"><span>Tanda tangan di kotak ini (mouse / jari). Cukup sekali, akan tersimpan.</span><span><a href="#" id="clearPemohon" style="color:#0466C8;font-weight:600">Hapus</a> <a href="#" id="cancelChangeSig" style="display:none;color:#64748b;font-weight:600;margin-left:10px">Batal</a></span></div>
+          </div>
+        </div>
+        <div class="col-12">
+          <button class="btn-main" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i>Kirim ke QC</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR FORM (semua role) -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-list-check"></i><span id="listTitle">Daftar Form</span></div>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table m-cards">
+        <thead><tr><th>No. Dokumen</th><th>Produk</th><th>Pemohon</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="listBody"><tr><td colspan="6" class="empty-cell">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL TANDA TANGAN QC -->
+<div class="modal-bg" id="signModal">
+  <div class="modal-box">
+    <div class="modal-head"><span>Periksa &amp; Setujui (QC)</span><button id="signClose" aria-label="Tutup">&times;</button></div>
+    <div class="modal-body">
+      <div id="signSummary"></div>
+      <label class="f-label" for="qcName" style="margin-top:6px">Nama QC</label>
+      <input class="f-input" id="qcName" type="text" maxlength="190" placeholder="Nama lengkap QC yang menandatangani">
+      <label class="f-label" style="margin-top:14px">Tanda Tangan QC</label>
+      <div id="qcSavedBox" style="display:none">
+        <div class="sig-wrap" style="padding:10px;text-align:center"><img id="qcSavedImg" alt="Tanda tangan tersimpan" style="max-width:100%;max-height:120px;background:#fff"></div>
+        <div class="sig-tools" style="margin-top:6px"><span><i class="fa-solid fa-circle-check" style="color:#05854e"></i> Tanda tangan tersimpan, dipakai otomatis.</span><a href="#" id="qcChangeSig" style="color:#0466C8;font-weight:600">Ganti tanda tangan</a></div>
+      </div>
+      <div class="sig-wrap" id="qcPadWrap">
+        <canvas id="padQc" width="500" height="180"></canvas>
+        <div class="sig-tools"><span>Tanda tangan di kotak ini. Cukup sekali, akan tersimpan.</span><span><a href="#" id="clearQc" style="color:#0466C8;font-weight:600">Hapus</a> <a href="#" id="qcCancelChange" style="display:none;color:#64748b;font-weight:600;margin-left:10px">Batal</a></span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-light" id="signCancel">Batal</button>
+      <button class="btn-main" id="signSubmit"><i class="fa-solid fa-circle-check"></i>Setujui &amp; Teruskan ke Engineer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TOLAK QC -->
+<div class="modal-bg" id="rejectModal">
+  <div class="modal-box">
+    <div class="modal-head"><span>Tolak Form Revisi Desain</span><button id="rejectClose" aria-label="Tutup">&times;</button></div>
+    <div class="modal-body">
+      <div id="rejectSummary"></div>
+      <label class="f-label" for="rejectNote" style="margin-top:6px">Catatan penolakan <span style="color:#dc2626">*</span></label>
+      <textarea class="f-input" id="rejectNote" rows="4" maxlength="1000" placeholder="Jelaskan alasan penolakan. Catatan ini dikirim ke Produksi."></textarea>
+      <div style="font-size:11px;color:#8493a8;margin-top:4px">Wajib diisi. Maksimal 1000 karakter.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-light" id="rejectCancel">Batal</button>
+      <button class="btn-danger" id="rejectSubmit"><i class="fa-solid fa-ban"></i>Tolak &amp; Kirim ke Produksi</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="api-client.js"></script>
+<script src="revisi-desain.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="mobile.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ROLE = sessionStorage.getItem("trd_user_role");
+  if (sessionStorage.getItem("trd_logged_in") !== "true" || ["produksi", "qc", "engineer"].indexOf(ROLE) < 0) {
+    window.location.replace("index.html"); return;
+  }
+
+  var CFG = {
+    produksi: { label: "Divisi Produksi", avatar: "P", sub: "Isi form revisi desain, otomatis diteruskan ke QC untuk ditandatangani", list: "Riwayat Form Saya",
+      menu: [["produksi-dashboard.html", "fa-house", "Dashboard"], ["produksi-project.html", "fa-folder-open", "Project"], ["revisi-desain.html", "fa-file-pen", "Revisi Desain"], ["produksi-profile.html", "fa-user", "Profil"]] },
+    // QC & Production Control = divisi Quality Assurance (sama dengan halaman QC lain)
+    qc: { label: "Tim QA (QC & PC)", avatar: "QA", sideName: "Quality Assurance", sub: "Periksa form revisi dari Produksi, tanda tangan, lalu diteruskan ke Engineer", list: "Form Revisi dari Produksi",
+      menu: [["qc-dashboard.html", "fa-house", "Dashboard"], ["qc-project.html", "fa-folder-open", "Project"], ["revisi-desain.html", "fa-file-pen", "Revisi Desain"], ["qc-folder.html", "fa-folder-tree", "Packing List"], ["qc-profile.html", "fa-user", "Profil"]] },
+    engineer: { label: "Engineer", avatar: "E", sub: "Form revisi desain yang sudah ditandatangani QC", list: "Form Revisi dari QC",
+      menu: [["engineer-dashboard.html", "fa-house", "Dashboard"], ["engineer-workorder.html", "fa-file-signature", "Work Order"], ["engineer-project.html", "fa-folder-open", "Project"], ["revisi-desain.html", "fa-file-pen", "Revisi Desain"], ["engineer-profile.html", "fa-user", "Profil"]] }
+  }[ROLE];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+
+  /* ---- Sidebar & judul sesuai role ---- */
+  // QC & PC: tampil sebagai divisi "Quality Assurance" seperti halaman QC lain; role lain tetap nama akunnya
+  var uname = CFG.sideName || sessionStorage.getItem("trd_user_name") || CFG.label;
+  $("sideMenu").innerHTML = CFG.menu.map(function (m) {
+    return '<li><a href="' + m[0] + '" class="menu-link' + (m[0] === "revisi-desain.html" ? " active" : "") + '"><i class="fa-solid ' + m[1] + '"></i><span>' + m[2] + '</span></a></li>';
+  }).join("");
+  $("sideAvatar").textContent = $("topAvatar").textContent = CFG.avatar;
+  $("sideName").textContent = $("topName").textContent = uname;
+  $("sideRole").textContent = $("topRole").textContent = CFG.label;
+  $("pageSub").textContent = CFG.sub;
+  $("listTitle").textContent = CFG.list;
+  $("logoutBtn").addEventListener("click", function (e) { e.preventDefault(); trdLogout(["trd_user_name"]); });
+
+  /* ---- Notifikasi: buka/tutup panel diatur notifications/notification-manager.js
+     (handler sendiri di sini membuat panel terbuka lalu langsung tertutup lagi) ---- */
+
+  /* ---- Util ---- */
+  var toastTimer = null;
+  function toast(msg, ok) {
+    TRDToast.show({ type: ok ? "success" : "error", message: msg });   // toast.js
+  }
+  async function api(url, opts) {
+    var res = await fetch(url, Object.assign({ credentials: "same-origin", cache: "no-store" }, opts || {}));
+    var data = null; try { data = await res.json(); } catch (e) { }
+    if (res.status === 401) { try { sessionStorage.clear(); } catch (e) { } window.location.replace("index.html"); throw new Error("Sesi login berakhir."); }
+    if (!res.ok || !data || data.success === false) throw new Error((data && data.message) || ("Request gagal (HTTP " + res.status + ")"));
+    return data;
+  }
+  function chip(s) {
+    if (s === "DITERUSKAN") return '<span class="status status-ready">Diteruskan ke Engineer</span>';
+    if (s === "DITOLAK") return '<span class="status status-reject">Ditolak QC</span>';
+    return '<span class="status status-process">Menunggu QC</span>';
+  }
+
+  /* ---- PDF: buka di tab baru / unduh ---- */
+  async function showPdf(id, download) {
+    var win = download ? null : window.open("", "_blank");
+    try {
+      var r = await api("revisi-desain/API.php?action=detail&id=" + encodeURIComponent(id));
+      var doc = await REVPDF.make(r.data);
+      if (download) { doc.save("Form-Revisi-Design-" + (r.data.doc_no || id) + ".pdf"); }
+      else if (win) { win.location.href = doc.output("bloburl"); }
+    } catch (e) {
+      if (win) win.close();
+      toast(e.message || "Gagal membuat PDF.", false);
+    }
+  }
+
+  /* ---- Daftar ---- */
+  var rows = [];
+  async function loadList() {
+    try {
+      var r = await api("revisi-desain/API.php?action=list");
+      rows = r.data || [];
+      if (!rows.length) {
+        $("listBody").innerHTML = '<tr><td colspan="6" class="empty-cell">' + (ROLE === "engineer" ? "Belum ada form yang diteruskan dari QC." : "Belum ada form.") + '</td></tr>';
+        return;
+      }
+      $("listBody").innerHTML = rows.map(function (x) {
+        var btns = '<button class="btn-detail" data-act="view" data-id="' + x.id + '"><i class="fa-regular fa-eye"></i>Lihat PDF</button>' +
+          '<button class="btn-detail" data-act="dl" data-id="' + x.id + '"><i class="fa-solid fa-download"></i>Unduh</button>';
+        if (ROLE === "produksi") {
+          if (x.status === "DITOLAK") {
+            btns += '<button class="btn-detail btn-resend" data-act="resend" data-id="' + x.id + '"><i class="fa-solid fa-rotate-right"></i>Perbaiki &amp; Kirim Ulang</button>';
+          }
+          btns += '<button class="btn-detail btn-del" data-act="del" data-id="' + x.id + '" data-no="' + esc(x.doc_no || ("#" + x.id)) + '" data-fwd="' + (x.status === "DITERUSKAN" ? "1" : "0") + '"><i class="fa-solid fa-trash"></i>Hapus</button>';
+        }
+        if (ROLE === "qc" && x.status === "MENUNGGU_QC") {
+          btns = '<button class="btn-detail btn-approve" data-act="sign" data-id="' + x.id + '"><i class="fa-solid fa-circle-check"></i>Setujui</button>' +
+            '<button class="btn-detail btn-reject" data-act="reject" data-id="' + x.id + '"><i class="fa-solid fa-ban"></i>Tolak</button>' + btns;
+        }
+        // satu dokumen = satu baris; kirim ulang menaikkan revisi, versi yang ditolak tampil sebagai riwayat
+        var hist = x.history || [];
+        var histHtml = hist.length
+          ? '<details class="rd-hist"><summary><i class="fa-solid fa-clock-rotate-left"></i> Riwayat revisi (' + hist.length + ')</summary>' +
+            hist.map(function (h) {
+              return '<div class="rd-hist-row"><b>Rev.' + h.rev_no + '</b> dikirim ' + esc(REVPDF.fmtFull(h.submitted_at)) +
+                (h.rejected_at ? ' • ditolak ' + esc(REVPDF.fmtFull(h.rejected_at)) + (h.rejected_by_name ? ' oleh ' + esc(h.rejected_by_name) : '') : '') +
+                (h.reject_note ? '<span class="rd-hist-note">Catatan QC: ' + esc(h.reject_note) + '</span>' : '') + '</div>';
+            }).join("") + '</details>'
+          : '';
+        return '<tr><td><span class="doc-no">' + esc(x.doc_no || ("#" + x.id)) + '</span>' +
+          '<span class="rd-rev' + (x.rev_no ? ' up' : '') + '">Rev.' + (x.rev_no || 0) + '</span></td>' +
+          '<td>' + esc(x.nama_produk) + '<span class="cell-sub">' + esc(x.bagian_produk) + '</span></td>' +
+          '<td>' + esc(x.nama_pemohon) + '<span class="cell-sub">' + esc(x.email) + '</span></td>' +
+          '<td>' + esc(REVPDF.fmtFull(x.created_at)) +
+            (x.resubmitted_at ? '<span class="cell-sub">Dikirim ulang: ' + esc(REVPDF.fmtFull(x.resubmitted_at)) + '</span>' : '') +
+            (x.qc_signed_at ? '<span class="cell-sub">TTD QC: ' + esc(REVPDF.fmtFull(x.qc_signed_at)) + '</span>' : '') + '</td>' +
+          '<td>' + chip(x.status) +
+            (x.status === "DITOLAK" && x.reject_note ? '<span class="reject-note"><b>Catatan QC:</b> ' + esc(x.reject_note) + '</span>' : '') +
+            histHtml + '</td>' +
+          '<td><div class="actions">' + btns + '</div></td></tr>';
+      }).join("");
+    } catch (e) {
+      $("listBody").innerHTML = '<tr><td colspan="6" class="empty-cell" style="color:#dc2626!important">Gagal memuat data: ' + esc(e.message) + '</td></tr>';
+    }
+  }
+  $("listBody").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var id = parseInt(b.getAttribute("data-id"), 10), act = b.getAttribute("data-act");
+    if (act === "view") showPdf(id, false);
+    else if (act === "dl") showPdf(id, true);
+    else if (act === "sign") openSign(id);
+    else if (act === "reject") openReject(id);
+    else if (act === "resend") startResubmit(id);
+    else if (act === "del") deleteForm(id, b.getAttribute("data-no"), b.getAttribute("data-fwd") === "1");
+  });
+
+  /* ---- Produksi: hapus form ---- */
+  async function deleteForm(id, no, forwarded) {
+    var msg = "Hapus form " + (no || ("#" + id)) + "?\nForm yang dihapus tidak dapat dikembalikan.";
+    if (forwarded) msg += "\n\nForm ini sudah ditandatangani QC dan diteruskan ke Engineer. Jika dihapus, form juga hilang dari daftar Engineer.";
+    if (!await simConfirm(msg)) return;
+    try {
+      var fd = new FormData(); fd.append("id", id);
+      var r = await api("revisi-desain/API.php?action=delete", { method: "POST", body: fd });
+      toast(r.message || "Form dihapus.", true);
+      loadList();
+    } catch (e) { toast(e.message || "Gagal menghapus form.", false); }
+  }
+  loadList();
+  setInterval(function () { if (!document.hidden) loadList(); }, 15000);
+
+  /* ---- Produksi: kirim form ---- */
+  var padPem = null, resubmitOf = 0;
+  function startResubmit() { }   // diisi di blok Produksi
+  if (ROLE === "produksi") {
+    $("formCard").style.display = "";
+    padPem = REVPDF.sigPad($("padPemohon"));
+    $("clearPemohon").addEventListener("click", function (e) { e.preventDefault(); padPem.clear(); });
+
+    /* tanda tangan tersimpan: cukup sekali, tidak diminta lagi di form berikutnya */
+    var hasSaved = false;
+    function showSaved(sig) {
+      hasSaved = !!sig;
+      if (sig) $("savedSigImg").src = sig;
+      $("savedSigBox").style.display = hasSaved ? "" : "none";
+      $("sigPadWrap").style.display = hasSaved ? "none" : "";
+      $("cancelChangeSig").style.display = "none";
+      padPem.clear();
+    }
+    api("revisi-desain/API.php?action=my_signature").then(function (r) { showSaved(r.data && r.data.ttd); }).catch(function () { });
+    $("changeSig").addEventListener("click", function (e) {
+      e.preventDefault(); padPem.clear();
+      $("savedSigBox").style.display = "none"; $("sigPadWrap").style.display = ""; $("cancelChangeSig").style.display = "";
+    });
+    $("cancelChangeSig").addEventListener("click", function (e) { e.preventDefault(); showSaved($("savedSigImg").src); });
+
+    /* ---- Perbaiki & Kirim Ulang: isi form dengan data form yang ditolak ---- */
+    var SUBMIT_HTML = $("btnSubmit").innerHTML;
+    function endResubmit(clearFields) {
+      resubmitOf = 0;
+      $("resubmitBar").style.display = "none";
+      $("btnSubmit").innerHTML = SUBMIT_HTML;
+      if (clearFields) ["fEmail", "fNama", "fProduk", "fBagian", "fMasalah", "fTindakan", "fKet"].forEach(function (k) { $(k).value = ""; });
+    }
+    startResubmit = async function (id) {
+      var dirty = ["fEmail", "fNama", "fProduk", "fBagian", "fMasalah", "fTindakan", "fKet"].some(function (k) { return $(k).value.trim() !== ""; });
+      if (dirty && !await simConfirm("Isi form yang sedang diketik akan diganti dengan data form yang ditolak. Lanjutkan?")) return;
+      try {
+        var r = await api("revisi-desain/API.php?action=detail&id=" + encodeURIComponent(id));
+        var d = r.data;
+        if (d.status !== "DITOLAK") { toast("Hanya form yang ditolak QC yang bisa diperbaiki.", false); return; }
+        $("fEmail").value = d.email || ""; $("fNama").value = d.nama_pemohon || "";
+        $("fProduk").value = d.nama_produk || ""; $("fBagian").value = d.bagian_produk || "";
+        $("fMasalah").value = d.permasalahan || ""; $("fTindakan").value = d.tindakan || ""; $("fKet").value = d.keterangan || "";
+        resubmitOf = id;
+        $("resubmitInfo").innerHTML = "Memperbaiki form <b>" + esc(d.doc_no || ("#" + id)) + "</b> (Rev." + (d.rev_no || 0) + ") yang ditolak QC. Ubah isi sesuai catatan, lalu kirim ulang — nomor dokumen tetap, revisi menjadi <b>Rev." + ((d.rev_no || 0) + 1) + "</b>." +
+          (d.reject_note ? '<span class="rs-note"><b>Catatan QC:</b> ' + esc(d.reject_note) + '</span>' : "");
+        $("resubmitBar").style.display = "";
+        $("btnSubmit").innerHTML = '<i class="fa-solid fa-rotate-right"></i>Kirim Ulang ke QC';
+        $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("fMasalah").focus();
+      } catch (e) { toast(e.message || "Gagal memuat form.", false); }
+    };
+    $("resubmitCancel").addEventListener("click", function () { endResubmit(true); });
+
+    $("btnSubmit").addEventListener("click", async function () {
+      var v = {
+        email: $("fEmail").value.trim(), nama_pemohon: $("fNama").value.trim(), nama_produk: $("fProduk").value.trim(),
+        bagian_produk: $("fBagian").value.trim(), permasalahan: $("fMasalah").value.trim(),
+        tindakan: $("fTindakan").value.trim(), keterangan: $("fKet").value.trim()
+      };
+      var need = [["email", "Email"], ["nama_pemohon", "Nama pemohon"], ["nama_produk", "Nama produk"], ["bagian_produk", "Bagian produk"], ["permasalahan", "Permasalahan"], ["tindakan", "Tindakan"]];
+      for (var i = 0; i < need.length; i++) { if (!v[need[i][0]]) { toast(need[i][1] + " wajib diisi.", false); return; } }
+      var useSaved = hasSaved && padPem.isEmpty();
+      if (!useSaved && padPem.isEmpty()) { toast("Tanda tangan pemohon wajib diisi (cukup sekali, akan tersimpan).", false); return; }
+
+      var fd = new FormData();
+      Object.keys(v).forEach(function (k) { fd.append(k, v[k]); });
+      if (!useSaved) fd.append("ttd_pemohon", padPem.toDataURL());
+      if (resubmitOf) fd.append("resubmit_of", resubmitOf);
+      var wasResubmit = resubmitOf > 0;
+
+      var btn = $("btnSubmit"); btn.disabled = true;
+      try {
+        var r = await api("revisi-desain/API.php?action=create", { method: "POST", body: fd });
+        toast("Form " + (r.doc_no || "") + (wasResubmit ? " Rev." + r.rev_no + " dikirim ulang ke QC." : " terkirim ke QC."), true);
+        if (wasResubmit) endResubmit(false);
+        ["fEmail", "fNama", "fProduk", "fBagian", "fMasalah", "fTindakan", "fKet"].forEach(function (id) { $(id).value = ""; });
+        if (!useSaved) showSaved(padPem.toDataURL());   // tanda tangan baru jadi yang tersimpan
+        padPem.clear();
+        loadList();
+      } catch (e) { toast(e.message, false); }
+      btn.disabled = false;
+    });
+  }
+
+  /* ---- QC: tanda tangan ---- */
+  var padQc = null, signId = 0, showQcSaved = null, qcHasSaved = false, qcSavedName = "";
+  if (ROLE === "qc") {
+    padQc = REVPDF.sigPad($("padQc"));
+    $("clearQc").addEventListener("click", function (e) { e.preventDefault(); padQc.clear(); });
+
+    /* tanda tangan & nama QC tersimpan: cukup sekali, tidak diminta lagi di form berikutnya */
+    showQcSaved = function (sig) {
+      qcHasSaved = !!sig;
+      if (sig) $("qcSavedImg").src = sig;
+      $("qcSavedBox").style.display = qcHasSaved ? "" : "none";
+      $("qcPadWrap").style.display = qcHasSaved ? "none" : "";
+      $("qcCancelChange").style.display = "none";
+      padQc.clear();
+    };
+    api("revisi-desain/API.php?action=my_signature").then(function (r) {
+      qcSavedName = (r.data && r.data.name) || "";
+      showQcSaved(r.data && r.data.ttd);
+    }).catch(function () { });
+    $("qcChangeSig").addEventListener("click", function (e) {
+      e.preventDefault(); padQc.clear();
+      $("qcSavedBox").style.display = "none"; $("qcPadWrap").style.display = ""; $("qcCancelChange").style.display = "";
+    });
+    $("qcCancelChange").addEventListener("click", function (e) { e.preventDefault(); showQcSaved($("qcSavedImg").src); });
+    function closeSign() { $("signModal").classList.remove("show"); }
+    $("signClose").addEventListener("click", closeSign);
+    $("signCancel").addEventListener("click", closeSign);
+
+    $("signSubmit").addEventListener("click", async function () {
+      var nm = $("qcName").value.trim();
+      if (!nm) { toast("Nama QC wajib diisi.", false); return; }
+      var useSavedQc = qcHasSaved && padQc.isEmpty();
+      if (!useSavedQc && padQc.isEmpty()) { toast("Tanda tangan QC wajib diisi (cukup sekali, akan tersimpan).", false); return; }
+      var fd = new FormData();
+      fd.append("id", signId); fd.append("qc_name", nm);
+      if (!useSavedQc) fd.append("ttd_qc", padQc.toDataURL());
+      var btn = $("signSubmit"); btn.disabled = true;
+      try {
+        var r = await api("revisi-desain/API.php?action=sign", { method: "POST", body: fd });
+        toast(r.message || "Berhasil ditandatangani.", true);
+        if (!useSavedQc) showQcSaved(padQc.toDataURL());   // tanda tangan baru jadi yang tersimpan
+        qcSavedName = nm;
+        closeSign(); loadList();
+      } catch (e) { toast(e.message, false); }
+      btn.disabled = false;
+    });
+  }
+  /* ---- QC: tolak + catatan ke Produksi ---- */
+  var rejectId = 0;
+  if (ROLE === "qc") {
+    function closeReject() { $("rejectModal").classList.remove("show"); }
+    $("rejectClose").addEventListener("click", closeReject);
+    $("rejectCancel").addEventListener("click", closeReject);
+    $("rejectSubmit").addEventListener("click", async function () {
+      var note = $("rejectNote").value.trim();
+      if (!note) { toast("Catatan penolakan wajib diisi.", false); $("rejectNote").focus(); return; }
+      var fd = new FormData(); fd.append("id", rejectId); fd.append("note", note);
+      var btn = $("rejectSubmit"); btn.disabled = true;
+      try {
+        var r = await api("revisi-desain/API.php?action=reject", { method: "POST", body: fd });
+        toast(r.message || "Form ditolak.", true);
+        closeReject(); loadList();
+      } catch (e) { toast(e.message, false); }
+      btn.disabled = false;
+    });
+  }
+  async function openReject(id) {
+    try {
+      var r = await api("revisi-desain/API.php?action=detail&id=" + encodeURIComponent(id));
+      var d = r.data; rejectId = id;
+      $("rejectSummary").innerHTML =
+        '<div class="sum-row"><b>No. Dokumen</b><span>' + esc(d.doc_no) + '</span></div>' +
+        '<div class="sum-row"><b>Pemohon</b><span>' + esc(d.nama_pemohon) + '</span></div>' +
+        '<div class="sum-row"><b>Produk</b><span>' + esc(d.nama_produk) + ' - ' + esc(d.bagian_produk) + '</span></div>' +
+        '<b style="font-size:12.5px;color:#475569">Permasalahan</b><div class="sum-box">' + esc(d.permasalahan) + '</div>';
+      $("rejectNote").value = "";
+      $("rejectModal").classList.add("show");
+    } catch (e) { toast(e.message, false); }
+  }
+  async function openSign(id) {
+    try {
+      var r = await api("revisi-desain/API.php?action=detail&id=" + encodeURIComponent(id));
+      var d = r.data; signId = id;
+      $("signSummary").innerHTML =
+        '<div class="sum-row"><b>No. Dokumen</b><span>' + esc(d.doc_no) + '</span></div>' +
+        '<div class="sum-row"><b>Pemohon</b><span>' + esc(d.nama_pemohon) + ' (' + esc(d.email) + ')</span></div>' +
+        '<div class="sum-row"><b>Produk</b><span>' + esc(d.nama_produk) + ' - ' + esc(d.bagian_produk) + '</span></div>' +
+        '<b style="font-size:12.5px;color:#475569">Permasalahan</b><div class="sum-box">' + esc(d.permasalahan) + '</div>' +
+        '<b style="font-size:12.5px;color:#475569">Tindakan</b><div class="sum-box">' + esc(d.tindakan) + '</div>' +
+        (d.keterangan ? '<b style="font-size:12.5px;color:#475569">Keterangan</b><div class="sum-box">' + esc(d.keterangan) + '</div>' : '');
+      $("qcName").value = qcSavedName;
+      if (qcHasSaved) showQcSaved($("qcSavedImg").src); else padQc.clear();
+      $("signModal").classList.add("show");
+    } catch (e) { toast(e.message, false); }
+  }
+})();
+</script>
+<script src="datetime.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMDOTEK | Database Drawing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:#f4f7fb;color:#1e293b;font-size:14px}
+    a{text-decoration:none}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:255px;padding:28px 18px;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+    .brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+    .brand-title{font-size:16px;font-weight:700}.brand-subtitle{font-size:11px;opacity:.8;margin-top:3px}
+    .user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.1);border-radius:12px}
+    .user-avatar{width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#023E8A;border-radius:50%;font-weight:700}
+    .user-name{font-size:13px;font-weight:600}.user-role{font-size:11px;opacity:.8;margin-top:2px}
+    .menu-title{font-size:10.5px;font-weight:600;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+    .menu{list-style:none;padding:0;margin:0}.menu li{margin-bottom:5px}
+    .menu-link,.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500}
+    .menu-link:hover,.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .menu-link.active{background:#fff;color:#023E8A;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .menu-link i,.logout-link i{width:19px;text-align:center}.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:22px}
+    .main{margin-left:255px;min-height:100vh;padding:0 32px 40px}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+    .page-title h1{margin:0;font-size:24px;font-weight:700;color:#0f172a}.page-title p{margin:4px 0 0;font-size:13px;color:#56637a}
+    .topbar-right{display:flex;align-items:center;gap:16px}.notification{position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer}
+    .notification-badge{position:absolute;right:-4px;top:-4px;width:17px;height:17px;display:grid;place-items:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;border:2px solid #fff}
+    .profile-mini{display:flex;align-items:center;gap:9px}.profile-avatar{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+    .profile-info strong{display:block;font-size:13px}.profile-info span{display:block;font-size:11px;color:#8493a8}
+    .card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 5px 18px rgba(15,23,42,.045);overflow:hidden;margin-bottom:20px}
+    .card-header{padding:18px 22px;border-bottom:1px solid #edf1f7;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .card-title{font-size:14px;font-weight:700;color:#0f172a}.card-title i{color:#0466C8;margin-right:8px}
+    .card-body{padding:22px}
+    .btn-custom{border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:9px;padding:8px 12px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .btn-custom.primary{background:#0466C8;color:#fff;border-color:#0466C8}.btn-custom:hover{background:#023E8A;color:#fff;border-color:#023E8A}
+    .btn-custom:disabled{opacity:.45;pointer-events:none}
+    .form-control,.form-select{height:40px;border-radius:10px;border:1px solid #d9e3f0;font-size:13px}
+    .form-control:focus,.form-select:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+    .d-table{width:100%;border-collapse:collapse;font-size:12px}
+    .d-table th{text-align:left;font-size:11px;font-weight:600;color:#8493a8;padding:9px 10px;border-bottom:1px solid #e4eaf2;white-space:nowrap}
+    .d-table td{padding:10px;border-bottom:1px solid #f0f3f8;vertical-align:middle}
+    .d-table tr.sel td{background:#f2f8ff}
+    .d-muted{color:#8493a8;font-size:11px}.d-dash{color:#b8c3d2}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600}
+    .chip.ok{background:#e4f8ee;color:#05854e}.chip.rev{background:#fff4d6;color:#a16207}.chip.bad{background:#fdecec;color:#b42318}
+    .sc-chip{display:inline-block;font-size:10px;font-weight:600;color:#5b21b6;background:#efe9fe;border-radius:999px;padding:2px 8px}
+    .ext-chip{display:inline-block;font-size:10px;font-weight:600;color:#475569;background:#eef2f7;border-radius:6px;padding:1px 7px;margin-left:4px;text-transform:uppercase}
+    .thumb{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid #d3e4fa;vertical-align:middle;margin-right:10px;background:#f8fbff}
+    .thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#8493a8;font-size:15px}
+    .result-box{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:14px 16px;margin-bottom:20px}
+    .sel-bar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf3fe;border:1px solid #bcd4ef;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:#0b3a7a}
+    .sel-bar.on{display:flex}
+    .db-filters{display:grid;grid-template-columns:minmax(220px,1fr) 210px 170px 150px;gap:10px;margin-bottom:16px}
+    .db-empty{text-align:center;padding:42px 10px;color:#8493a8}
+    .db-empty i{font-size:46px;color:#9db7e0;margin-bottom:10px;display:block}
+    input[type=checkbox].db-chk{width:16px;height:16px;cursor:pointer;accent-color:#0466C8}
+
+    /* dialog */
+    .sc-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3500;align-items:center;justify-content:center;padding:18px}
+    .sc-modal{background:#fff;border-radius:16px;width:100%;max-width:820px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    .sc-modal-head{padding:18px 20px 12px;border-bottom:1px solid #edf1f7}.sc-modal-body{padding:14px 20px;overflow:auto;flex:1}
+    .sc-modal-foot{padding:14px 20px;display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid #edf1f7}
+    .dlg-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .dlg-col h6{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .dlg-list{height:310px;overflow:auto;padding-right:2px}
+    .sc-opt{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:7px;cursor:pointer;background:#fbfdff}
+    .sc-opt:hover{border-color:#0466C8}.sc-opt.selected{border-color:#0466C8;background:#eaf3fe}
+    .sc-opt .ico{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#e8f1fd;color:#0466C8;font-size:13px;flex:none}
+    .sc-opt b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dlg-targets{font-size:12px;color:#334155;margin-top:8px;background:#f8fbff;border:1px dashed #bcd4ef;border-radius:10px;padding:8px 12px;max-height:84px;overflow:auto}
+    .dlg-dest{font-size:12px;color:#0b3a7a;margin-right:auto}
+
+    @media(max-width:992px){.sidebar{width:220px}.main{margin-left:220px}.db-filters{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.sidebar{position:relative;width:100%;height:auto}.sidebar-bottom{position:static;margin-top:20px}.main{margin-left:0;padding:0 18px 30px}.topbar{height:auto;padding:18px 0;gap:12px}.topbar-right .profile-info{display:none}.db-filters,.dlg-cols{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+   <!-- TEMA SIMDOTEK: harus paling akhir supaya menimpa style di atas -->
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="brand-title">SIMDOTEK</div><div class="brand-subtitle">Document &amp; Drawing Management</div></div></div>
+  <div class="user-box"><div class="user-avatar">D&amp;E</div><div><div class="user-name">Drafter &amp; Electrical</div><div class="user-role">Technical Drawing</div></div></div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="drafter-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li>
+      <a href="drafter-workorder.html" class="menu-link">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Work Order</span>
+      </a>
+    </li>
+    <li><a href="drafter-project.html" class="menu-link"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="drafter-database.html" class="menu-link active"><i class="fa-solid fa-database"></i><span>Database Drawing</span></a></li>
+    <li><a href="drafter-monitoring.html" class="menu-link"><i class="fa-solid fa-chart-column"></i><span>Monitoring</span></a></li>
+    <li><a href="drafter-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom"><a href="index.html" class="logout-link" onclick="sessionStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="page-title"><h1>Database Drawing</h1><p>Semua drawing aktif dari seluruh project. Buat pintasan ke project lain tanpa menggandakan file</p></div>
+    <div class="topbar-right">
+      <div class="notification-wrapper"><button class="notification" type="button" id="notificationButton"><i class="fa-regular fa-bell"></i><span class="notification-badge"></span></button><div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div></div>
+      <div class="profile-mini"><div class="profile-avatar">D&amp;E</div><div class="profile-info"><strong>Drafter &amp; Electrical</strong><span>Technical Drawing</span></div></div>
+    </div>
+  </header>
+
+  <div id="resultBox" style="display:none"></div>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-database"></i>Daftar Drawing Aktif</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="totalLabel" class="badge bg-secondary-subtle text-secondary">0 drawing</span>
+        <button type="button" class="btn-custom" onclick="load()"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="db-filters">
+        <input id="fQ" class="form-control" type="search" placeholder="Cari nomor drawing, PO, project, atau folder..." oninput="onSearch()">
+        <select id="fProject" class="form-select" onchange="onFilter()"><option value="">Semua project</option></select>
+        <select id="fHas" class="form-select" onchange="onFilter()">
+          <option value="">Semua file</option>
+          <option value="pdf">Ada PDF / gambar</option>
+          <option value="dwg">Ada DWG</option>
+        </select>
+        <select id="fSort" class="form-select" onchange="onFilter()">
+          <option value="recent">Terbaru</option>
+          <option value="number">No. drawing</option>
+          <option value="project">Project</option>
+        </select>
+      </div>
+
+      <div class="sel-bar" id="selBar">
+        <div><i class="fa-solid fa-square-check"></i> <b id="selCount">0</b> drawing dipilih (bisa lintas halaman &amp; project)</div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-custom" onclick="clearSel()">Batal pilih</button>
+          <button type="button" class="btn-custom primary" onclick="openDialog(null)"><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="d-table">
+          <thead><tr>
+            <th style="width:34px"><input type="checkbox" class="db-chk" id="chkAll" title="Pilih semua di halaman ini" onchange="toggleAll(this.checked)"></th>
+            <th>Drawing</th><th>Project</th><th>Folder</th><th>Revisi</th><th>Diupload</th><th>Pintasan</th><th>Aksi</th>
+          </tr></thead>
+          <tbody id="rows"><tr><td colspan="8" class="text-muted" style="font-size:12px">Memuat drawing...</td></tr></tbody>
+        </table>
+      </div>
+      <div id="pager"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Dialog pilih project + folder tujuan -->
+<div class="sc-overlay" id="dlg" onclick="if(event.target===this)closeDialog()">
+  <div class="sc-modal">
+    <div class="sc-modal-head">
+      <div class="card-title"><i class="fa-solid fa-link"></i>Tambah Pintasan Lintas Project</div>
+      <div class="d-muted mt-1">File asli tidak digandakan dan tetap di project asalnya. Pintasan selalu menampilkan revisi aktif terbaru.</div>
+      <div class="dlg-targets" id="dlgTargets"></div>
+    </div>
+    <div class="sc-modal-body">
+      <div class="dlg-cols">
+        <div class="dlg-col">
+          <h6><span>1. Project tujuan</span></h6>
+          <input id="dlgProjQ" class="form-control mb-2" type="search" placeholder="Cari project..." oninput="renderDlgProjects()" style="height:36px">
+          <div class="dlg-list" id="dlgProjects"></div>
+        </div>
+        <div class="dlg-col">
+          <h6><span>2. Folder tujuan</span><button type="button" class="btn-custom" id="dlgNewFolder" onclick="newFolder()" disabled><i class="fa-solid fa-folder-plus"></i> Folder baru</button></h6>
+          <input id="dlgFolderQ" class="form-control mb-2" type="search" placeholder="Cari folder..." oninput="renderDlgFolders()" style="height:36px">
+          <div class="dlg-list" id="dlgFolders"><div class="d-muted p-2">Pilih project tujuan dulu.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sc-modal-foot">
+      <div class="dlg-dest" id="dlgDest"></div>
+      <button type="button" class="btn-custom" onclick="closeDialog()">Batal</button>
+      <button type="button" class="btn-custom primary" id="dlgOk" onclick="saveShortcuts()" disabled><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PER_PAGE = 20;
+  let st = {q:"", project:"", has:"", sort:"recent", page:1};
+  let items = [], total = 0, projects = [], loadSeq = 0, searchTimer = null;
+  const selected = new Map();            // "projectId|nomor" -> {project_id, drawing_number, po_number}
+
+  function escapeHtml(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML;}
+  function fmtDate(s){ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?"-":d.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}); }
+  function showToast(m, type){ TRDToast.show({ type, message: m }); }   // toast.js
+  const skey = it => it.project_id + "|" + String(it.drawing_number).toLowerCase();
+
+  async function api(url, opts){
+    let res, raw;
+    try{ res = await fetch(url, opts); raw = await res.text(); }
+    catch(e){ throw new Error("Tidak bisa menghubungi server."); }
+    let j; try{ j = JSON.parse(raw); }catch(_){ throw new Error("Respons server tidak valid (HTTP "+res.status+")."); }
+    if(res.status === 401){ location.href = "index.html"; throw new Error(j.message || "Sesi login berakhir."); }
+    if(!j.success){ const e = new Error(j.message || "Permintaan gagal."); e.status = res.status; throw e; }
+    return j;
+  }
+
+  /* ---------- DAFTAR ---------- */
+  function onSearch(){ clearTimeout(searchTimer); searchTimer = setTimeout(()=>{ st.q = document.getElementById("fQ").value.trim(); st.page = 1; load(); }, 300); }
+  function onFilter(){
+    st.project = document.getElementById("fProject").value; st.has = document.getElementById("fHas").value;
+    st.sort = document.getElementById("fSort").value; st.page = 1; load();
+  }
+  function gotoPage(p){ st.page = p; load(); window.scrollTo({top:0, behavior:"smooth"}); }
+
+  async function load(){
+    const seq = ++loadSeq;
+    const qs = new URLSearchParams({q:st.q, project_id:st.project, has:st.has, sort:st.sort, page:st.page, per_page:PER_PAGE});
+    document.getElementById("rows").innerHTML = '<tr><td colspan="8" class="text-muted" style="font-size:12px">Memuat drawing...</td></tr>';
+    try{
+      const j = await api("drawing/database_list.php?"+qs.toString());
+      if(seq !== loadSeq) return;                       // ada permintaan yang lebih baru
+      const d = j.data;
+      items = d.items || []; total = d.total || 0; projects = d.projects || [];
+      const maxPage = Math.max(1, Math.ceil(total / PER_PAGE));
+      if(st.page > maxPage){ st.page = maxPage; return load(); }
+      fillProjectFilter();
+      render();
+    }catch(e){
+      if(seq !== loadSeq) return;
+      items = []; total = 0;
+      document.getElementById("rows").innerHTML = '<tr><td colspan="8"><div class="db-empty"><i class="fa-solid fa-triangle-exclamation"></i>'+escapeHtml(e.message)+'</div></td></tr>';
+      document.getElementById("pager").innerHTML = ""; document.getElementById("totalLabel").textContent = "0 drawing";
+    }
+  }
+
+  function fillProjectFilter(){
+    const sel = document.getElementById("fProject"), cur = st.project;
+    sel.innerHTML = '<option value="">Semua project</option>' + projects.map(p=>
+      '<option value="'+p.id+'">'+escapeHtml(p.po_number+" — "+p.project_name)+' ('+p.drawing_count+')</option>').join("");
+    sel.value = cur;
+  }
+
+  function thumb(it){
+    if(it.is_image && it.pdf_url) return '<a href="'+escapeHtml(it.pdf_url)+'" target="_blank"><img class="thumb" loading="lazy" src="'+escapeHtml(it.pdf_url)+'" alt=""></a>';
+    if(it.pdf_url) return '<span class="thumb thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>';
+    if(it.dwg_url) return '<span class="thumb thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>';
+    return '<span class="thumb thumb-ico"><i class="fa-regular fa-image"></i></span>';
+  }
+  function badge(it){
+    if(!it.badge) return "";
+    return it.badge==="baru" ? '<span class="badge bg-primary ms-1" style="font-size:10px">Baru</span>' : '<span class="badge bg-warning text-dark ms-1" style="font-size:10px">Diperbarui</span>';
+  }
+
+  function render(){
+    document.getElementById("totalLabel").textContent = total+" drawing";
+    const rows = document.getElementById("rows");
+    if(!items.length){
+      rows.innerHTML = '<tr><td colspan="8"><div class="db-empty"><i class="fa-solid fa-database"></i>'+
+        ((st.q||st.project||st.has) ? "Tidak ada drawing yang cocok dengan pencarian / filter." : "Belum ada drawing aktif di project mana pun.")+'</div></td></tr>';
+    }else{
+      rows.innerHTML = items.map((it,i)=>{
+        const k = skey(it), on = selected.has(k);
+        const exts = (it.pdf_ext?'<span class="ext-chip">'+escapeHtml(it.pdf_ext)+'</span>':'')+(it.dwg_ext?'<span class="ext-chip">'+escapeHtml(it.dwg_ext)+'</span>':'');
+        return '<tr class="'+(on?'sel':'')+'">'+
+          '<td><input type="checkbox" class="db-chk" aria-label="Pilih '+escapeHtml(it.drawing_number)+'" '+(on?'checked':'')+' onchange="toggleSel('+i+',this.checked)"></td>'+
+          '<td class="text-nowrap">'+thumb(it)+'<b>'+escapeHtml(it.drawing_number)+'</b>'+exts+badge(it)+'</td>'+
+          '<td><div style="font-weight:600">'+escapeHtml(it.po_number)+'</div><div class="d-muted">'+escapeHtml(it.project_name||"")+'</div></td>'+
+          '<td>'+(it.folder_name?'<i class="fa-regular fa-folder"></i> '+escapeHtml(it.folder_name):'<span class="d-dash">–</span>')+'</td>'+
+          '<td><span class="chip rev" style="padding:3px 9px">Rev.'+it.revision_number+'</span></td>'+
+          '<td>'+fmtDate(it.uploaded_at)+(it.uploaded_by_name?'<div class="d-muted">'+escapeHtml(it.uploaded_by_name)+'</div>':'')+'</td>'+
+          '<td>'+(it.shortcut_count?'<span class="sc-chip"><i class="fa-solid fa-link"></i> '+it.shortcut_count+'</span>':'<span class="d-dash">–</span>')+'</td>'+
+          '<td class="text-nowrap">'+
+            (it.pdf_url?'<a class="btn-custom" target="_blank" href="'+escapeHtml(it.pdf_url)+'" title="Buka PDF / gambar"><i class="fa-solid fa-eye"></i></a> ':'')+
+            (it.dwg_url?'<a class="btn-custom" target="_blank" href="'+escapeHtml(it.dwg_url)+'" title="Unduh DWG"><i class="fa-solid fa-download"></i></a> ':'')+
+            '<button type="button" class="btn-custom" title="Tambah pintasan ke project / folder lain" onclick="openDialog('+i+')"><i class="fa-solid fa-link"></i> Pintasan</button> '+
+            '<a class="btn-custom" title="Buka di project asal" href="drafter-project-detail.html?id='+it.project_id+'&open='+encodeURIComponent(it.drawing_number)+'"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>'+
+          '</td></tr>';
+      }).join("");
+    }
+    renderPager(); updateSelUi();
+  }
+
+  function renderPager(){
+    const pages = Math.ceil(total / PER_PAGE), el = document.getElementById("pager");
+    if(pages <= 1){ el.innerHTML = ""; return; }
+    el.innerHTML = '<div class="d-flex justify-content-center align-items-center gap-3 mt-3">'+
+      '<button type="button" class="btn-custom" '+(st.page<=1?'disabled':'')+' onclick="gotoPage('+(st.page-1)+')">&lsaquo; Sebelumnya</button>'+
+      '<span class="d-muted">Halaman '+st.page+' dari '+pages+'</span>'+
+      '<button type="button" class="btn-custom" '+(st.page>=pages?'disabled':'')+' onclick="gotoPage('+(st.page+1)+')">Berikutnya &rsaquo;</button></div>';
+  }
+
+  /* ---------- PILIHAN ---------- */
+  function toggleSel(i, on){
+    const it = items[i]; if(!it) return;
+    on ? selected.set(skey(it), {project_id:it.project_id, drawing_number:it.drawing_number, po_number:it.po_number})
+       : selected.delete(skey(it));
+    render();
+  }
+  function toggleAll(on){
+    items.forEach(it=>{ on ? selected.set(skey(it), {project_id:it.project_id, drawing_number:it.drawing_number, po_number:it.po_number}) : selected.delete(skey(it)); });
+    render();
+  }
+  function clearSel(){ selected.clear(); render(); }
+  function updateSelUi(){
+    document.getElementById("selCount").textContent = selected.size;
+    document.getElementById("selBar").classList.toggle("on", selected.size > 0);
+    const all = document.getElementById("chkAll");
+    all.checked = items.length > 0 && items.every(it=>selected.has(skey(it)));
+  }
+
+  /* ---------- DIALOG TUJUAN ---------- */
+  let dlg = null;   // {targets, proj, folders, folder, busy}
+
+  function openDialog(i){
+    let targets;
+    if(i === null){ targets = Array.from(selected.values()); }
+    else{ const it = items[i]; if(!it) return; targets = [{project_id:it.project_id, drawing_number:it.drawing_number, po_number:it.po_number}]; }
+    if(!targets.length){ showToast("Pilih drawing dulu."); return; }
+    dlg = {targets:targets, proj:null, folders:[], folder:null, busy:false, loadingFolders:false};
+    document.getElementById("dlgTargets").innerHTML = '<b>'+targets.length+' drawing:</b> '+targets.map(t=>escapeHtml(t.drawing_number)+' <span class="d-muted">('+escapeHtml(t.po_number)+')</span>').join(", ");
+    document.getElementById("dlgProjQ").value = ""; document.getElementById("dlgFolderQ").value = "";
+    document.getElementById("dlg").style.display = "flex";
+    renderDlgProjects(); renderDlgFolders(); updateDlgFoot();
+  }
+  function closeDialog(){ if(dlg && dlg.busy) return; document.getElementById("dlg").style.display = "none"; dlg = null; }
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDialog(); });
+
+  function renderDlgProjects(){
+    if(!dlg) return;
+    const q = document.getElementById("dlgProjQ").value.trim().toLowerCase();
+    const list = projects.filter(p=>!q || (p.po_number+" "+p.project_name).toLowerCase().includes(q));
+    document.getElementById("dlgProjects").innerHTML = list.map(p=>
+      '<div class="sc-opt'+(dlg.proj===p.id?' selected':'')+'" onclick="pickProject('+p.id+')">'+
+        '<div class="ico"><i class="fa-solid fa-diagram-project"></i></div>'+
+        '<div style="flex:1;min-width:0"><b>'+escapeHtml(p.po_number)+'</b><div class="d-muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHtml(p.project_name||"")+'</div></div>'+
+        (dlg.proj===p.id?'<i class="fa-solid fa-circle-check" style="color:#0466C8"></i>':'')+'</div>').join("") ||
+      '<div class="d-muted p-2">Project tidak ditemukan.</div>';
+  }
+
+  async function pickProject(id){
+    if(!dlg || dlg.busy || dlg.proj === id) return;
+    dlg.proj = id; dlg.folder = null; dlg.folders = []; dlg.loadingFolders = true;
+    renderDlgProjects(); renderDlgFolders(); updateDlgFoot();
+    await loadFolders(id);
+  }
+  async function loadFolders(id){
+    try{
+      const j = await api("drawing/folder_options.php?project_id="+encodeURIComponent(id)+"&_="+Date.now(), {cache:"no-store"});
+      if(!dlg || dlg.proj !== id) return;
+      dlg.folders = j.data || [];
+    }catch(e){ if(dlg && dlg.proj === id){ dlg.folders = []; showToast("Gagal memuat folder: "+e.message); } }
+    if(dlg && dlg.proj === id){ dlg.loadingFolders = false; renderDlgFolders(); updateDlgFoot(); }
+  }
+
+  function renderDlgFolders(){
+    if(!dlg) return;
+    const box = document.getElementById("dlgFolders");
+    document.getElementById("dlgNewFolder").disabled = !dlg.proj || dlg.busy;
+    if(!dlg.proj){ box.innerHTML = '<div class="d-muted p-2">Pilih project tujuan dulu.</div>'; return; }
+    if(dlg.loadingFolders){ box.innerHTML = '<div class="d-muted p-2">Memuat folder...</div>'; return; }
+    const q = document.getElementById("dlgFolderQ").value.trim().toLowerCase();
+    const list = dlg.folders.filter(f=>!q || f.path.toLowerCase().includes(q));
+    if(!dlg.folders.length){ box.innerHTML = '<div class="d-muted p-2">Project ini belum punya folder. Buat dulu lewat <b>Folder baru</b>.</div>'; return; }
+    box.innerHTML = list.map(f=>{
+      const idx = dlg.folders.indexOf(f), sel = dlg.folder === f.path;
+      return '<div class="sc-opt'+(sel?' selected':'')+'" style="margin-left:'+(q?0:f.depth*16)+'px" onclick="pickFolder('+idx+')">'+
+        '<div class="ico"><i class="fa-solid fa-folder"></i></div>'+
+        '<div style="flex:1;min-width:0"><b>'+escapeHtml(f.name)+'</b>'+(f.depth?'<div class="d-muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHtml(f.path)+'</div>':'')+'</div>'+
+        (sel?'<i class="fa-solid fa-circle-check" style="color:#0466C8"></i>':'')+'</div>';
+    }).join("") || '<div class="d-muted p-2">Folder tidak ditemukan.</div>';
+  }
+  function pickFolder(i){ if(!dlg || dlg.busy) return; const f = dlg.folders[i]; if(!f) return; dlg.folder = f.path; renderDlgFolders(); updateDlgFoot(); }
+
+  function updateDlgFoot(){
+    if(!dlg) return;
+    const p = projects.find(x=>x.id===dlg.proj);
+    document.getElementById("dlgDest").innerHTML = (p && dlg.folder)
+      ? '<i class="fa-solid fa-location-dot"></i> '+escapeHtml(p.po_number+" / "+dlg.folder.split("/").join(" / "))
+      : '<span class="d-muted">Pilih project dan folder tujuan.</span>';
+    document.getElementById("dlgOk").disabled = !(dlg.proj && dlg.folder) || dlg.busy;
+  }
+
+  async function newFolder(){
+    if(!dlg || !dlg.proj || dlg.busy) return;
+    const parent = dlg.folder || "";
+    const name = prompt("Nama folder baru"+(parent ? " di \""+parent+"\"" : "")+":");
+    if(name === null || !name.trim()) return;
+    const fd = new FormData(); fd.append("project_id", dlg.proj); fd.append("parent", parent); fd.append("name", name.trim());
+    try{
+      const j = await api("drawing/folder_create.php", {method:"POST", body:fd});
+      dlg.loadingFolders = true; renderDlgFolders();
+      await loadFolders(dlg.proj);
+      if(dlg && j.path){ dlg.folder = j.path; renderDlgFolders(); updateDlgFoot(); }
+      showToast("Folder dibuat.");
+    }catch(e){ alert("Gagal membuat folder: "+e.message); }
+  }
+
+  /* ---------- SIMPAN PINTASAN ---------- */
+  async function saveShortcuts(){
+    if(!dlg || !dlg.proj || !dlg.folder || dlg.busy) return;
+    dlg.busy = true;
+    const btn = document.getElementById("dlgOk"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+    const destProj = dlg.proj, destFolder = dlg.folder, targets = dlg.targets.slice();
+    const out = {ok:0, exists:0, failed:[]};
+    for(const t of targets){
+      const fd = new FormData();
+      fd.append("project_id", destProj); fd.append("target_type", "drawing");
+      fd.append("target_ref", t.drawing_number); fd.append("target_project_id", t.project_id);
+      fd.append("dest_folder", destFolder);
+      try{
+        await api("drawing/shortcut_add.php", {method:"POST", body:fd}); out.ok++;
+      }catch(e){
+        if(e.status === 409) out.exists++;
+        else out.failed.push(t.drawing_number+" ("+t.po_number+") — "+e.message);
+      }
+    }
+    btn.innerHTML = '<i class="fa-solid fa-link"></i> Tambah Pintasan';
+    dlg.busy = false;
+    const p = projects.find(x=>x.id===destProj);
+    closeDialog();
+    showResult(out, p, destProj, destFolder);
+    if(out.ok) selected.clear();
+    await load();
+  }
+
+  function showResult(out, p, destProj, destFolder){
+    const box = document.getElementById("resultBox");
+    const where = (p ? p.po_number : "project tujuan")+" / "+destFolder.split("/").join(" / ");
+    box.style.display = "block";
+    box.innerHTML = '<div class="result-box">'+
+      '<div class="d-flex flex-wrap gap-2 align-items-center"><b style="font-size:12px">Hasil pintasan ke '+escapeHtml(where)+'</b>'+
+        (out.ok?'<span class="chip ok"><i class="fa-solid fa-link"></i> '+out.ok+' pintasan dibuat</span>':'')+
+        (out.exists?'<span class="chip rev"><i class="fa-solid fa-circle-info"></i> '+out.exists+' sudah ada</span>':'')+
+        (out.failed.length?'<span class="chip bad"><i class="fa-solid fa-circle-xmark"></i> '+out.failed.length+' gagal</span>':'')+
+        (out.ok||out.exists?'<a class="btn-custom ms-auto" href="drafter-project-detail.html?id='+destProj+'&folder='+encodeURIComponent(destFolder)+'"><i class="fa-solid fa-folder-open"></i> Buka folder tujuan</a>':'')+
+      '</div>'+
+      (out.failed.length?'<div class="mt-2" style="font-size:11.5px;color:#b42318">'+out.failed.map(escapeHtml).join("<br>")+'</div>':'')+
+    '</div>';
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+    if(out.ok) showToast(out.ok+" pintasan ditambahkan. File asli tidak berpindah.");
+  }
+
+  load();
+</script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

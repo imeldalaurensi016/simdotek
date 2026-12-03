@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Profil Customer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:#fbf4f4;color:#3b1e20;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.info-value{font-family:'Inter',sans-serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#480005 0%,#8a020b 60%,#c80411 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(72,0,5,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-text{line-height:1.25}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#8a020b;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#8a020b;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN + TOPBAR */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ede9e9;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#2a0f11;margin:0}
+.page-title p{font-size:13px;color:#7a5658;margin:4px 0 0}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #e9e4e4;background:#fff;color:#694749;border-radius:11px;cursor:pointer;transition:all .25s ease}
+.notification:hover{color:#c80411;border-color:#f0cdcf;background:#fff8f8}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#c80411;color:#fff;border-radius:50%;font-size:9px;font-weight:700;border:2px solid #fff}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8a020b,#c80411);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#a88486;margin-top:1px}
+
+/* PROFILE CARD */
+.profile-card{background:#fff;border:1px solid #ede9e9;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(42,15,17,.045)}
+.profile-cover{height:115px;position:relative;background:linear-gradient(135deg,#480005,#8a020b,#c80411)}
+.profile-main{position:relative;padding:0 25px 25px;text-align:left}
+.profile-photo{width:86px;height:86px;margin-top:-43px;margin-left:0;margin-right:0;margin-bottom:0;position:relative;background:#fff;color:#8a020b;border:5px solid #fff;border-radius:50%;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(42,15,17,.14)}
+.profile-name{margin-top:13px;font-size:20px;font-weight:700;color:#2a0f11}
+.profile-role{margin-top:3px;font-size:12.5px;color:#7a5658}
+.profile-badge{display:inline-flex;align-items:center;margin-top:11px;padding:6px 11px;background:#e4f8ee;color:#05854e;border-radius:20px;font-size:10.5px;font-weight:700}
+.profile-badge i{font-size:7px}
+
+/* SECTION */
+.section-card{background:#fff;border:1px solid #ede9e9;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(42,15,17,.045)}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #f4f0f1}
+.section-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#3b1e20}
+.section-title i{color:#c80411;font-size:13px;margin-right:8px}
+.section-subtitle{margin-top:4px;font-size:11.5px;color:#a88486}
+
+.account-body{padding:22px}
+.info-item{display:block;padding:14px 0;border-bottom:1px solid #f4f1f1}
+.info-item:last-child{border-bottom:none}
+.info-label{font-size:11.5px;color:#a88486;margin-bottom:5px}
+.info-value{font-size:13.5px;font-weight:600;color:#3b1e20;text-align:left}
+.role-badge{display:inline-flex;padding:6px 11px;background:#f6eff0;color:#a3040f;border-radius:20px;font-size:10.5px;font-weight:700}
+
+/* HAK AKSES */
+.access-item{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:10px;background:#fff8f8;border:1px solid #f0e9ea;border-radius:11px}
+.access-item:last-child{border-bottom:1px solid #f0e9ea}
+.access-icon{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f6eff0;color:#c80411;border-radius:9px;font-size:13px}
+.access-name{font-size:12.5px;font-weight:700;color:#2a0f11}
+.access-desc{margin-top:3px;font-size:10.5px;color:#7a5658;line-height:1.5}
+
+/* TATA CARA PENGGUNAAN */
+.guide-body{padding:22px}
+.guide-item{position:relative;display:flex;align-items:flex-start;gap:14px;padding:0 0 22px;margin:0 0 20px;border-bottom:0}
+.guide-item:last-child{margin-bottom:0;padding-bottom:0}
+.guide-item:not(:last-child)::after{content:"";position:absolute;left:17px;top:37px;bottom:0;width:1px;background:#e7dadb}
+.guide-number{position:relative;z-index:2;width:35px;height:35px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8a020b,#c80411);color:#fff;border-radius:10px;font-size:11px;font-family:'Inter',sans-serif;font-weight:700;box-shadow:0 4px 10px rgba(200,4,17,.2)}
+.guide-title{font-size:12.5px;font-weight:700;color:#2a0f11;margin-bottom:5px}
+.guide-text{font-size:11.5px;color:#7a5658;line-height:1.7}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+.sidebar{width:220px}
+.main-content{margin-left:220px;padding-left:22px;padding-right:22px}
+.profile-info{display:none}
+}
+@media(max-width:768px){
+.sidebar{width:72px;padding:20px 10px}
+.brand{justify-content:center;padding-left:0;padding-right:0}
+.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}
+.menu-link,.logout-link{justify-content:center;padding:12px}
+.menu-link i,.logout-link i{margin:0}
+.sidebar-bottom{left:10px;right:10px}
+.main-content{margin-left:72px;padding:0 16px 25px}
+.topbar{height:70px}
+.page-title h1{font-size:19px}
+.page-title p{font-size:10px}
+}
+@media(max-width:576px){
+.profile-info{display:none}
+.profile-main{padding-left:18px;padding-right:18px}
+}
+
+/* tambahan khusus customer */
+.menu-link{cursor:pointer}
+.menu-badge{margin-left:auto;min-width:19px;height:19px;padding:0 6px;border-radius:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:22px}
+.sum-box{border:1px solid #ede9e9;border-radius:12px;padding:14px;text-align:center;background:#fff8f8}
+.sum-box b{display:block;font-size:22px;font-weight:700;color:#8a020b;font-family:'Inter',sans-serif}
+.sum-box span{font-size:10.5px;color:#7a5658;font-weight:600}
+.st-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #f4f1f1}
+.st-row:last-child{border-bottom:none}
+.st-row .chip{flex:0 0 150px;justify-content:center}
+.st-desc{font-size:11.5px;color:#7a5658;line-height:1.6}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.chip-baru{background:#f6f4f4;color:#7a5658}
+.chip-proses{background:#fff1e6;color:#c2410c}
+.chip-selesai{background:#e4f8ee;color:#05854e}
+.chip-setuju{background:#e8f1fd;color:#0452a3}
+.chip-kembali{background:#fee4e2;color:#b42318}
+@media(max-width:992px){.sum-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:576px){.sum-grid{grid-template-columns:repeat(2,1fr)}.st-row{flex-direction:column}.st-row .chip{flex:none}}
+</style>
+
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme-rutan.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-rutan-icon.png">
+<link rel="apple-touch-icon" href="logo-rutan-icon.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+
+  <div class="user-box">
+    <div class="user-avatar sideAvatar" data-pf="initial">C</div>
+    <div>
+      <div class="user-name sideName" data-pf="name">Customer</div>
+      <div class="user-role">Pemohon</div>
+    </div>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="customer-workorder.html#buat" class="menu-link"><i class="fa-solid fa-file-circle-plus"></i><span>Buat Work Order</span></a></li>
+    <li><a href="customer-workorder.html#status" class="menu-link"><i class="fa-solid fa-list-check"></i><span>Status Work Order</span><span class="menu-badge d-none" id="badgeKembali" title="Work order dikembalikan"></span></a></li>
+    <li><a href="customer-workorder.html#riwayat" class="menu-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Revisi</span></a></li>
+    <li><a href="customer-workorder.html#tracking" class="menu-link"><i class="fa-solid fa-route"></i><span>Product Tracking</span></a></li>
+    <li><a href="customer-profile.html" class="menu-link active"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Profil</h1>
+      <p>Informasi akun dan panduan penggunaan Work Order</p>
+    </div>
+
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+
+      <div class="profile-mini">
+        <div class="profile-avatar sideAvatar">C</div>
+        <div class="profile-info">
+          <strong class="sideName">Customer</strong>
+          <span>Pemohon</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROFILE HEADER -->
+  <section class="profile-card mb-4">
+    <div class="profile-cover"></div>
+    <div class="profile-main">
+      <div class="profile-photo sideAvatar" data-pf="initial">C</div>
+      <div class="profile-name sideName" data-pf="name">Customer</div>
+      <div class="profile-role">Pemohon Work Order</div>
+      <div class="profile-badge"><i class="fa-solid fa-circle me-1"></i>Akun Aktif</div>
+    </div>
+  </section>
+
+  <!-- RINGKASAN WORK ORDER -->
+  <section class="section-card mb-4">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-chart-simple"></i>Ringkasan Work Order Saya</div>
+      <div class="section-subtitle">Jumlah work order berdasarkan status</div>
+    </div>
+    <div class="sum-grid">
+      <div class="sum-box"><b id="sumTotal">-</b><span>Total</span></div>
+      <div class="sum-box"><b id="sumMenunggu">-</b><span>Menunggu Engineer</span></div>
+      <div class="sum-box"><b id="sumKembali">-</b><span>Dikembalikan</span></div>
+      <div class="sum-box"><b id="sumProses">-</b><span>Disetujui / Diproses</span></div>
+      <div class="sum-box"><b id="sumSelesai">-</b><span>Selesai</span></div>
+    </div>
+  </section>
+
+  <!-- INFORMASI + HAK AKSES -->
+  <section class="mb-4">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="section-card h-100">
+          <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-user"></i>Informasi Akun</div>
+            <div class="section-subtitle">Informasi pengguna yang sedang login</div>
+          </div>
+          <div class="account-body">
+            <div class="info-item">
+              <div class="info-label">Nama Pengguna</div>
+              <div class="info-value sideName" data-pf="name">Customer</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Username</div>
+              <div class="info-value" id="infoUsername">customer</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Role</div>
+              <div class="info-value"><span class="role-badge" data-pf="role">Customer</span></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Batas Review Engineer</div>
+              <div class="info-value">Maksimal 1 x 24 jam</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="section-card h-100">
+          <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-shield-halved"></i>Hak Akses</div>
+            <div class="section-subtitle">Menu yang dapat diakses oleh Customer</div>
+          </div>
+          <div class="account-body">
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-file-circle-plus"></i></div><div><div class="access-name">Buat Work Order</div><div class="access-desc">Mengisi formulir permintaan gambar / teknis dan melampirkan dokumen pendukung</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-list-check"></i></div><div><div class="access-name">Status Work Order</div><div class="access-desc">Memantau status, melihat detail, dan mengirim ulang work order milik sendiri yang dikembalikan</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div class="access-name">Riwayat Revisi</div><div class="access-desc">Melihat tiap pengiriman, komentar Engineer, dan PDF setiap revisi</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-box-open"></i></div><div><div class="access-name">Packing List</div><div class="access-desc">Melihat dan mengunduh PDF Packing List serta foto peti yang dikirim QC untuk project Anda</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-bell"></i></div><div><div class="access-name">Notifikasi</div><div class="access-desc">Menerima pemberitahuan saat work order disetujui atau dikembalikan</div></div></div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TATA CARA -->
+  <section class="section-card mb-4">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-circle-info"></i>Tata Cara Penggunaan</div>
+      <div class="section-subtitle">Alur work order dari Customer sampai Drafter</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-item">
+        <div class="guide-number">01</div>
+        <div>
+          <div class="guide-title">Buat Work Order</div>
+          <div class="guide-text">Buka menu <strong>Buat Work Order</strong>, isi semua kolom bertanda (*), lampirkan sketsa / referensi, lalu kirim. PDF work order terbentuk otomatis (Rev 0).</div>
+        </div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-number">02</div>
+        <div>
+          <div class="guide-title">Diperiksa Engineer</div>
+          <div class="guide-text">Engineer memeriksa kelengkapan data dalam maksimal <strong>1 x 24 jam</strong>. Jika lewat batas waktu, work order dikembalikan otomatis kepada Anda.</div>
+        </div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-number">03</div>
+        <div>
+          <div class="guide-title">Disetujui: Diteruskan ke Drafter</div>
+          <div class="guide-text">Jika disetujui, work order diteruskan ke Drafter dan statusnya berubah menjadi <strong>Disetujui</strong>, lalu <strong>Diproses</strong> dan <strong>Selesai</strong>.</div>
+        </div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-number">04</div>
+        <div>
+          <div class="guide-title">Dikembalikan: Perbaiki &amp; Kirim Ulang</div>
+          <div class="guide-text">Jika tidak disetujui, Engineer menulis komentar. Baca komentarnya di <strong>Status Work Order</strong> atau <strong>Riwayat Revisi</strong>, klik <strong>Perbaiki &amp; Kirim Ulang</strong>, dan timer 24 jam dimulai lagi dari awal.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTI STATUS -->
+  <section class="section-card mb-4">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-tags"></i>Arti Status</div>
+      <div class="section-subtitle">Status yang tampil pada work order Anda</div>
+    </div>
+    <div class="account-body">
+      <div class="st-row"><span class="chip chip-baru"><i class="fa-solid fa-clock"></i>Menunggu Engineer</span><div class="st-desc">Work order sudah terkirim dan sedang menunggu pemeriksaan Engineer (maksimal 24 jam).</div></div>
+      <div class="st-row"><span class="chip chip-kembali"><i class="fa-solid fa-rotate-left"></i>Dikembalikan</span><div class="st-desc">Tidak disetujui Engineer (atau lewat 24 jam). Lihat komentar, perbaiki, lalu kirim ulang.</div></div>
+      <div class="st-row"><span class="chip chip-setuju"><i class="fa-solid fa-thumbs-up"></i>Disetujui</span><div class="st-desc">Data dinyatakan lengkap dan diteruskan ke Drafter.</div></div>
+      <div class="st-row"><span class="chip chip-proses"><i class="fa-solid fa-spinner"></i>Diproses</span><div class="st-desc">Drafter sedang mengerjakan work order Anda.</div></div>
+      <div class="st-row"><span class="chip chip-selesai"><i class="fa-solid fa-circle-check"></i>Selesai</span><div class="st-desc">Pekerjaan Drafter telah selesai.</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (sessionStorage.getItem("trd_logged_in") !== "true" || sessionStorage.getItem("trd_user_role") !== "customer") {
+    window.location.replace("index.html");
+    return;
+  }
+
+  var name = sessionStorage.getItem("trd_user_name") || "Customer";
+  var initial = name.trim().charAt(0).toUpperCase() || "C";
+  document.querySelectorAll(".sideName").forEach(function(e){ e.textContent = name; });
+  document.querySelectorAll(".sideAvatar").forEach(function(e){ e.textContent = initial; });
+  document.getElementById("infoUsername").textContent = sessionStorage.getItem("trd_user_username") || "customer";
+
+  // ringkasan work order + badge "dikembalikan"
+  fetch("workorder/API.php?action=list", {credentials: "same-origin", cache: "no-store"})
+    .then(function(res){
+      if (res.status === 401) { window.location.replace("index.html"); throw new Error("401"); }
+      return res.json();
+    })
+    .then(function(r){
+      var rows = (r && r.data) || [];
+      function cnt(arr){ return rows.filter(function(x){ return arr.indexOf(x.status) >= 0; }).length; }
+      var kembali = cnt(["DIKEMBALIKAN"]);
+      document.getElementById("sumTotal").textContent = rows.length;
+      document.getElementById("sumMenunggu").textContent = cnt(["MENUNGGU_ENGINEER", "BARU"]);
+      document.getElementById("sumKembali").textContent = kembali;
+      document.getElementById("sumProses").textContent = cnt(["DISETUJUI", "DIPROSES"]);
+      document.getElementById("sumSelesai").textContent = cnt(["SELESAI"]);
+      var b = document.getElementById("badgeKembali");
+      b.textContent = kembali; b.classList.toggle("d-none", kembali === 0);
+    })
+    .catch(function(){
+      ["sumTotal","sumMenunggu","sumKembali","sumProses","sumSelesai"].forEach(function(id){
+        document.getElementById(id).textContent = "-";
+      });
+    });
+
+  // klik notifikasi -> buka Status Work Order
+  var nList = document.getElementById("notificationList");
+  if (nList) nList.addEventListener("click", function(ev){
+    if (ev.target.closest(".notification-item")) window.location.href = "customer-workorder.html#status";
+  });
+
+  document.querySelector(".logout-link").addEventListener("click", function(ev) {
+    ev.preventDefault();
+    fetch("auth/logout.php", { method: "POST", credentials: "same-origin" })
+      .catch(function() {})
+      .then(function() {
+        try { sessionStorage.clear(); } catch(e) {}
+        window.location.replace("index.html");
+      });
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+<script src="profile-account.js"></script>
+<script>SimdotekProfile.init("customer", { logout: false });</script>
+</body>
+</html>

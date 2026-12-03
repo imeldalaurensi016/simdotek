@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMDOTEK | Detail Project Drafter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:#f4f7fb;color:#1e293b;font-size:14px}
+    a{text-decoration:none}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:255px;padding:28px 18px;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+    .brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+    .brand-title{font-size:16px;font-weight:700}.brand-subtitle{font-size:11px;opacity:.8;margin-top:3px}
+    .user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.1);border-radius:12px}
+    .user-avatar{width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#023E8A;border-radius:50%;font-weight:700}
+    .user-name{font-size:13px;font-weight:600}.user-role{font-size:11px;opacity:.8;margin-top:2px}
+    .menu-title{font-size:10.5px;font-weight:600;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+    .menu{list-style:none;padding:0;margin:0}.menu li{margin-bottom:5px}
+    .menu-link,.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500}
+    .menu-link:hover,.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .menu-link.active{background:#fff;color:#023E8A;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .menu-link i,.logout-link i{width:19px;text-align:center}.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:22px}
+    .main{margin-left:255px;min-height:100vh;padding:0 32px 40px}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+    .page-title h1{margin:0;font-size:24px;font-weight:700;color:#0f172a}.page-title p{margin:4px 0 0;font-size:13px;color:#56637a}
+    .topbar-right{display:flex;align-items:center;gap:16px}.notification{position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer}
+    .notification-badge{position:absolute;right:-4px;top:-4px;width:17px;height:17px;display:grid;place-items:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;border:2px solid #fff}
+    .profile-mini{display:flex;align-items:center;gap:9px}.profile-avatar{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+    .profile-info strong{display:block;font-size:13px}.profile-info span{display:block;font-size:11px;color:#8493a8}
+    .card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 5px 18px rgba(15,23,42,.045);overflow:hidden;margin-bottom:20px}
+    .card-header{padding:18px 22px;border-bottom:1px solid #edf1f7;display:flex;align-items:center;justify-content:space-between}
+    .card-title{font-size:14px;font-weight:700;color:#0f172a}.card-title i{color:#0466C8;margin-right:8px}
+    .card-body{padding:22px}
+    .project-head{background:linear-gradient(135deg,#001B48,#023E8A,#0466C8);color:#fff;padding:24px;border-radius:16px;margin-bottom:20px;position:relative;overflow:hidden}
+    .project-head small{opacity:.8}.project-head h2{font-size:23px;margin:4px 0 7px;font-weight:700}.project-head p{margin:0;opacity:.88;font-size:13px}
+    .badge-status{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:20px;background:rgba(255,255,255,.14);font-size:11px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-item{padding:15px;border:1px solid #e8eef5;border-radius:12px;background:#fbfdff}.info-label{font-size:11px;color:#8493a8;margin-bottom:5px}.info-value{font-size:13px;font-weight:600;color:#1e293b}
+    .doc-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #edf1f7}.doc-row:last-child{border-bottom:0}.doc-left{display:flex;align-items:center;gap:12px}.doc-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8}.doc-name{font-size:13px;font-weight:600}.doc-meta{font-size:11px;color:#8493a8;margin-top:2px}.doc-actions{display:flex;gap:8px}
+    .btn-custom{border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:9px;padding:8px 12px;font-size:11.5px;font-weight:600}.btn-custom.primary{background:#0466C8;color:#fff;border-color:#0466C8}.btn-custom:hover{background:#023E8A;color:#fff;border-color:#023E8A}
+    .upload-box{border:1px dashed #bcd4ef;border-radius:13px;padding:18px;background:#f8fbff}.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-label{font-size:12px;font-weight:600;color:#3b4759}.form-control,.form-select{height:44px;border:1px solid #d5e0ec;border-radius:10px;font-size:12px}
+    .revision{display:flex;align-items:flex-start;gap:13px;padding:13px 0;border-bottom:1px solid #edf1f7}.revision:last-child{border-bottom:0}.rev-badge{min-width:55px;text-align:center;padding:5px 7px;border-radius:8px;background:#e4f8ee;color:#05854e;font-size:10px;font-weight:700}.revision strong{font-size:12px}.revision span{display:block;color:#8493a8;font-size:11px;margin-top:3px}
+    .d-table{width:100%;border-collapse:collapse;font-size:12px}.d-table th{text-align:left;font-size:11px;font-weight:600;color:#8493a8;padding:9px 10px;border-bottom:1px solid #e4eaf2;white-space:nowrap}.d-table td{padding:10px;border-bottom:1px solid #f0f3f8;vertical-align:middle}.d-table tr:last-child td{border-bottom:0}.d-table tbody tr:hover{background:#f8fbff}
+    .d-muted{color:#8493a8;font-size:11px}.d-dash{color:#b8c3d2}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600}.chip.ok{background:#e4f8ee;color:#05854e}.chip.rev{background:#fff4d6;color:#a16207}.chip.bad{background:#fdecec;color:#b42318}
+    .result-box{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:14px 16px}
+    .btn-custom:disabled{opacity:.45;pointer-events:none}
+    .status-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .btn-done{background:#e4f8ee;color:#05854e;border-color:#b7e8cf}.btn-done:hover{background:#05854e;color:#fff;border-color:#05854e}
+    .btn-partial{background:#fff4d6;color:#a16207;border-color:#f3dfa4}.btn-partial:hover{background:#c2410c;color:#fff;border-color:#c2410c}
+    .btn-done.is-current{background:#05854e;color:#fff;border-color:#05854e;pointer-events:none}
+    .btn-partial.is-current{background:#c2410c;color:#fff;border-color:#c2410c;pointer-events:none}
+    @media(max-width:992px){.sidebar{width:220px}.main{margin-left:220px}.info-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.sidebar{position:relative;width:100%;height:auto}.sidebar-bottom{position:static;margin-top:20px}.main{margin-left:0;padding:0 18px 30px}.info-grid,.upload-grid{grid-template-columns:1fr}.topbar{height:auto;padding:18px 0;gap:12px}.topbar-right .profile-info{display:none}}
+    .thumb{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid #d3e4fa;vertical-align:middle;margin-right:10px;background:#f8fbff}
+  .thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#8493a8;font-size:15px}
+  .lock-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#8a5a00;background:#fff4d6;border-radius:999px;padding:2px 9px}
+  .folder-item{border:1px solid #e8eef5;border-radius:12px;margin-bottom:10px;background:#fbfdff;overflow:hidden}
+  .folder-item:last-child{margin-bottom:0}
+  .folder-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:13px 16px}
+  .folder-left{display:flex;align-items:center;gap:12px}
+  .folder-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8;font-size:15px}
+  .folder-body{padding:6px 16px 14px;border-top:1px solid #edf1f7;background:#fff}
+  .btn-dots{border:1px solid transparent;background:transparent;color:#56637a;width:32px;height:32px;border-radius:50%;cursor:pointer;vertical-align:middle}
+  .btn-dots:hover{background:#e8f1fd;color:#0466C8}
+  .ctx-menu{display:none;position:fixed;z-index:4000;min-width:190px;background:#fff;border:1px solid #e4eaf2;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:6px}
+  .ctx-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:9px 12px;border-radius:8px;font-size:12.5px;color:#1e293b;cursor:pointer}
+  .ctx-menu button:hover{background:#f1f6fd}.ctx-menu button i{width:16px;text-align:center;color:#0466C8}
+  .ctx-menu button.danger,.ctx-menu button.danger i{color:#b42318}
+  .ico-wrap{position:relative;display:inline-block;vertical-align:middle;margin-right:10px}
+  .ico-wrap .thumb{margin-right:0}
+  .sc-arrow{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #bcd4ef;color:#0466C8;font-size:8px}
+  .thumb-sc{border-style:dashed}
+  .sc-chip{display:inline-block;font-size:10px;font-weight:600;color:#5b21b6;background:#efe9fe;border-radius:999px;padding:2px 8px;margin-left:4px}
+  .sc-row td{background:#fcfbff}
+  .sc-folder{border:1px dashed #cbbdf3;border-radius:12px;margin-top:10px;background:#fcfbff;overflow:hidden}
+  .sc-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3500;align-items:center;justify-content:center;padding:18px}
+  .sc-modal{background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .sc-modal-head{padding:18px 20px 10px}.sc-modal-body{padding:0 20px;overflow:auto;flex:1}.sc-modal-foot{padding:14px 20px;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #edf1f7}
+  .sc-opt{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fbfdff}
+  .sc-opt:hover{border-color:#0466C8}.sc-opt.selected{border-color:#0466C8;background:#eaf3fe}.sc-opt.disabled{opacity:.55;cursor:not-allowed}.sc-opt.disabled:hover{border-color:#e8eef5}
+  .loc-modal{max-width:520px}
+  .st-modal{max-width:940px}
+  .st-cols{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+  .st-col h6{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin:0 0 8px}
+  .st-list{height:340px;overflow:auto;padding-right:2px}
+  .st-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-bottom:8px;color:#56637a}
+  .st-crumb a{color:#0466C8;font-weight:600;cursor:pointer}.st-crumb a:hover{text-decoration:underline}.st-crumb .sep{color:#b8c3d2}.st-crumb b{color:#0f172a}
+  .st-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:6px;background:#fbfdff}
+  .st-item.on{border-color:#0466C8;background:#eaf3fe}
+  .st-item input{width:16px;height:16px;accent-color:#0466C8;cursor:pointer;flex:none}
+  .st-item .ic{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#eef4fd;flex:none;font-size:13px}
+  .st-item .nm{flex:1;min-width:0;cursor:pointer}.st-item .nm b{display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .st-sum{font-size:12px;color:#0b3a7a;margin-right:auto;min-width:0}
+  .sc-chip.st-src{background:#e0f2fe;color:#075985}
+  @media(max-width:800px){.st-cols{grid-template-columns:1fr}}
+  .loc-row{margin-bottom:12px}.loc-lbl{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+  .loc-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0f172a}
+  .loc-crumb .seg{background:#eaf3fe;color:#0466C8;border-radius:8px;padding:3px 9px}.loc-crumb .seg.last{background:#0466C8;color:#fff}.loc-crumb .sep{color:#94a3b8;font-size:10px}
+  .loc-path{font-family:Consolas,Menlo,monospace;font-size:12px;background:#f1f5f9;border-radius:8px;padding:7px 10px;word-break:break-all;color:#0f172a}
+  .loc-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:12.5px}
+
+  .drv-search{height:38px;width:240px;border-radius:24px;background:#eaf1fb;border:0;padding-left:16px}
+  .drv-chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .drv-chip{border:1px solid #c7d3e3;background:#fff;border-radius:8px;padding:6px 14px;font-size:12.5px;cursor:pointer;color:#344054}
+  .drv-chip.on{background:#d3e3fd;border-color:#d3e3fd;color:#0b3a7a;font-weight:600}
+  .drv-bar{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-bottom:14px}
+  .drv-crumb{border:0;background:transparent;font-size:18px;color:#344054;padding:4px 10px;border-radius:18px;cursor:pointer}
+  .drv-crumb:hover{background:#eef3fa}.drv-crumb.cur{color:#111827;font-weight:600;cursor:default}
+  .drv-sep{font-size:11px;color:#667085}
+  .drv-lbl{font-size:12.5px;font-weight:600;color:#475467;margin:6px 0 8px}
+  .drv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+  .drv-folder{display:flex;align-items:center;gap:10px;background:#f0f4f9;border-radius:14px;padding:12px 8px 12px 14px;cursor:pointer}
+  .drv-folder:hover{background:#e3ecf8}
+  .drv-folder{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .drv-folder>i{font-size:20px;color:#5f6b7c}
+  .drv-folder .nm{flex:1;min-width:0}.drv-folder b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .drv-new{border:1px solid #c7d3e3;background:#fff;border-radius:22px;padding:7px 16px;font-size:12.5px;font-weight:600;color:#0b3a7a;cursor:pointer}
+  .drv-new:hover{background:#e8f1fd}
+  .drv-upload{display:none;border:1px dashed #bcd4ef;border-radius:13px;padding:16px;background:#f8fbff;margin-bottom:16px}
+  .drv-upload.on{display:block}
+  tr.drv-hl>td{background:#fff3c4!important;box-shadow:inset 0 2px 0 #f5b400,inset 0 -2px 0 #f5b400}
+  .drv-folder.drv-hl{background:#fff3c4;outline:2px solid #f5b400}
+  .drv-empty{text-align:center;padding:40px 10px}
+  .drv-empty-ico{font-size:64px;color:#9db7e0;margin-bottom:10px}
+  .drv-empty-t{font-size:20px;color:#1f2937;margin-bottom:4px}
+  /* satu baris per file: nama file + label jenis kecil, tombol ikon di kanan */
+  .eng-list{border:1px solid #e8eef5;border-radius:12px;background:#fbfdff;overflow:hidden}
+  .eng-file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid #edf1f7}
+  .eng-file:first-child{border-top:0}
+  .eng-group{border-top:1px solid #edf1f7}
+  .eng-group:first-child{border-top:0}
+  .eng-group-head{display:flex;align-items:center;gap:10px;padding:9px 12px}
+  .eng-group-head b{font-size:12.5px}
+  .eng-group .eng-file{padding-left:56px;border-top:1px dashed #edf1f7}
+  .eng-file-name{display:flex;align-items:center;gap:10px;min-width:0}
+  .eng-file-name b{display:block;font-size:12.5px;word-break:break-all}
+  .eng-meta{font-size:11px;color:#7b8aa0;margin-top:2px}
+  .eng-tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:4px;background:#e8f1ff;color:#1d4ed8}
+  .eng-tag.cus{background:#e9f8f0;color:#05854e}
+  .eng-acts{display:flex;gap:6px;flex-shrink:0}
+  .eng-acts .btn-custom{padding:6px 10px}
+  @media (max-width:576px){ .eng-file{flex-wrap:wrap} .eng-acts{padding-left:46px} .eng-group .eng-file{padding-left:24px} }
+  /* Report Packing List QC */
+  .plq-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .plq-form .form-control{height:40px;font-size:12.5px}
+  @media (max-width:576px){ .plq-form{grid-template-columns:1fr} }
+  .eng-lock{display:none;align-items:center;gap:10px;background:#fff7e6;border:1px solid #ffd89a;color:#8a5a00;border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:12.5px}
+  .eng-lock.on{display:flex}
+  .drv-new:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+ <!-- TEMA SIMDOTEK: harus paling akhir supaya menimpa style di atas -->
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<style>
+    .dc-group{border:1px solid #e8eef5;border-radius:12px;margin-bottom:12px;background:#fbfdff;overflow:hidden}
+    .dc-ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#f2f7fd;border-bottom:1px solid #e8eef5}
+    .dc-gname{font-size:13px;font-weight:700;color:#0f172a;word-break:break-all}
+    .dc-gmeta{font-size:11px;color:#56637a}
+    .dc-item{padding:10px 14px;border-bottom:1px solid #f0f3f8}.dc-item:last-child{border-bottom:0}
+    .dc-item.pend{background:#fff8e6}
+    .dc-who{font-size:12.5px;font-weight:600}.dc-role{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:#e8f1fd;color:#0466C8;font-size:10px;font-weight:600;text-transform:capitalize}
+    .dc-time{font-size:11px;color:#8493a8;margin-left:8px}
+    .dc-text{font-size:13px;white-space:pre-wrap;word-break:break-word;margin-top:4px}
+    .dc-tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:600}
+    .dc-tag.pend{background:#fff4d6;color:#a16207}.dc-tag.done{background:#e4f8ee;color:#05854e}
+    /* balasan Drafter / Electrical */
+    .dc-item.reply{background:#f3f8ff;padding-left:34px;position:relative}
+    .dc-item.reply::before{content:"\21B3";position:absolute;left:14px;top:10px;color:#8bb4ea;font-size:13px}
+    .dc-tag.reply{background:#e8f1fd;color:#0466C8}
+    .dc-del{border:0;background:transparent;color:#dc2626;font-size:11px;cursor:pointer;padding:0;margin-left:8px}
+    .dc-del:hover{text-decoration:underline}
+    .dc-reply{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;background:#fff;border-top:1px solid #e8eef5}
+    .dc-reply textarea{flex:1;min-height:38px;border:1px solid #dde6f0;border-radius:10px;padding:8px 11px;font-size:12.5px;outline:none;resize:vertical}
+    .dc-reply textarea:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.09)}
+  </style>
+  <script src="toast.js"></script>
+  <!-- akun Electrical: tulisan 'Folder Drafter' -> 'Folder Electrical' -->
+  <script src="folder-space.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="brand-title">SIMDOTEK</div><div class="brand-subtitle">Document &amp; Drawing Management</div></div></div>
+  <div class="user-box"><div class="user-avatar">D&E</div><div><div class="user-name">Drafter &amp; Electrical</div><div class="user-role">Technical Drawing</div></div></div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="drafter-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li>
+      <a href="drafter-workorder.html" class="menu-link">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Work Order</span>
+      </a>
+    </li>
+    <li><a href="drafter-project.html" class="menu-link active"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="drafter-folder.html" class="menu-link"><i class="fa-solid fa-folder-tree"></i><span>Folder Drafter</span></a></li>
+    <li><a href="drafter-monitoring.html" class="menu-link"><i class="fa-solid fa-chart-column"></i><span>Monitoring</span></a></li>
+    <li><a href="drafter-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom"><a href="index.html" class="logout-link" onclick="sessionStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="page-title"><h1>Detail Project</h1><p>Kelola drawing berdasarkan project yang dipilih</p></div>
+    <div class="topbar-right">
+      <div class="notification-wrapper"><button class="notification" type="button" id="notificationButton"><i class="fa-regular fa-bell"></i><span class="notification-badge"></span></button><div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div></div>
+      <div class="profile-mini"><div class="profile-avatar">D&amp;E</div><div class="profile-info"><strong>Drafter &amp; Electrical</strong><span>Technical Drawing</span></div></div>
+    </div>
+  </header>
+
+  <a href="drafter-project.html" class="back-to-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Project</a>
+
+  <div class="project-head">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+      <div><small id="poLabel">PO-024</small><h2 id="projectName">Project Mesin A</h2><p id="projectDesc">Detail project dan dokumen yang berkaitan.</p></div>
+      <span class="badge-status"><i class="fa-solid fa-spinner"></i><span id="statusLabel">On Process</span></span>
+    </div>
+  </div>
+
+  <!-- Informasi Project: tepat di bawah kepala project, sama dengan Detail Project role lain -->
+  <section class="card">
+    <div class="card-header"><div class="card-title"><i class="fa-solid fa-circle-info"></i>Informasi Project</div></div>
+    <div class="card-body">
+      <!-- bentuk sama dengan Detail Project PPIC (gaya .pinfo di theme.css) -->
+      <div class="info-grid pinfo">
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="info-label">Nomor PO</div><div class="info-value" id="infoPo">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-folder-open"></i></div><div><div class="info-label">Nama Project</div><div class="info-value" id="infoProject">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="info-label">Tanggal Project</div><div class="info-value" id="infoDate">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-flag-checkered"></i></div><div><div class="info-label">Target Produksi</div><div class="info-value" id="infoTarget">-</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="engSection">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-file-lines"></i>Dokumen Engineer</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="engCount" class="badge bg-secondary-subtle text-secondary">0 dokumen</span>
+        <button type="button" class="btn-custom" onclick="refreshEngineerDocs(true)"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+      </div>
+    </div>
+    <div class="card-body" id="engList"><div class="text-muted" style="font-size:12px">Memuat dokumen engineer...</div></div>
+  </section>
+
+  <section class="card" id="dcSection">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-regular fa-comment-dots"></i>Komentar Revisi dari Engineer</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="dcCount" class="badge bg-secondary-subtle text-secondary">0 komentar</span>
+        <label class="d-flex align-items-center gap-1" style="font-size:12px;color:#56637a;cursor:pointer;margin:0"><input type="checkbox" id="dcOnlyPending" onchange="renderDrComments()"> Hanya yang perlu direvisi</label>
+        <button type="button" class="btn-custom" onclick="loadDrComments(true)"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+      </div>
+    </div>
+    <div class="card-body" id="dcList"><div class="text-muted" style="font-size:12px">Memuat komentar...</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-body status-card">
+      <div>
+        <div class="card-title" style="margin-bottom:6px"><i class="fa-solid fa-clipboard-check"></i>Kelengkapan Gambar</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span id="completeChip" class="chip rev"><i class="fa-solid fa-triangle-exclamation"></i> Belum Lengkap</span>
+          <span id="completeInfo" class="d-muted"></span>
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" class="btn-custom btn-done" id="btnDone" onclick="setDrawingStatus('SELESAI')"><i class="fa-solid fa-circle-check"></i> Gambar Selesai</button>
+        <button type="button" class="btn-custom btn-partial" id="btnPartial" onclick="setDrawingStatus('BELUM_LENGKAP')"><i class="fa-solid fa-rotate-left"></i> Batal Lengkap</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-folder-tree"></i>Drawing Aktif</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="drv-new" onclick="newFolder()"><i class="fa-solid fa-folder-plus"></i> Tambah Folder</button>
+        <button type="button" class="drv-new" onclick="pickUpload('files')"><i class="fa-solid fa-file-circle-plus"></i> Tambah File</button>
+        <button type="button" class="drv-new" onclick="pickUpload('folder')"><i class="fa-solid fa-upload"></i> Upload Folder</button>
+        <button type="button" class="drv-new" onclick="openStoreDialog()"><i class="fa-solid fa-link"></i> Pintasan dari Folder Drafter</button>
+        <button type="button" class="drv-new" onclick="printActiveHere()"><i class="fa-solid fa-print"></i> Print Semua</button>
+        <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none">
+        <input type="file" id="filesInput" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.drw,.html,.htm" style="display:none">
+        <input id="activeSearch" class="form-control drv-search" type="search" placeholder="Telusuri drawing" oninput="activePage=1;renderActive()">
+        <span id="drawingVersion" class="badge bg-success-subtle text-success">Belum ada drawing</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="doneLock" class="eng-lock"><i class="fa-solid fa-lock"></i><div><b>Drawing terkunci: gambar sudah ditandai SELESAI.</b> Drawing tidak bisa ditambah, direvisi, diganti nama, dihapus, atau diberi pintasan. Tekan <b>Batal Lengkap</b> di atas kalau masih perlu diubah.</div></div>
+      <div id="engLock" class="eng-lock"><i class="fa-solid fa-lock"></i><div><b>Upload drawing terkunci.</b> Engineer belum mengunggah dokumen untuk project ini. Upload terbuka otomatis setelah dokumen Engineer tersedia.</div></div>
+      <div id="uploadPanel" class="drv-upload">
+        <div id="pendingBox" class="mt-1" style="display:none"></div>
+        <div id="progressWrap" class="mt-3" style="display:none">
+          <div class="progress" style="height:8px"><div id="progressBar" class="progress-bar" style="width:0%"></div></div>
+          <div id="progressText" class="text-muted mt-1" style="font-size:11px"></div>
+        </div>
+        <div id="uploadActions" style="display:none;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button class="btn-custom" type="button" id="clearBtn" onclick="clearPending()" disabled style="color:#b42318;border-color:#fecaca"><i class="fa-solid fa-trash"></i> Hapus Pilihan</button>
+          <button class="btn-custom" type="button" id="cancelBtn" onclick="cancelUpload()" style="display:none;color:#b42318;border-color:#fecaca"><i class="fa-solid fa-ban"></i> Batal Kirim</button>
+          <button class="btn-custom primary" type="button" id="saveBtn" onclick="saveDrawings()" disabled><i class="fa-solid fa-upload"></i> Simpan Drawing</button>
+        </div>
+        <div id="resultBox" class="mt-3" style="display:none"></div>
+      </div>
+      <div id="printBox" class="result-box mb-3" style="display:none"></div>
+      <div class="drv-chips">
+        <button type="button" id="chipAll" class="drv-chip on" onclick="setActiveFilter('all')">Semua</button>
+        <button type="button" id="chipUpd" class="drv-chip" onclick="setActiveFilter('updated')">Baru / diperbarui</button>
+      </div>
+      <select id="activeFilter" style="display:none"><option value="all">all</option><option value="updated">updated</option></select>
+      <div id="activeList"><div class="text-muted" style="font-size:12px">Memuat drawing...</div></div>
+    </div>
+  </section>
+
+  <!-- REPORT PACKING LIST QC: Drafter cukup mengirim Excel ke QC/PC (pengisian FINISH & S-Curve diurus QC/PC) -->
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-list-check"></i>Report Packing List QC</div>
+      <span id="plqCount" class="badge bg-secondary-subtle text-secondary">0 file</span>
+    </div>
+    <div class="card-body">
+      <div class="d-muted" style="margin-bottom:10px">Kirim packing list Excel (.xlsx) ke QC/PC. Setelah terkirim, selanjutnya diurus QC/PC.</div>
+      <div class="plq-form">
+        <input type="file" id="plqFile" class="form-control" accept=".xlsx">
+        <button type="button" class="btn-custom primary" id="plqBtn" onclick="uploadPackingList()"><i class="fa-solid fa-paper-plane"></i> Kirim ke QC/PC</button>
+      </div>
+      <div id="plqList" style="margin-top:12px"><div class="text-muted" style="font-size:12px">Memuat...</div></div>
+    </div>
+  </section>
+
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-folder-tree"></i>Riwayat Upload Folder</div>
+      <span id="batchCount" class="badge bg-secondary-subtle text-secondary">0 upload</span>
+    </div>
+    <div class="card-body" id="batchList"><div class="text-muted" style="font-size:12px">Memuat riwayat upload...</div></div>
+  </section>
+</main>
+
+<input type="file" id="reviseInput" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.drw,.html,.htm" style="display:none">
+<div class="ctx-menu" id="ctxMenu"></div>
+<div class="sc-overlay" id="scOverlay" onclick="if(event.target===this)closeShortcutDialog()">
+  <div class="sc-modal">
+    <div class="sc-modal-head">
+      <div class="card-title"><i class="fa-solid fa-link"></i>Tambah Pintasan</div>
+      <div class="d-muted mt-1">Pintasan ke: <b id="scTargetLabel"></b></div>
+      <div class="d-muted">Pilih folder tujuan. File / folder asli tidak digandakan dan tetap di lokasinya.</div>
+      <input id="scSearch" class="form-control mt-2" type="search" placeholder="Cari folder tujuan..." style="height:38px" oninput="renderScList()">
+    </div>
+    <div class="sc-modal-body" id="scList"></div>
+    <div class="sc-modal-foot">
+      <button type="button" class="btn-custom" onclick="closeShortcutDialog()">Batal</button>
+      <button type="button" class="btn-custom primary" id="scConfirm" onclick="saveShortcut()" disabled><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+    </div>
+  </div>
+</div>
+<div class="sc-overlay" id="locOverlay" onclick="if(event.target===this)closeLocation()">
+  <div class="sc-modal loc-modal">
+    <div class="sc-modal-head">
+      <div class="card-title"><i class="fa-solid fa-location-dot"></i>Lokasi Asli</div>
+      <div class="d-muted mt-1" id="locSubtitle"></div>
+    </div>
+    <div class="sc-modal-body" id="locBody"></div>
+    <div class="sc-modal-foot">
+      <button type="button" class="btn-custom" onclick="closeLocation()">Tutup</button>
+      <button type="button" class="btn-custom" id="locCopy" onclick="copyLocation()"><i class="fa-regular fa-copy"></i> Salin lokasi</button>
+      <button type="button" class="btn-custom primary" id="locGo" onclick="goFromLocation()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di daftar</button>
+    </div>
+  </div>
+</div>
+<div class="sc-overlay" id="stOverlay" onclick="if(event.target===this)closeStoreDialog()">
+  <div class="sc-modal st-modal">
+    <div class="sc-modal-head">
+      <div class="card-title"><i class="fa-solid fa-link"></i>Tambah Pintasan dari Folder Drafter</div>
+      <div class="d-muted mt-1">Pilih project dan folder tujuan, lalu pilih file / folder dari Folder Drafter. File asli tidak digandakan dan tetap di Folder Drafter.</div>
+    </div>
+    <div class="sc-modal-body">
+      <div class="st-cols">
+        <div class="st-col">
+          <h6>1. Project &amp; folder tujuan</h6>
+          <select id="stProject" class="form-select mb-2" onchange="stPickProject(this.value)" style="height:38px;font-size:13px"></select>
+          <input id="stFolderQ" class="form-control mb-2" type="search" placeholder="Cari folder tujuan..." oninput="stRenderDest()" style="height:36px">
+          <div class="st-list" id="stDest"></div>
+        </div>
+        <div class="st-col">
+          <h6>2. Pilih file / folder dari Folder Drafter</h6>
+          <div class="st-crumb" id="stCrumb"></div>
+          <input id="stQ" class="form-control mb-2" type="search" placeholder="Cari nama file / folder..." oninput="stRenderSrc()" style="height:36px">
+          <div class="st-list" id="stSrc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sc-modal-foot">
+      <div class="st-sum" id="stSum"></div>
+      <button type="button" class="btn-custom" onclick="closeStoreDialog()">Batal</button>
+      <button type="button" class="btn-custom primary" id="stConfirm" onclick="stSave()" disabled><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const poParam = params.get("po") || "";
+  const idParam = params.get("id") || "";
+
+  /* Login belum terhubung ke tabel users: role dipetakan ke id user seed (sama seperti ppic-project-detail.html) */
+  const ROLE_TO_USER_ID = {ppic:1, drafter:2, spv:3, nesting:4, electrical:5, qc:6};
+  function getCurrentUserId(){ return ROLE_TO_USER_ID[sessionStorage.getItem("trd_user_role")] || ROLE_TO_USER_ID.drafter; }
+
+  // PRINTABLE_EXT = bisa digabung/dicetak lewat pdf-lib; HTML ikut diterima upload tapi tidak ikut dicetak gabungan
+  const PRINTABLE_EXT = ["pdf","jpg","jpeg","png"];
+  const PREVIEW_EXT = PRINTABLE_EXT.concat(["html","htm"]), CAD_EXT = ["dwg","dxf","drw"];
+  const SHORTCUT_EXT = ["lnk"];                                       // shortcut Windows: dibaca, file tujuan dipakai
+  const IGNORE_EXT = ["url","website"];                               // shortcut internet: diabaikan diam-diam
+  const IGNORE_NAMES = ["desktop.ini","thumbs.db",".ds_store"];       // file sistem: diabaikan otomatis
+  const MAX_GROUPS_PER_REQUEST = 10, MAX_BYTES_PER_REQUEST = 6 * 1024 * 1024;
+
+  let project = null;     // data project dari project/detail.php
+  let drawings = [];      // hasil drawing/list.php: [{drawing_number, active, history}]
+  let pending = [];       // drawing yang siap diupload
+  let rejected = [];      // file yang ditolak (format salah / dobel / shortcut tidak ketemu)
+  const openPendingFolders = new Set();   // folder depan yang isinya sedang dibuka (Lihat folder)
+  let placements = [];     // pintasan (.lnk) yang akan dibuat setelah upload: [{kind,ref,dest,number}]
+  let pendingFolders = []; // folder (dan subfolder) yang dipilih untuk diupload: [{name,count}]
+  let shortcutUsed = [];  // shortcut yang berhasil diikuti: ["GA-001 ← Folder B/GA-001.pdf"]
+
+  function showToast(message, type){ TRDToast.show({ type, message }); }   // toast.js
+  function escapeHtml(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML;}
+  function fmtDate(s){ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?"-":d.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}); }
+  function fmtTarget(s){ if(!s) return "-"; const d=new Date(s); return isNaN(d)?s:d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"}); }
+  function fileLabel(path){ return path ? decodeURIComponent(path.split("/").pop()) : null; }
+
+  /* ---------- LOAD DATA ---------- */
+  async function loadProject(){
+    const q = idParam ? ("id="+encodeURIComponent(idParam)) : ("po="+encodeURIComponent(poParam || "PO-024"));
+    try{
+      const res = await fetch("project/detail.php?"+q); const json = await res.json();
+      if(!json.success){ alert(json.message || "Project tidak ditemukan."); location.href="drafter-project.html"; return false; }
+      project = json.data;
+    }catch(e){ alert("Gagal menghubungi server untuk mengambil detail project."); return false; }
+    document.getElementById("poLabel").textContent = project.po_number + (project.so_number ? " • SO " + project.so_number : "");
+    document.getElementById("projectName").textContent = project.project_name;
+    // Selesai = PPIC sudah Konfirmasi Project Selesai (projects.finished_at)
+    const stEl = document.getElementById("statusLabel");
+    stEl.textContent = project.finished_at ? "Selesai" : (String(project.status || "").toUpperCase() === "READY" ? "Siap Produksi" : "On Process");
+    if (stEl.previousElementSibling) stEl.previousElementSibling.className = project.finished_at ? "fa-solid fa-circle-check" : "fa-solid fa-spinner";
+    document.getElementById("projectDesc").textContent = "Customer: " + (project.customer_name || "-");
+    document.getElementById("infoPo").textContent = project.po_number;
+    document.getElementById("infoProject").textContent = project.project_name;
+    document.getElementById("infoDate").textContent = fmtTarget(project.project_date);
+    document.getElementById("infoTarget").textContent = fmtTarget(project.target_production);
+    return true;
+  }
+
+  async function loadDrawings(){
+    try{
+      const res = await fetch("drawing/list.php?project_id="+encodeURIComponent(project.id)+"&role=drafter&sort=recent");
+      const json = await res.json();
+      drawings = json.success ? (json.data || []) : [];
+    }catch(e){ drawings = []; showToast("Gagal memuat daftar drawing."); }
+    await loadShortcuts();
+    await loadFolders();
+    await loadBatches();   // loadBatches juga merender ulang Drawing Aktif (dikelompokkan per folder upload)
+    loadDrComments();      // status "perlu revisi / sudah direvisi" ikut diperbarui setiap drawing dimuat ulang
+  }
+
+  /* ---------- KOMENTAR REVISI DARI ENGINEER + BALASAN DRAFTER ---------- */
+  // Komentar ditulis Engineer di halaman project-nya; Drafter / Electrical bisa membalas di sini.
+  // "Perlu revisi" = komentar ENGINEER yang ditulis pada revisi yang masih aktif sekarang; kalau drawing
+  // sudah direvisi lebih baru, ditandai "Sudah direvisi". Balasan Drafter tidak dihitung "perlu revisi".
+  let drComments = [];
+  let dcGroupNums = [];   // nomor drawing per kotak balasan yang sedang tampil (index = data-gi)
+  async function loadDrComments(toast){
+    try{
+      const res = await fetch("drawing_comment/list.php?project_id="+encodeURIComponent(project.id), {credentials:"same-origin", cache:"no-store"});
+      const json = await res.json();
+      if(!json.success) throw new Error(json.message || "Gagal memuat komentar.");
+      drComments = json.data || [];
+    }catch(e){
+      drComments = [];
+      document.getElementById("dcList").innerHTML = '<div class="text-muted" style="font-size:12px;color:#b42318">'+escapeHtml(e.message)+'</div>';
+      document.getElementById("dcCount").textContent = "0 komentar";
+      return;
+    }
+    renderDrComments();
+    if(toast) showToast("Komentar dimuat ulang.");
+  }
+
+  function drActiveRev(num){
+    const d = drawings.find(x=>String(x.drawing_number).toLowerCase() === String(num).toLowerCase());
+    return d && d.active ? Number(d.active.revision_number) : null;
+  }
+
+  function renderDrComments(){
+    const box = document.getElementById("dcList");
+    const only = document.getElementById("dcOnlyPending").checked;
+    // simpan balasan yang sedang diketik supaya tidak hilang saat daftar dimuat ulang
+    const drafts = new Map();
+    box.querySelectorAll("textarea[data-gi]").forEach(t=>{ if(t.value) drafts.set(lc(dcGroupNums[Number(t.dataset.gi)] || ""), t.value); });
+    const groups = new Map();
+    drComments.forEach(c=>{
+      const k = String(c.drawing_number).toLowerCase();
+      if(!groups.has(k)) groups.set(k, {num:c.drawing_number, items:[]});
+      groups.get(k).items.push(c);
+    });
+
+    let pendingTotal = 0;
+    const list = [];
+    groups.forEach(g=>{
+      const rev = drActiveRev(g.num);
+      g.rev = rev;
+      g.items.forEach(c=>{
+        c._reply = c.created_by_role !== "engineer";
+        c._pend = !c._reply && (c.revision_number === null || rev === null || Number(c.revision_number) >= rev);
+        if(c._pend) pendingTotal++;
+      });
+      g.pend = g.items.filter(c=>c._pend).length;
+      const shown = only ? g.items.filter(c=>c._pend) : g.items;
+      if(shown.length) list.push({g:g, shown:shown});
+    });
+    list.sort((a, b)=>(b.g.pend > 0) - (a.g.pend > 0) || String(a.g.num).localeCompare(String(b.g.num), undefined, {numeric:true, sensitivity:"base"}));
+
+    document.getElementById("dcCount").textContent = drComments.length + " komentar" + (pendingTotal ? " • " + pendingTotal + " perlu revisi" : "");
+    document.getElementById("dcCount").className = "badge " + (pendingTotal ? "bg-warning-subtle text-warning-emphasis" : "bg-secondary-subtle text-secondary");
+
+    if(!list.length){
+      dcGroupNums = [];
+      box.innerHTML = '<div class="text-muted" style="font-size:12px">' + (drComments.length ? "Tidak ada komentar yang perlu direvisi." : "Belum ada komentar dari Engineer.") + '</div>';
+      return;
+    }
+    dcGroupNums = list.map(x=>x.g.num);
+    box.innerHTML = list.map((x, gi)=>{
+      const g = x.g;
+      return '<div class="dc-group"><div class="dc-ghead"><span class="dc-gname"><i class="fa-solid fa-drafting-compass" style="color:#0466C8;margin-right:6px"></i>'+escapeHtml(g.num)+'</span>' +
+        '<span class="dc-gmeta">' + (g.rev !== null ? 'Revisi aktif: Rev.' + g.rev : 'Drawing tidak aktif / tidak ditemukan') + ' • ' + g.pend + ' perlu revisi</span></div>' +
+        x.shown.map(c=>{
+          const tag = c._reply
+            ? '<span class="dc-tag reply"><i class="fa-solid fa-reply"></i> Balasan' + (c.revision_number !== null ? ' • pada Rev.' + escapeHtml(c.revision_number) : '') + '</span>'
+            : '<span class="dc-tag '+(c._pend?'pend':'done')+'">' + (c._pend
+                ? '<i class="fa-solid fa-pen-ruler"></i> Perlu revisi' + (c.revision_number !== null ? ' • ditulis pada Rev.' + escapeHtml(c.revision_number) : '')
+                : '<i class="fa-solid fa-check"></i> Sudah direvisi • ditulis pada Rev.' + escapeHtml(c.revision_number) + ', kini Rev.' + g.rev) + '</span>';
+          return '<div class="dc-item'+(c._reply ? ' reply' : (c._pend ? ' pend' : ''))+'"><div><span class="dc-who">'+escapeHtml(c.created_by_name || "-")+'</span><span class="dc-role">'+escapeHtml(c.created_by_role || "")+'</span><span class="dc-time">'+fmtDate(c.created_at)+'</span>' +
+            (c.mine ? '<button type="button" class="dc-del" data-dcdel="'+Number(c.id)+'"><i class="fa-solid fa-trash-can"></i> Hapus</button>' : '') + '</div>' +
+            '<div class="dc-text">'+escapeHtml(c.comment)+'</div>' + tag + '</div>';
+        }).join("") +
+        (g.rev !== null
+          ? '<div class="dc-reply"><textarea rows="1" maxlength="1000" data-gi="'+gi+'" placeholder="Balas komentar Engineer, mis. &quot;Sudah diperbaiki di revisi berikutnya&quot;...">'+escapeHtml(drafts.get(lc(g.num)) || "")+'</textarea>' +
+            '<button type="button" class="btn-custom primary" data-dcsend="'+gi+'"><i class="fa-solid fa-reply"></i> Balas</button></div>'
+          : '') + '</div>';
+    }).join("");
+  }
+
+  // Balas / hapus balasan (Drafter & Electrical). Engineer mendapat notifikasi setiap ada balasan.
+  document.getElementById("dcList").addEventListener("click", async function(ev){
+    const sb = ev.target.closest("[data-dcsend]");
+    if(sb){
+      const gi = sb.getAttribute("data-dcsend"), num = dcGroupNums[Number(gi)];
+      const ta = this.querySelector('textarea[data-gi="'+gi+'"]');
+      const text = ta ? ta.value.trim() : "";
+      if(!num) return;
+      if(!text){ showToast("Balasan tidak boleh kosong.", "warning"); if(ta) ta.focus(); return; }
+      sb.disabled = true;
+      try{
+        const fd = new FormData();
+        fd.append("project_id", project.id); fd.append("drawing_number", num); fd.append("comment", text);
+        const res = await fetch("drawing_comment/add.php", {method:"POST", body:fd, credentials:"same-origin"});
+        const j = await res.json().catch(()=>null);
+        if(!res.ok || !j || !j.success) throw new Error((j && j.message) || "Gagal mengirim balasan.");
+        ta.value = "";
+        await loadDrComments();
+        showToast("Balasan terkirim ke Engineer.", "success");
+      }catch(e){ sb.disabled = false; showToast(e.message, "error"); }
+      return;
+    }
+    const db = ev.target.closest("[data-dcdel]");
+    if(db){
+      if(!await simConfirm("Hapus balasan ini?")) return;
+      db.disabled = true;
+      try{
+        const fd = new FormData(); fd.append("id", db.getAttribute("data-dcdel"));
+        const res = await fetch("drawing_comment/delete.php", {method:"POST", body:fd, credentials:"same-origin"});
+        const j = await res.json().catch(()=>null);
+        if(!res.ok || !j || !j.success) throw new Error((j && j.message) || "Gagal menghapus balasan.");
+        await loadDrComments();
+      }catch(e){ db.disabled = false; showToast(e.message, "error"); }
+    }
+  });
+
+  /* ---------- DOKUMEN ENGINEER (acuan drafter) + KUNCI UPLOAD ---------- */
+  let engDocs = [], engineerReady = false;
+  function engHasFile(d){ return !!(d.pdf_url || d.dwg_url); }
+  async function loadEngineerDocs(){
+    try{
+      const res = await fetch("engineer/list.php?project_id="+encodeURIComponent(project.id));
+      const json = await res.json();
+      engDocs = json.success ? (json.data || []).filter(engHasFile) : [];
+    }catch(e){ engDocs = []; }
+    engineerReady = engDocs.length > 0;
+    renderEngineerDocs();
+    applyUploadLock();
+  }
+  async function refreshEngineerDocs(toast){
+    await loadEngineerDocs();
+    if(toast) showToast(engineerReady ? "Dokumen engineer dimuat ulang." : "Belum ada dokumen dari Engineer.");
+  }
+  function applyUploadLock(){
+    const done = isDrawingDone(), lock = !engineerReady || done;
+    const b = document.getElementById("engLock"); if(b) b.classList.toggle("on", !engineerReady && !done);
+    const dl = document.getElementById("doneLock"); if(dl) dl.classList.toggle("on", done);
+    const why = done ? "Terkunci: gambar sudah ditandai Selesai (tekan Batal Lengkap untuk mengubah)" : "Terkunci: belum ada dokumen dari Engineer";
+    document.querySelectorAll('[onclick^="pickUpload("],[onclick^="newFolder("]').forEach(el=>{ el.disabled = lock; el.title = lock ? why : ""; });
+    document.querySelectorAll('[onclick^="openStoreDialog("]').forEach(el=>{ el.disabled = done; el.title = done ? why : ""; });
+    const up = document.getElementById("uploadPanel"); if(up) up.style.opacity = lock ? ".55" : "";
+    const sv = document.getElementById("saveBtn"); if(sv && lock) sv.disabled = true;
+  }
+  function engLockedToast(){ showToast("Upload terkunci: Engineer belum mengunggah dokumen untuk project ini."); }
+  // Gambar Selesai = semua perubahan drawing dikunci (server juga menolak, lihat drawing_block_if_done)
+  function isDrawingDone(){ return !!(project && project.drawing_status === "SELESAI"); }
+  function doneLocked(){
+    if(!isDrawingDone()) return false;
+    showToast("Drawing terkunci karena gambar sudah ditandai Selesai. Tekan \"Batal Lengkap\" dulu untuk mengubahnya.", "error");
+    return true;
+  }
+  function engFileRow(kind, url, name, pdfUrl, meta, tip){
+    const ico = kind==="dwg" ? '<span class="thumb thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>' : '<span class="thumb thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>';
+    const dl = url + (url.indexOf("?")<0 ? "?" : "&") + "download=1";
+    const acts = (kind==="pdf" ? '<a class="btn-custom" target="_blank" title="Lihat" href="'+escapeHtml(url)+'"><i class="fa-solid fa-eye"></i></a>' : '')+
+      '<a class="btn-custom" title="Download" href="'+escapeHtml(dl)+'" download="'+escapeHtml(name)+'"><i class="fa-solid fa-download"></i></a>'+
+      (kind==="pdf" ? '<button type="button" class="btn-custom" title="Print" onclick="printEngDoc(\''+escapeHtml(url)+'\')"><i class="fa-solid fa-print"></i></button>' : '')+
+      (kind==="dwg" && pdfUrl ? '<button type="button" class="btn-custom" title="DWG tidak bisa dicetak dari browser: yang dicetak PDF/gambar drawing ini" onclick="printEngDoc(\''+escapeHtml(pdfUrl)+'\')"><i class="fa-solid fa-print"></i></button>' : '');
+    return '<div class="eng-file" title="'+escapeHtml(tip||"")+'"><div class="eng-file-name">'+ico+'<div style="min-width:0"><b>'+escapeHtml(name)+'</b><div class="eng-meta">'+meta+'</div></div></div><div class="eng-acts">'+acts+'</div></div>';
+  }
+  // "Drawing Penawaran WO-x - Nama (Rev.0)" / "Dokumen Customer WO-x" -> label pendek; judul lengkap tetap di tooltip
+  function engTag(d){
+    const t = String(d.title||""), wo = (t.match(/\bWO-[\w-]+/) || [""])[0], rev = (t.match(/\(Rev\.(\d+)\)\s*$/) || [])[1];
+    if(/^Drawing Penawaran/i.test(t)) return '<span class="eng-tag">Drawing Penawaran'+(rev!=null ? ' Rev.'+rev : '')+'</span>'+escapeHtml(wo);
+    if(/^Dokumen Customer/i.test(t)) return '<span class="eng-tag cus">Dokumen Customer</span>'+escapeHtml(wo);
+    return '<span class="eng-tag cus">Berkas Customer</span>'+escapeHtml(t);
+  }
+  function renderEngineerDocs(){
+    const box = document.getElementById("engList");
+    document.getElementById("engCount").textContent = engDocs.length+" dokumen";
+    if(!engDocs.length){
+      box.innerHTML = '<div class="d-muted"><i class="fa-solid fa-hourglass-half"></i> Belum ada dokumen dari Engineer untuk project ini. Drafter bisa mengunggah drawing setelah dokumen Engineer tersedia.</div>';
+      return;
+    }
+    const rowsOf = (d, meta)=>{
+      const tip = (d.title||"")+(d.note ? "\n"+d.note : "");
+      let files = "";
+      if(d.pdf_url) files += engFileRow("pdf", d.pdf_url, d.pdf_name || (d.title+".pdf"), null, meta, tip);
+      if(d.dwg_url) files += engFileRow("dwg", d.dwg_url, d.dwg_name || (d.title+".dwg"), d.pdf_url, meta, tip);
+      return files;
+    };
+    // semua drawing penawaran dijadikan SATU kelompok (per Work Order), dokumen lain tetap satu baris per file
+    const pen = engDocs.filter(d=>/^Drawing Penawaran/i.test(d.title||"")), other = engDocs.filter(d=>pen.indexOf(d) < 0);
+    const byWo = {};
+    pen.forEach(d=>{ const wo = (String(d.title).match(/\bWO-[\w-]+/) || ["-"])[0]; (byWo[wo] = byWo[wo] || []).push(d); });
+    const penHtml = Object.keys(byWo).map(wo=>{
+      const list = byWo[wo], nFile = list.reduce((s,d)=>s+(d.pdf_url?1:0)+(d.dwg_url?1:0), 0);
+      const last = list.map(d=>String(d.uploaded_at||"")).sort().pop();
+      return '<div class="eng-group"><div class="eng-group-head"><span class="thumb thumb-ico"><i class="fa-solid fa-folder-open"></i></span><div style="min-width:0">'+
+        '<b>Drawing Penawaran</b><div class="eng-meta"><span class="eng-tag">'+nFile+' file</span>'+escapeHtml(wo)+' &bull; '+fmtDate(last)+'</div></div></div>'+
+        list.map(d=>{ const rev = (String(d.title).match(/\(Rev\.(\d+)\)\s*$/) || [])[1]; return rowsOf(d, rev!=null ? 'Rev.'+rev : ''); }).join("")+'</div>';
+    }).join("");
+    document.getElementById("engCount").textContent = (Object.keys(byWo).length + other.length)+" dokumen";
+    box.innerHTML = '<div class="eng-list">'+penHtml+other.map(d=>rowsOf(d, engTag(d)+' &bull; '+fmtDate(d.uploaded_at))).join("")+'</div>';
+  }
+  // Print PDF engineer: buka di iframe tersembunyi lalu panggil dialog cetak (cadangan: buka tab baru)
+  function printEngDoc(url){
+    showToast("Menyiapkan cetak...");
+    const f = document.createElement("iframe");
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    f.onload = ()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.open(url, "_blank"); } setTimeout(()=>f.remove(), 120000); };
+    f.src = url;
+    document.body.appendChild(f);
+  }
+
+  /* ---------- PRINT SEMUA DRAWING DI FOLDER ---------- */
+  // PDF dan gambar (JPG/PNG) drawing aktif di folder + subfoldernya digabung jadi satu PDF di browser, lalu dicetak sekaligus.
+  // DWG tidak bisa dicetak dari browser: yang dicetak adalah PDF/gambar milik drawing itu.
+  let printingAll = false, mergedUrl = "", mergedName = "";
+
+  // Tombol print di baris DWG: mencetak PDF/gambar dari drawing yang sama
+  function dwgPrintBtn(r){
+    const ext = extOf(r && r.pdf_path) || String((r && r.pdf_ext) || "pdf").toLowerCase();
+    if(r && r.pdf_url && PRINTABLE_EXT.includes(ext))
+      return '<button type="button" class="btn-custom" title="Print PDF/gambar drawing ini (DWG tidak bisa dicetak dari browser)" onclick="printEngDoc(\''+escapeHtml(r.pdf_url)+'\')"><i class="fa-solid fa-print"></i></button>';
+    return '<button type="button" class="btn-custom" disabled title="Drawing ini tidak punya PDF/gambar untuk dicetak"><i class="fa-solid fa-print"></i></button>';
+  }
+
+  function loadPdfLib(){
+    if(window.PDFLib) return Promise.resolve();
+    return new Promise((ok, fail)=>{
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+      s.onload = ok;
+      s.onerror = ()=>fail(new Error("Library PDF gagal dimuat. Periksa koneksi internet."));
+      document.head.appendChild(s);
+    });
+  }
+
+  function printProg(text, done, total){
+    const box = document.getElementById("printBox");
+    box.style.display = "block";
+    box.innerHTML = '<b style="font-size:12px"><i class="fa-solid fa-print"></i> Menyiapkan cetak...</b>' +
+      '<div style="height:8px;border-radius:6px;background:#e4eaf2;overflow:hidden;margin:10px 0 4px"><div style="height:100%;background:#0466C8;width:' + Math.round(done / Math.max(total, 1) * 100) + '%"></div></div>' +
+      '<div class="d-muted">' + done + ' dari ' + total + ' file. ' + escapeHtml(text) + ' Jangan tutup halaman ini.</div>';
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function printMerged(){
+    if(!mergedUrl) return;
+    const fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    fr.onload = ()=>{
+      try{ fr.contentWindow.focus(); fr.contentWindow.print(); }
+      catch(e){ window.open(mergedUrl, "_blank"); showToast("Dibuka di tab baru, cetak lewat Ctrl+P."); }
+      setTimeout(()=>fr.remove(), 120000);
+    };
+    fr.src = mergedUrl;
+    document.body.appendChild(fr);
+  }
+  function closePrintBox(){ document.getElementById("printBox").style.display = "none"; }
+
+  // Kumpulkan PDF/gambar drawing aktif dari satu folder (dan semua subfoldernya)
+  function collectPrintable(node){
+    const items = []; let noPdf = 0;
+    const walk = x=>{
+      x.ds.forEach(d=>{
+        const a = d.active; if(!a) return;
+        const ext = extOf(a.pdf_path) || (a.pdf_url ? "pdf" : "");
+        if(a.pdf_url && PRINTABLE_EXT.includes(ext)) items.push({name:dispName(d.drawing_number, a.pdf_path, ext), url:a.pdf_url, ext:ext});
+        else noPdf++;
+      });
+      x.children.forEach(walk);
+    };
+    walk(node);
+    return {items:items, noPdf:noPdf};
+  }
+
+  function printActiveHere(){
+    const node = driveKey ? fullTree.nodes.get(driveKey) : null;
+    if(node) printDrawings(node, folderLabel(node));
+    else printDrawings({ds:[], children:fullTree.roots}, "Semua Drawing Aktif");
+  }
+
+  async function printDrawings(node, label){
+    if(printingAll) return;
+    const c = collectPrintable(node), items = c.items;
+    if(!items.length){ alert('Tidak ada PDF atau gambar di "' + label + '" yang bisa dicetak.'); return; }
+    let msg = 'Print semua isi "' + label + '"?\n\n' + items.length + " PDF/gambar akan digabung jadi satu dokumen (termasuk subfolder), urut sesuai nama folder dan nomor drawing.";
+    if(c.noPdf) msg += "\n" + c.noPdf + " drawing tidak punya PDF/gambar (hanya DWG) dan dilewati.";
+    if(items.length > 80) msg += "\n\nJumlah file banyak, proses bisa lama dan berat di browser. Sebaiknya cetak per subfolder.";
+    if(!await simConfirm(msg)) return;
+
+    printingAll = true;
+    printProg("Memuat library...", 0, items.length);
+    const failed = []; let pages = 0, okFiles = 0;
+    try{
+      await loadPdfLib();
+      const PDFDocument = PDFLib.PDFDocument;
+      const out = await PDFDocument.create();
+      for(let i = 0; i < items.length; i++){
+        const it = items[i];
+        printProg(it.name, i, items.length);
+        try{
+          const res = await fetch(it.url);
+          if(!res.ok) throw new Error("gagal diunduh (HTTP " + res.status + ")");
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          if(it.ext === "pdf"){
+            const srcDoc = await PDFDocument.load(bytes, {ignoreEncryption:true});
+            const cp = await out.copyPages(srcDoc, srcDoc.getPageIndices());
+            cp.forEach(p=>{ out.addPage(p); pages++; });
+          }else{
+            const img = it.ext === "png" ? await out.embedPng(bytes) : await out.embedJpg(bytes);
+            const land = img.width > img.height;
+            const W = land ? 841.89 : 595.28, H = land ? 595.28 : 841.89, M = 24;
+            const sc = Math.min((W - 2 * M) / img.width, (H - 2 * M) / img.height);
+            const w = img.width * sc, h = img.height * sc;
+            out.addPage([W, H]).drawImage(img, {x:(W - w) / 2, y:(H - h) / 2, width:w, height:h});
+            pages++;
+          }
+          okFiles++;
+        }catch(err){
+          failed.push({file:it.name, reason:err.message || "gagal diproses"});
+        }
+      }
+      if(!pages) throw new Error("Tidak ada halaman yang berhasil diproses.");
+      const data = await out.save();
+      if(mergedUrl) URL.revokeObjectURL(mergedUrl);
+      mergedUrl = URL.createObjectURL(new Blob([data], {type:"application/pdf"}));
+      mergedName = String(label).split("/").pop().replace(/[\\\/:*?"<>|]/g, "_") + ".pdf";
+    }catch(e){
+      printingAll = false;
+      const box = document.getElementById("printBox");
+      box.style.display = "block";
+      box.innerHTML = '<span class="chip bad"><i class="fa-solid fa-triangle-exclamation"></i> Gagal menyiapkan cetak</span> <span style="font-size:12px">' + escapeHtml(e.message) + '</span>' +
+        '<button type="button" class="btn-custom ms-3" onclick="closePrintBox()"><i class="fa-solid fa-xmark"></i> Tutup</button>';
+      return;
+    }
+    printingAll = false;
+
+    const box = document.getElementById("printBox");
+    box.style.display = "block";
+    box.innerHTML = '<div class="d-flex flex-wrap gap-2 align-items-center"><b style="font-size:12px">Siap dicetak: "' + escapeHtml(label) + '"</b>' +
+      '<span class="chip ok"><i class="fa-solid fa-file-pdf"></i> ' + okFiles + ' file, ' + pages + ' halaman</span>' +
+      (c.noPdf ? '<span class="chip" style="background:#eef2f7;color:#475569">' + c.noPdf + ' drawing hanya DWG dilewati</span>' : '') +
+      (failed.length ? '<span class="chip bad"><i class="fa-solid fa-triangle-exclamation"></i> ' + failed.length + ' gagal</span>' : '') +
+      '<span class="ms-auto d-flex gap-2 flex-wrap">' +
+        '<button type="button" class="btn-custom primary" onclick="printMerged()"><i class="fa-solid fa-print"></i> Print lagi</button>' +
+        '<a class="btn-custom" href="' + mergedUrl + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Buka PDF</a>' +
+        '<a class="btn-custom" href="' + mergedUrl + '" download="' + escapeHtml(mergedName) + '"><i class="fa-solid fa-download"></i> Simpan</a>' +
+        '<button type="button" class="btn-custom" onclick="closePrintBox()"><i class="fa-solid fa-xmark"></i> Tutup</button>' +
+      '</span></div>' +
+      (failed.length ? '<div class="mt-2" style="font-size:11.5px;color:#b42318">' + failed.slice(0, 30).map(x=>escapeHtml(x.file) + " \u2014 " + escapeHtml(x.reason)).join("<br>") + (failed.length > 30 ? "<br>... dan " + (failed.length - 30) + " lainnya" : "") + '</div>' : '');
+    printMerged();
+  }
+
+  /* ---------- RIWAYAT UPLOAD FOLDER ---------- */
+  let batches = [], folders = [];
+  const openBatch = new Set();
+  async function loadBatches(){
+    try{
+      const res = await fetch("drawing/history.php?project_id="+encodeURIComponent(project.id));
+      const json = await res.json();
+      batches = json.success ? (json.data || []) : [];
+      // id folder bisa bernama lain di history.php: samakan menjadi b.id
+      batches.forEach(b=>{ if(b.id==null){ const alt = b.batch_id ?? b.upload_batch_id ?? b.upload_id ?? b.folder_id; if(alt!=null) b.id = alt; } });
+    }catch(e){ batches = []; }
+    renderBatches();
+    renderActive();
+  }
+  // Riwayat: satu baris per FILE dengan nama file aslinya (nomor drawing + ekstensi), sama seperti Drawing Aktif
+  function batchItemRows(it){
+    const files = [];
+    if(it.pdf_url) files.push({kind:"pdf", ext:it.pdf_ext || "pdf", path:it.pdf_path, url:it.pdf_url});
+    if(it.dwg_url) files.push({kind:"dwg", ext:it.dwg_ext || "dwg", path:it.dwg_path, url:it.dwg_url});
+    if(!files.length) files.push({kind:"none", ext:"", url:null});
+    const status = it.is_active ? '<span class="chip ok">Aktif</span>' : '<span class="lock-chip"><i class="fa-solid fa-lock"></i> Terkunci</span>';
+    return files.map((f,i)=>{
+      const name = dispName(it.drawing_number, f.path, f.ext);
+      const ico = f.kind==="dwg" ? '<span class="thumb thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>' : thumbHtml(it);
+      const btn = f.kind==="dwg" ? fileBtn(f.url,"fa-solid fa-download","Unduh")+" "+dwgPrintBtn(it) : fileBtn(f.url,"fa-solid fa-eye","Buka");
+      return '<tr><td class="text-nowrap">'+ico+'<b>'+escapeHtml(name)+'</b>'+
+        (it.folder_name ? '<div class="d-muted" style="margin-left:46px"><i class="fa-regular fa-folder"></i> '+escapeHtml(it.folder_name)+'</div>' : '')+'</td>'+
+        '<td>Rev.'+it.revision_number+'</td><td>'+status+'</td><td class="text-nowrap">'+btn+'</td></tr>';
+    }).join("");
+  }
+  function toggleBatch(i){ openBatch.has(i) ? openBatch.delete(i) : openBatch.add(i); renderBatches(); }
+  function renderBatches(){
+    const box = document.getElementById("batchList");
+    document.getElementById("batchCount").textContent = batches.length+" upload";
+    if(!batches.length){ box.innerHTML='<div class="text-muted" style="font-size:12px">Belum ada folder yang diupload.</div>'; return; }
+    box.innerHTML = batches.map((b,i)=>{
+      const open = openBatch.has(i);
+      const head = '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2" style="padding:10px 0;border-bottom:1px solid #edf1f7">'+
+        '<div><b style="font-size:12.5px">'+fmtDate(b.started_at)+'</b>'+
+          '<div class="d-muted">'+escapeHtml(b.uploaded_by_name||"Drafter")+' &bull; '+b.total+' drawing</div></div>'+
+        '<div class="d-flex gap-2 align-items-center flex-wrap">'+
+          (b.baru?'<span class="chip ok">'+b.baru+' baru</span>':'')+
+          (b.revisi?'<span class="chip rev">'+b.revisi+' revisi</span>':'')+
+          '<button type="button" class="btn-custom" onclick="toggleBatch('+i+')"><i class="fa-solid fa-chevron-'+(open?'up':'down')+'"></i> '+(open?'Tutup':'Isi folder')+'</button>'+
+        '</div></div>';
+      const body = !open ? '' :
+        '<div style="padding:8px 0 12px"><table class="d-table"><thead><tr><th>Nama File</th><th>Revisi</th><th>Status sekarang</th><th>Aksi</th></tr></thead><tbody>'+
+        b.items.map(batchItemRows).join("")+
+        '</tbody></table></div>';
+      return head+body;
+    }).join("");
+  }
+
+  /* ---------- TAMPILAN ---------- */
+  function badgeHtml(a){
+    if(!a || !a.badge) return "";
+    return a.badge==="baru"
+      ? '<span class="badge bg-primary ms-1" style="font-size:10px">Baru</span>'
+      : '<span class="badge bg-warning text-dark ms-1" style="font-size:10px">Diperbarui</span>';
+  }
+  function linkBtn(path, icon, text){
+    if(!path) return '<span class="text-muted" style="font-size:11px">'+text+': -</span>';
+    return '<a class="btn-custom" target="_blank" href="'+escapeHtml(path)+'"><i class="'+icon+'"></i> '+text+'</a>';
+  }
+
+  const PAGE_SIZE = 10;
+  let activePage = 1;
+  const openHistory = new Set();   // index drawing yang riwayatnya sedang dibuka
+  let reviseTarget = null;
+
+  function gotoActive(p){ activePage = p; renderActive(); }
+  function toggleHistory(idx){ openHistory.has(idx) ? openHistory.delete(idx) : openHistory.add(idx); renderActive(); }
+  function pagerHtml(total, page){
+    const pages = Math.ceil(total / PAGE_SIZE);
+    if(pages <= 1) return "";
+    return '<div class="d-flex justify-content-center align-items-center gap-3 mt-3">'+
+      '<button type="button" class="btn-custom" '+(page<=1?'disabled':'')+' onclick="gotoActive('+(page-1)+')">&lsaquo; Sebelumnya</button>'+
+      '<span class="d-muted">Halaman '+page+' dari '+pages+'</span>'+
+      '<button type="button" class="btn-custom" '+(page>=pages?'disabled':'')+' onclick="gotoActive('+(page+1)+')">Berikutnya &rsaquo;</button></div>';
+  }
+  function fileBtn(url, icon, text){
+    return url ? '<a class="btn-custom" target="_blank" href="'+escapeHtml(url)+'"><i class="'+icon+'"></i> '+text+'</a>' : '<span class="d-dash">–</span>';
+  }
+  function thumbHtml(r){
+    if(r && r.is_image && r.pdf_url) return '<a href="'+escapeHtml(r.pdf_url)+'" target="_blank"><img class="thumb" loading="lazy" src="'+escapeHtml(r.pdf_url)+'" alt=""></a>';
+    if(r && r.pdf_url) return '<span class="thumb thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>';
+    return '<span class="thumb thumb-ico"><i class="fa-regular fa-image"></i></span>';
+  }
+
+  function historyRows(d){
+    const hist = (d.history||[]).slice().sort((x,y)=>Number(y.revision_number)-Number(x.revision_number));
+    return '<tr><td colspan="4" style="background:#f8fbff"><div class="d-muted mb-2">Versi sebelumnya dari <b>'+escapeHtml(d.drawing_number)+'</b> <span class="lock-chip"><i class="fa-solid fa-lock"></i> hanya terlihat oleh PPIC &amp; Drafter</span></div>'+
+      '<table class="d-table"><thead><tr><th>Nama File</th><th>Revisi</th><th>Diupload</th><th>Aksi</th></tr></thead><tbody>'+
+      hist.map(h=>{
+        const fl = [];
+        if(h.pdf_url) fl.push({kind:"pdf", ext:extOf(h.pdf_path) || "pdf", path:h.pdf_path, url:h.pdf_url});
+        if(h.dwg_url) fl.push({kind:"dwg", ext:extOf(h.dwg_path) || "dwg", path:h.dwg_path, url:h.dwg_url});
+        if(!fl.length) fl.push({kind:"none", ext:"", url:null});
+        return fl.map((f,i)=>{
+          const nm = dispName(d.drawing_number, f.path, f.ext);
+          const btn = f.kind==="dwg" ? fileBtn(f.url,"fa-solid fa-download","Unduh")+" "+dwgPrintBtn(h) : fileBtn(f.url,"fa-solid fa-eye","Buka");
+          return '<tr><td class="text-nowrap"><b>'+escapeHtml(nm)+'</b></td><td><span class="lock-chip"><i class="fa-solid fa-lock"></i> Rev.'+h.revision_number+' Terkunci</span></td><td>'+(i===0?fmtDate(h.uploaded_at):'')+'</td><td class="text-nowrap">'+btn+'</td></tr>';
+        }).join("");
+      }).join("")+
+      '</tbody></table></td></tr>';
+  }
+
+  /* ---------- FOLDER (pohon folder, termasuk subfolder) & PINTASAN ---------- */
+  // Kunci folder: path "Induk/Sub" (dari nama folder saat upload) atau "batch:<id>" untuk upload lama.
+  // Pintasan hanya REFERENSI (nomor drawing / path folder): file asli tidak digandakan.
+  const openFolder = new Set();     // kunci folder yang isinya sedang dibuka
+  const openSc = new Set();         // pintasan folder yang isinya sedang dibuka
+  const folderPage = {};            // halaman tabel di dalam tiap folder
+  const NONE_KEY = "__none__";
+  const MAX_DEPTH = 8;
+  let nodeReg = [];                 // folder yang sedang digambar (tombol memakai indeks ini)
+  let shortcuts = [];               // dari drawing/shortcut_list.php
+  let assignCache = new Map();      // nomor drawing (lowercase) -> kunci folder upload lama
+  let fullTree = {nodes:new Map(), roots:[]};
+  const lc = s => String(s).toLowerCase();
+
+  function batchKey(b){ return "batch:" + String(b.id != null ? b.id : b.started_at); }
+  function gotoFolderPage(ni, p){ const e = nodeReg[ni]; if(!e) return; folderPage[e.ns + e.node.key] = p; renderActive(); }
+  function toggleFolder(ni){ const e = nodeReg[ni]; if(!e) return; const k = e.ns + e.node.key; openFolder.has(k) ? openFolder.delete(k) : openFolder.add(k); renderActive(); }
+  function toggleSc(k){ openSc.has(k) ? openSc.delete(k) : openSc.add(k); renderActive(); }
+  function folderPagerHtml(ni, total, page){
+    const pages = Math.ceil(total / PAGE_SIZE);
+    if(pages <= 1) return "";
+    return '<div class="d-flex justify-content-center align-items-center gap-3 mt-3">'+
+      '<button type="button" class="btn-custom" '+(page<=1?'disabled':'')+' onclick="gotoFolderPage('+ni+','+(page-1)+')">&lsaquo; Sebelumnya</button>'+
+      '<span class="d-muted">Halaman '+page+' dari '+pages+'</span>'+
+      '<button type="button" class="btn-custom" '+(page>=pages?'disabled':'')+' onclick="gotoFolderPage('+ni+','+(page+1)+')">Berikutnya &rsaquo;</button></div>';
+  }
+
+  async function loadFolders(){
+    try{
+      const res = await fetch("drawing/folder_list.php?project_id="+encodeURIComponent(project.id)+"&_="+Date.now(), {cache:"no-store"});
+      const json = await res.json();
+      folders = json.success ? (json.data || []) : [];
+    }catch(e){ folders = []; }   // endpoint belum ada: folder kosong saja yang tidak tampil
+  }
+  async function loadShortcuts(){
+    try{
+      const res = await fetch("drawing/shortcut_list.php?project_id="+encodeURIComponent(project.id));
+      const json = await res.json();
+      shortcuts = json.success ? (json.data || []) : [];
+    }catch(e){ shortcuts = []; }   // endpoint belum ada / gagal: halaman tetap jalan tanpa pintasan
+    // Pintasan ke file / folder di Folder Drafter. Id dibuat NEGATIF supaya tidak bentrok dengan id pintasan drawing.
+    try{
+      const res2 = await fetch("drafter_folder/shortcut_list.php?project_id="+encodeURIComponent(project.id));
+      const json2 = await res2.json();
+      if(json2.success) (json2.data || []).forEach(r=>{
+        shortcuts.push({id:-Number(r.id), store_id:Number(r.id), target_type:(r.store_type==="file" ? "store_file" : "store_folder"),
+          target_ref:r.store_ref, dest_folder:r.dest_folder, created_at:r.created_at, info:r.info});
+      });
+    }catch(e){ /* endpoint Folder Drafter belum ada: pintasan lain tetap tampil */ }
+    // Pintasan dari folder DIVISI LAIN (Drafter <-> Electrical) di project yang sama: BACA-SAJA.
+    // Id = -(1e9 + id) supaya tidak bentrok dengan pintasan Folder Drafter / Electrical milik sendiri.
+    try{
+      const res3 = await fetch("drafter_folder/peer.php?action=list&project_id="+encodeURIComponent(project.id));
+      const json3 = await res3.json();
+      if(json3.success) (json3.data || []).forEach(r=>{
+        shortcuts.push({id:-(1e9 + Number(r.id)), store_id:Number(r.id), peer:true, src:json3.label,
+          target_type:(r.store_type==="file" ? "store_file" : "store_folder"),
+          target_ref:r.store_ref, dest_folder:r.dest_folder, created_at:r.created_at, info:r.info});
+      });
+    }catch(e){ /* pintasan divisi lain gagal dimuat: pintasan sendiri tetap tampil */ }
+  }
+
+  // Upload lama (tanpa nama folder): kelompokkan per upload seperti sebelumnya
+  function buildAssign(){
+    const m = new Map();
+    batches.forEach(b=>{
+      const key = batchKey(b);
+      (b.items||[]).forEach(it=>{
+        if(!it.is_active) return;
+        const n = lc(it.drawing_number);
+        if(!m.has(n)) m.set(n, key);
+      });
+    });
+    assignCache = m; return m;
+  }
+  function homeKey(d){
+    const fn = d.active && d.active.folder_name;
+    if(fn) return fn;
+    return assignCache.get(lc(d.drawing_number)) || NONE_KEY;
+  }
+
+  // Bangun pohon folder dari drawing aktif (+ folder tujuan pintasan)
+  function buildTree(list, scs){
+    const nodes = new Map(), roots = [];
+    const ensure = key=>{
+      let n = nodes.get(key); if(n) return n;
+      if(key === NONE_KEY){
+        n = {key:key, name:"Drawing lainnya (tanpa folder)", legacy:null, children:[], ds:[], latest:""};
+        nodes.set(key, n); roots.push(n); return n;
+      }
+      if(key.indexOf("batch:") === 0){
+        const b = batches.find(x=>batchKey(x)===key) || null;
+        n = {key:key, name:b ? fmtDate(b.started_at) : "Upload", legacy:b, children:[], ds:[], latest:""};
+        nodes.set(key, n); roots.push(n); return n;
+      }
+      const i = key.lastIndexOf("/"), pk = i > 0 ? key.slice(0,i) : null;
+      n = {key:key, name:key.slice(i+1), legacy:null, children:[], ds:[], latest:""};
+      nodes.set(key, n);
+      if(pk) ensure(pk).children.push(n); else roots.push(n);
+      return n;
+    };
+    list.forEach(d=>ensure(homeKey(d)).ds.push(d));
+    scs.forEach(s=>ensure(s.dest_folder));
+    folders.forEach(f=>{ const fn = ensure(f.path); fn.created = String(f.created_at || ""); });
+    const walk = n=>{
+      n.children.sort((a,b)=>a.name.localeCompare(b.name, undefined, {numeric:true, sensitivity:"base"}));
+      let l = "";
+      n.ds.sort((a,b)=>String(a.drawing_number).localeCompare(String(b.drawing_number), undefined, {numeric:true, sensitivity:"base"}));
+      n.ds.forEach(d=>{ const t = String(d.active.uploaded_at || ""); if(t > l) l = t; });
+      if(n.created && n.created > l) l = n.created;
+      n.children.forEach(c=>{ walk(c); if(c.latest > l) l = c.latest; });
+      n.latest = l;
+    };
+    roots.forEach(walk);
+    roots.sort((a,b)=>{
+      if(a.key===NONE_KEY) return 1; if(b.key===NONE_KEY) return -1;
+      return String(b.latest).localeCompare(String(a.latest));
+    });
+    return {nodes:nodes, roots:roots};
+  }
+  function countNode(n){ return n.ds.length + n.children.reduce((s,c)=>s+countNode(c),0); }
+  // jumlah file dari pintasan Folder Drafter / Electrical yang diletakkan di folder `key` (termasuk subfolder); tanpa key = semua
+  function storeCount(key){
+    return shortcuts.reduce((s,x)=>{
+      if(!x.info || (x.target_type!=="store_file" && x.target_type!=="store_folder")) return s;
+      if(key != null && !(x.dest_folder===key || String(x.dest_folder).indexOf(key+"/")===0)) return s;
+      return s + (x.target_type==="store_file" ? 1 : Number(x.info.file_count||0));
+    }, 0);
+  }
+  function rootKeyOf(key){ return (key===NONE_KEY || key.indexOf("batch:")===0) ? key : key.split("/")[0]; }
+  function folderLabel(n){
+    if(n.legacy) return n.name + " • " + (n.legacy.uploaded_by_name || "Drafter");
+    return n.key === NONE_KEY ? n.name : n.key;
+  }
+
+  // Siklus: folder tujuan berada di dalam folder asli (langsung / lewat pintasan lain)
+  function inside(x, t){ return x === t || (t.indexOf("batch:") !== 0 && x.indexOf(t + "/") === 0); }
+  function wouldCycle(dest, target){
+    const queue = [target], seen = new Set();
+    while(queue.length){
+      const t = queue.pop();
+      if(seen.has(t)) continue; seen.add(t);
+      if(inside(dest, t)) return true;
+      shortcuts.forEach(s=>{ if(s.target_type==="folder" && inside(s.dest_folder, t)) queue.push(s.target_ref); });
+    }
+    return false;
+  }
+
+  /* ---------- MENU TIGA TITIK ---------- */
+  let menuActs = [];
+  function dotsBtn(onclick){
+    return '<button type="button" class="btn-dots" title="Tindakan lainnya" onclick="'+onclick+'"><i class="fa-solid fa-ellipsis-vertical"></i></button>';
+  }
+  function showMenu(ev, items){
+    ev.stopPropagation();
+    const m = document.getElementById("ctxMenu");
+    menuActs = items.map(i=>i.fn);
+    m.innerHTML = items.map((it,i)=>'<button type="button" class="'+(it.danger?'danger':'')+'" onclick="runMenu('+i+')"><i class="'+it.icon+'"></i> '+it.label+'</button>').join("");
+    const r = ev.currentTarget.getBoundingClientRect();
+    m.style.display = "block";
+    const w = m.offsetWidth, h = m.offsetHeight;
+    let left = Math.min(r.right - w, window.innerWidth - w - 8); if(left < 8) left = 8;
+    let top = r.bottom + 4; if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+    m.style.left = left+"px"; m.style.top = top+"px";
+  }
+  function hideMenu(){ const m = document.getElementById("ctxMenu"); if(m) m.style.display = "none"; }
+  function runMenu(i){ const f = menuActs[i]; hideMenu(); if(f) f(); }
+  document.addEventListener("click", hideMenu);
+  window.addEventListener("scroll", hideMenu, true);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ hideMenu(); closeShortcutDialog(); closeLocation(); closeStoreDialog(); } });
+
+  function menuDrawing(ev, idx){
+    const d = drawings[idx]; if(!d) return;
+    showMenu(ev, [{icon:"fa-solid fa-link", label:"Tambah Pintasan", fn:()=>openShortcutDialog("drawing", d.drawing_number)}]);
+  }
+  function menuFolder(ev, ni){
+    const e = nodeReg[ni]; if(!e || e.node.key===NONE_KEY) return;
+    const k = e.node.key, real = k.indexOf("batch:") !== 0, items = [];
+    if(real){
+      items.push({icon:"fa-solid fa-download", label:"Download folder", fn:()=>downloadFolder(k)});
+      items.push({icon:"fa-solid fa-pen", label:"Ganti nama folder", fn:()=>renameFolder(k)});
+    }
+    items.push({icon:"fa-solid fa-print", label:"Print semua isi folder", fn:()=>printDrawings(e.node, folderLabel(e.node))});
+    items.push({icon:"fa-solid fa-link", label:"Tambah Pintasan", fn:()=>openShortcutDialog("folder", k)});
+    showMenu(ev, items);
+  }
+  function menuShortcut(ev, id){
+    const s = shortcuts.find(x=>Number(x.id)===Number(id)); if(!s) return;
+    if(s.target_type==="store_file" || s.target_type==="store_folder"){ menuStoreShortcut(ev, s); return; }
+    showMenu(ev, [
+      {icon:"fa-solid fa-location-dot", label:"Show Location", fn:()=>showLocation(s.id)},
+      ...scHistItem(s),
+      {icon:"fa-solid fa-arrow-up-right-from-square", label:"Buka lokasi asli", fn:()=>goToOriginal(s.target_type, s.target_ref)},
+      {icon:"fa-solid fa-link", label:"Tambah Pintasan", fn:()=>openShortcutDialog(s.target_type, s.target_ref)},
+      {icon:"fa-solid fa-trash", label:"Hapus pintasan", danger:true, fn:()=>deleteShortcut(s.id)}
+    ]);
+  }
+
+  /* ---------- DIALOG PILIH FOLDER TUJUAN ---------- */
+  let scTarget = null, scDest = null, scBusy = false, scFlat = [];
+
+  function flatNodes(){
+    const out = [];
+    const walk = (n,depth)=>{ out.push({n:n, depth:depth}); n.children.forEach(c=>walk(c, depth+1)); };
+    fullTree.roots.forEach(r=>{ if(r.key !== NONE_KEY) walk(r, 0); });
+    return out;
+  }
+  function openShortcutDialog(type, ref){
+    if(doneLocked()) return;
+    if(!project) return;
+    buildAssign();
+    fullTree = buildTree(drawings.filter(d=>d.active), shortcuts);
+    if(!flatNodes().length){ alert("Belum ada folder tujuan. Upload folder drawing terlebih dahulu."); return; }
+    scTarget = {type:type, ref:String(ref)}; scDest = null;
+    let label = "Drawing "+ref;
+    if(type==="folder"){ const n = fullTree.nodes.get(String(ref)); label = "Folder "+(n ? folderLabel(n) : ref); }
+    document.getElementById("scTargetLabel").textContent = label;
+    document.getElementById("scSearch").value = "";
+    document.getElementById("scOverlay").style.display = "flex";
+    renderScList();
+  }
+  function closeShortcutDialog(){ if(scBusy) return; const o = document.getElementById("scOverlay"); if(o) o.style.display = "none"; scTarget = null; scDest = null; }
+
+  function scReason(n){
+    const t = scTarget, key = n.key;
+    if(t.type==="drawing"){
+      const d = drawings.find(x=>x.active && lc(x.drawing_number)===lc(t.ref));
+      if(d && homeKey(d)===key) return "Lokasi asli";
+      if(shortcuts.some(s=>s.target_type==="drawing" && lc(s.target_ref)===lc(t.ref) && s.dest_folder===key)) return "Sudah ada pintasan";
+    }else{
+      if(key===t.ref) return "Folder ini sendiri";
+      if(shortcuts.some(s=>s.target_type==="folder" && s.target_ref===t.ref && s.dest_folder===key)) return "Sudah ada pintasan";
+      if(wouldCycle(key, t.ref)) return "Akan membentuk siklus";
+    }
+    return "";
+  }
+  function renderScList(){
+    if(!scTarget) return;
+    const q = lc(document.getElementById("scSearch").value.trim());
+    scFlat = flatNodes().filter(x=>!q || lc(folderLabel(x.n)).includes(q));
+    const rows = scFlat.map((x,i)=>{
+      const n = x.n, reason = scReason(n), sel = scDest===n.key;
+      return '<div class="sc-opt'+(reason?' disabled':'')+(sel?' selected':'')+'" style="margin-left:'+(q?0:x.depth*16)+'px"'+(reason?'':' onclick="pickScDest('+i+')"')+'>'+
+        '<div class="folder-ico"><i class="fa-solid fa-folder"></i></div>'+
+        '<div style="flex:1;min-width:0"><b style="font-size:12.5px">'+escapeHtml(n.legacy ? folderLabel(n) : n.name)+'</b>'+(n.legacy||!x.depth?'':'<div class="d-muted">'+escapeHtml(n.key)+'</div>')+'</div>'+
+        (reason?'<span class="lock-chip">'+reason+'</span>':(sel?'<i class="fa-solid fa-circle-check" style="color:#0466C8"></i>':''))+'</div>';
+    }).join("");
+    document.getElementById("scList").innerHTML = rows || '<div class="text-muted" style="font-size:12px;padding:10px">Folder tidak ditemukan.</div>';
+    document.getElementById("scConfirm").disabled = !scDest;
+  }
+  function pickScDest(i){ const x = scFlat[i]; if(!x) return; scDest = x.n.key; renderScList(); }
+
+  async function saveShortcut(){
+    if(!scTarget || !scDest || scBusy || !project) return;
+    scBusy = true;
+    const btn = document.getElementById("scConfirm"); btn.disabled = true;
+    const fd = new FormData();
+    fd.append("project_id", project.id); fd.append("target_type", scTarget.type);
+    fd.append("target_ref", scTarget.ref); fd.append("dest_folder", scDest);
+    try{
+      const res = await fetch("drawing/shortcut_add.php", {method:"POST", body:fd}); const json = await res.json();
+      if(!json.success) throw new Error(json.message || "Gagal menambah pintasan.");
+      scBusy = false;
+      const dest = scDest;
+      closeShortcutDialog();
+      await loadShortcuts();
+      openPath(dest);
+      renderActive();
+      showToast("Pintasan ditambahkan. File asli tidak berpindah.");
+    }catch(err){ scBusy = false; btn.disabled = false; alert("Gagal menambah pintasan: "+err.message); }
+  }
+  // buka folder dan semua induknya
+  function openPath(key){
+    if(key===NONE_KEY || key.indexOf("batch:")===0){ openFolder.add(key); return; }
+    const parts = key.split("/");
+    for(let i=1;i<=parts.length;i++) openFolder.add(parts.slice(0,i).join("/"));
+  }
+
+  async function deleteShortcut(id){
+    if(doneLocked()) return;
+    if(!await simConfirm("Hapus pintasan ini? File / folder aslinya tidak ikut terhapus.")) return;
+    const fd = new FormData(); fd.append("project_id", project.id); fd.append("id", id);
+    try{
+      const isSt = Number(id) < 0; if(isSt) fd.set("id", -Number(id));   // id negatif = pintasan Folder Drafter
+      const res = await fetch(isSt ? "drafter_folder/shortcut_delete.php" : "drawing/shortcut_delete.php", {method:"POST", body:fd}); const json = await res.json();
+      if(!json.success) throw new Error(json.message || "Gagal menghapus pintasan.");
+      await loadShortcuts(); renderActive();
+      showToast("Pintasan dihapus.");
+    }catch(err){ alert("Gagal menghapus pintasan: "+err.message); }
+  }
+
+  /* ---------- PINTASAN DARI FOLDER DRAFTER ---------- */
+  // Pintasan ke file / folder di menu Folder Drafter. Hanya REFERENSI: file asli tidak digandakan dan tetap di Folder Drafter.
+  // Di daftar pintasan, id-nya NEGATIF (-id tabel drawing_shortcut_store) supaya tidak bentrok dengan pintasan drawing.
+  const STORE_VIEW = ["pdf","jpg","jpeg","png"];
+  const storeFilesCache = new Map();   // nama folder (huruf kecil) -> file terbaru di Folder Drafter (untuk "Buka isi folder")
+  let storeProjects = null;            // daftar project untuk pilihan tujuan
+  let storeDlg = null;                 // status dialog
+
+  function storeSize(n){ n = Number(n) || 0; if(n < 1024) return n+" B"; if(n < 1048576) return (n/1024).toFixed(1)+" KB"; if(n < 1073741824) return (n/1048576).toFixed(1)+" MB"; return (n/1073741824).toFixed(2)+" GB"; }
+  function storeIcon(ext){
+    ext = String(ext || "").toLowerCase();
+    if(ext === "pdf") return "fa-solid fa-file-pdf";
+    if(["jpg","jpeg","png"].indexOf(ext) >= 0) return "fa-solid fa-file-image";
+    if(["dwg","dxf","drw","stp","step","igs","iges","stl"].indexOf(ext) >= 0) return "fa-solid fa-drafting-compass";
+    if(["xls","xlsx","csv"].indexOf(ext) >= 0) return "fa-solid fa-file-excel";
+    if(["doc","docx"].indexOf(ext) >= 0) return "fa-solid fa-file-word";
+    if(["ppt","pptx"].indexOf(ext) >= 0) return "fa-solid fa-file-powerpoint";
+    if(["zip","rar","7z"].indexOf(ext) >= 0) return "fa-solid fa-file-zipper";
+    return "fa-solid fa-file";
+  }
+  function storeParts(ref){ return String(ref).split("/"); }
+  function storeLast(ref){ return storeParts(ref).pop(); }
+  // Label sumber pintasan. Milik sendiri ditulis "Folder Drafter" (folder-space.js mengubahnya jadi
+  // "Folder Electrical" untuk akun Electrical); milik divisi lain memakai label aslinya dan tidak diubah.
+  function storeSrc(s){ return s.peer ? s.src : "Folder Drafter"; }
+  function storeSrcChip(s){
+    return s.peer
+      ? '<span class="sc-chip st-src" data-fs-keep>'+escapeHtml(s.src)+'</span> <span class="lock-chip" title="Milik divisi lain: hanya bisa dibuka / diunduh"><i class="fa-solid fa-lock"></i> Baca saja</span>'
+      : '<span class="sc-chip st-src">Folder Drafter</span>';
+  }
+  function storeCacheKey(s){ return s.peer ? "peer:" + s.store_id : lc(storeParts(s.target_ref)[0]); }
+
+  // ----- tampilan di Drawing Aktif -----
+  function scStoreFileRow(s, o){
+    const menu = o.readonly ? "" : dotsBtn("menuShortcut(event,"+Number(s.id)+")");
+    const f = s.info;
+    if(!f){
+      return '<tr class="sc-row"><td class="text-nowrap">'+scIcon('<span class="thumb thumb-ico thumb-sc"><i class="fa-regular fa-file"></i></span>')+'<b>'+escapeHtml(storeLast(s.target_ref))+'</b> <span class="lock-chip">File asli tidak tersedia</span></td><td>–</td><td>–</td><td class="text-nowrap">'+menu+'</td></tr>';
+    }
+    const ext = String(f.ext || "").toLowerCase(), view = STORE_VIEW.indexOf(ext) >= 0;
+    const ico = '<span class="thumb thumb-ico"><i class="'+storeIcon(ext)+'"></i></span>';
+    const btn = view ? fileBtn(f.url, "fa-solid fa-eye", "Buka") : fileBtn(f.url+"&download=1", "fa-solid fa-download", "Unduh");
+    return '<tr class="sc-row"><td class="text-nowrap">'+scIcon(ico)+'<b>'+escapeHtml(f.file_name)+'</b> <span class="sc-chip">Pintasan</span> '+storeSrcChip(s)+'</td>'+
+      '<td><span class="d-muted">'+storeSize(f.size_bytes)+'</span></td>'+
+      '<td>'+fmtDate(f.uploaded_at)+(f.uploaded_by_name ? '<div class="d-muted">'+escapeHtml(f.uploaded_by_name)+'</div>' : '')+'</td>'+
+      '<td class="text-nowrap">'+btn+(menu ? ' '+menu : '')+'</td></tr>';
+  }
+
+  function scStoreFolderItem(s, o){
+    const id = Number(s.id), menu = (o.readonly || s.peer) ? "" : dotsBtn("menuShortcut(event,"+id+")");   // divisi lain: cukup tombol Buka isi folder
+    const info = s.info, name = storeLast(s.target_ref);
+    const ico = scIcon('<div class="folder-ico"><i class="fa-solid fa-folder"></i></div>');
+    if(!info){
+      return '<div class="sc-folder"><div class="folder-head"><div class="folder-left">'+ico+'<div><b style="font-size:12.5px">'+escapeHtml(name)+'</b> <span class="lock-chip">Folder asli tidak tersedia</span></div></div>'+menu+'</div></div>';
+    }
+    const k = o.ns + "sc" + id, open = openSc.has(k);
+    const body = open ? storeFolderBody(s) : "";
+    return '<div class="sc-folder"><div class="folder-head"><div class="folder-left">'+ico+
+      '<div><b style="font-size:12.5px">'+escapeHtml(name)+'</b> <span class="sc-chip">Pintasan folder</span> '+storeSrcChip(s)+
+      '<div class="d-muted"'+(s.peer ? ' data-fs-keep' : '')+'>'+info.file_count+' file &bull; '+storeSize(info.total_size)+' (di '+escapeHtml(storeSrc(s))+')</div></div></div>'+
+      '<div class="d-flex gap-2 align-items-center"><button type="button" class="btn-custom" onclick="toggleStoreSc(\''+k+'\','+id+')"><i class="fa-solid fa-chevron-'+(open?'up':'down')+'"></i> '+(open?'Tutup':'Buka isi folder')+'</button>'+menu+'</div></div>'+body+'</div>';
+  }
+
+  async function toggleStoreSc(k, id){
+    if(openSc.has(k)){ openSc.delete(k); renderActive(); return; }
+    const s = shortcuts.find(x=>Number(x.id) === Number(id)); if(!s) return;
+    const folder = storeParts(s.target_ref)[0];
+    // divisi lain: hanya isi folder pintasan ini (peer.php), bukan seluruh folder induknya
+    const url = s.peer
+      ? "drafter_folder/peer.php?action=folder&project_id="+encodeURIComponent(project.id)+"&sid="+s.store_id
+      : "drafter_folder/list.php?folder="+encodeURIComponent(folder);
+    try{
+      const res = await fetch(url); const j = await res.json();
+      storeFilesCache.set(storeCacheKey(s), j.success ? (j.data || []) : []);
+    }catch(e){ storeFilesCache.set(storeCacheKey(s), []); }
+    openSc.add(k); renderActive();
+  }
+
+  function storeFolderBody(s){
+    const parts = storeParts(s.target_ref), sub = parts.slice(1).join("/"), prefix = sub ? sub+"/" : "";
+    const list = (storeFilesCache.get(storeCacheKey(s)) || []).filter(f=>f.rel_path.indexOf(prefix) === 0)
+      .sort((a, b)=>a.rel_path.localeCompare(b.rel_path, undefined, {numeric:true, sensitivity:"base"}));
+    if(!list.length) return '<div class="folder-body"><div class="d-muted"'+(s.peer ? ' data-fs-keep' : '')+'>Folder ini kosong di '+escapeHtml(storeSrc(s))+'.</div></div>';
+    const CAP = 300;
+    const rows = list.slice(0, CAP).map(f=>{
+      const ext = String(f.ext || "").toLowerCase(), url = s.peer ? f.url : "drafter_folder/file.php?id="+f.id+"&cc=1", view = STORE_VIEW.indexOf(ext) >= 0;
+      const rel = f.rel_path.slice(prefix.length), dir = rel.indexOf("/") >= 0 ? rel.slice(0, rel.lastIndexOf("/")) : "";
+      return '<tr><td class="text-nowrap"><span class="thumb thumb-ico"><i class="'+storeIcon(ext)+'"></i></span><b>'+escapeHtml(f.file_name)+'</b>'+
+        (dir ? '<div class="d-muted" style="margin-left:48px"><i class="fa-regular fa-folder"></i> '+escapeHtml(dir)+'</div>' : '')+'</td>'+
+        '<td>'+storeSize(f.size_bytes)+'</td>'+
+        '<td>'+fmtDate(f.uploaded_at)+(f.uploaded_by_name ? '<div class="d-muted">'+escapeHtml(f.uploaded_by_name)+'</div>' : '')+'</td>'+
+        '<td class="text-nowrap">'+(view ? fileBtn(url, "fa-solid fa-eye", "Buka")+' ' : '')+fileBtn(url+"&download=1", "fa-solid fa-download", "Unduh")+'</td></tr>';
+    }).join("");
+    return '<div class="folder-body"><div style="overflow-x:auto"><table class="d-table"><thead><tr><th>Nama</th><th>Ukuran</th><th>Diupload</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      (list.length > CAP ? '<div class="d-muted mt-2">Menampilkan '+CAP+' dari '+list.length+' file. Gunakan "Buka lokasi asli" untuk melihat semuanya.</div>' : '')+'</div>';
+  }
+
+  // ----- menu titik tiga: buka, download, Show Location, lokasi asli -----
+  function menuStoreShortcut(ev, s){
+    const isFile = s.target_type === "store_file", f = s.info, items = [];
+    if(s.peer){
+      // pintasan milik divisi lain: hanya buka / unduh, tanpa ubah, hapus, atau buka folder aslinya
+      if(f && isFile){
+        if(STORE_VIEW.indexOf(String(f.ext).toLowerCase()) >= 0) items.push({icon:"fa-solid fa-eye", label:"Buka", fn:()=>window.open(f.url, "_blank", "noopener")});
+        items.push({icon:"fa-solid fa-download", label:"Download", fn:()=>downloadFile(f.url, f.file_name)});
+      }
+      if(items.length) showMenu(ev, items);
+      return;
+    }
+    items.push({icon:"fa-solid fa-location-dot", label:"Show Location", fn:()=>showLocation(s.id)});
+    if(f && isFile){
+      if(STORE_VIEW.indexOf(String(f.ext).toLowerCase()) >= 0) items.push({icon:"fa-solid fa-eye", label:"Buka", fn:()=>window.open(f.url, "_blank", "noopener")});
+      items.push({icon:"fa-solid fa-download", label:"Download", fn:()=>downloadFile(f.url, f.file_name)});
+    }
+    if(f && !isFile){
+      const parts = storeParts(s.target_ref), sub = parts.slice(1).join("/");
+      items.push({icon:"fa-solid fa-download", label:"Download folder (ZIP)", fn:()=>{ location.href = "drafter_folder/download_folder.php?folder="+encodeURIComponent(parts[0])+(sub ? "&path="+encodeURIComponent(sub) : ""); }});
+    }
+    items.push({icon:"fa-solid fa-arrow-up-right-from-square", label:"Buka lokasi asli", fn:()=>goToStoreOriginal(s.target_type, s.target_ref)});
+    items.push({icon:"fa-solid fa-link", label:"Tambah Pintasan", fn:()=>openStoreDialog({type:(isFile ? "file" : "folder"), ref:s.target_ref})});
+    items.push({icon:"fa-solid fa-trash", label:"Hapus pintasan", danger:true, fn:()=>deleteShortcut(s.id)});
+    showMenu(ev, items);
+  }
+
+  // Buka lokasi asli: halaman Folder Drafter, langsung masuk ke foldernya dan menyorot file (tab baru, halaman project tetap terbuka)
+  function goToStoreOriginal(type, ref){
+    const s = shortcuts.find(x=>x.target_type === type && String(x.target_ref) === String(ref));
+    if(!s || !s.info){ showToast("Lokasi asli tidak ditemukan di Folder Drafter."); return; }
+    const parts = storeParts(ref), isFile = type === "store_file";
+    const path = isFile ? parts.slice(1, -1).join("/") : parts.slice(1).join("/");
+    const url = "drafter-folder.html?folder="+encodeURIComponent(parts[0])+(path ? "&path="+encodeURIComponent(path) : "")+(isFile && s.info.id ? "&file="+s.info.id : "");
+    window.open(url, "_blank", "noopener");
+  }
+
+  function showStoreLocation(s){
+    buildAssign(); fullTree = buildTree(drawings.filter(d=>d.active), shortcuts);
+    const isFile = s.target_type === "store_file", f = s.info, parts = storeParts(s.target_ref);
+    const L = {store:true, shortcut:s, type:s.target_type, ref:String(s.target_ref), found:!!f, parts:["Folder Drafter"].concat(parts)};
+    locCurrent = L;
+    const name = isFile && f ? f.file_name : storeLast(s.target_ref);
+    document.getElementById("locSubtitle").innerHTML = "Pintasan " + (isFile ? "file " : "folder ") + "<b>" + escapeHtml(name) + "</b> dari Folder Drafter";
+    let h = "";
+    if(!f){
+      h = '<div class="loc-warn"><i class="fa-solid fa-triangle-exclamation"></i> ' + (isFile ? "File asli" : "Folder asli") + ' <b>' + escapeHtml(s.target_ref) +
+        '</b> tidak tersedia lagi di Folder Drafter (sudah dihapus), sehingga lokasinya tidak bisa ditampilkan.</div>';
+    }else{
+      const crumb = L.parts.map((p, i)=>'<span class="seg' + (i === L.parts.length - 1 ? ' last' : '') + '"><i class="fa-solid ' + (i === 0 ? 'fa-folder-tree' : (isFile && i === L.parts.length - 1 ? 'fa-file' : 'fa-folder')) + '"></i> ' + escapeHtml(p) + '</span>');
+      h += '<div class="loc-row"><div class="loc-lbl">Lokasi asli di Folder Drafter</div><div class="loc-crumb">' + crumb.join('<span class="sep"><i class="fa-solid fa-chevron-right"></i></span>') + '</div>' +
+           '<div class="loc-path mt-2">' + escapeHtml(L.parts.join(" / ")) + '</div></div>';
+      if(isFile){
+        h += '<div class="loc-row"><div class="loc-lbl">File yang dituju</div><div style="font-size:13px"><b>' + escapeHtml(f.file_name) + '</b> &bull; ' + storeSize(f.size_bytes) +
+             (f.uploaded_at ? ' &bull; diupload ' + fmtDate(f.uploaded_at) : '') + (f.uploaded_by_name ? ' oleh ' + escapeHtml(f.uploaded_by_name) : '') + '</div></div>';
+      }else{
+        h += '<div class="loc-row"><div class="loc-lbl">Isi folder</div><div style="font-size:13px">' + f.file_count + ' file (termasuk subfolder) &bull; ' + storeSize(f.total_size) + '</div></div>';
+      }
+      h += '<div class="loc-row"><div class="loc-lbl">Pintasan ini diletakkan di</div><div style="font-size:13px">' + escapeHtml(project.po_number + " / " + locParts(s.dest_folder).join(" / ")) + '</div></div>';
+      h += '<div class="d-muted mb-3">File asli tidak digandakan dan tidak berpindah; pintasan hanya menunjuk ke lokasi di atas.</div>';
+    }
+    document.getElementById("locBody").innerHTML = h;
+    document.getElementById("locCopy").disabled = !f;
+    const go = document.getElementById("locGo");
+    go.disabled = !f;
+    go.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di Folder Drafter';
+    document.getElementById("locOverlay").style.display = "flex";
+  }
+
+  // ----- dialog Tambah Pintasan dari Folder Drafter -----
+  function stSel(id){ return document.getElementById(id); }
+
+  async function openStoreDialog(pre){
+    if(doneLocked()) return;
+    if(!project) return;
+    const d = storeDlg = {projId:Number(project.id), dest:null, destList:[], loadingDest:false, srcFolders:[], files:new Map(), cur:null, sel:new Map(), items:[], busy:false, loadingSrc:true};
+    if(pre && pre.ref){
+      const key = pre.type + "|" + lc(pre.ref);
+      d.sel.set(key, {key:key, type:pre.type, ref:String(pre.ref), label:storeLast(pre.ref)});
+    }
+    stSel("stFolderQ").value = ""; stSel("stQ").value = "";
+    stSel("stOverlay").style.display = "flex";
+    stLocalDest();
+    stRenderProjects(); stRenderDest(); stRenderSrc(); stRenderSum();
+
+    try{
+      if(!storeProjects){ const r = await fetch("drafter_folder/shortcut_projects.php"); const j = await r.json(); storeProjects = j.success ? (j.data || []) : []; }
+    }catch(e){ storeProjects = storeProjects || []; }
+    if(storeDlg !== d) return;
+    stRenderProjects();
+
+    try{
+      const r = await fetch("drafter_folder/list.php"); const j = await r.json();
+      d.srcFolders = j.success ? (j.data || []) : [];
+    }catch(e){ d.srcFolders = []; }
+    if(storeDlg !== d) return;
+    d.loadingSrc = false; stRenderSrc();
+  }
+  function closeStoreDialog(){
+    if(storeDlg && storeDlg.busy) return;
+    const o = stSel("stOverlay"); if(o) o.style.display = "none";
+    storeDlg = null;
+  }
+
+  // folder tujuan untuk project yang sedang dibuka: dari pohon Drawing Aktif (termasuk folder kosong)
+  function stLocalDest(){
+    buildAssign(); fullTree = buildTree(drawings.filter(d=>d.active), shortcuts);
+    storeDlg.destList = flatNodes().map(x=>({key:x.n.key, label:(x.n.legacy ? folderLabel(x.n) : x.n.name), sub:x.n.key, depth:x.depth}));
+  }
+  function stRenderProjects(){
+    if(!storeDlg) return;
+    const list = (storeProjects || []).slice();
+    if(!list.some(p=>Number(p.id) === Number(project.id))) list.unshift({id:project.id, po_number:project.po_number, project_name:project.project_name || ""});
+    stSel("stProject").innerHTML = list.map(p=>'<option value="'+p.id+'"'+(Number(p.id) === storeDlg.projId ? ' selected' : '')+'>'+
+      escapeHtml(p.po_number + (p.project_name ? " — " + p.project_name : "") + (Number(p.id) === Number(project.id) ? " (project ini)" : ""))+'</option>').join("");
+  }
+  async function stPickProject(v){
+    const d = storeDlg; if(!d || d.busy) return;
+    const id = Number(v); if(!id || id === d.projId) return;
+    d.projId = id; d.dest = null;
+    if(id === Number(project.id)){ stLocalDest(); d.loadingDest = false; stRenderDest(); stRenderSum(); return; }
+    d.destList = []; d.loadingDest = true; stRenderDest(); stRenderSum();
+    try{
+      const r = await fetch("drafter_folder/shortcut_folders.php?project_id="+id); const j = await r.json();
+      if(storeDlg !== d || d.projId !== id) return;
+      d.destList = j.success ? (j.data || []).map(f=>({key:f.path, label:f.name, sub:f.path, depth:f.depth})) : [];
+    }catch(e){ if(storeDlg === d && d.projId === id) d.destList = []; }
+    if(storeDlg === d && d.projId === id){ d.loadingDest = false; stRenderDest(); stRenderSum(); }
+  }
+  function stRenderDest(){
+    const d = storeDlg; if(!d) return;
+    const box = stSel("stDest");
+    if(d.loadingDest){ box.innerHTML = '<div class="d-muted p-2">Memuat folder...</div>'; return; }
+    if(!d.destList.length){
+      box.innerHTML = '<div class="d-muted p-2">' + (d.projId === Number(project.id)
+        ? 'Belum ada folder tujuan. Buat dulu lewat <b>Tambah Folder</b> atau upload folder drawing.'
+        : 'Project ini belum punya folder. Buka project itu dan buat folder dulu lewat <b>Tambah Folder</b>.') + '</div>';
+      return;
+    }
+    const q = lc(stSel("stFolderQ").value.trim());
+    const list = d.destList.filter(f=>!q || lc(f.sub + " " + f.label).indexOf(q) >= 0);
+    box.innerHTML = list.map(f=>{
+      const idx = d.destList.indexOf(f), sel = d.dest === f.key;
+      return '<div class="sc-opt'+(sel ? ' selected' : '')+'" style="margin-left:'+(q ? 0 : f.depth*16)+'px" onclick="stPickDest('+idx+')">'+
+        '<div class="folder-ico"><i class="fa-solid fa-folder"></i></div>'+
+        '<div style="flex:1;min-width:0"><b style="font-size:12.5px">'+escapeHtml(f.label)+'</b>'+(f.depth ? '<div class="d-muted">'+escapeHtml(f.sub)+'</div>' : '')+'</div>'+
+        (sel ? '<i class="fa-solid fa-circle-check" style="color:#0466C8"></i>' : '')+'</div>';
+    }).join("") || '<div class="d-muted p-2">Folder tidak ditemukan.</div>';
+  }
+  function stPickDest(i){ const d = storeDlg; if(!d || d.busy) return; const f = d.destList[i]; if(!f) return; d.dest = f.key; stRenderDest(); stRenderSum(); }
+
+  // sumber: isi menu Folder Drafter
+  async function stOpenSrc(folder, path){
+    const d = storeDlg; if(!d) return;
+    if(folder && !d.files.has(lc(folder))){
+      d.loadingSrc = true; stRenderSrc();
+      try{
+        const r = await fetch("drafter_folder/list.php?folder="+encodeURIComponent(folder)); const j = await r.json();
+        if(storeDlg !== d) return;
+        d.files.set(lc(folder), j.success ? (j.data || []) : []);
+      }catch(e){ if(storeDlg !== d) return; d.files.set(lc(folder), []); }
+      d.loadingSrc = false;
+    }
+    d.cur = folder ? {folder:folder, path:path || ""} : null;
+    stSel("stQ").value = "";
+    stRenderSrc();
+  }
+  function stEnter(i){ const d = storeDlg; if(!d) return; const it = d.items[i]; if(it && it.enter) stOpenSrc(it.enter.folder, it.enter.path); }
+  function stCrumbGo(el){ stOpenSrc(el.dataset.f ? decodeURIComponent(el.dataset.f) : null, el.dataset.p ? decodeURIComponent(el.dataset.p) : ""); }
+  function stToggle(i, on){
+    const d = storeDlg; if(!d || d.busy) return; const it = d.items[i]; if(!it) return;
+    if(on) d.sel.set(it.key, {key:it.key, type:it.type, ref:it.ref, label:it.label}); else d.sel.delete(it.key);
+    stRenderSrc(); stRenderSum();
+  }
+  function stClick(i){ const d = storeDlg; if(!d) return; const it = d.items[i]; if(it) stToggle(i, !d.sel.has(it.key)); }
+
+  function stRenderSrc(){
+    const d = storeDlg; if(!d) return;
+    const box = stSel("stSrc"), keep = box.scrollTop;
+    // breadcrumb
+    let c = '<a onclick="stCrumbGo(this)">Folder Drafter</a>';
+    if(d.cur){
+      c += '<span class="sep">/</span>';
+      const segs = d.cur.path ? d.cur.path.split("/") : [];
+      c += segs.length ? '<a data-f="'+encodeURIComponent(d.cur.folder)+'" onclick="stCrumbGo(this)">'+escapeHtml(d.cur.folder)+'</a>' : '<b>'+escapeHtml(d.cur.folder)+'</b>';
+      let acc = "";
+      segs.forEach((p, i)=>{
+        acc += (acc ? "/" : "") + p;
+        c += '<span class="sep">/</span>' + (i === segs.length - 1 ? '<b>'+escapeHtml(p)+'</b>' : '<a data-f="'+encodeURIComponent(d.cur.folder)+'" data-p="'+encodeURIComponent(acc)+'" onclick="stCrumbGo(this)">'+escapeHtml(p)+'</a>');
+      });
+    }
+    stSel("stCrumb").innerHTML = c;
+
+    if(d.loadingSrc){ d.items = []; box.innerHTML = '<div class="d-muted p-2">Memuat Folder Drafter...</div>'; return; }
+    const q = lc(stSel("stQ").value.trim());
+    const items = [];
+    if(!d.cur){
+      d.srcFolders.forEach(f=>{
+        items.push({key:"folder|"+lc(f.folder_name), type:"folder", ref:f.folder_name, label:f.folder_name, empty:!f.file_count, meta:(f.file_count ? f.file_count+" file • "+storeSize(f.total_size) : "Kosong • belum bisa dipintaskan"), enter:{folder:f.folder_name, path:""}});
+      });
+    }else{
+      const prefix = d.cur.path ? d.cur.path + "/" : "", dirs = new Map(), fl = [];
+      (d.files.get(lc(d.cur.folder)) || []).forEach(f=>{
+        if(f.rel_path.indexOf(prefix) !== 0) return;
+        const rest = f.rel_path.slice(prefix.length), k = rest.indexOf("/");
+        if(k >= 0){ const nm = rest.slice(0, k), o = dirs.get(nm) || {n:0, size:0}; o.n++; o.size += f.size_bytes; dirs.set(nm, o); }
+        else fl.push(f);
+      });
+      const cmp = (a, b)=>String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:"base"});
+      Array.from(dirs.keys()).sort(cmp).forEach(nm=>{
+        const full = prefix + nm, o = dirs.get(nm);
+        items.push({key:"folder|"+lc(d.cur.folder+"/"+full), type:"folder", ref:d.cur.folder+"/"+full, label:nm, meta:o.n+" file • "+storeSize(o.size), enter:{folder:d.cur.folder, path:full}});
+      });
+      fl.sort((a, b)=>cmp(a.file_name, b.file_name)).forEach(f=>{
+        items.push({key:"file|"+lc(d.cur.folder+"/"+f.rel_path), type:"file", ref:d.cur.folder+"/"+f.rel_path, label:f.file_name, ext:f.ext, meta:String(f.ext).toUpperCase()+" • "+storeSize(f.size_bytes)});
+      });
+    }
+    const shown = items.filter(it=>!q || lc(it.label).indexOf(q) >= 0);
+    d.items = shown;
+    box.innerHTML = shown.map((it, i)=>{
+      const on = d.sel.has(it.key), isDir = it.type === "folder";
+      return '<div class="st-item'+(on ? ' on' : '')+'"><input type="checkbox" '+(on ? 'checked ' : '')+(it.empty ? 'disabled ' : '')+'onchange="stToggle('+i+',this.checked)">'+
+        '<div class="ic">'+(isDir ? '<i class="fa-solid fa-folder" style="color:#d99a06"></i>' : '<i class="'+storeIcon(it.ext)+'" style="color:#0466C8"></i>')+'</div>'+
+        '<div class="nm" onclick="'+(isDir ? 'stEnter('+i+')' : 'stClick('+i+')')+'"><b>'+escapeHtml(it.label)+'</b><div class="d-muted">'+escapeHtml(it.meta)+(isDir ? ' &bull; klik untuk membuka' : '')+'</div></div></div>';
+    }).join("") || '<div class="d-muted p-2">'+(items.length ? 'Tidak ada yang cocok.' : (d.cur ? 'Folder ini kosong.' : 'Belum ada folder di Folder Drafter. Upload dulu lewat menu Folder Drafter.'))+'</div>';
+    box.scrollTop = keep;
+  }
+
+  function stRenderSum(){
+    const d = storeDlg; if(!d) return;
+    const n = d.sel.size, f = d.destList.find(x=>x.key === d.dest);
+    const p = (storeProjects || []).find(x=>Number(x.id) === d.projId) || (d.projId === Number(project.id) ? project : null);
+    stSel("stSum").innerHTML = (n ? '<b>'+n+' dipilih</b>' : 'Belum ada yang dipilih') + (f ? ' &rarr; '+escapeHtml((p ? p.po_number : "")+" / "+f.sub) : ' &bull; pilih folder tujuan');
+    stSel("stConfirm").disabled = !(n && d.dest) || d.busy;
+  }
+
+  async function stSave(){
+    const d = storeDlg; if(!d || d.busy || !d.dest || !d.sel.size) return;
+    d.busy = true; stRenderSum();
+    const btn = stSel("stConfirm"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+    let ok = 0, dup = 0; const fail = [];
+    for(const it of Array.from(d.sel.values())){
+      const fd = new FormData();
+      fd.append("project_id", d.projId); fd.append("store_type", it.type); fd.append("store_ref", it.ref); fd.append("dest_folder", d.dest);
+      try{
+        const res = await fetch("drafter_folder/shortcut_add.php", {method:"POST", body:fd}); const j = await res.json();
+        if(j.success) ok++; else if(res.status === 409) dup++; else fail.push(it.label+": "+(j.message || "gagal"));
+      }catch(e){ fail.push(it.label+": gagal menghubungi server"); }
+    }
+    const dest = d.dest, projId = d.projId;
+    const p = (storeProjects || []).find(x=>Number(x.id) === projId);
+    d.busy = false; btn.innerHTML = '<i class="fa-solid fa-link"></i> Tambah Pintasan';
+    if(ok || !fail.length){ closeStoreDialog(); } else { stRenderSum(); }
+    if(ok){
+      if(projId === Number(project.id)){
+        await loadShortcuts();
+        driveKey = dest;      // langsung tampilkan folder tujuan
+        renderActive();
+        showToast(ok+" pintasan ditambahkan"+(dup ? ", "+dup+" sudah ada" : "")+". File asli tetap di Folder Drafter.");
+      }else{
+        showToast(ok+" pintasan ditambahkan ke project "+(p ? p.po_number : projId)+(dup ? ", "+dup+" sudah ada" : "")+". Buka project itu untuk melihatnya.");
+      }
+    }else if(dup && !fail.length){
+      showToast("Semua yang dipilih sudah ada sebagai pintasan di folder itu.");
+    }
+    if(fail.length) alert("Sebagian pintasan gagal ditambahkan:\n\n"+fail.join("\n"));
+  }
+
+  /* ---------- SHOW LOCATION ---------- */
+  // Menampilkan lokasi ASLI dari file / folder yang ditunjuk pintasan (bukan lokasi pintasan itu sendiri).
+  // Lokasi dihitung ulang dari data terbaru setiap kali dibuka, jadi selalu mengikuti file yang dipilih
+  // (mis. drawing yang sudah dipindah / diupload ulang ke folder lain).
+  let locCurrent = null;
+
+  function locParts(key){
+    if(key === NONE_KEY) return ["Drawing lainnya (tanpa folder)"];
+    if(key.indexOf("batch:") === 0){ const n = fullTree.nodes.get(key); return [n ? folderLabel(n) : "Upload lama"]; }
+    return key.split("/");
+  }
+  function locDir(path){ if(!path) return null; const p = String(path), i = p.lastIndexOf("/"); return i >= 0 ? p.slice(0, i + 1) : "./"; }
+
+  function resolveLocation(s){
+    buildAssign();
+    const actives = drawings.filter(d=>d.active);
+    fullTree = buildTree(actives, shortcuts);
+    const out = {shortcut:s, type:s.target_type, ref:String(s.target_ref), found:false};
+    out.destParts = locParts(s.dest_folder);
+
+    if(s.target_type === "drawing"){
+      const d = actives.find(x=>lc(x.drawing_number) === lc(s.target_ref));
+      if(!d) return out;
+      const key = homeKey(d), a = d.active;
+      out.found = true; out.key = key; out.parts = locParts(key); out.name = d.drawing_number;
+      out.rev = a.revision_number; out.by = a.uploaded_by_name || ""; out.at = a.uploaded_at;
+      out.files = [];
+      if(a.pdf_path) out.files.push({kind:a.is_image ? "Gambar" : "PDF", dir:locDir(a.pdf_path), name:fileLabel(a.pdf_path)});
+      if(a.dwg_path) out.files.push({kind:"DWG", dir:locDir(a.dwg_path), name:fileLabel(a.dwg_path)});
+      return out;
+    }
+
+    const key = String(s.target_ref);
+    const n = fullTree.nodes.get(key);
+    if(!n) return out;
+    out.found = true; out.key = key; out.parts = locParts(key); out.name = n.legacy ? folderLabel(n) : n.name;
+    out.count = countNode(n);
+    return out;
+  }
+
+  function locText(L){
+    if(L.store) return L.parts.join(" / ");
+    const po = project ? project.po_number : "";
+    return po + " / " + L.parts.join(" / ");
+  }
+
+  function showLocation(id){
+    const s = shortcuts.find(x=>Number(x.id) === Number(id));
+    if(!s || !project) return;
+    document.getElementById("locGo").innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di daftar';
+    if(s.target_type === "store_file" || s.target_type === "store_folder"){ showStoreLocation(s); return; }
+    const L = resolveLocation(s);
+    locCurrent = L;
+    const isDr = L.type === "drawing";
+    document.getElementById("locSubtitle").innerHTML = "Pintasan " + (isDr ? "drawing " : "folder ") + "<b>" + escapeHtml(L.found ? L.name : L.ref) + "</b>";
+
+    let h = "";
+    if(!L.found){
+      h = '<div class="loc-warn"><i class="fa-solid fa-triangle-exclamation"></i> ' + (isDr ? "Drawing asli" : "Folder asli") +
+        ' <b>' + escapeHtml(L.ref) + '</b> tidak tersedia lagi (sudah dihapus, atau belum ada drawing aktif di dalamnya), sehingga lokasinya tidak bisa ditampilkan.</div>';
+    } else {
+      const crumb = ['<span class="seg"><i class="fa-solid fa-diagram-project"></i> ' + escapeHtml(project.po_number) + '</span>']
+        .concat(L.parts.map((p,i)=>'<span class="seg' + (i === L.parts.length - 1 ? ' last' : '') + '"><i class="fa-solid fa-folder"></i> ' + escapeHtml(p) + '</span>'));
+      h += '<div class="loc-row"><div class="loc-lbl">Folder asli di project</div><div class="loc-crumb">' + crumb.join('<span class="sep"><i class="fa-solid fa-chevron-right"></i></span>') + '</div>' +
+           '<div class="loc-path mt-2">' + escapeHtml(locText(L)) + '</div></div>';
+      if(isDr){
+        h += '<div class="loc-row"><div class="loc-lbl">File yang dituju</div><div style="font-size:13px"><b>' + escapeHtml(L.name) + '</b> &bull; Rev.' + escapeHtml(L.rev) +
+             (L.at ? ' &bull; diupload ' + fmtDate(L.at) : '') + (L.by ? ' oleh ' + escapeHtml(L.by) : '') + '</div></div>';
+        if(L.files.length){
+          h += '<div class="loc-row"><div class="loc-lbl">Penyimpanan file di server</div>' +
+            L.files.map(f=>'<div class="mb-2"><span class="d-muted">' + escapeHtml(f.kind) + '</span><div class="loc-path">' + escapeHtml(f.dir + f.name) + '</div></div>').join("") + '</div>';
+        }
+      } else {
+        h += '<div class="loc-row"><div class="loc-lbl">Isi folder</div><div style="font-size:13px">' + L.count + ' drawing aktif (termasuk subfolder)</div></div>';
+      }
+      h += '<div class="loc-row"><div class="loc-lbl">Pintasan ini diletakkan di</div><div style="font-size:13px">' + escapeHtml(project.po_number + " / " + L.destParts.join(" / ")) + '</div></div>';
+      h += '<div class="d-muted mb-3">File asli tidak digandakan dan tidak berpindah; pintasan hanya menunjuk ke lokasi di atas.</div>';
+    }
+    document.getElementById("locBody").innerHTML = h;
+    document.getElementById("locCopy").disabled = !L.found;
+    document.getElementById("locGo").disabled = !L.found;
+    document.getElementById("locOverlay").style.display = "flex";
+  }
+  function closeLocation(){ const o = document.getElementById("locOverlay"); if(o) o.style.display = "none"; locCurrent = null; }
+  function goFromLocation(){ const L = locCurrent; if(!L || !L.found) return; closeLocation(); goToOriginal(L.type, L.ref); }
+  async function copyLocation(){
+    const L = locCurrent; if(!L || !L.found) return;
+    const text = locText(L);
+    try{ await navigator.clipboard.writeText(text); showToast("Lokasi disalin."); }
+    catch(e){
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); showToast("Lokasi disalin."); }catch(_){ showToast("Gagal menyalin lokasi."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  // Buka lokasi asli (seperti "Open file location"): masuk ke folder tempat file / folder asli berada, lalu sorot blok-nya
+  function goToOriginal(type, ref){
+    if(type === "store_file" || type === "store_folder"){ goToStoreOriginal(type, ref); return; }
+    buildAssign();
+    const actives = drawings.filter(d=>d.active);
+    let key = null, num = null;
+    if(type==="drawing"){ const d = actives.find(x=>lc(x.drawing_number)===lc(ref)); if(d){ key = homeKey(d); num = d.drawing_number; } }
+    else key = ref;
+    fullTree = buildTree(actives, shortcuts);
+    if(!key || !fullTree.nodes.has(key)){ showToast("Lokasi asli tidak ditemukan."); return; }
+    document.getElementById("activeSearch").value = ""; document.getElementById("activeFilter").value = "all";
+    activePage = 1;
+    let sel;
+    if(num){
+      driveKey = key;
+      const n = fullTree.nodes.get(key), di = n.ds.findIndex(d=>lc(d.drawing_number)===lc(num));
+      if(di>=0) folderPage[key] = Math.floor(di/PAGE_SIZE)+1;
+      sel = '#activeList tr[data-num="'+encodeURIComponent(lc(num))+'"]';
+    }else{
+      const i = key.lastIndexOf("/");
+      driveKey = (key===NONE_KEY || key.indexOf("batch:")===0 || i<=0) ? null : key.slice(0,i);
+      sel = '#activeList .drv-folder[data-fk="'+encodeURIComponent(key)+'"]';
+    }
+    renderActive();
+    const els = Array.from(document.querySelectorAll(sel));
+    if(!els.length) return;
+    els.forEach(e=>e.classList.add("drv-hl"));
+    els[0].scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(()=>els.forEach(e=>e.classList.remove("drv-hl")), 4000);
+  }
+
+  /* ---------- TAMPILAN ---------- */
+  function scIcon(inner){ return '<span class="ico-wrap">'+inner+'<span class="sc-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>'; }
+
+  function scDrawingRows(s, o){
+    const d = drawings.find(x=>lc(x.drawing_number)===lc(s.target_ref));
+    const menu = o.readonly ? "" : dotsBtn("menuShortcut(event,"+Number(s.id)+")");
+    if(!d || !d.active){
+      return '<tr class="sc-row"><td class="text-nowrap">'+scIcon('<span class="thumb thumb-ico thumb-sc"><i class="fa-regular fa-file"></i></span>')+'<b>'+escapeHtml(s.target_ref)+'</b> <span class="lock-chip">Drawing asli tidak tersedia</span></td><td>–</td><td>–</td><td class="text-nowrap">'+menu+'</td></tr>';
+    }
+    const a = d.active;   // selalu versi aktif terbaru
+    const nh = (d.history||[]).length;
+    const files = [];
+    if(a.pdf_path || a.pdf_url) files.push({kind:"pdf", ext:extOf(a.pdf_path), path:a.pdf_path, url:a.pdf_url});
+    if(a.dwg_path || a.dwg_url) files.push({kind:"dwg", ext:extOf(a.dwg_path), path:a.dwg_path, url:a.dwg_url});
+    if(!files.length) files.push({kind:"none", ext:"", url:null});
+    return files.map((f,i)=>{
+      const name = dispName(d.drawing_number, f.path, f.ext);
+      const ico = f.kind==="dwg" ? '<span class="thumb thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>' : thumbHtml(a);
+      const btn = f.kind==="dwg" ? fileBtn(f.url,"fa-solid fa-download","Unduh")+" "+dwgPrintBtn(a) : fileBtn(f.url,"fa-solid fa-eye","Buka");
+      return '<tr class="sc-row"><td class="text-nowrap">'+scIcon(ico)+'<b>'+escapeHtml(name)+'</b> <span class="sc-chip">Pintasan</span>'+(i===0?badgeHtml(a):'')+'</td>'+
+        '<td><span class="chip rev" style="padding:3px 9px">Rev.'+a.revision_number+'</span></td>'+
+        '<td>'+fmtDate(a.uploaded_at)+'</td><td class="text-nowrap">'+btn+(menu?' '+menu:'')+'</td></tr>'+
+        (i===0 && !o.readonly && nh && openScHist.has(Number(s.id)) ? historyRows(d) : '');
+    }).join("");
+  }
+
+  function shortcutsHtml(list, o){   // hanya pintasan FOLDER; pintasan drawing digabung ke tabel file di folderBody
+    return list.filter(s=>s.target_type==="folder" || s.target_type==="store_folder").map(s=>s.target_type==="store_folder" ? scStoreFolderItem(s, o) : scFolderItem(s, o)).join("");
+  }
+
+  // Pintasan folder: isi folder asli (termasuk subfolder) bisa dibuka dari folder tujuan
+  function scFolderItem(s, o){
+    const id = Number(s.id), menu = o.readonly ? "" : dotsBtn("menuShortcut(event,"+id+")");
+    const t = fullTree.nodes.get(s.target_ref);
+    if(!t){
+      return '<div class="sc-folder"><div class="folder-head"><div class="folder-left">'+scIcon('<div class="folder-ico"><i class="fa-solid fa-folder"></i></div>')+
+        '<div><b style="font-size:12.5px">'+escapeHtml(s.target_ref)+'</b> <span class="lock-chip">Folder asli tidak tersedia</span></div></div>'+menu+'</div></div>';
+    }
+    const k = o.ns + "sc" + id, open = openSc.has(k);
+    let body = "";
+    if(open){
+      if(o.depth >= MAX_DEPTH) body = '<div class="folder-body"><div class="d-muted">Tingkat pintasan terlalu dalam, isi tidak ditampilkan.</div></div>';
+      else{
+        const o2 = {ns:k+":", readonly:true, depth:o.depth+1, scs:shortcuts, forceOpen:false};
+        const ni = nodeReg.length; nodeReg.push({node:t, ns:o2.ns});
+        body = folderBody(t, o2, ni, o2.ns + t.key);
+      }
+    }
+    return '<div class="sc-folder"><div class="folder-head"><div class="folder-left">'+scIcon('<div class="folder-ico"><i class="fa-solid fa-folder"></i></div>')+
+      '<div><b style="font-size:12.5px">'+escapeHtml(t.legacy ? folderLabel(t) : t.name)+'</b> <span class="sc-chip">Pintasan folder</span><div class="d-muted">'+countNode(t)+' drawing aktif (di lokasi asli)</div></div></div>'+
+      '<div class="d-flex gap-2 align-items-center"><button type="button" class="btn-custom" onclick="toggleSc(\''+k+'\')"><i class="fa-solid fa-chevron-'+(open?'up':'down')+'"></i> '+(open?'Tutup':'Buka isi folder')+'</button>'+menu+'</div></div>'+body+'</div>';
+  }
+
+  // Satu baris per FILE, persis seperti yang diupload: "bak crawler.pdf" dan "bak crawler.dwg" tampil sebagai dua file.
+  function extOf(p){ const m = String(p||"").match(/\.([A-Za-z0-9]+)$/); return m ? m[1].toLowerCase() : ""; }
+  // Nama tampil file = nama file yang DIUPLOAD (dibaca dari nama simpanan di server: "<nama>_<tanggal>_<kode>.ext").
+  // Kalau sama dengan nomor drawing, tampil seperti biasa; kalau revisi memakai nama file baru, nama baru itulah yang tampil.
+  function dispName(number, path, fallbackExt){
+    const num = String(number), ext = extOf(path) || fallbackExt || "";
+    let base = String(path||"").split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/,"").replace(/_\d{14}_[0-9a-f]{6}$/i,"");
+    if(!base || base === num.replace(/[^A-Za-z0-9_-]/g,"_")) base = num;
+    return base + (ext ? "."+ext : "");
+  }
+  // Riwayat revisi untuk pintasan drawing (kunci: id pintasan)
+  const openScHist = new Set();
+  function scHistItem(s){
+    if(s.target_type !== "drawing") return [];
+    const d = drawings.find(x=>lc(x.drawing_number)===lc(s.target_ref)), n = d ? (d.history||[]).length : 0;
+    if(!n) return [];
+    return [{icon:"fa-solid fa-clock-rotate-left", label:"Riwayat Revisi ("+n+")", fn:()=>{ const id = Number(s.id); openScHist.has(id) ? openScHist.delete(id) : openScHist.add(id); renderActive(); }}];
+  }
+  function menuFile(ev, idx, kind){
+    const d = drawings[idx]; if(!d) return;
+    const n = (d.history||[]).length, items = [{icon:"fa-solid fa-pen", label:"Upload Revisi", fn:()=>startRevise(idx)}];
+    if(n) items.push({icon:"fa-solid fa-clock-rotate-left", label:"Riwayat Revisi ("+n+")", fn:()=>toggleHistory(idx)});
+    items.push({icon:"fa-solid fa-link", label:"Tambah Pintasan", fn:()=>openShortcutDialog("drawing", d.drawing_number)});
+    const a = d.active || {}, durl = kind==="pdf" ? a.pdf_url : kind==="dwg" ? a.dwg_url : null;
+    if(durl){
+      const dext = kind==="pdf" ? extOf(a.pdf_path) : extOf(a.dwg_path);
+      items.push({icon:"fa-solid fa-download", label:"Download", fn:()=>downloadFile(durl, dispName(d.drawing_number, kind==="pdf" ? a.pdf_path : a.dwg_path, dext))});
+    }
+    items.push({icon:"fa-solid fa-trash", label:(kind==="none" ? "Hapus drawing" : "Hapus file"), danger:true, fn:()=>deleteFile(idx, kind)});
+    showMenu(ev, items);
+  }
+  // Download satu file dengan nama aslinya (mis. crawler.pdf), bukan nama acak di server
+  async function downloadFile(url, name){
+    showToast("Menyiapkan download...");
+    try{
+      const res = await fetch(url + (url.indexOf("?")<0 ? "?" : "&") + "download=1");
+      if(!res.ok){ showToast("Download gagal."); return; }
+      const blob = await res.blob(), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }catch(e){ showToast("Download gagal."); }
+  }
+  async function deleteFile(idx, kind){
+    if(doneLocked()) return;
+    const d = drawings[idx]; if(!d || !d.active) return;
+    const a = d.active, hasPdf = !!(a.pdf_path||a.pdf_url), hasDwg = !!(a.dwg_path||a.dwg_url);
+    const ext = kind==="pdf" ? extOf(a.pdf_path) : kind==="dwg" ? extOf(a.dwg_path) : "";
+    const nm = dispName(d.drawing_number, kind==="pdf" ? a.pdf_path : kind==="dwg" ? a.dwg_path : "", ext);
+    const whole = kind==="none" || (kind==="pdf" && !hasDwg) || (kind==="dwg" && !hasPdf);
+    const msg = whole
+      ? 'Hapus "'+nm+'"?\n\nIni file terakhir dari drawing tersebut, jadi drawing beserta semua riwayat revisi dan pintasannya ikut terhapus. Tidak bisa dibatalkan.'
+      : 'Hapus file "'+nm+'"?\n\nTidak bisa dibatalkan.';
+    if(!await simConfirm(msg)) return;
+    const fd = new FormData(); fd.append("project_id", project.id); fd.append("drawing_number", d.drawing_number); fd.append("kind", kind==="none" ? "all" : kind);
+    if(!await postForm("drawing/file_delete.php", fd)) return;
+    showToast("File dihapus."); await loadDrawings();
+  }
+  function fileRowsHtml(d, showPath, ro){
+    const a = d.active, idx = drawings.indexOf(d), n = (d.history||[]).length;
+    const files = [];
+    if(a.pdf_path || a.pdf_url) files.push({kind:"pdf", ext:extOf(a.pdf_path), path:a.pdf_path, url:a.pdf_url});
+    if(a.dwg_path || a.dwg_url) files.push({kind:"dwg", ext:extOf(a.dwg_path), path:a.dwg_path, url:a.dwg_url});
+    if(!files.length) files.push({kind:"none", ext:"", url:null});
+    const hl = encodeURIComponent(lc(d.drawing_number));
+    return files.map((f,i)=>{
+      const name = dispName(d.drawing_number, f.path, f.ext);
+      const ico = f.kind==="dwg" ? '<span class="thumb thumb-ico"><i class="fa-solid fa-drafting-compass"></i></span>' : thumbHtml(a);
+      const btn = f.kind==="dwg" ? fileBtn(f.url,"fa-solid fa-download","Unduh")+" "+dwgPrintBtn(a) : fileBtn(f.url,"fa-solid fa-eye","Buka");
+      return '<tr data-num="'+hl+'"><td class="text-nowrap">'+ico+'<b>'+escapeHtml(name)+'</b>'+(i===0?badgeHtml(a):'')+
+        (showPath?'<div class="d-muted" style="margin-left:46px"><i class="fa-regular fa-folder"></i> '+escapeHtml(pathLabel(d))+'</div>':'')+'</td>'+
+        '<td><span class="chip rev" style="padding:3px 9px">Rev.'+a.revision_number+'</span></td>'+
+        '<td>'+fmtDate(a.uploaded_at)+(a.uploaded_by_name?'<div class="d-muted">'+escapeHtml(a.uploaded_by_name)+'</div>':'')+'</td>'+
+        '<td class="text-nowrap">'+btn+(ro?'':' '+dotsBtn("menuFile(event,"+idx+",\'"+f.kind+"\')"))+'</td></tr>'+
+        (i===0 && !ro && openHistory.has(idx) && n ? historyRows(d) : '');
+    }).join("");
+  }
+  function roRowHtml(d){ return fileRowsHtml(d, false, true); }
+
+  // Isi satu folder: subfolder, lalu drawing, lalu pintasan yang diletakkan di folder ini
+  function folderBody(n, o, ni, okey){
+    const myScs = o.scs.filter(s=>s.dest_folder===n.key);
+    let inner = "";
+    if(n.children.length) inner += n.children.map(c=>renderFolder(c, o)).join("");
+    const drSc = myScs.filter(x=>x.target_type==="drawing" || x.target_type==="store_file");
+    if(n.ds.length || drSc.length){
+      const pages = Math.max(1, Math.ceil(n.ds.length/PAGE_SIZE));
+      const fp = Math.min(Math.max(folderPage[okey]||1,1), pages);
+      folderPage[okey] = fp;
+      let rows = n.ds.slice((fp-1)*PAGE_SIZE, fp*PAGE_SIZE).map(d=>fileRowsHtml(d, false, o.readonly)).join("");
+      if(fp===pages) rows += drSc.map(x=>x.target_type==="store_file" ? scStoreFileRow(x, o) : scDrawingRows(x, o)).join("");
+      inner += '<div style="overflow-x:auto;margin-top:'+(n.children.length?10:0)+'px"><table class="d-table"><thead><tr><th>Nama</th><th>Revisi</th><th>Diupload</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+        (n.ds.length>PAGE_SIZE?'<div class="d-muted mt-2">Menampilkan '+((fp-1)*PAGE_SIZE+1)+'–'+Math.min(fp*PAGE_SIZE,n.ds.length)+' dari '+n.ds.length+' drawing di folder ini</div>':'')+
+        folderPagerHtml(ni, n.ds.length, fp);
+    }else if(!n.children.length && !myScs.length){
+      inner += '<div class="d-muted">Tidak ada drawing aktif di folder ini.</div>';
+    }
+    inner += shortcutsHtml(myScs, o);
+    return '<div class="folder-body">'+inner+'</div>';
+  }
+
+  function renderFolder(n, o){
+    if(o.depth > MAX_DEPTH) return "";
+    const ni = nodeReg.length; nodeReg.push({node:n, ns:o.ns});
+    const okey = o.ns + n.key, open = o.forceOpen || openFolder.has(okey);
+    const b = n.legacy, total = countNode(n) + storeCount(n.key), nsub = n.children.length;
+    const myScs = o.scs.filter(s=>s.dest_folder===n.key);
+    const sub = (b ? escapeHtml(b.uploaded_by_name||"Drafter")+' &bull; ' : '')+total+' drawing aktif'+
+      (nsub ? ' &bull; '+nsub+' subfolder' : '')+(myScs.length ? ' &bull; '+myScs.length+' pintasan' : '');
+    const head = '<div class="folder-head">'+
+      '<div class="folder-left"><div class="folder-ico"><i class="fa-solid fa-folder'+(open?'-open':'')+'"></i></div>'+
+        '<div><b style="font-size:12.5px">'+escapeHtml(n.name)+'</b><div class="d-muted">'+sub+'</div></div></div>'+
+      '<div class="d-flex gap-2 align-items-center flex-wrap">'+
+        (b && b.baru?'<span class="chip ok">'+b.baru+' baru</span>':'')+
+        (b && b.revisi?'<span class="chip rev">'+b.revisi+' revisi</span>':'')+
+        '<button type="button" class="btn-custom" onclick="toggleFolder('+ni+')"><i class="fa-solid fa-chevron-'+(open?'up':'down')+'"></i> '+(open?'Tutup':'Buka isi folder')+'</button>'+
+        (o.readonly || n.key===NONE_KEY ? '' : dotsBtn("menuFolder(event,"+ni+")"))+
+      '</div></div>';
+    const body = open ? folderBody(n, Object.assign({}, o, {depth:o.depth+1}), ni, okey) : "";
+    return '<div class="folder-item" data-fkey="'+escapeHtml(o.ns ? "" : n.key)+'">'+head+body+'</div>';
+  }
+
+  // Drawing Aktif ala Google Drive: breadcrumb, folder sebagai kartu (klik untuk masuk), file di bawahnya
+  let driveKey = null, crumbReg = [], uploadBase = "";
+  // Tambah Folder / Tambah File: masuk ke folder yang sedang dibuka (seperti Drive)
+  function pickUpload(kind){
+    if(doneLocked()) return;
+    if(!engineerReady){ engLockedToast(); return; }
+    uploadBase = (driveKey && driveKey!==NONE_KEY && driveKey.indexOf("batch:")!==0) ? driveKey : "";
+    document.getElementById(kind==="folder" ? "folderInput" : "filesInput").click();
+  }
+  function pre(x){ return uploadBase ? (x ? uploadBase+"/"+x : uploadBase) : x; }
+  function driveGo(key){ driveKey = key; activePage = 1; renderActive(); }
+  let lpTimer = null, lpFired = false;
+  function lpStart(ev, ni){
+    if(ev.target.closest && ev.target.closest(".btn-dots")) return;
+    lpCancel(); const el = ev.currentTarget;
+    lpTimer = setTimeout(()=>{ lpFired = true; menuFolder({stopPropagation(){}, currentTarget:el}, ni); }, 550);
+  }
+  function lpCancel(){ clearTimeout(lpTimer); lpTimer = null; }
+  function lpEnd(){ lpCancel(); setTimeout(()=>{ lpFired = false; }, 350); }
+  function ctxFolder(ev, ni){ ev.preventDefault(); lpCancel(); lpFired = true; setTimeout(()=>{ lpFired = false; }, 600); menuFolder({stopPropagation(){}, currentTarget:ev.currentTarget}, ni); }
+  function driveOpen(ni, ev){
+    if(lpFired){ lpFired = false; if(ev) ev.stopPropagation(); return; }   // klik setelah tekan lama: jangan masuk folder
+    const e = nodeReg[ni]; if(e) driveGo(e.node.key);
+  }
+
+  async function postForm(url, fd){
+    try{
+      const res = await fetch(url, {method:"POST", body:fd}); const json = await res.json();
+      if(!json.success){ showToast(json.message || "Gagal."); return null; }
+      return json;
+    }catch(e){ showToast("Gagal menghubungi server."); return null; }
+  }
+  async function newFolder(){
+    if(doneLocked()) return;
+    if(!engineerReady){ engLockedToast(); return; }
+    const parent = (driveKey && driveKey!==NONE_KEY && driveKey.indexOf("batch:")!==0) ? driveKey : "";
+    const name = prompt("Nama folder baru"+(parent ? " di \""+parent+"\"" : "")+":");
+    if(name === null || !name.trim()) return;
+    const fd = new FormData(); fd.append("project_id", project.id); fd.append("parent", parent); fd.append("name", name.trim());
+    if(!await postForm("drawing/folder_create.php", fd)) return;
+    showToast("Folder dibuat."); await loadFolders(); renderActive();
+  }
+  async function renameFolder(key){
+    if(doneLocked()) return;
+    const cur = key.split("/").pop();
+    const name = prompt("Ganti nama folder:", cur);
+    if(name === null || !name.trim() || name.trim() === cur) return;
+    const fd = new FormData(); fd.append("project_id", project.id); fd.append("path", key); fd.append("new_name", name.trim());
+    const j = await postForm("drawing/folder_rename.php", fd); if(!j) return;
+    if(driveKey === key || (driveKey && driveKey.indexOf(key+"/") === 0)) driveKey = j.path + driveKey.slice(key.length);
+    showToast("Nama folder diganti."); await loadDrawings();
+  }
+  async function downloadFolder(key){
+    showToast("Menyiapkan download folder...");
+    try{
+      const res = await fetch("drawing/download_folder.php?project_id="+encodeURIComponent(project.id)+"&folder="+encodeURIComponent(key));
+      if(!res.ok || (res.headers.get("Content-Type")||"").indexOf("zip") < 0){
+        let m = "Download gagal."; try{ m = (await res.json()).message || m; }catch(_){}
+        showToast(m); return;
+      }
+      const blob = await res.blob(), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = key.split("/").pop()+".zip"; document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }catch(e){ showToast("Download gagal."); }
+  }
+  function driveCrumb(i){ driveGo(crumbReg[i]); }
+  function setActiveFilter(v){ document.getElementById("activeFilter").value = v; activePage = 1; renderActive(); }
+  function pathLabel(d){ const k = homeKey(d); return k===NONE_KEY ? "Tanpa folder" : k.indexOf("batch:")===0 ? "Upload lama" : k; }
+  function emptyHtml(title, msg){
+    return '<div class="drv-empty"><div class="drv-empty-ico"><i class="fa-regular fa-folder-open"></i></div><div class="drv-empty-t">'+title+'</div><div class="d-muted">'+msg+'</div></div>';
+  }
+  function crumbsHtml(key){
+    crumbReg = [];
+    let h = '<button type="button" class="drv-crumb'+(key?'':' cur')+'" onclick="driveGo(null)">Drawing Aktif</button>';
+    if(key){
+      let parts;
+      if(key===NONE_KEY || key.indexOf("batch:")===0) parts = [{label:folderLabel(fullTree.nodes.get(key)), key:key}];
+      else { const segs = key.split("/"); parts = segs.map((s,i)=>({label:s, key:segs.slice(0,i+1).join("/")})); }
+      parts.forEach((p,i)=>{
+        crumbReg.push(p.key);
+        h += '<i class="fa-solid fa-chevron-right drv-sep"></i><button type="button" class="drv-crumb'+(i===parts.length-1?' cur':'')+'" onclick="driveCrumb('+i+')">'+escapeHtml(p.label)+'</button>';
+      });
+    }
+    return '<div class="drv-bar">'+h+'</div>';
+  }
+  function folderCard(c){
+    const ni = nodeReg.push({node:c, ns:""}) - 1, nsub = c.children.length;
+    return '<div class="drv-folder" data-fk="'+encodeURIComponent(c.key)+'" onclick="driveOpen('+ni+',event)"'+
+      (c.key===NONE_KEY ? '' : ' oncontextmenu="ctxFolder(event,'+ni+')" onpointerdown="lpStart(event,'+ni+')" onpointerup="lpEnd()" onpointerleave="lpCancel()" onpointercancel="lpCancel()"')+'><i class="fa-solid fa-folder"></i>'+
+      '<div class="nm"><b>'+escapeHtml(c.legacy ? folderLabel(c) : c.name)+'</b><div class="d-muted">'+(countNode(c)+storeCount(c.key))+' drawing'+(nsub?' &bull; '+nsub+' subfolder':'')+'</div></div>'+
+      (c.key===NONE_KEY ? '' : dotsBtn("menuFolder(event,"+ni+")"))+'</div>';
+  }
+
+  function renderActive(){
+    const filter = document.getElementById("activeFilter").value;
+    const q = (document.getElementById("activeSearch").value || "").trim().toLowerCase();
+    const actives = drawings.filter(d=>d.active);
+    let list = filter==="updated" ? actives.filter(d=>d.active.badge) : actives;
+    if(q) list = list.filter(d=>String(d.drawing_number).toLowerCase().includes(q) || (d.active && dispName(d.drawing_number, d.active.pdf_path || d.active.dwg_path).toLowerCase().includes(q)));
+
+    document.getElementById("chipAll").classList.toggle("on", filter==="all");
+    document.getElementById("chipUpd").classList.toggle("on", filter==="updated");
+    const nAll = actives.length + storeCount();
+    document.getElementById("drawingVersion").textContent = nAll ? (nAll+" drawing") : "Belum ada drawing";
+    const box = document.getElementById("activeList");
+    buildAssign();
+    fullTree = buildTree(actives, shortcuts);
+    nodeReg = [];
+
+    // mode penelusuran / filter: daftar drawing yang cocok (dengan nama foldernya)
+    if(q || filter!=="all"){
+      const rows = list.slice().sort((x,y)=>String(y.active.uploaded_at||"").localeCompare(String(x.active.uploaded_at||"")));
+      if(!rows.length){
+        box.innerHTML = emptyHtml(q ? 'Tidak ada hasil' : 'Tidak ada drawing baru', q ? 'Tidak ada drawing yang cocok dengan "'+escapeHtml(q)+'".' : 'Tidak ada drawing yang baru / diperbarui dalam 24 jam terakhir.');
+        return;
+      }
+      const pages = Math.ceil(rows.length / PAGE_SIZE);
+      if(activePage > pages) activePage = pages; if(activePage < 1) activePage = 1;
+      box.innerHTML = '<div class="drv-bar"><span class="drv-crumb cur">Hasil penelusuran ('+rows.length+')</span></div>'+
+        '<div style="overflow-x:auto"><table class="d-table"><thead><tr><th>Nama</th><th>Revisi</th><th>Diupload</th><th></th></tr></thead><tbody>'+
+        rows.slice((activePage-1)*PAGE_SIZE, activePage*PAGE_SIZE).map(d=>fileRowsHtml(d, true)).join("")+'</tbody></table></div>'+pagerHtml(rows.length, activePage);
+      return;
+    }
+
+    if(driveKey && !fullTree.nodes.has(driveKey)) driveKey = null;
+    const node = driveKey ? fullTree.nodes.get(driveKey) : null;
+    const kids = node ? node.children : fullTree.roots;
+    const myScs = node ? shortcuts.filter(s=>s.dest_folder===node.key) : [];
+    const hasFiles = !!(node && (node.ds.length || myScs.length));
+    let h = crumbsHtml(driveKey);
+    if(kids.length) h += '<div class="drv-lbl">Folder</div><div class="drv-grid">'+kids.map(folderCard).join("")+'</div>';
+    if(hasFiles){
+      const ni = nodeReg.push({node:node, ns:""}) - 1;
+      const o = {ns:"", readonly:false, depth:0, scs:shortcuts, forceOpen:false};
+      h += '<div class="drv-lbl">File</div>' + folderBody(Object.assign({}, node, {children:[]}), o, ni, node.key);
+    }
+    if(!kids.length && !hasFiles) h += node ? emptyHtml("Folder ini kosong","Belum ada drawing di folder ini.") : emptyHtml("Belum ada drawing","Pilih folder drawing di kotak Upload Drawing / Revisi di atas.");
+    box.innerHTML = h;
+  }
+
+  /* ---------- REVISI SATU DRAWING (tombol di samping baris) ---------- */
+  function startRevise(idx){
+    if(doneLocked()) return;
+    if(!engineerReady){ engLockedToast(); return; }
+    reviseTarget = drawings[idx]; if(!reviseTarget) return;
+    const input = document.getElementById("reviseInput"); input.value = ""; input.click();
+  }
+
+  document.getElementById("reviseInput").addEventListener("change", async e=>{
+    const files = Array.from(e.target.files); const d = reviseTarget;
+    if(!files.length || !d || !project) return;
+    let nView=0, nCad=0, bad=[];
+    files.forEach(f=>{
+      const ext=f.name.split(".").pop().toLowerCase();
+      if(PREVIEW_EXT.includes(ext)) nView++; else if(CAD_EXT.includes(ext)) nCad++; else bad.push(f.name);
+    });
+    if(bad.length || nView>1 || nCad>1){ alert("Pilih maksimal 1 file gambar/PDF dan 1 file DWG (format: PDF, JPG, PNG, HTML, DWG, DXF, DRW)."); return; }
+    const nextRev = Number(d.active.revision_number)+1;
+    let msg = 'Perbarui drawing "'+d.drawing_number+'" menjadi Rev.'+nextRev+'?\nVersi lama tetap tersimpan di Riwayat.';
+    if(d.active.dwg_path && nCad===0) msg += '\n\nDWG tidak diganti: Rev.'+nextRev+' memakai DWG dari Rev.'+d.active.revision_number+'.';
+    if(d.active.pdf_path && nView===0) msg += '\n\nGambar/PDF tidak diganti: Rev.'+nextRev+' memakai gambar dari Rev.'+d.active.revision_number+'.';
+    if(!await simConfirm(msg)) return;
+
+    const fd=new FormData();
+    fd.append("project_id",project.id);  fd.append("drawing_number",d.drawing_number);
+    files.forEach(f=>fd.append("files[]",f));
+    try{
+      const res=await fetch("drawing/upload_batch.php",{method:"POST",body:fd}); const json=await res.json();
+      if(!json.success) throw new Error(json.message||"Upload gagal.");
+      const r=(json.results||[])[0];
+      if(!r || r.status==="gagal") throw new Error(r&&r.message?r.message:"Upload gagal.");
+      try{ await fetch("drawing/notify_batch.php",{method:"POST",body:new URLSearchParams({project_id:project.id,baru:0,revisi:1,note:"Revisi "+d.drawing_number})}); }catch(_){}
+      await loadDrawings();
+      showToast(d.drawing_number+" diperbarui menjadi Rev."+r.revision_number+".");
+    }catch(err){ alert("Gagal memperbarui drawing: "+err.message); }
+    reviseTarget=null;
+  });
+
+  /* ---------- KELENGKAPAN GAMBAR (konfirmasi Drafter) ---------- */
+  function drawingStatusNow(){ return (project && project.drawing_status === "SELESAI") ? "SELESAI" : "BELUM_LENGKAP"; }
+
+  function renderCompleteness(){
+    const done = drawingStatusNow() === "SELESAI";
+    const chip = document.getElementById("completeChip");
+    chip.className = "chip " + (done ? "ok" : "rev");
+    chip.innerHTML = done ? '<i class="fa-solid fa-circle-check"></i> Gambar Selesai' : '<i class="fa-solid fa-triangle-exclamation"></i> Belum Lengkap';
+    document.getElementById("completeInfo").textContent = done
+      ? "Dikonfirmasi" + (project.drawing_status_by_name ? " oleh " + project.drawing_status_by_name : "") + (project.drawing_status_at ? " • " + fmtDate(project.drawing_status_at) : "")
+      : "Gambar belum dikonfirmasi lengkap oleh Drafter.";
+    document.getElementById("btnDone").classList.toggle("is-current", done);
+    // Tombol Batal Lengkap hanya aktif jika gambar sedang berstatus selesai
+    document.getElementById("btnPartial").disabled = !done;
+    applyUploadLock();   // selesai = drawing terkunci; batal lengkap = terbuka lagi
+  }
+
+  async function setDrawingStatus(status){
+    if(!project || status === drawingStatusNow()) return;
+    const actives = drawings.filter(d=>d.active), nStore = storeCount();
+
+    if(status === "SELESAI"){
+      // drawing hasil upload ATAU pintasan apa pun (drawing / folder / Folder Drafter / lintas project) sudah cukup
+      if(!actives.length && !shortcuts.length){ showToast("Belum ada drawing (upload atau pintasan) untuk project ini, jadi belum bisa ditandai selesai.", "error"); return; }
+      const noDwg = actives.filter(d=>!d.active.dwg_url), noPdf = actives.filter(d=>!d.active.pdf_url);
+      const nSc = shortcuts.filter(s=>s.target_type==="drawing" || s.target_type==="folder").length;
+      const isi = [];
+      if(actives.length) isi.push(actives.length+' drawing upload');
+      if(nStore) isi.push(nStore+' file dari Folder Drafter');
+      if(nSc) isi.push(nSc+' pintasan drawing/folder');
+      let msg = 'Konfirmasi: semua gambar project "'+project.po_number+'" sudah LENGKAP ('+(isi.join(", ") || 'berisi pintasan')+')?\nPPIC, SPV, Nesting, dan QC akan diberi tahu.';
+      if(noDwg.length) msg += '\n\nPerhatian: '+noDwg.length+' drawing belum punya file DWG (Nesting belum bisa memakainya).';
+      if(noPdf.length) msg += '\n\nPerhatian: '+noPdf.length+' drawing belum punya gambar / PDF.';
+      if(!await simConfirm(msg)) return;
+    } else {
+      if(!await simConfirm('Batalkan status LENGKAP untuk project "'+project.po_number+'"?\nStatus kembali menjadi Belum Lengkap. PPIC, SPV, Nesting, dan QC akan diberi tahu bahwa gambar masih dilengkapi.')) return;
+    }
+
+    const fd = new FormData();
+    fd.append("project_id", project.id); fd.append("status", status);
+    try{
+      const res = await fetch("drawing/set_status.php", {method:"POST", body:fd}); const json = await res.json();
+      if(!json.success) throw new Error(json.message || "Gagal menyimpan status.");
+      project.drawing_status = json.data.drawing_status;
+      project.drawing_status_at = json.data.drawing_status_at;
+      project.drawing_status_by_name = json.data.drawing_status_by_name;
+      renderCompleteness();
+      showToast(status === "SELESAI" ? "Gambar ditandai selesai. Divisi lain sudah diberi tahu." : "Status lengkap dibatalkan. Divisi lain sudah diberi tahu.");
+    }catch(err){ alert("Gagal menyimpan status: " + err.message); }
+  }
+
+  /* ---------- SHORTCUT (.lnk) ---------- */
+
+  // Membaca alamat tujuan dari isi file .lnk (format Windows Shell Link)
+  function parseLnk(buf){
+    try{
+      const u8 = new Uint8Array(buf), dv = new DataView(buf);
+      if(buf.byteLength < 76 || dv.getUint32(0,true) !== 0x4C) return "";
+      const flags = dv.getUint32(0x14,true);
+      const hasIDList = flags & 0x01, hasLinkInfo = flags & 0x02, hasName = flags & 0x04, hasRel = flags & 0x08, isUni = flags & 0x80;
+      let pos = 76;
+      if(hasIDList) pos += 2 + dv.getUint16(pos,true);
+
+      const readZ = (start, uni)=>{
+        let end = start;
+        if(uni){ while(end+1 < u8.length && !(u8[end]===0 && u8[end+1]===0)) end += 2; return new TextDecoder("utf-16le").decode(u8.subarray(start,end)); }
+        while(end < u8.length && u8[end] !== 0) end++;
+        return new TextDecoder("windows-1252").decode(u8.subarray(start,end));
+      };
+
+      let target = "";
+      if(hasLinkInfo){
+        const base = pos, size = dv.getUint32(pos,true), hdr = dv.getUint32(pos+4,true), lf = dv.getUint32(pos+8,true);
+        if(lf & 1){
+          let basePath, suffix;
+          if(hdr >= 0x24){
+            const bu = dv.getUint32(pos+28,true), su = dv.getUint32(pos+32,true);
+            if(bu) basePath = readZ(base+bu, true);
+            if(su) suffix   = readZ(base+su, true);
+          }
+          if(basePath === undefined) basePath = readZ(base + dv.getUint32(pos+16,true), false);
+          if(suffix   === undefined) suffix   = readZ(base + dv.getUint32(pos+24,true), false);
+          target = (basePath || "") + (suffix || "");
+        }
+        pos += size;
+      }
+
+      // cadangan: relative path dari StringData
+      let rel = "";
+      try{
+        const readStr = ()=>{
+          const n = dv.getUint16(pos,true); pos += 2;
+          const len = isUni ? n*2 : n;
+          const s = new TextDecoder(isUni ? "utf-16le" : "windows-1252").decode(u8.subarray(pos,pos+len));
+          pos += len; return s;
+        };
+        if(hasName) readStr();
+        if(hasRel) rel = readStr();
+      }catch(_){}
+
+      return target || rel;
+    }catch(e){ return ""; }
+  }
+
+  // Cari file tujuan shortcut di antara file yang dipilih (cocokkan akhir path, dari yang paling spesifik)
+  function findShortcutTarget(targetPath, pool){
+    const parts = String(targetPath).split(/[\\/]+/).filter(p=>p && p!=="." && p!=="..");
+    if(!parts.length) return null;
+    const maxK = Math.min(parts.length, 6);
+    for(let k=maxK; k>=1; k--){
+      const suffix = "/" + parts.slice(-k).join("/").toLowerCase();
+      const hits = pool.filter(f=>("/" + (f.webkitRelativePath || f.name).replace(/\\/g,"/").toLowerCase()).endsWith(suffix));
+      if(hits.length === 1) return hits[0];
+      if(hits.length > 1 && k === maxK) return hits[0];
+      if(hits.length > 1) return null;   // ambigu (nama sama di banyak folder)
+    }
+    return null;
+  }
+
+  // Cari FOLDER tujuan shortcut di antara file yang dipilih; hasilnya semua file di dalam folder itu (termasuk subfolder)
+  function findShortcutFolder(targetPath, pool){
+    const none = {files:[], path:""};
+    const parts = String(targetPath).split(/[\\/]+/).filter(p=>p && p!=="." && p!=="..");
+    if(!parts.length) return none;
+    const rel = f=>(f.webkitRelativePath || f.name).replace(/\\/g,"/");
+    const norm = f=>"/" + rel(f).toLowerCase();
+    const maxK = Math.min(parts.length, 6);
+    for(let k=maxK; k>=1; k--){
+      const suffix = "/" + parts.slice(-k).join("/").toLowerCase() + "/";
+      const prefixes = new Set();
+      pool.forEach(f=>{ const p = norm(f), i = p.indexOf(suffix); if(i>=0) prefixes.add(p.slice(0, i+suffix.length)); });
+      if(prefixes.size === 1 || (prefixes.size > 1 && k === maxK)){
+        const pre = Array.from(prefixes)[0];
+        const files = pool.filter(f=>norm(f).startsWith(pre));
+        const nseg = pre.split("/").filter(Boolean).length;
+        const path = files.length ? rel(files[0]).split("/").slice(0, nseg).join("/") : "";
+        return {files:files, path:path};
+      }
+      if(prefixes.size > 1) return none;   // ambigu (nama folder sama di banyak tempat)
+    }
+    return none;
+  }
+
+  // "GA-001.pdf - Shortcut.lnk" -> "GA-001"
+  function shortcutNumber(name){
+    let n = name.replace(/\.lnk$/i,"");
+    n = n.replace(/\s*-\s*(shortcut|pintasan)(\s*\(\d+\))?$/i,"").trim();
+    n = n.replace(/\.(pdf|jpg|jpeg|png|dwg|dxf|drw)$/i,"").trim();
+    return n;
+  }
+
+  /* ---------- PILIH FOLDER / FILE ---------- */
+  // folder asal sebuah file (path dari folder yang dipilih, termasuk subfolder); "" = file satuan
+  function dirOf(f){ const p = (f.webkitRelativePath || "").replace(/\\/g,"/"), i = p.lastIndexOf("/"); return i > 0 ? p.slice(0,i) : ""; }
+  // folder tempat drawing disimpan: folder file gambar/PDF, kalau tidak ada pakai folder DWG
+  function groupFolder(g){ return (g.pdf ? g.pdfDir : g.dwgDir) || g.pdfDir || g.dwgDir || ""; }
+
+  async function buildPending(fileList){
+    const groups = new Map(); rejected = []; shortcutUsed = []; placements = [];
+    const all = Array.from(fileList);
+    const shortcuts = [];
+    const viaShortcut = new Map();                                 // key|slot -> true jika diisi dari shortcut
+
+    all.forEach(f=>{
+      const lowerName = f.name.toLowerCase();
+      const where = f.webkitRelativePath || f.name;               // path lengkap jika dari folder (termasuk subfolder)
+      const dot=f.name.lastIndexOf("."); const base=(dot>0?f.name.slice(0,dot):f.name).trim(); const ext=(dot>0?f.name.slice(dot+1):"").toLowerCase();
+
+      // file tersembunyi / file sistem / file sementara Office / shortcut internet: abaikan diam-diam
+      if(f.name.startsWith(".") || f.name.startsWith("~$") || IGNORE_NAMES.includes(lowerName) || IGNORE_EXT.includes(ext)) return;
+
+      // shortcut Windows: diproses setelah semua file biasa terbaca
+      if(SHORTCUT_EXT.includes(ext)){ shortcuts.push(f); return; }
+
+      let slot = PREVIEW_EXT.includes(ext) ? "pdf" : CAD_EXT.includes(ext) ? "dwg" : null;
+      if(!slot){ rejected.push(where+" (format tidak didukung)"); return; }
+      const key=base.toLowerCase();
+      if(!groups.has(key)) groups.set(key,{number:base,pdf:null,dwg:null});
+      const g=groups.get(key);
+      if(g[slot]){
+        // nama sama di FOLDER LAIN = part yang sama dipakai di beberapa assembly:
+        // diupload sekali, lalu dibuat pintasan di folder ini (revisi cukup sekali, berlaku di semua folder)
+        const dest = dirOf(f);
+        if(dest && dest !== g[slot+"Dir"]){
+          if(!placements.some(p=>p.kind==="drawing" && p.number.toLowerCase()===key && p.dest===dest))
+            placements.push({kind:"drawing", ref:g.number, number:g.number, dest:dest, shared:true});
+          return;
+        }
+        rejected.push(where+" (dobel untuk "+base+")"); return;
+      }
+      g[slot]=f; g[slot+"Dir"]=dirOf(f);
+    });
+
+    // pool file tujuan yang valid (bukan shortcut, bukan file sistem)
+    const pool = all.filter(f=>{
+      const ext = f.name.split(".").pop().toLowerCase();
+      return (PREVIEW_EXT.includes(ext) || CAD_EXT.includes(ext)) && !f.name.startsWith(".") && !f.name.startsWith("~$");
+    });
+
+    for(const sc of shortcuts){
+      const where = sc.webkitRelativePath || sc.name;
+      let target = "";
+      try{ target = parseLnk(await sc.arrayBuffer()); }catch(_){}
+      if(!target){ rejected.push(where+" (shortcut tidak terbaca)"); continue; }
+
+      const leaf = target.split(/[\\/]+/).filter(Boolean).pop() || target;
+      const tf = findShortcutTarget(target, pool);
+      if(!tf){
+        // shortcut ke FOLDER: semua file di folder tujuan dipakai dan menggantikan file asli dengan nomor drawing yang sama
+        const found = findShortcutFolder(target, pool), folderFiles = found.files;
+        if(folderFiles.length){
+          if(found.path && dirOf(sc) && found.path !== dirOf(sc)) placements.push({kind:"folder", ref:found.path, dest:dirOf(sc)});
+          let used = 0;
+          folderFiles.forEach(f=>{
+            const d = f.name.lastIndexOf(".");
+            const fBase = f.name.slice(0,d).trim(), fExt = f.name.slice(d+1).toLowerCase();
+            const fSlot = PREVIEW_EXT.includes(fExt) ? "pdf" : "dwg";
+            const fKey = fBase.toLowerCase();
+            if(!groups.has(fKey)) groups.set(fKey,{number:fBase,pdf:null,dwg:null});
+            const fg = groups.get(fKey), fvk = fKey+"|"+fSlot;
+            if(viaShortcut.get(fvk)) return;
+            if(fg[fSlot] !== f){
+              fg[fSlot] = f; fg[fSlot+"Dir"] = dirOf(f);
+              const w = f.webkitRelativePath || f.name;
+              rejected = rejected.filter(r=>r.indexOf(w+" (dobel")!==0);
+            }
+            viaShortcut.set(fvk, true); used++;
+          });
+          shortcutUsed.push('Folder "'+leaf+'" ← '+used+' file dipakai (menggantikan file bernomor sama)');
+          continue;
+        }
+        rejected.push(where+' (file/folder tujuan "'+leaf+'" tidak ada di folder yang dipilih)'); continue;
+      }
+
+      const tdot = tf.name.lastIndexOf(".");
+      const tExt = tf.name.slice(tdot+1).toLowerCase();
+      const tBase = tf.name.slice(0,tdot).trim();
+      const slot = PREVIEW_EXT.includes(tExt) ? "pdf" : "dwg";
+      const number = shortcutNumber(sc.name) || tBase;
+      const key = number.toLowerCase();
+
+      if(!groups.has(key)) groups.set(key,{number:number,pdf:null,dwg:null});
+      const g = groups.get(key);
+      const vk = key+"|"+slot;
+      if(viaShortcut.get(vk)){ rejected.push(where+" (dobel shortcut untuk "+number+")"); continue; }
+
+      // file dengan nama = nomor drawing agar server membacanya benar; shortcut menggantikan file asli
+      g[slot] = new File([tf], number+"."+tExt, {type: tf.type}); g[slot+"Dir"] = dirOf(tf);
+      if(dirOf(sc)) placements.push({kind:"drawing", ref:number, number:number, dest:dirOf(sc)});
+      viaShortcut.set(vk, true);
+      shortcutUsed.push(number+" ← "+(tf.webkitRelativePath || tf.name));
+    }
+
+    // folder paling depan yang dipilih; subfolder dilihat lewat tombol "Lihat folder"
+    const roots = new Map();
+    all.forEach(f=>{
+      const ext = f.name.split(".").pop().toLowerCase();
+      const isPdf = PREVIEW_EXT.includes(ext), isCad = CAD_EXT.includes(ext);
+      if(!(isPdf || isCad) || f.name.startsWith(".") || f.name.startsWith("~$")) return;
+      const parts = (f.webkitRelativePath || "").split("/");
+      const root = parts.length > 1 ? parts[0] : "File satuan";
+      const dirRel = parts.length > 2 ? parts.slice(1,-1).join("/") : "";
+      if(!roots.has(root)) roots.set(root,{name:root,count:0,pdf:0,dwg:0,dirs:new Map()});
+      const r = roots.get(root); r.count++; isPdf ? r.pdf++ : r.dwg++;
+      if(!r.dirs.has(dirRel)) r.dirs.set(dirRel,{count:0,pdf:0,dwg:0});
+      const dd = r.dirs.get(dirRel); dd.count++; isPdf ? dd.pdf++ : dd.dwg++;
+    });
+    pendingFolders = Array.from(roots.values());
+    openPendingFolders.clear();
+
+    pending = Array.from(groups.values());
+    // pintasan file bernama sama tidak perlu dibuat di folder tempat drawing-nya sendiri disimpan
+    // (bisa terjadi bila shortcut folder menukar file yang dipakai)
+    placements = placements.filter(p=>{
+      if(!p.shared) return true;
+      const g = groups.get(p.number.toLowerCase());
+      return !g || groupFolder(g) !== p.dest;
+    });
+    renderPending();
+  }
+
+  function existingRev(number){
+    // -1 = belum ada sama sekali, 0 = sudah ada (Rev.0), dst
+    const d = drawings.find(x=>String(x.drawing_number).toLowerCase()===number.toLowerCase());
+    if(!d) return -1;
+    if(d.active) return Number(d.active.revision_number);
+    return Math.max(-1,...(d.history||[]).map(h=>Number(h.revision_number)));
+  }
+
+  function togglePendingFolder(i){ const f = pendingFolders[i]; if(!f) return; openPendingFolders.has(f.name) ? openPendingFolders.delete(f.name) : openPendingFolders.add(f.name); renderPending(); }
+
+  function renderPending(){
+    const box=document.getElementById("pendingBox"), btn=document.getElementById("saveBtn");
+    const clr=document.getElementById("clearBtn");
+    const shared = placements.filter(p=>p.shared);
+    if(!pending.length && !rejected.length && !shortcutUsed.length){ box.style.display="none"; btn.disabled=true; clr.disabled=true; document.getElementById("uploadActions").style.display="none"; return; }
+    box.style.display="block"; document.getElementById("uploadActions").style.display="flex"; btn.disabled=!pending.length; clr.disabled=uploading;
+    let baru=0, revisi=0;
+    pending.forEach(g=>{ existingRev(g.number)>=0 ? revisi++ : baru++; });
+    const folderRows = pendingFolders.map((f,i)=>{
+      const open = openPendingFolders.has(f.name);
+      const head = '<div class="folder-head" style="padding:9px 14px"><div class="folder-left"><div class="folder-ico"><i class="fa-solid fa-folder'+(open?'-open':'')+'"></i></div>'+
+        '<div><b style="font-size:12px">'+escapeHtml(f.name)+'</b><div class="d-muted">'+f.count+' file &bull; '+f.pdf+' PDF/gambar &bull; '+f.dwg+' DWG</div></div></div>'+
+        '<button type="button" class="btn-custom" onclick="togglePendingFolder('+i+')"><i class="fa-solid fa-chevron-'+(open?'up':'down')+'"></i> '+(open?'Tutup':'Lihat folder')+'</button></div>';
+      // hanya subfolder (tanpa "isi langsung" dan tanpa nama file)
+      const subs = Array.from(f.dirs.entries()).filter(e=>e[0]!=="").sort((x,y)=>x[0].localeCompare(y[0]));
+      const body = !open ? '' : '<div class="folder-body" style="max-height:240px;overflow:auto">'+
+        (subs.length ? subs.map(([dir,dd])=>
+          '<div style="padding:7px 0;border-bottom:1px solid #edf1f7"><div style="font-size:11.5px;font-weight:600"><i class="fa-regular fa-folder"></i> '+escapeHtml(dir)+' <span class="d-muted">('+dd.count+' file &bull; '+dd.pdf+' PDF &bull; '+dd.dwg+' DWG)</span></div></div>').join("")
+          : '<div class="d-muted" style="padding:7px 0">Tidak ada subfolder.</div>')+'</div>';
+      return '<div class="folder-item" style="margin-bottom:6px">'+head+body+'</div>';
+    }).join("");
+    const untouched = drawings.filter(d=>d.active && !pending.some(g=>g.number.toLowerCase()===String(d.drawing_number).toLowerCase())).length;
+    box.innerHTML =
+      '<div style="font-size:12px;font-weight:600;margin-bottom:6px">Akan diupload: '+pending.length+' drawing ('+baru+' baru, '+revisi+' revisi)'+(uploadBase?' ke folder <b>'+escapeHtml(uploadBase)+'</b>':'')+'</div>'+
+      (pending.length?'<div style="max-height:260px;overflow:auto">'+folderRows+'</div>':'')+
+      (untouched?'<div class="text-muted" style="font-size:11px">'+untouched+' drawing lain di project ini tidak ikut diupload dan tetap aktif.</div>':'')+
+      (shortcutUsed.length?'<details style="font-size:11px;margin-top:4px;color:#05854e"><summary style="cursor:pointer"><i class="fa-solid fa-link"></i> '+shortcutUsed.length+' shortcut diikuti ke file tujuan</summary><div class="d-muted mt-1">'+shortcutUsed.map(escapeHtml).join("<br>")+'</div></details>':'')+
+      (shared.length?'<details style="font-size:11px;margin-top:4px;color:#05854e"><summary style="cursor:pointer"><i class="fa-solid fa-clone"></i> '+shared.length+' file bernama sama di folder lain: diupload sekali, tampil di setiap foldernya sebagai pintasan</summary><div class="d-muted mt-1">'+shared.map(p=>escapeHtml(p.number+" → "+p.dest)).join("<br>")+'</div></details>':'')+
+      (rejected.length?'<div style="font-size:11px;color:#b42318;margin-top:6px">Dilewati: '+rejected.map(escapeHtml).join(", ")+'</div>':'');
+  }
+
+  document.getElementById("folderInput").addEventListener("change",e=>{ document.getElementById("filesInput").value=""; buildPending(e.target.files); });
+  document.getElementById("filesInput").addEventListener("change",e=>{ document.getElementById("folderInput").value=""; buildPending(e.target.files); });
+
+  (function(){
+    const panel = document.getElementById("uploadPanel"), ids = ["pendingBox","progressWrap","uploadActions","resultBox"];
+    const sync = ()=>panel.classList.toggle("on", ids.some(i=>{ const e = document.getElementById(i); return e.style.display && e.style.display!=="none"; }));
+    new MutationObserver(sync).observe(panel, {subtree:true, attributes:true, attributeFilter:["style"]}); sync();
+  })();
+
+  /* ---------- HAPUS PILIHAN & BATAL KIRIM ---------- */
+  let uploading = false, cancelRequested = false, abortCtrl = null;
+
+  function clearPending(){
+    if(uploading) return;
+    document.getElementById("folderInput").value=""; document.getElementById("filesInput").value="";
+    pending=[]; rejected=[]; shortcutUsed=[]; placements=[]; pendingFolders=[]; openPendingFolders.clear(); renderPending();
+    showToast("Pilihan folder dihapus. Belum ada yang dikirim.");
+  }
+  function removePending(i){
+    if(uploading) return;
+    pending.splice(i,1); renderPending();
+  }
+  async function cancelUpload(){
+    if(!uploading) return;
+    if(!await simConfirm("Batalkan pengiriman? Drawing yang sudah terkirim sebelum ini tetap tersimpan, sisanya tidak dikirim.")) return;
+    cancelRequested = true;
+    if(abortCtrl) abortCtrl.abort();
+    document.getElementById("cancelBtn").disabled = true;
+  }
+
+  /* ---------- UPLOAD (dikirim bertahap) ---------- */
+  function chunkGroups(groups){
+    const chunks=[]; let cur=[], bytes=0;
+    groups.forEach(g=>{
+      const size=(g.pdf?g.pdf.size:0)+(g.dwg?g.dwg.size:0);
+      if(cur.length && (cur.length>=MAX_GROUPS_PER_REQUEST || bytes+size>MAX_BYTES_PER_REQUEST)){ chunks.push(cur); cur=[]; bytes=0; }
+      cur.push(g); bytes+=size;
+    });
+    if(cur.length) chunks.push(cur);
+    return chunks;
+  }
+
+  async function saveDrawings(){
+    if(doneLocked()) return;
+    if(!engineerReady){ engLockedToast(); return; }
+    if(!pending.length || !project) return;
+    const btn=document.getElementById("saveBtn"); btn.disabled=true;
+    uploading=true; cancelRequested=false;
+    const cancelBtn=document.getElementById("cancelBtn"); cancelBtn.style.display="inline-flex"; cancelBtn.disabled=false;
+    document.getElementById("clearBtn").disabled=true;
+    const note="";
+    const chunks=chunkGroups(pending);
+    const wrap=document.getElementById("progressWrap"), bar=document.getElementById("progressBar"), txt=document.getElementById("progressText");
+    wrap.style.display="block"; bar.style.width="0%";
+    const all=[], skipped=[]; let done=0;
+
+    let notSent=0;
+    for(let i=0;i<chunks.length;i++){
+      if(cancelRequested){ notSent+=chunks[i].length; continue; }
+      abortCtrl=new AbortController();
+      const fd=new FormData();
+      fd.append("project_id",project.id); 
+      chunks[i].forEach(g=>{ if(g.pdf) fd.append("files[]",g.pdf); if(g.dwg) fd.append("files[]",g.dwg); });
+      const fm = {}; chunks[i].forEach(g=>{ const fo = pre(groupFolder(g)); if(fo) fm[g.number.toLowerCase()] = fo; });
+      fd.append("folder_map", JSON.stringify(fm));   // folder (termasuk subfolder) tiap drawing
+      txt.textContent="Mengupload "+(done+1)+"–"+(done+chunks[i].length)+" dari "+pending.length+" drawing...";
+      try{
+        const res=await fetch("drawing/upload_batch.php",{method:"POST",body:fd,signal:abortCtrl.signal});
+        const json=await res.json();
+        if(!json.success) throw new Error(json.message||"Upload gagal.");
+        all.push(...json.results); skipped.push(...(json.skipped||[]));
+      }catch(err){
+        if(err && err.name==="AbortError"){ notSent+=chunks[i].length; }   // dibatalkan: status kiriman ini tidak pasti, cek daftar setelah ini
+        else chunks[i].forEach(g=>all.push({drawing_number:g.number,status:"gagal",message:err.message||"Gagal menghubungi server (cek ukuran file / post_max_size)."}));
+      }
+      done+=chunks[i].length; bar.style.width=Math.round(done/pending.length*100)+"%";
+    }
+
+    uploading=false; abortCtrl=null; cancelBtn.style.display="none";
+    const baru=all.filter(r=>r.status==="baru").length, revisi=all.filter(r=>r.status==="revisi").length, gagal=all.filter(r=>r.status==="gagal");
+
+    if(baru+revisi>0){          // SATU notifikasi ringkasan untuk divisi lain
+      const nf=new URLSearchParams({project_id:project.id,baru:baru,revisi:revisi,note:note});
+      try{ await fetch("drawing/notify_batch.php",{method:"POST",body:nf}); }catch(e){}
+    }
+
+    // pintasan (.lnk) di dalam folder: dibuat di folder tempat .lnk berada, file asli tidak digandakan
+    let scMade = 0;
+    if(placements.length && baru+revisi>0){
+      const okNums = new Set(all.filter(r=>r.status==="baru"||r.status==="revisi").map(r=>String(r.drawing_number).toLowerCase()));
+      for(const p of placements){
+        if(p.kind==="drawing" && !okNums.has(String(p.number).toLowerCase())) continue;
+        const f2 = new FormData(); f2.append("project_id",project.id); f2.append("target_type",p.kind); f2.append("target_ref",p.kind==="folder" ? pre(p.ref) : p.ref); f2.append("dest_folder",pre(p.dest)); f2.append("create_dest","1");
+        try{ const r2 = await fetch("drawing/shortcut_add.php",{method:"POST",body:f2}); const j2 = await r2.json(); if(j2.success) scMade++; }catch(_){}
+      }
+    }
+
+    const noDwg=all.filter(r=>r.warning && r.warning.includes("DWG")).map(r=>r.drawing_number);
+    const noPdf=all.filter(r=>r.warning && r.warning.includes("PDF")).map(r=>r.drawing_number);
+    const rb=document.getElementById("resultBox"); rb.style.display="block";
+    rb.innerHTML='<div class="result-box">'+
+      '<div class="d-flex flex-wrap gap-2 align-items-center"><b style="font-size:12px">Hasil upload</b>'+
+        '<span class="chip ok"><i class="fa-solid fa-circle-plus"></i> '+baru+' baru</span>'+
+        '<span class="chip rev"><i class="fa-solid fa-rotate"></i> '+revisi+' revisi</span>'+
+        (scMade?'<span class="chip ok"><i class="fa-solid fa-link"></i> '+scMade+' pintasan dibuat</span>':'')+
+        (gagal.length?'<span class="chip bad"><i class="fa-solid fa-circle-xmark"></i> '+gagal.length+' gagal</span>':'')+
+      '</div>'+
+      (notSent?'<div class="mt-2" style="font-size:11.5px;color:#a16207"><i class="fa-solid fa-ban"></i> Dibatalkan: '+notSent+' drawing tidak dikirim. Kirim yang sedang berjalan saat dibatalkan bisa saja sudah tersimpan, cek di daftar Drawing Aktif.</div>':'')+
+      (gagal.length?'<div class="mt-2" style="font-size:11.5px;color:#b42318">'+gagal.map(r=>escapeHtml(r.drawing_number+" — "+r.message)).join("<br>")+'</div>':'')+
+      (noDwg.length?'<details class="mt-2" style="font-size:11.5px"><summary style="cursor:pointer;color:#a16207">'+noDwg.length+' drawing belum punya file DWG (Nesting belum bisa memakainya)</summary><div class="d-muted mt-1">'+noDwg.map(escapeHtml).join(", ")+'</div></details>':'')+
+      (noPdf.length?'<details class="mt-2" style="font-size:11.5px"><summary style="cursor:pointer;color:#a16207">'+noPdf.length+' drawing belum punya gambar / PDF</summary><div class="d-muted mt-1">'+noPdf.map(escapeHtml).join(", ")+'</div></details>':'')+
+      (skipped.length?'<details class="mt-2" style="font-size:11.5px"><summary style="cursor:pointer;color:#8493a8">'+skipped.length+' file dilewati server</summary><div class="d-muted mt-1">'+skipped.map(x=>escapeHtml(x.file+" ("+x.reason+")")).join("; ")+'</div></details>':'')+
+    '</div>';
+
+    document.getElementById("folderInput").value=""; document.getElementById("filesInput").value="";
+    pending=[]; rejected=[]; shortcutUsed=[]; placements=[]; pendingFolders=[]; openPendingFolders.clear(); renderPending();
+    wrap.style.display="none";
+    await loadDrawings();
+    showToast((notSent?"Upload dibatalkan: ":"Upload selesai: ")+baru+" baru, "+revisi+" revisi.");
+  }
+
+  /* ---------- REPORT PACKING LIST QC (packing_progress/API.php): Drafter upload, QC/PC isi FINISH ---------- */
+  let packingLists = [], plqBusy = false;
+  async function loadPackingLists(){
+    try{
+      const res = await fetch("packing_progress/API.php?action=list&project_id="+encodeURIComponent(project.id), {cache:"no-store"});
+      const json = await res.json();
+      packingLists = json.success ? (json.data || []) : [];
+    }catch(e){ packingLists = []; }
+    const box = document.getElementById("plqList");
+    document.getElementById("plqCount").textContent = packingLists.length+" file";
+    if(!packingLists.length){ box.innerHTML = '<div class="d-muted">Belum ada packing list yang dikirim ke QC/PC.</div>'; return; }
+    box.innerHTML = '<div class="eng-list">'+packingLists.map(r=>{
+      const url = "packing_progress/API.php?action=file&id="+encodeURIComponent(r.id);
+      // Drafter cukup mengirim: progres FINISH diurus QC/PC, tidak ditampilkan di sini
+      const meta = 'Terkirim ke QC/PC &bull; '+fmtDate(r.uploaded_at)+(r.uploaded_by_name ? ' oleh '+escapeHtml(r.uploaded_by_name) : '');
+      return '<div class="eng-file"><div class="eng-file-name"><span class="thumb thumb-ico"><i class="fa-solid fa-file-excel"></i></span><div style="min-width:0">'+
+        '<b>'+escapeHtml(r.file_name)+'</b><div class="eng-meta">'+meta+'</div></div></div>'+
+        '<div class="eng-acts"><a class="btn-custom" title="Download Excel" href="'+escapeHtml(url)+'"><i class="fa-solid fa-download"></i></a>'+
+        '<button type="button" class="btn-custom" title="Hapus" style="color:#dc2626" onclick="deletePackingList('+Number(r.id)+')"><i class="fa-solid fa-trash"></i></button></div></div>';
+    }).join("")+'</div>';
+  }
+  async function uploadPackingList(){
+    const f = document.getElementById("plqFile").files[0];
+    if(!f){ showToast("Pilih file packing list Excel (.xlsx) dulu.", "error"); return; }
+    if(!/\.xlsx$/i.test(f.name)){ showToast("Format harus Excel .xlsx.", "error"); return; }
+    if(plqBusy) return;
+    plqBusy = true;
+    const btn = document.getElementById("plqBtn"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+    try{
+      const fd = new FormData();
+      fd.append("action", "upload"); fd.append("project_id", project.id); fd.append("file", f);
+      const res = await fetch("packing_progress/API.php", {method:"POST", body:fd}); const json = await res.json();
+      if(!json.success) throw new Error(json.message || "Upload gagal.");
+      showToast(json.message, "success");
+      document.getElementById("plqFile").value = "";
+      await loadPackingLists();
+    }catch(e){ showToast(e.message || "Upload gagal.", "error"); }
+    plqBusy = false; btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim ke QC/PC';
+  }
+  async function deletePackingList(id){
+    const r = packingLists.find(x=>Number(x.id)===Number(id)); if(!r) return;
+    if(!await simConfirm('Hapus packing list "'+r.file_name+'"?\nIsian FINISH dari QC/PC ikut terhapus. S-Curve yang sudah terisi tidak berubah.')) return;
+    const fd = new FormData(); fd.append("action", "delete"); fd.append("id", id);
+    if(!await postForm("packing_progress/API.php", fd)) return;
+    showToast("Packing list dihapus."); await loadPackingLists();
+  }
+
+  (async function init(){
+    if(await loadProject()){
+      renderCompleteness();
+      if(params.get("filter")==="updated") document.getElementById("activeFilter").value="updated";
+      await loadEngineerDocs();
+      await loadDrawings();
+      await loadPackingLists();
+    }
+  })();
+</script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

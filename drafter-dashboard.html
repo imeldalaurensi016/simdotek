@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SIMDOTEK | Dashboard Drafter</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+  >
+
+  <!-- Google Font - Poppins & Inter -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f4f7fb;
+      color: #1e293b;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .stat-number,
+    .project-table,
+    .po-number,
+    .doc-status {
+      font-family: 'Inter', sans-serif;
+    }
+
+
+    /* =====================================================
+       SIDEBAR
+    ===================================================== */
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      width: 255px;
+      height: 100vh;
+
+      background:
+        linear-gradient(
+          180deg,
+          #001B48 0%,
+          #023E8A 60%,
+          #0466C8 100%
+        );
+
+      padding: 28px 18px;
+
+      color: #ffffff;
+
+      z-index: 1000;
+
+      box-shadow:
+        5px 0 25px rgba(0, 27, 72, 0.14);
+    }
+
+
+    /* =====================================================
+       BRAND
+    ===================================================== */
+
+    .brand {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 0 10px 25px;
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.16);
+
+      margin-bottom: 25px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(255, 255, 255, 0.16);
+
+      border-radius: 12px;
+
+      font-size: 18px;
+    }
+
+    .brand-text {
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+
+      letter-spacing: 0.4px;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+
+      opacity: 0.8;
+
+      margin-top: 3px;
+    }
+
+
+    /* =====================================================
+       USER INFO
+    ===================================================== */
+
+    .user-box {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 10px;
+
+      margin-bottom: 22px;
+
+      background: rgba(255, 255, 255, 0.10);
+
+      border-radius: 12px;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #ffffff;
+
+      color: #023E8A;
+
+      border-radius: 50%;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-role {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+
+    /* =====================================================
+       MENU
+    ===================================================== */
+
+    .menu-title {
+      font-size: 10.5px;
+      font-weight: 600;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.2px;
+
+      opacity: 0.6;
+
+      padding: 0 12px;
+
+      margin-bottom: 10px;
+    }
+
+    .menu {
+      list-style: none;
+
+      padding: 0;
+
+      margin: 0;
+    }
+
+    .menu li {
+      margin-bottom: 5px;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 12px 13px;
+
+      border-radius: 10px;
+
+      color: rgba(255, 255, 255, 0.85);
+
+      font-size: 13.5px;
+      font-weight: 500;
+
+      transition: all 0.25s ease;
+    }
+
+    .menu-link i {
+      width: 19px;
+
+      text-align: center;
+
+      font-size: 14px;
+    }
+
+    .menu-link:hover {
+      color: #ffffff;
+
+      background:
+        rgba(255, 255, 255, 0.12);
+
+      transform: translateX(2px);
+    }
+
+    .menu-link.active {
+      color: #023E8A;
+
+      background: #ffffff;
+
+      font-weight: 600;
+
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+
+    /* =====================================================
+       SIDEBAR BOTTOM
+    ===================================================== */
+
+    .sidebar-bottom {
+      position: absolute;
+
+      bottom: 22px;
+
+      left: 18px;
+      right: 18px;
+    }
+
+    .logout-link {
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 12px 13px;
+
+      color: rgba(255, 255, 255, 0.8);
+
+      font-size: 13.5px;
+      font-weight: 500;
+
+      border-radius: 10px;
+
+      transition: all 0.25s ease;
+    }
+
+    .logout-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+
+      color: #ffffff;
+    }
+
+
+    /* =====================================================
+       MAIN CONTENT
+    ===================================================== */
+
+    .main-content {
+      margin-left: 255px;
+
+      min-height: 100vh;
+
+      padding: 0 32px 35px;
+    }
+
+
+    /* =====================================================
+       TOPBAR
+    ===================================================== */
+
+    .topbar {
+      height: 78px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      border-bottom:
+        1px solid #e4eaf2;
+
+      margin-bottom: 28px;
+    }
+
+    .page-title h1 {
+      font-size: 24px;
+
+      font-weight: 600;
+
+      color: #0f172a;
+
+      margin: 0;
+    }
+
+    .page-title p {
+      font-size: 13px;
+
+      color: #56637a;
+
+      margin: 4px 0 0;
+    }
+
+
+    /* =====================================================
+       TOPBAR RIGHT
+    ===================================================== */
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+
+      gap: 16px;
+    }
+
+    .notification {
+      position: relative;
+
+      width: 40px;
+      height: 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid #dde6f0;
+
+      background: #ffffff;
+
+      color: #475569;
+
+      border-radius: 11px;
+
+      cursor: pointer;
+
+      transition: all 0.25s ease;
+    }
+
+    .notification:hover {
+      color: #0466C8;
+
+      border-color: #bfdbfe;
+
+      background: #f8fbff;
+    }
+
+    .notification-badge {
+      position: absolute;
+
+      top: -4px;
+      right: -4px;
+
+      width: 17px;
+      height: 17px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #0466C8;
+
+      color: #ffffff;
+
+      border-radius: 50%;
+
+      font-size: 9px;
+      font-weight: 600;
+
+      border: 2px solid #ffffff;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+
+      gap: 9px;
+
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          #023E8A,
+          #0466C8
+        );
+
+      color: #ffffff;
+
+      border-radius: 50%;
+
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-info strong {
+      display: block;
+
+      font-size: 13px;
+
+      font-weight: 600;
+    }
+
+    .profile-info span {
+      display: block;
+
+      font-size: 11px;
+
+      color: #94a3b8;
+
+      margin-top: 1px;
+    }
+
+
+    /* =====================================================
+       WELCOME
+    ===================================================== */
+
+    .welcome-box {
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 25px 28px;
+
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #001B48,
+          #023E8A,
+          #0466C8
+        );
+
+      color: #ffffff;
+
+      margin-bottom: 25px;
+
+      box-shadow:
+        0 12px 30px rgba(0, 74, 173, 0.18);
+    }
+
+    .welcome-box::after {
+      content: '';
+
+      position: absolute;
+
+      width: 220px;
+      height: 220px;
+
+      right: -80px;
+      top: -120px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, 0.08);
+    }
+
+    .welcome-box h2 {
+      position: relative;
+
+      z-index: 1;
+
+      font-size: 20px;
+
+      font-weight: 600;
+
+      margin-bottom: 5px;
+    }
+
+    .welcome-box p {
+      position: relative;
+
+      z-index: 1;
+
+      font-size: 13px;
+
+      opacity: 0.9;
+
+      margin: 0;
+    }
+
+
+    /* =====================================================
+       STAT CARDS
+    ===================================================== */
+
+    .stat-card {
+      background: #ffffff;
+
+      border: 1px solid #e4eaf2;
+
+      border-radius: 16px;
+
+      padding: 20px;
+
+      height: 100%;
+
+      box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.045);
+
+      transition: all 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 15px;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      font-size: 15px;
+    }
+
+    .stat-icon.icon-blue {
+      background: #e8f1fd;
+      color: #0466C8;
+    }
+
+    .stat-icon.icon-orange {
+      background: #fff1e6;
+      color: #ea580c;
+    }
+
+    .stat-icon.icon-purple {
+      background: #f2edfd;
+      color: #7c3aed;
+    }
+
+    .stat-icon.icon-green {
+      background: #e4f8ee;
+      color: #059669;
+    }
+
+    .stat-label {
+      color: #56637a;
+
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .stat-number {
+      color: #0f172a;
+
+      font-size: 28px;
+      font-weight: 700;
+
+      line-height: 1.15;
+
+      margin-top: 4px;
+    }
+
+    .stat-desc {
+      margin-top: 8px;
+
+      font-size: 11.5px;
+
+      color: #8493a8;
+    }
+
+
+    /* =====================================================
+       SECTION
+    ===================================================== */
+
+    .section-card {
+      background: #ffffff;
+
+      border: 1px solid #e4eaf2;
+
+      border-radius: 16px;
+
+      box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.045);
+
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 18px 20px;
+
+      border-bottom: 1px solid #edf1f7;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+
+      gap: 9px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      color: #1e293b;
+    }
+
+    .section-title i {
+      color: #0466C8;
+
+      font-size: 13px;
+    }
+
+    .section-link {
+      color: #0466C8;
+
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+
+    /* =====================================================
+       ATTENTION LIST (Perlu Dikerjakan)
+    ===================================================== */
+
+    .attention-item {
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 14px 20px;
+
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .attention-item:last-child {
+      border-bottom: none;
+    }
+
+    .attention-icon {
+      width: 37px;
+      height: 37px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+
+      background: #fff1e6;
+
+      color: #ea580c;
+
+      border-radius: 10px;
+
+      font-size: 13px;
+    }
+
+    .attention-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .attention-content strong {
+      display: block;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      color: #0f172a;
+    }
+
+    .attention-content span {
+      display: block;
+
+      margin-top: 3px;
+
+      color: #56637a;
+
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .btn-detail {
+      flex-shrink: 0;
+
+      padding: 7px 12px;
+
+      border: 1px solid #d3e4fa;
+
+      background: #f8fbff;
+
+      color: #0466C8;
+
+      border-radius: 8px;
+
+      font-size: 11px;
+      font-weight: 600;
+
+      transition: all 0.2s ease;
+    }
+
+    .btn-detail:hover {
+      background: #0466C8;
+
+      color: #ffffff;
+    }
+
+
+    /* =====================================================
+       PROJECT TABLE
+    ===================================================== */
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .project-table {
+      width: 100%;
+
+      margin: 0;
+
+      border-collapse: collapse;
+    }
+
+    .project-table th {
+      padding: 12px 20px;
+
+      background: #f8fafc;
+
+      color: #56637a;
+
+      font-size: 10.5px;
+      font-weight: 600;
+
+      letter-spacing: 0.3px;
+
+      white-space: nowrap;
+
+      border-bottom: 1px solid #e4eaf2;
+    }
+
+    .project-table td {
+      padding: 14px 20px;
+
+      color: #3b4759;
+
+      font-size: 12.5px;
+      font-weight: 400;
+
+      vertical-align: middle;
+
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .project-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .project-table tbody tr:hover {
+      background: #fbfdff;
+    }
+
+    .po-number {
+      color: #023E8A;
+
+      font-weight: 700;
+    }
+
+    .project-name {
+      color: #0f172a;
+
+      font-weight: 500;
+
+      font-family: 'Poppins', sans-serif;
+    }
+
+
+    /* =====================================================
+       STATUS
+    ===================================================== */
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 5px 10px;
+
+      border-radius: 20px;
+
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .status::before {
+      content: '';
+
+      width: 6px;
+      height: 6px;
+
+      border-radius: 50%;
+    }
+
+    .status-ready {
+      background: #e4f8ee;
+      color: #05854e;
+    }
+
+    .status-ready::before {
+      background: #10b981;
+    }
+
+    .status-process {
+      background: #fff1e6;
+      color: #c2410c;
+    }
+
+    .status-process::before {
+      background: #f97316;
+    }
+
+    .status-wait {
+      background: #f1f5f9;
+      color: #56637a;
+    }
+
+    .status-wait::before {
+      background: #94a3b8;
+    }
+
+
+    /* =====================================================
+       DOCUMENT STATUS
+    ===================================================== */
+
+    .doc-status {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 6px;
+
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .doc-status i {
+      font-size: 10px;
+    }
+
+    .doc-ok {
+      color: #05854e;
+    }
+
+    .doc-empty {
+      color: #8493a8;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+
+    /* =====================================================
+       RINGKASAN PROJECT (grafik)
+    ===================================================== */
+    .section-note { font-size: 11.5px; color: #8493a8; }
+    .chart-note { margin-bottom: 16px; }
+    .project-select { max-width: 260px; padding: 6px 10px; border: 1px solid #dde6f0; border-radius: 8px; background: #f8fbff; color: #0f172a; font-size: 12px; font-weight: 500; cursor: pointer; outline: none; }
+    .project-select:focus { border-color: #0466C8; }
+    .chart-body { padding: 20px; }
+    .chart-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .chart-grid > div:last-child { padding-top: 18px; border-top: 1px solid #edf1f7; }
+    .chart-split { display: flex; align-items: center; gap: 28px; }
+    .chart-donut { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .donut-center strong { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 700; color: #0f172a; line-height: 1.1; }
+    .donut-center span { font-size: 11px; color: #8493a8; }
+    .chart-legend { flex: 1; }
+    .legend-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; color: #3b4759; }
+    .legend-item:last-child { border-bottom: none; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .legend-item b { margin-left: auto; font-family: 'Inter', sans-serif; font-weight: 700; color: #0f172a; }
+    .chart-subtitle { font-size: 12px; font-weight: 600; color: #56637a; margin-bottom: 12px; }
+    .chart-subtitle small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: #8493a8; }
+    .doc-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; font-size: 12px; }
+    .doc-progress-label { width: 120px; color: #3b4759; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doc-progress-track { flex: 1; height: 8px; background: #edf1f7; border-radius: 20px; overflow: hidden; }
+    .doc-progress-fill { height: 100%; background: linear-gradient(90deg, #023E8A, #0466C8); border-radius: 20px; transition: width .5s ease; }
+    .doc-progress-fill.is-ok { background: linear-gradient(90deg, #059669, #10b981); }
+    .doc-progress-fill.is-empty { width: 0 !important; }
+    .doc-progress-val { min-width: 44px; text-align: right; font-family: 'Inter', sans-serif; font-weight: 600; color: #0f172a; white-space: nowrap; }
+    .project-table-wide th, .project-table-wide td { padding-left: 12px; padding-right: 12px; }
+    .project-table-wide td { white-space: nowrap; }
+    .project-table tbody tr.clickable { cursor: pointer; }
+
+    @media (max-width: 992px) {
+
+      .sidebar {
+        width: 220px;
+      }
+
+      .main-content {
+        margin-left: 220px;
+
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .profile-info {
+        display: none;
+      }
+    }
+
+
+    @media (max-width: 768px) {
+
+      .sidebar {
+        width: 72px;
+
+        padding: 20px 10px;
+      }
+
+      .brand {
+        justify-content: center;
+
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .brand-text,
+      .user-box,
+      .menu-title,
+      .menu-link span,
+      .logout-link span {
+        display: none;
+      }
+
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .menu-link,
+      .logout-link {
+        justify-content: center;
+
+        padding: 12px;
+      }
+
+      .menu-link i,
+      .logout-link i {
+        margin: 0;
+      }
+
+      .sidebar-bottom {
+        left: 10px;
+        right: 10px;
+      }
+
+      .main-content {
+        margin-left: 72px;
+
+        padding: 0 16px 25px;
+      }
+
+      .topbar {
+        height: 70px;
+      }
+
+      .page-title h1 {
+        font-size: 19px;
+      }
+
+      .page-title p {
+        font-size: 10px;
+      }
+
+      .welcome-box {
+        padding: 20px;
+      }
+    }
+
+
+    @media (max-width: 576px) {
+      .chart-split { flex-direction: column; align-items: stretch; }
+      .chart-donut { margin: 0 auto; }
+      .project-select { max-width: 100%; width: 100%; }
+      .section-header { flex-wrap: wrap; gap: 10px; }
+
+      .topbar {
+        gap: 10px;
+      }
+
+      .profile-info {
+        display: none;
+      }
+
+      .welcome-box h2 {
+        font-size: 17px;
+      }
+
+      .stat-number {
+        font-size: 22px;
+      }
+
+      .attention-item {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+      }
+
+      .attention-item .btn-detail {
+        margin-left: 50px;
+      }
+    }
+
+  </style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+ <!-- TEMA SIMDOTEK: harus paling akhir supaya menimpa style di atas -->
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+  <!-- akun Electrical: tulisan 'Folder Drafter' -> 'Folder Electrical' -->
+  <script src="folder-space.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       SIDEBAR
+  ===================================================== -->
+
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <div class="brand">
+
+      <div class="brand-icon">
+        <i class="fa-solid fa-file-lines"></i>
+      </div>
+
+      <div class="brand-text">
+
+        <div class="brand-title">
+          SIMDOTEK
+        </div>
+
+        <div class="brand-subtitle">Document &amp; Drawing Management</div>
+
+      </div>
+
+    </div>
+
+
+    <!-- User -->
+    <div class="user-box">
+
+      <div class="user-avatar">
+        D&E
+      </div>
+
+      <div>
+        <div class="user-name">
+          Drafter & Electrical
+        </div>
+
+        <div class="user-role">
+          Technical Drawing
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- Menu -->
+    <div class="menu-title">
+      MENU UTAMA
+    </div>
+
+    <ul class="menu">
+
+      <li>
+        <a href="#" class="menu-link active">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="drafter-workorder.html" class="menu-link">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Work Order</span>
+        </a>
+      </li>
+      <li>
+        <a href="drafter-project.html" class="menu-link">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Project</span>
+        </a>
+      </li>
+      <li>
+        <a href="drafter-folder.html" class="menu-link">
+          <i class="fa-solid fa-folder-tree"></i>
+          <span>Folder Drafter</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="drafter-monitoring.html" class="menu-link">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Monitoring</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="drafter-profile.html" class="menu-link">
+          <i class="fa-solid fa-user"></i>
+          <span>Profil</span>
+        </a>
+      </li>
+
+    </ul>
+
+
+    <!-- Bottom -->
+    <div class="sidebar-bottom">
+
+      <a href="#" class="logout-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Keluar</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ===================================================== -->
+
+  <main class="main-content">
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="page-title">
+
+        <h1>
+          Dashboard
+        </h1>
+
+        <p>
+          Ringkasan pekerjaan drawing yang perlu ditangani
+        </p>
+
+      </div>
+
+
+      <div class="topbar-right">
+
+        <!-- Notification -->
+        <div class="notification-wrapper">
+            <div class="notification" id="notificationButton">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-badge"></span>
+            </div>
+            <div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div>
+        </div>
+
+
+        <!-- Profile -->
+        <div class="profile-mini">
+
+          <div class="profile-avatar">D&amp;E</div>
+
+          <div class="profile-info">
+
+            <strong>Drafter &amp; Electrical</strong>
+
+            <span>
+              Drafter Produksi
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         WELCOME
+    ===================================================== -->
+
+    <section class="welcome-box">
+
+      <h2>
+        Selamat datang, Tim Drafter & Electrical  👋
+      </h2>
+
+      <p>
+        Kelola pembuatan dan revisi drawing untuk mendukung
+        kelancaran setiap project.
+      </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STATISTICS
+    ===================================================== -->
+
+    <section class="mb-4">
+
+      <div class="row g-3">
+
+
+        <!-- Total Project -->
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+
+              <div>
+                <div class="stat-label">
+                  Total Project
+                </div>
+
+                <div class="stat-number" id="statTotalProject">
+                  0
+                </div>
+              </div>
+
+              <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-folder"></i>
+              </div>
+
+            </div>
+
+            <div class="stat-desc">
+              Seluruh project yang diterima
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Drawing Belum Dibuat -->
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+
+              <div>
+                <div class="stat-label">
+                  Drawing Belum Dibuat
+                </div>
+
+                <div class="stat-number" id="statDrawingBelum">
+                  0
+                </div>
+              </div>
+
+              <div class="stat-icon icon-orange">
+                <i class="fa-solid fa-drafting-compass"></i>
+              </div>
+
+            </div>
+
+            <div class="stat-desc">
+              Project menunggu drawing pertama
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Drawing Lengkap -->
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+
+              <div>
+                <div class="stat-label">
+                  Drawing Lengkap
+                </div>
+
+                <div class="stat-number" id="statDrawingLengkap">
+                  0
+                </div>
+              </div>
+
+              <div class="stat-icon icon-green">
+                <i class="fa-solid fa-file-circle-check"></i>
+              </div>
+
+            </div>
+
+            <div class="stat-desc">
+              Project yang drawing-nya sudah lengkap
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Drawing Direvisi -->
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+
+              <div>
+                <div class="stat-label">
+                  Drawing Direvisi
+                </div>
+
+                <div class="stat-number" id="statDrawingDirevisi">
+                  0
+                </div>
+              </div>
+
+              <div class="stat-icon icon-purple">
+                <i class="fa-solid fa-rotate"></i>
+              </div>
+            </div>
+
+            <div class="stat-desc">
+              Drawing yang baru direvisi
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CONTENT ROW
+    ===================================================== -->
+
+    <div class="row g-4">
+
+
+      <!-- PERLU DIKERJAKAN -->
+      <div class="col-lg-5">
+
+        <div class="section-card h-100">
+
+          <div class="section-header">
+
+            <div class="section-title">
+
+              <i class="fa-solid fa-triangle-exclamation"></i>
+
+              Perlu Dikerjakan
+
+            </div>
+
+            <a href="drafter-project.html" class="section-link">
+              Lihat semua
+            </a>
+
+          </div>
+
+
+          <div id="attentionList">
+
+            <div class="text-center text-muted py-4">
+              Memuat...
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- RINGKASAN PROJECT (grafik, bisa pilih project) -->
+      <div class="col-lg-7">
+        <div class="section-card h-100">
+          <div class="section-header">
+            <div class="section-title">
+              <i class="fa-solid fa-chart-pie"></i>
+              Ringkasan Project
+            </div>
+            <select class="project-select" id="chartProjectSelect">
+              <option value="all">Semua project</option>
+            </select>
+          </div>
+          <div class="chart-body">
+            <div class="section-note chart-note" id="chartNote">Seluruh project</div>
+            <div class="chart-grid">
+              <div class="chart-split">
+                <div class="chart-donut">
+                  <canvas id="chartStatus"></canvas>
+                  <div class="donut-center"><strong id="donutTotal">0</strong><span id="donutLabel">Project</span></div>
+                </div>
+                <div class="chart-legend" id="chartLegend"></div>
+              </div>
+              <div>
+                <div class="chart-subtitle">
+                  Kelengkapan dokumen
+                  <small id="docNote">Jumlah project yang dokumennya sudah tersedia</small>
+                </div>
+                <div id="docProgressList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT TERBARU -->
+      <div class="col-12">
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-title">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              Project Terbaru
+            </div>
+            <a href="drafter-project.html" class="section-link">Lihat semua</a>
+          </div>
+          <div class="table-wrapper">
+            <table class="project-table project-table-wide">
+              <thead>
+                <tr>
+                  <th>PO</th>
+                  <th>PROJECT</th>
+                  <th>DOKUMEN ENGINEER</th>
+                  <th>KOK</th>
+                  <th>DRAWING</th>
+                  <th>KELENGKAPAN</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="recentProjectsBody">
+                <tr><td colspan="7" class="text-center text-muted py-4">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ---------- CEK LOGIN ---------- */
+  if (
+    sessionStorage.getItem("trd_logged_in") !== "true" ||
+    sessionStorage.getItem("trd_user_role") !== "drafter"
+  ) {
+    window.location.replace("index.html");
+    return;
+  }
+
+  /* ---------- HELPER ---------- */
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+  }
+
+  async function getJson(url) {
+    const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status + " (" + url + ")");
+    const json = await res.json();
+    if (!json.success) throw new Error(json.message || "Gagal memuat " + url);
+    return json.data;
+  }
+
+  /* ---------- DATA PER PROJECT (semua dari project/list.php) ----------
+     drawings, kok, engineer_count, drawing_status, finished_at
+     sudah dibawa oleh daftar project, jadi tidak perlu request per project. */
+  function enrich(p) {
+    const groups = Array.isArray(p.drawings) ? p.drawings : [];
+    const activeGroups = groups.filter(g => g && g.active);
+    const maxRev = activeGroups.reduce(
+      (m, g) => Math.max(m, Number(g.active.revision_number) || 0), 0
+    );
+    const revisedCount = groups.filter(function (g) {
+      return (g.active && Number(g.active.revision_number) > 1) ||
+             (g.history && g.history.length > 0);
+    }).length;
+
+    return {
+      project: p,
+      hasEng: Number(p.engineer_count) > 0,
+      hasKok: Array.isArray(p.kok) && p.kok.length > 0,
+      hasDrawing: activeGroups.length > 0,
+      activeCount: activeGroups.length,
+      maxRev: maxRev,
+      revisedCount: revisedCount,
+      /* Lengkap / Belum Lengkap - sama seperti halaman Monitoring */
+      drawingLengkap: p.drawing_status === "SELESAI",
+      /* Selesai = sudah dikonfirmasi PPIC (finished_at terisi) */
+      isDone: !!p.finished_at
+    };
+  }
+
+  /* 4 dokumen yang dipantau Drafter */
+  function getDocRows(e) {
+    return [
+      { label: "Dokumen Engineer", ok: e.hasEng,         detail: "" },
+      { label: "KOK",              ok: e.hasKok,         detail: "" },
+      { label: "Drawing",          ok: e.hasDrawing,     detail: e.hasDrawing ? e.activeCount + " drawing · Rev." + e.maxRev : "" },
+      { label: "Drawing Lengkap",  ok: e.drawingLengkap, detail: "" }
+    ];
+  }
+
+  function drawingKey(e) {
+    if (!e.hasDrawing) return "NONE";
+    return e.drawingLengkap ? "FULL" : "PART";
+  }
+
+  let enrichedList = [];
+  let statusChart = null;
+  let selectedId = "all";
+  let selectSignature = "";
+
+  function syncProjectSelect() {
+    const sel = document.getElementById("chartProjectSelect");
+    const sig = enrichedList.map(e => e.project.id + "|" + (e.project.po_number || "") + "|" + (e.project.project_name || "")).join(";");
+
+    if (sig !== selectSignature) {
+      selectSignature = sig;
+      sel.innerHTML = '<option value="all">Semua project</option>' +
+        enrichedList.map(function (e) {
+          return '<option value="' + escapeHtml(e.project.id) + '">' +
+            escapeHtml((e.project.po_number || "-") + " — " + (e.project.project_name || "-")) + '</option>';
+        }).join("");
+    }
+
+    if (selectedId !== "all" && !enrichedList.some(e => String(e.project.id) === String(selectedId))) {
+      selectedId = "all";
+    }
+    sel.value = selectedId;
+  }
+
+  function setDonut(labels, data, colors) {
+    if (typeof Chart === "undefined") return;
+
+    if (statusChart) {
+      statusChart.data.labels = labels;
+      statusChart.data.datasets[0].data = data;
+      statusChart.data.datasets[0].backgroundColor = colors;
+      statusChart.update("none");
+      return;
+    }
+
+    statusChart = new Chart(document.getElementById("chartStatus"), {
+      type: "doughnut",
+      data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 0 }] },
+      options: { cutout: "72%", maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+
+  function legendRow(color, label, value) {
+    return '<div class="legend-item"><span class="legend-dot" style="background:' + color + '"></span>' +
+      escapeHtml(label) + ' <b>' + escapeHtml(String(value)) + '</b></div>';
+  }
+
+  function renderCharts() {
+    syncProjectSelect();
+
+    const noteEl = document.getElementById("chartNote");
+    const docNote = document.getElementById("docNote");
+    const numEl = document.getElementById("donutTotal");
+    const lblEl = document.getElementById("donutLabel");
+    const legendEl = document.getElementById("chartLegend");
+    const listEl = document.getElementById("docProgressList");
+
+    const single = selectedId === "all" ? null :
+      (enrichedList.filter(e => String(e.project.id) === String(selectedId))[0] || null);
+
+    /* ---------- MODE 1 PROJECT ---------- */
+    if (single) {
+      const rows = getDocRows(single);
+      const done = rows.filter(r => r.ok).length;
+      const left = rows.length - done;
+      const p = single.project;
+
+      noteEl.textContent = "Project: " + (p.po_number || "-") + " — " + (p.project_name || "-");
+      numEl.textContent = done + "/" + rows.length;
+      lblEl.textContent = "Dokumen";
+
+      setDonut(["Tersedia", "Belum ada"], [done, left || 0.0001], ["#10b981", "#e4eaf2"]);
+
+      legendEl.innerHTML =
+        legendRow("#10b981", "Dokumen tersedia", done) +
+        legendRow("#cbd5e1", "Belum ada", left) +
+        legendRow(single.isDone ? "#3b82f6" : "#f97316", "Status", single.isDone ? "Selesai" : "Belum Selesai") +
+        legendRow("#7c3aed", "Drawing direvisi", single.revisedCount);
+
+      docNote.textContent = "Status dokumen untuk project ini";
+
+      listEl.innerHTML = rows.map(function (r) {
+        return '<div class="doc-progress">' +
+          '<div class="doc-progress-label">' + r.label + '</div>' +
+          '<div class="doc-progress-track"><div class="doc-progress-fill ' + (r.ok ? "is-ok" : "is-empty") + '" style="width:100%"></div></div>' +
+          '<div class="doc-progress-val" title="' + escapeHtml(r.detail) + '">' + (r.detail || (r.ok ? "Ada" : "Belum")) + '</div>' +
+          '</div>';
+      }).join("");
+      return;
+    }
+
+    /* ---------- MODE SEMUA PROJECT ---------- */
+    const total = enrichedList.length;
+    const c = { NONE: 0, PART: 0, FULL: 0 };
+    enrichedList.forEach(e => { c[drawingKey(e)]++; });
+
+    noteEl.textContent = "Dihitung dari seluruh " + total + " project";
+    numEl.textContent = total;
+    lblEl.textContent = "Project";
+
+    setDonut(
+      ["Belum Dibuat", "Belum Lengkap", "Lengkap"],
+      total ? [c.NONE, c.PART, c.FULL] : [1, 0, 0],
+      total ? ["#cbd5e1", "#f97316", "#10b981"] : ["#e4eaf2", "#e4eaf2", "#e4eaf2"]
+    );
+
+    legendEl.innerHTML =
+      legendRow("#cbd5e1", "Drawing Belum Dibuat", c.NONE) +
+      legendRow("#f97316", "Drawing Belum Lengkap", c.PART) +
+      legendRow("#10b981", "Drawing Lengkap", c.FULL);
+
+    docNote.textContent = "Angka 3/" + total + " = 3 dari " + total + " project sudah punya dokumen tersebut";
+
+    const allRows = enrichedList.map(getDocRows);
+    const labels = ["Dokumen Engineer", "KOK", "Drawing", "Drawing Lengkap"];
+
+    listEl.innerHTML = labels.map(function (label, i) {
+      const n = allRows.filter(r => r[i].ok).length;
+      const pct = total ? Math.round((n / total) * 100) : 0;
+      return '<div class="doc-progress">' +
+        '<div class="doc-progress-label">' + label + '</div>' +
+        '<div class="doc-progress-track"><div class="doc-progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="doc-progress-val">' + n + '/' + total + '</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  document.getElementById("chartProjectSelect").addEventListener("change", function () {
+    selectedId = this.value;
+    renderCharts();
+  });
+
+  /* ---------- AMBIL DATA DARI DATABASE ---------- */
+  async function loadDashboard() {
+    const attentionList = document.getElementById("attentionList");
+    const recentBody = document.getElementById("recentProjectsBody");
+
+    try {
+      let projects = await getJson("project/list.php");
+      projects = Array.isArray(projects) ? projects : [];
+      projects.sort((a, b) => Number(b.id) - Number(a.id));
+
+      const enriched = projects.map(enrich);
+      enrichedList = enriched;
+
+      /* ----- STATISTIK ----- */
+      const belumDibuat = enriched.filter(e => !e.hasDrawing);
+
+      document.getElementById("statTotalProject").textContent = enriched.length;
+      document.getElementById("statDrawingBelum").textContent = belumDibuat.length;
+      document.getElementById("statDrawingLengkap").textContent =
+        enriched.filter(e => e.drawingLengkap).length;
+      document.getElementById("statDrawingDirevisi").textContent =
+        enriched.reduce((s, e) => s + e.revisedCount, 0);
+
+      /* ----- PERLU DIKERJAKAN ----- */
+      if (belumDibuat.length === 0) {
+        attentionList.innerHTML =
+          '<div class="text-center text-muted py-4">Semua project sudah punya drawing.</div>';
+      } else {
+        attentionList.innerHTML = belumDibuat.slice(0, 3).map(function (e) {
+          const p = e.project;
+          return `
+            <div class="attention-item">
+              <div class="attention-icon"><i class="fa-solid fa-drafting-compass"></i></div>
+              <div class="attention-content">
+                <strong>${escapeHtml(p.po_number)} — Drawing belum dibuat</strong>
+                <span>${escapeHtml(p.project_name)}${e.hasKok ? ", KOK tersedia." : ""}</span>
+              </div>
+              <button class="btn-detail"
+                onclick="window.location.href='drafter-project-detail.html?id=${encodeURIComponent(p.id)}'">
+                Buat
+              </button>
+            </div>`;
+        }).join("");
+      }
+
+      /* ----- GRAFIK ----- */
+      renderCharts();
+
+      /* ----- PROJECT TERBARU ----- */
+      if (enriched.length === 0) {
+        recentBody.innerHTML =
+          '<tr><td colspan="7" class="text-center text-muted py-4">Belum ada project dari PPIC.</td></tr>';
+        return;
+      }
+
+      const cell = (ok, text) => `
+        <span class="doc-status ${ok ? "doc-ok" : "doc-empty"}">
+          <i class="fa-solid ${ok ? "fa-circle-check" : "fa-minus"}"></i>
+          ${ok ? text : "Belum ada"}
+        </span>`;
+
+      recentBody.innerHTML = enriched.slice(0, 6).map(function (e) {
+        const p = e.project;
+        const k = drawingKey(e);
+        const lengkapChip = k === "FULL"
+          ? '<span class="status status-ready">Lengkap</span>'
+          : (k === "PART"
+              ? '<span class="status status-process">Belum Lengkap</span>'
+              : '<span class="status status-wait">Belum Dibuat</span>');
+
+        return `
+          <tr class="clickable" data-id="${escapeHtml(p.id)}"
+              onclick="window.location.href='drafter-project-detail.html?id='+encodeURIComponent(this.dataset.id)">
+            <td><span class="po-number">${escapeHtml(p.po_number)}</span></td>
+            <td><span class="project-name">${escapeHtml(p.project_name)}</span></td>
+            <td>${cell(e.hasEng, "Tersedia")}</td>
+            <td>${cell(e.hasKok, "Tersedia")}</td>
+            <td>${cell(e.hasDrawing, e.activeCount + " drawing · Rev." + e.maxRev)}</td>
+            <td>${lengkapChip}</td>
+            <td>
+              <span class="status ${e.isDone ? "status-ready" : "status-process"}">
+                ${e.isDone ? "Selesai" : "Belum Selesai"}
+              </span>
+            </td>
+          </tr>`;
+      }).join("");
+
+    } catch (error) {
+      console.error("loadDashboard error:", error);
+      const msg = '<div class="alert alert-danger m-3">' + escapeHtml(error.message) + "</div>";
+      attentionList.innerHTML = msg;
+      recentBody.innerHTML = '<tr><td colspan="7">' + msg + "</td></tr>";
+    }
+  }
+
+  loadDashboard();
+
+  /* refresh berkala agar mengikuti perubahan data terbaru */
+  setInterval(function () { if (!document.hidden) loadDashboard(); }, 15000);
+
+  /* ---------- LOGOUT ---------- */
+  const logout = document.querySelector(".logout-link");
+  if (logout) {
+    logout.addEventListener("click", function (event) {
+      event.preventDefault();
+      sessionStorage.clear();
+      window.location.replace("index.html");
+    });
+  }
+});
+</script>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+
+</html>

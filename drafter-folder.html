@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMDOTEK | Folder Drafter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:#f4f7fb;color:#1e293b;font-size:14px}
+    a{text-decoration:none}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:255px;padding:28px 18px;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+    .brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+    .brand-title{font-size:16px;font-weight:700}.brand-subtitle{font-size:11px;opacity:.8;margin-top:3px}
+    .user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.1);border-radius:12px}
+    .user-avatar{width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#023E8A;border-radius:50%;font-weight:700}
+    .user-name{font-size:13px;font-weight:600}.user-role{font-size:11px;opacity:.8;margin-top:2px}
+    .menu-title{font-size:10.5px;font-weight:600;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+    .menu{list-style:none;padding:0;margin:0}.menu li{margin-bottom:5px}
+    .menu-link,.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500}
+    .menu-link:hover,.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .menu-link.active{background:#fff;color:#023E8A;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .menu-link i,.logout-link i{width:19px;text-align:center}.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:22px}
+    .main{margin-left:255px;min-height:100vh;padding:0 32px 40px}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+    .page-title h1{margin:0;font-size:24px;font-weight:700;color:#0f172a}.page-title p{margin:4px 0 0;font-size:13px;color:#56637a}
+    .topbar-right{display:flex;align-items:center;gap:16px}.notification{position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer}
+    .notification-badge{position:absolute;right:-4px;top:-4px;width:17px;height:17px;display:grid;place-items:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;border:2px solid #fff}
+    .profile-mini{display:flex;align-items:center;gap:9px}.profile-avatar{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:700}
+    .profile-info strong{display:block;font-size:13px}.profile-info span{display:block;font-size:11px;color:#8493a8}
+    .card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 5px 18px rgba(15,23,42,.045);overflow:hidden;margin-bottom:20px}
+    .card-header{padding:18px 22px;border-bottom:1px solid #edf1f7;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .card-title{font-size:14px;font-weight:700;color:#0f172a}.card-title i{color:#0466C8;margin-right:8px}
+    .card-body{padding:22px}
+    .btn-custom{border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:9px;padding:8px 12px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .btn-custom.primary{background:#0466C8;color:#fff;border-color:#0466C8}.btn-custom:hover{background:#023E8A;color:#fff;border-color:#023E8A}
+    .btn-custom:disabled{opacity:.45;pointer-events:none}
+    .form-control,.form-select{height:40px;border-radius:10px;border:1px solid #d9e3f0;font-size:13px}
+    .form-control:focus,.form-select:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+    .d-table{width:100%;border-collapse:collapse;font-size:12px}
+    .d-table th{text-align:left;font-size:11px;font-weight:600;color:#8493a8;padding:9px 10px;border-bottom:1px solid #e4eaf2;white-space:nowrap}
+    .d-table td{padding:10px;border-bottom:1px solid #f0f3f8;vertical-align:middle}
+    .d-table tr.sel td{background:#f2f8ff}
+    .d-muted{color:#8493a8;font-size:11px}.d-dash{color:#b8c3d2}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600}
+    .chip.ok{background:#e4f8ee;color:#05854e}.chip.rev{background:#fff4d6;color:#a16207}.chip.bad{background:#fdecec;color:#b42318}
+    .sc-chip{display:inline-block;font-size:10px;font-weight:600;color:#5b21b6;background:#efe9fe;border-radius:999px;padding:2px 8px}
+    .ext-chip{display:inline-block;font-size:10px;font-weight:600;color:#475569;background:#eef2f7;border-radius:6px;padding:1px 7px;margin-left:4px;text-transform:uppercase}
+    .thumb{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid #d3e4fa;vertical-align:middle;margin-right:10px;background:#f8fbff}
+    .thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#8493a8;font-size:15px}
+    .result-box{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:14px 16px;margin-bottom:20px}
+    .sel-bar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf3fe;border:1px solid #bcd4ef;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:#0b3a7a}
+    .sel-bar.on{display:flex}
+    .db-filters{display:grid;grid-template-columns:minmax(220px,1fr) 210px 170px 150px;gap:10px;margin-bottom:16px}
+    .db-empty{text-align:center;padding:42px 10px;color:#8493a8}
+    .db-empty i{font-size:46px;color:#9db7e0;margin-bottom:10px;display:block}
+    input[type=checkbox].db-chk{width:16px;height:16px;cursor:pointer;accent-color:#0466C8}
+
+    /* dialog */
+    .sc-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3500;align-items:center;justify-content:center;padding:18px}
+    .sc-modal{background:#fff;border-radius:16px;width:100%;max-width:820px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    .sc-modal-head{padding:18px 20px 12px;border-bottom:1px solid #edf1f7}.sc-modal-body{padding:14px 20px;overflow:auto;flex:1}
+    .sc-modal-foot{padding:14px 20px;display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid #edf1f7}
+    .dlg-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .dlg-col h6{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .dlg-list{height:310px;overflow:auto;padding-right:2px}
+    .sc-opt{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:7px;cursor:pointer;background:#fbfdff}
+    .sc-opt:hover{border-color:#0466C8}.sc-opt.selected{border-color:#0466C8;background:#eaf3fe}
+    .sc-opt .ico{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#e8f1fd;color:#0466C8;font-size:13px;flex:none}
+    .sc-opt b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dlg-targets{font-size:12px;color:#334155;margin-top:8px;background:#f8fbff;border:1px dashed #bcd4ef;border-radius:10px;padding:8px 12px;max-height:84px;overflow:auto}
+    .dlg-dest{font-size:12px;color:#0b3a7a;margin-right:auto}
+
+    @media(max-width:992px){.sidebar{width:220px}.main{margin-left:220px}.db-filters{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.sidebar{position:relative;width:100%;height:auto}.sidebar-bottom{position:static;margin-top:20px}.main{margin-left:0;padding:0 18px 30px}.topbar{height:auto;padding:18px 0;gap:12px}.topbar-right .profile-info{display:none}.db-filters,.dlg-cols{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+
+  <style>
+    .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:#56637a}
+    .crumb a{color:#0466C8;font-weight:600;cursor:pointer}.crumb a:hover{text-decoration:underline}
+    .crumb .sep{color:#b8c3d2}.crumb b{color:#0f172a}
+    .fi{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#eef4fd;margin-right:10px;font-size:15px;vertical-align:middle;flex:none}
+    .fi.dir{background:#fff4d6;color:#d99a06}
+    .name-link{font-weight:600;color:#0f172a;cursor:pointer}.name-link:hover{color:#0466C8}
+    .prog{height:8px;border-radius:6px;background:#e4eaf2;overflow:hidden;margin:10px 0 4px}
+    .prog>div{height:100%;width:0;background:#0466C8;transition:width .2s}
+    .note-box{font-size:11.5px;color:#56637a;background:#f8fbff;border:1px dashed #bcd4ef;border-radius:10px;padding:9px 12px;margin-bottom:16px}
+    .btn-custom.danger{color:#b42318;border-color:#f5c9c5;background:#fff8f7}.btn-custom.danger:hover{background:#b42318;color:#fff;border-color:#b42318}
+    .act{display:flex;gap:6px;flex-wrap:wrap}
+    .d-table tr.hl td{background:#fff3c4;box-shadow:inset 0 2px 0 #f5b400,inset 0 -2px 0 #f5b400}
+  </style>
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+  <!-- akun Electrical: tulisan 'Folder Drafter' -> 'Folder Electrical' -->
+  <script src="folder-space.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="brand-title">SIMDOTEK</div><div class="brand-subtitle">Document &amp; Drawing Management</div></div></div>
+  <div class="user-box"><div class="user-avatar">D&amp;E</div><div><div class="user-name">Drafter &amp; Electrical</div><div class="user-role">Technical Drawing</div></div></div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="drafter-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li>
+      <a href="drafter-workorder.html" class="menu-link">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Work Order</span>
+      </a>
+    </li>
+    <li><a href="drafter-project.html" class="menu-link"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="drafter-folder.html" class="menu-link active"><i class="fa-solid fa-folder-tree"></i><span>Folder Drafter</span></a></li>
+    <li><a href="drafter-monitoring.html" class="menu-link"><i class="fa-solid fa-chart-column"></i><span>Monitoring</span></a></li>
+    <li><a href="drafter-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom"><a href="index.html" class="logout-link" onclick="sessionStorage.clear()"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="page-title"><h1>Folder Drafter</h1><p>Simpan folder kerja drafter. Upload satu folder lengkap beserta subfoldernya</p></div>
+    <div class="topbar-right">
+      <div class="notification-wrapper"><button class="notification" type="button" id="notificationButton"><i class="fa-regular fa-bell"></i><span class="notification-badge"></span></button><div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div></div>
+      <div class="profile-mini"><div class="profile-avatar">D&amp;E</div><div class="profile-info"><strong>Drafter &amp; Electrical</strong><span>Technical Drawing</span></div></div>
+    </div>
+  </header>
+
+  <div id="resultBox" style="display:none"></div>
+
+  <input type="file" id="inFolder" webkitdirectory directory multiple hidden>
+  <input type="file" id="inFiles" multiple hidden>
+
+  <!-- ===== DAFTAR FOLDER ===== -->
+  <section class="card" id="viewList">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-folder-tree"></i>Folder Tersimpan</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <!-- khusus Admin: pindah antara Folder Drafter & Folder Electrical (akun Drafter/Electrical tidak melihat ini) -->
+        <div id="spaceSwitch" class="d-none" style="display:inline-flex;border:1px solid #d3e4fa;border-radius:10px;overflow:hidden">
+          <button type="button" class="btn-custom" data-space="drafter" style="border:0;border-radius:0"><i class="fa-solid fa-drafting-compass"></i> Drafter</button>
+          <button type="button" class="btn-custom" data-space="electrical" style="border:0;border-radius:0"><i class="fa-solid fa-bolt"></i> Electrical</button>
+        </div>
+        <span id="totalLabel" class="badge bg-secondary-subtle text-secondary">0 folder</span>
+        <button type="button" class="btn-custom" onclick="loadFolders()"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+        <button type="button" class="btn-custom" id="btnNewFolder" onclick="createFolder(false)"><i class="fa-solid fa-folder-plus"></i> Buat Folder</button>
+        <button type="button" class="btn-custom primary" id="btnUpFolder" onclick="pickFolder()"><i class="fa-solid fa-folder-plus"></i> Upload Folder</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="note-box"><i class="fa-solid fa-lock me-1"></i> Menu ini hanya untuk Drafter. Upload folder akan menyimpan semua file beserta subfoldernya. Gunakan Buat Folder untuk folder baru, lalu Upload File untuk memasukkan file satuan ke dalam folder yang sedang dibuka. Format: PDF, JPG, PNG, DWG, DXF, DRW, STEP, IGES, STL, Excel (termasuk CSV), Word, PowerPoint, TXT, HTML, ZIP, RAR, 7Z. Maksimal 200 MB per file. Folder dengan nama sama akan digabung; file yang namanya sama diganti.</div>
+      <input id="fQ" class="form-control mb-3" type="search" placeholder="Cari nama folder..." oninput="renderFolders()">
+      <div style="overflow-x:auto">
+        <table class="d-table">
+          <thead><tr><th>Nama Folder</th><th>Jumlah File</th><th>Ukuran</th><th>Terakhir Diupload</th><th>Aksi</th></tr></thead>
+          <tbody id="folderRows"><tr><td colspan="5" class="text-muted" style="font-size:12px">Memuat folder...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ISI FOLDER ===== -->
+  <section class="card" id="viewFolder" style="display:none">
+    <div class="card-header">
+      <div class="crumb" id="crumb"></div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="btn-custom" onclick="backToList()"><i class="fa-solid fa-arrow-left"></i> Semua folder</button>
+        <button type="button" class="btn-custom" onclick="reloadFolder()"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+        <button type="button" class="btn-custom" onclick="printAll(cur.folder, cur.path)"><i class="fa-solid fa-print"></i> Print Semua</button>
+        <button type="button" class="btn-custom" onclick="zipHere()"><i class="fa-solid fa-file-zipper"></i> Unduh ZIP</button>
+        <button type="button" class="btn-custom" id="btnNewSub" onclick="createFolder(true)"><i class="fa-solid fa-folder-plus"></i> Buat Folder</button>
+        <button type="button" class="btn-custom" id="btnAddLink" onclick="lkOpen()"><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+        <button type="button" class="btn-custom primary" id="btnAddFiles" onclick="pickFiles()"><i class="fa-solid fa-file-circle-plus"></i> Upload File</button>
+        <button type="button" class="btn-custom" onclick="renameHere()"><i class="fa-solid fa-pen"></i> Ganti Nama</button>
+        <button type="button" class="btn-custom danger" onclick="deleteHere()"><i class="fa-solid fa-trash"></i> Hapus</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="d-muted mb-2" id="folderInfo"></div>
+      <div style="overflow-x:auto">
+        <table class="d-table">
+          <thead><tr><th>Nama</th><th>Ukuran</th><th>Diupload</th><th>Aksi</th></tr></thead>
+          <tbody id="fileRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sc-overlay" id="lkOverlay" onclick="if(event.target===this)lkClose()">
+  <div class="sc-modal" style="max-width:640px">
+    <div class="sc-modal-head">
+      <div class="card-title"><i class="fa-solid fa-link"></i>Tambah Pintasan</div>
+      <div class="d-muted" id="lkDest" style="margin-top:4px"></div>
+    </div>
+    <div class="sc-modal-body">
+      <div class="note-box">Pintasan hanya <b>penunjuk</b> ke file / folder asli. Isinya tidak digandakan dan tidak dipindah, jadi menghapus pintasan tidak menghapus file aslinya.</div>
+      <div class="crumb mb-2" id="lkCrumb"></div>
+      <input id="lkQ" class="form-control mb-2" type="search" placeholder="Cari nama di lokasi ini..." oninput="lkRender()">
+      <div class="dlg-list" id="lkList" style="height:300px"></div>
+      <div class="dlg-targets" id="lkPicked">Belum ada yang dipilih.</div>
+    </div>
+    <div class="sc-modal-foot">
+      <span class="dlg-dest" id="lkCount"></span>
+      <button type="button" class="btn-custom" onclick="lkClose()">Batal</button>
+      <button type="button" class="btn-custom primary" id="lkSave" onclick="lkSave()" disabled><i class="fa-solid fa-link"></i> Tambah Pintasan</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const API = "drafter_folder/";
+  const MAX_REQ_FILES = 10, MAX_REQ_BYTES = 6 * 1024 * 1024, MAX_FILE = 200 * 1024 * 1024;
+  const OK_EXT = ["pdf","jpg","jpeg","png","dwg","dxf","drw","stp","step","igs","iges","stl","xls","xlsx","csv","doc","docx","ppt","pptx","txt","html","htm","zip","rar","7z"];
+  const SKIP_NAMES = ["thumbs.db","desktop.ini",".ds_store"];
+  const VIEW_EXT = ["pdf","jpg","jpeg","png"];
+
+  let folders = [];           // ringkasan folder
+  let cur = null;             // {folder, path} saat membuka isi folder
+  let files = [];             // semua file di folder yang sedang dibuka
+  let uploading = false;
+  let links = [];              // pintasan yang muncul di folder yang dibuka (dari link_list.php)
+  let hlFile = 0;
+  let emptyDirs = [];          // subfolder tercatat di folder yang dibuka (termasuk yang masih kosong)
+  let upTarget = null;         // tujuan Upload File: {folder, path}             // id file yang disorot (dibuka dari pintasan di project)
+
+  function escapeHtml(s){ const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+  function enc(s){ return encodeURIComponent(s); }
+  function fmtDate(s){ const d = new Date(String(s).replace(" ","T")); return isNaN(d) ? "-" : d.toLocaleString("id-ID", {dateStyle:"medium", timeStyle:"short"}); }
+  function fmtSize(n){ n = Number(n) || 0; if(n < 1024) return n + " B"; if(n < 1048576) return (n/1024).toFixed(1) + " KB"; if(n < 1073741824) return (n/1048576).toFixed(1) + " MB"; return (n/1073741824).toFixed(2) + " GB"; }
+  function showToast(m, type){ TRDToast.show({ type, message: m }); }   // toast.js
+  const cmp = (a,b)=>String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:"base"});
+
+  async function api(url, opts){
+    let res, raw;
+    try{ res = await fetch(url, opts); raw = await res.text(); }
+    catch(e){ throw new Error("Tidak bisa menghubungi server."); }
+    let j; try{ j = JSON.parse(raw); }catch(_){ throw new Error("Respons server tidak valid (HTTP " + res.status + ")."); }
+    if(res.status === 401){ location.href = "index.html"; throw new Error(j.message || "Sesi login berakhir."); }
+    if(!j.success){ throw new Error(j.message || "Permintaan gagal."); }
+    return j;
+  }
+
+  function fileIcon(ext){
+    ext = String(ext || "").toLowerCase();
+    if(ext === "pdf") return ['fa-solid fa-file-pdf', '#d92d20'];
+    if(["jpg","jpeg","png"].includes(ext)) return ['fa-solid fa-file-image', '#7c3aed'];
+    if(["dwg","dxf","drw","stp","step","igs","iges","stl"].includes(ext)) return ['fa-solid fa-drafting-compass', '#0466C8'];
+    if(["xls","xlsx","csv"].includes(ext)) return ['fa-solid fa-file-excel', '#05854e'];
+    if(["doc","docx"].includes(ext)) return ['fa-solid fa-file-word', '#1d4ed8'];
+    if(["ppt","pptx"].includes(ext)) return ['fa-solid fa-file-powerpoint', '#c2410c'];
+    if(["zip","rar","7z"].includes(ext)) return ['fa-solid fa-file-zipper', '#a16207'];
+    return ['fa-solid fa-file', '#64748b'];
+  }
+
+  /* ---------- DAFTAR FOLDER ---------- */
+  async function loadFolders(){
+    document.getElementById("folderRows").innerHTML = '<tr><td colspan="5" class="text-muted" style="font-size:12px">Memuat folder...</td></tr>';
+    try{
+      const j = await api(API + "list.php");
+      folders = j.data || [];
+      renderFolders();
+    }catch(e){
+      folders = [];
+      document.getElementById("folderRows").innerHTML = '<tr><td colspan="5"><div class="db-empty"><i class="fa-solid fa-triangle-exclamation"></i>' + escapeHtml(e.message) + '</div></td></tr>';
+      document.getElementById("totalLabel").textContent = "0 folder";
+    }
+  }
+
+  function renderFolders(){
+    const q = document.getElementById("fQ").value.trim().toLowerCase();
+    const list = folders.filter(f=>!q || String(f.folder_name).toLowerCase().includes(q));
+    document.getElementById("totalLabel").textContent = folders.length + " folder";
+    const body = document.getElementById("folderRows");
+    if(!list.length){
+      body.innerHTML = '<tr><td colspan="5"><div class="db-empty"><i class="fa-regular fa-folder-open"></i>' +
+        (folders.length ? "Tidak ada folder yang cocok." : "Belum ada folder tersimpan. Klik <b>Buat Folder</b> atau <b>Upload Folder</b> untuk mulai.") + '</div></td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(f=>{
+      const k = enc(f.folder_name);
+      return '<tr>' +
+        '<td class="text-nowrap"><span class="fi dir"><i class="fa-solid fa-folder"></i></span><span class="name-link" data-f="' + k + '" onclick="openFolder(decodeURIComponent(this.dataset.f), \'\')">' + escapeHtml(f.folder_name) + '</span></td>' +
+        '<td>' + f.file_count + ' file</td>' +
+        '<td>' + fmtSize(f.total_size) + '</td>' +
+        '<td>' + fmtDate(f.last_upload) + (f.uploaders ? '<div class="d-muted">' + escapeHtml(f.uploaders) + '</div>' : '') + '</td>' +
+        '<td><div class="act">' +
+          '<button type="button" class="btn-custom" data-f="' + k + '" onclick="openFolder(decodeURIComponent(this.dataset.f), \'\')"><i class="fa-solid fa-folder-open"></i> Buka</button>' +
+          '<button type="button" class="btn-custom" data-f="' + k + '" onclick="pickFilesTo(decodeURIComponent(this.dataset.f), \'\')"><i class="fa-solid fa-file-circle-plus"></i> Upload File</button>' +
+          '<button type="button" class="btn-custom" data-f="' + k + '" onclick="renameFolder(decodeURIComponent(this.dataset.f), \'\')"><i class="fa-solid fa-pen"></i> Ganti Nama</button>' +
+          '<button type="button" class="btn-custom" data-f="' + k + '" onclick="zipFolder(decodeURIComponent(this.dataset.f), \'\')"><i class="fa-solid fa-file-zipper"></i> ZIP</button>' +
+          '<button type="button" class="btn-custom" data-f="' + k + '" onclick="printAll(decodeURIComponent(this.dataset.f), \'\')"><i class="fa-solid fa-print"></i> Print</button>' +
+          '<button type="button" class="btn-custom danger" data-f="' + k + '" data-n="' + f.file_count + '" onclick="deleteFolder(decodeURIComponent(this.dataset.f), \'\', Number(this.dataset.n))"><i class="fa-solid fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join("");
+  }
+
+  /* ---------- ISI FOLDER ---------- */
+  function showView(name){
+    document.getElementById("viewList").style.display = name === "list" ? "" : "none";
+    document.getElementById("viewFolder").style.display = name === "folder" ? "" : "none";
+  }
+  function backToList(){ cur = null; files = []; showView("list"); loadFolders(); }
+
+  async function openFolder(name, path){
+    cur = {folder: name, path: path || ""};
+    await loadFiles();
+  }
+  async function reloadFolder(){ if(cur) await loadFiles(); }
+  function goPath(path){ if(!cur) return; cur.path = path; renderFolderView(); }
+
+  async function loadFiles(){
+    showView("folder");
+    document.getElementById("fileRows").innerHTML = '<tr><td colspan="4" class="text-muted" style="font-size:12px">Memuat isi folder...</td></tr>';
+    try{
+      const j = await api(API + "list.php?folder=" + enc(cur.folder));
+      files = j.data || []; emptyDirs = j.dirs || [];
+      try{ const jl = await api(API + "link_list.php?folder=" + enc(cur.folder)); links = jl.data || []; }catch(_){ links = []; }
+      const exists = j.exists === undefined ? files.length > 0 : j.exists;
+      if(!exists){ showToast("Folder tidak ditemukan / sudah dihapus."); backToList(); return; }
+      // kalau subfolder yang dibuka sudah tidak ada isinya, naik ke induknya
+      const hasPath = p=>files.some(f=>f.rel_path.indexOf(p + "/") === 0) || emptyDirs.some(d=>d === p || d.indexOf(p + "/") === 0);
+      while(cur.path && !hasPath(cur.path)){
+        const i = cur.path.lastIndexOf("/"); cur.path = i > 0 ? cur.path.slice(0, i) : "";
+      }
+      renderFolderView();
+    }catch(e){
+      files = [];
+      document.getElementById("fileRows").innerHTML = '<tr><td colspan="4"><div class="db-empty"><i class="fa-solid fa-triangle-exclamation"></i>' + escapeHtml(e.message) + '</div></td></tr>';
+    }
+  }
+
+  function renderFolderView(){
+    if(!cur) return;
+    // breadcrumb
+    const parts = cur.path ? cur.path.split("/") : [];
+    let h = '<a onclick="backToList()">Semua folder</a><span class="sep">/</span>';
+    if(parts.length){
+      h += '<a onclick="goPath(\'\')">' + escapeHtml(cur.folder) + '</a>';
+      let acc = "";
+      parts.forEach((p, i)=>{
+        acc += (acc ? "/" : "") + p;
+        h += '<span class="sep">/</span>';
+        h += i === parts.length - 1 ? '<b>' + escapeHtml(p) + '</b>' : '<a data-p="' + enc(acc) + '" onclick="goPath(decodeURIComponent(this.dataset.p))">' + escapeHtml(p) + '</a>';
+      });
+    }else{
+      h += '<b>' + escapeHtml(cur.folder) + '</b>';
+    }
+    document.getElementById("crumb").innerHTML = h;
+
+    // isi level ini
+    const prefix = cur.path ? cur.path + "/" : "";
+    const dirs = new Map(), fl = [];
+    files.forEach(f=>{
+      if(f.rel_path.indexOf(prefix) !== 0) return;
+      const rest = f.rel_path.slice(prefix.length), k = rest.indexOf("/");
+      if(k >= 0){ const d = rest.slice(0, k), o = dirs.get(d) || {n:0, size:0}; o.n++; o.size += f.size_bytes; dirs.set(d, o); }
+      else fl.push(f);
+    });
+    emptyDirs.forEach(p=>{
+      if(p.indexOf(prefix) !== 0) return;
+      const rest = p.slice(prefix.length); if(!rest) return;
+      const nm = rest.split("/")[0]; if(!dirs.has(nm)) dirs.set(nm, {n:0, size:0});
+    });
+    const dnames = Array.from(dirs.keys()).sort(cmp);
+    fl.sort((a, b)=>cmp(a.file_name, b.file_name));
+
+    const lks = links.filter(l=>String(l.dest_path || "") === cur.path).sort((a, b)=>cmp(lnName(a), lnName(b)));
+    document.getElementById("folderInfo").textContent = dnames.length + " subfolder \u2022 " + fl.length + " file" + (lks.length ? " \u2022 " + lks.length + " pintasan" : "") + " di lokasi ini";
+
+    let rows = dnames.map(d=>{
+      const full = prefix + d, o = dirs.get(d), k = enc(full);
+      return '<tr><td class="text-nowrap"><span class="fi dir"><i class="fa-solid fa-folder"></i></span><span class="name-link" data-p="' + k + '" onclick="goPath(decodeURIComponent(this.dataset.p))">' + escapeHtml(d) + '</span><div class="d-muted" style="margin-left:44px">' + o.n + ' file</div></td>' +
+        '<td>' + fmtSize(o.size) + '</td><td>\u2013</td>' +
+        '<td><div class="act">' +
+          '<button type="button" class="btn-custom" data-p="' + k + '" onclick="goPath(decodeURIComponent(this.dataset.p))"><i class="fa-solid fa-folder-open"></i> Buka</button>' +
+          '<button type="button" class="btn-custom" data-p="' + k + '" onclick="pickFilesTo(cur.folder, decodeURIComponent(this.dataset.p))"><i class="fa-solid fa-file-circle-plus"></i> Upload File</button>' +
+          '<button type="button" class="btn-custom" data-p="' + k + '" onclick="renameFolder(cur.folder, decodeURIComponent(this.dataset.p))"><i class="fa-solid fa-pen"></i> Ganti Nama</button>' +
+          '<button type="button" class="btn-custom" data-p="' + k + '" onclick="zipFolder(cur.folder, decodeURIComponent(this.dataset.p))"><i class="fa-solid fa-file-zipper"></i> ZIP</button>' +
+          '<button type="button" class="btn-custom" data-p="' + k + '" onclick="printAll(cur.folder, decodeURIComponent(this.dataset.p))"><i class="fa-solid fa-print"></i> Print</button>' +
+          '<button type="button" class="btn-custom danger" data-p="' + k + '" data-n="' + o.n + '" onclick="deleteFolder(cur.folder, decodeURIComponent(this.dataset.p), Number(this.dataset.n))"><i class="fa-solid fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join("");
+
+    rows += fl.map(f=>{
+      const ic = fileIcon(f.ext), view = VIEW_EXT.includes(String(f.ext).toLowerCase());
+      const url = API + "file.php?id=" + f.id;
+      return '<tr data-fid="' + f.id + '"><td class="text-nowrap"><span class="fi" style="color:' + ic[1] + '"><i class="' + ic[0] + '"></i></span><b style="font-size:12.5px">' + escapeHtml(f.file_name) + '</b></td>' +
+        '<td>' + fmtSize(f.size_bytes) + '</td>' +
+        '<td>' + fmtDate(f.uploaded_at) + (f.uploaded_by_name ? '<div class="d-muted">' + escapeHtml(f.uploaded_by_name) + '</div>' : '') + '</td>' +
+        '<td><div class="act">' +
+          (view ? '<a class="btn-custom" href="' + url + '" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Buka</a>' : '') +
+          '<a class="btn-custom" href="' + url + '&download=1"><i class="fa-solid fa-download"></i> Unduh</a>' +
+          '<button type="button" class="btn-custom danger" data-id="' + f.id + '" data-n="' + enc(f.file_name) + '" onclick="deleteFile(Number(this.dataset.id), decodeURIComponent(this.dataset.n))"><i class="fa-solid fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join("");
+
+    rows += lks.map(lnRow).join("");
+    document.getElementById("fileRows").innerHTML = rows || '<tr><td colspan="4"><div class="db-empty"><i class="fa-regular fa-folder-open"></i>Folder ini kosong. Gunakan <b>Upload File</b> atau <b>Buat Folder</b>.</div></td></tr>';
+    if(hlFile){
+      const tr = document.querySelector('#fileRows tr[data-fid="' + hlFile + '"]');
+      if(tr){ tr.classList.add("hl"); tr.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>tr.classList.remove("hl"), 4500); }
+      hlFile = 0;
+    }
+  }
+
+  /* ---------- PINTASAN ANTAR FOLDER ---------- */
+  // Pintasan = referensi ke file / folder di Folder Drafter lain (atau subfolder lain). Tidak menggandakan file.
+  function lnName(l){
+    const i = l.info;
+    if(i) return l.link_type === "file" ? i.file_name : i.name;
+    return String(l.link_ref || "").split("/").pop();
+  }
+  function lnRow(l){
+    const i = l.info, isFile = l.link_type === "file", nm = lnName(l);
+    const del = '<button type="button" class="btn-custom danger" title="Hapus pintasan (file / folder asli tidak ikut terhapus)" data-id="' + l.id + '" onclick="deleteLink(Number(this.dataset.id))"><i class="fa-solid fa-link-slash"></i></button>';
+    if(!i){
+      return '<tr><td class="text-nowrap"><span class="fi" style="color:#b42318;background:#fdecec"><i class="fa-solid fa-link-slash"></i></span><b style="font-size:12.5px">' + escapeHtml(nm) + '</b> <span class="sc-chip">Pintasan</span>' +
+        '<div class="d-muted" style="margin-left:44px;color:#b42318">Tujuan tidak ditemukan (sudah dihapus atau diganti nama): ' + escapeHtml(l.link_ref) + '</div></td>' +
+        '<td>\u2013</td><td>\u2013</td><td><div class="act">' + del + '</div></td></tr>';
+    }
+    if(isFile){
+      const ic = fileIcon(i.ext), view = VIEW_EXT.includes(String(i.ext).toLowerCase());
+      const url = API + "file.php?id=" + i.id;
+      return '<tr><td class="text-nowrap"><span class="fi" style="color:' + ic[1] + '"><i class="' + ic[0] + '"></i></span><b style="font-size:12.5px">' + escapeHtml(i.file_name) + '</b> <span class="sc-chip">Pintasan</span>' +
+        '<div class="d-muted" style="margin-left:44px">dari ' + escapeHtml(i.folder_name + "/" + i.rel_path) + '</div></td>' +
+        '<td>' + fmtSize(i.size_bytes) + '</td>' +
+        '<td>' + fmtDate(i.uploaded_at) + (i.uploaded_by_name ? '<div class="d-muted">' + escapeHtml(i.uploaded_by_name) + '</div>' : '') + '</td>' +
+        '<td><div class="act">' +
+          (view ? '<a class="btn-custom" href="' + url + '" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Buka</a>' : '') +
+          '<a class="btn-custom" href="' + url + '&download=1"><i class="fa-solid fa-download"></i> Unduh</a>' +
+          '<button type="button" class="btn-custom" data-id="' + l.id + '" onclick="locateLink(Number(this.dataset.id))"><i class="fa-solid fa-location-crosshairs"></i> Lokasi asli</button>' +
+          del + '</div></td></tr>';
+    }
+    return '<tr><td class="text-nowrap"><span class="fi dir"><i class="fa-solid fa-folder"></i></span><span class="name-link" data-id="' + l.id + '" onclick="openLink(Number(this.dataset.id))">' + escapeHtml(i.name) + '</span> <span class="sc-chip">Pintasan</span>' +
+      '<div class="d-muted" style="margin-left:44px">dari ' + escapeHtml(i.folder_name + (i.path ? "/" + i.path : "")) + ' \u2022 ' + i.file_count + ' file</div></td>' +
+      '<td>' + fmtSize(i.total_size) + '</td><td>\u2013</td>' +
+      '<td><div class="act">' +
+        '<button type="button" class="btn-custom" data-id="' + l.id + '" onclick="openLink(Number(this.dataset.id))"><i class="fa-solid fa-folder-open"></i> Buka</button>' +
+        del + '</div></td></tr>';
+  }
+  function linkById(id){ return links.find(l=>l.id === id); }
+  function openLink(id){
+    const l = linkById(id); if(!l || !l.info) return;
+    if(l.link_type === "folder"){ openFolder(l.info.folder_name, l.info.path || ""); return; }
+    const url = API + "file.php?id=" + l.info.id;
+    if(VIEW_EXT.includes(String(l.info.ext).toLowerCase())) window.open(url, "_blank", "noopener");
+    else location.href = url + "&download=1";
+  }
+  // Buka folder tempat file asli berada dan sorot filenya
+  function locateLink(id){
+    const l = linkById(id); if(!l || !l.info || l.link_type !== "file") return;
+    const rp = String(l.info.rel_path), k = rp.lastIndexOf("/");
+    hlFile = l.info.id;
+    openFolder(l.info.folder_name, k > 0 ? rp.slice(0, k) : "");
+  }
+  async function deleteLink(id){
+    const l = linkById(id); if(!l) return;
+    if(!await simConfirm('Hapus pintasan "' + lnName(l) + '"?\n\nHanya pintasannya yang dihapus. File / folder aslinya tidak berubah.')) return;
+    const fd = new FormData(); fd.append("id", id);
+    try{
+      await api(API + "link_delete.php", {method:"POST", body:fd});
+      showToast("Pintasan dihapus.");
+      await loadFiles();
+    }catch(e){ alert(e.message); }
+  }
+
+  /* ---------- DIALOG TAMBAH PINTASAN ---------- */
+  let lk = null;   // {folder, path, root, files, dirs, sel: Map, busy}
+  // Folder target yang sama dengan / berisi lokasi tujuan akan membuat pintasan berputar: tidak boleh dipilih
+  function lkBlocked(type, folder, rel){
+    if(type !== "folder" || !cur) return false;
+    if(String(folder).toLowerCase() !== String(cur.folder).toLowerCase()) return false;
+    const t = String(rel || "").toLowerCase(), d = String(cur.path || "").toLowerCase();
+    return t === "" || d === t || d.indexOf(t + "/") === 0;
+  }
+  function lkKey(type, folder, rel){ return (type + "|" + folder + (rel ? "/" + rel : "")).toLowerCase(); }
+
+  async function lkOpen(){
+    if(!cur) return;
+    lk = {folder:"", path:"", root:[], files:[], dirs:[], sel:new Map(), busy:true};
+    document.getElementById("lkQ").value = "";
+    document.getElementById("lkDest").textContent = "Tujuan: " + cur.folder + (cur.path ? "/" + cur.path : "");
+    document.getElementById("lkOverlay").style.display = "flex";
+    lkRender(); lkUpdate();
+    try{ const j = await api(API + "list.php"); if(lk) lk.root = j.data || []; }
+    catch(e){ showToast(e.message); }
+    if(lk) lk.busy = false;
+    lkRender();
+  }
+  function lkClose(){
+    if(lk && lk.busy && lk.saving) return;
+    document.getElementById("lkOverlay").style.display = "none";
+    lk = null;
+  }
+  function lkNav(el){ lkEnter(decodeURIComponent(el.dataset.f || ""), decodeURIComponent(el.dataset.p || "")); }
+  async function lkEnter(folder, path){
+    if(!lk) return;
+    lk.folder = folder; lk.path = path || ""; lk.files = []; lk.dirs = [];
+    document.getElementById("lkQ").value = "";
+    if(folder){
+      lk.busy = true; lkRender();
+      try{ const j = await api(API + "list.php?folder=" + enc(folder)); if(lk){ lk.files = j.data || []; lk.dirs = j.dirs || []; } }
+      catch(e){ showToast(e.message); }
+      if(lk) lk.busy = false;
+    }
+    lkRender();
+  }
+
+  function lkRowHtml(type, folder, rel, name, sub, icon, canOpen){
+    const key = lkKey(type, folder, rel), on = lk.sel.has(key), blocked = lkBlocked(type, folder, rel);
+    const f = enc(folder), r = enc(rel || "");
+    return '<div class="sc-opt' + (on ? ' selected' : '') + '" onclick="lkRow(event, this)"' + (blocked ? ' style="opacity:.55;cursor:not-allowed"' : '') + '>' +
+      '<input type="checkbox" class="db-chk" data-t="' + type + '" data-f="' + f + '" data-r="' + r + '" data-n="' + enc(name) + '"' + (on ? ' checked' : '') + (blocked ? ' disabled' : '') + ' onchange="lkToggle(this)">' +
+      '<span class="ico" style="' + icon[1] + '"><i class="' + icon[0] + '"></i></span>' +
+      '<div style="min-width:0;flex:1"><b>' + escapeHtml(name) + '</b><span class="d-muted">' + (blocked ? 'Tidak bisa dipilih (berisi folder tujuan)' : sub) + '</span></div>' +
+      (canOpen ? '<button type="button" class="btn-custom" data-f="' + f + '" data-p="' + r + '" onclick="lkNav(this)">Buka <i class="fa-solid fa-chevron-right"></i></button>' : '') +
+      '</div>';
+  }
+
+  function lkRender(){
+    if(!lk) return;
+    const q = document.getElementById("lkQ").value.trim().toLowerCase();
+
+    // breadcrumb
+    let h = '<a data-f="" data-p="" onclick="lkNav(this)">Semua folder</a>';
+    if(lk.folder){
+      const ps = lk.path ? lk.path.split("/") : [];
+      h += '<span class="sep">/</span>' + (ps.length ? '<a data-f="' + enc(lk.folder) + '" data-p="" onclick="lkNav(this)">' + escapeHtml(lk.folder) + '</a>' : '<b>' + escapeHtml(lk.folder) + '</b>');
+      let acc = "";
+      ps.forEach((p, i)=>{
+        acc += (acc ? "/" : "") + p;
+        h += '<span class="sep">/</span>' + (i === ps.length - 1 ? '<b>' + escapeHtml(p) + '</b>' : '<a data-f="' + enc(lk.folder) + '" data-p="' + enc(acc) + '" onclick="lkNav(this)">' + escapeHtml(p) + '</a>');
+      });
+    }
+    document.getElementById("lkCrumb").innerHTML = h;
+
+    const box = document.getElementById("lkList");
+    if(lk.busy){ box.innerHTML = '<div class="db-empty" style="padding:30px 10px">Memuat...</div>'; return; }
+
+    let html = "";
+    const folderIcon = ['fa-solid fa-folder', 'background:#fff4d6;color:#d99a06'];
+    if(!lk.folder){
+      const list = (lk.root || []).filter(f=>!q || String(f.folder_name).toLowerCase().includes(q)).sort((a, b)=>cmp(a.folder_name, b.folder_name));
+      html = list.map(f=>lkRowHtml("folder", f.folder_name, "", f.folder_name, f.file_count + " file", folderIcon, true)).join("");
+    }else{
+      const prefix = lk.path ? lk.path + "/" : "";
+      const dirs = new Map(), fl = [];
+      lk.files.forEach(f=>{
+        if(f.rel_path.indexOf(prefix) !== 0) return;
+        const rest = f.rel_path.slice(prefix.length), k = rest.indexOf("/");
+        if(k >= 0){ const d = rest.slice(0, k), o = dirs.get(d) || {n:0}; o.n++; dirs.set(d, o); }
+        else fl.push(f);
+      });
+      lk.dirs.forEach(p=>{
+        if(p.indexOf(prefix) !== 0) return;
+        const rest = p.slice(prefix.length); if(!rest) return;
+        const nm = rest.split("/")[0]; if(!dirs.has(nm)) dirs.set(nm, {n:0});
+      });
+      const dn = Array.from(dirs.keys()).filter(d=>!q || d.toLowerCase().includes(q)).sort(cmp);
+      fl.sort((a, b)=>cmp(a.file_name, b.file_name));
+      html = dn.map(d=>lkRowHtml("folder", lk.folder, prefix + d, d, dirs.get(d).n + " file", folderIcon, true)).join("");
+      html += fl.filter(f=>!q || String(f.file_name).toLowerCase().includes(q)).map(f=>{
+        const ic = fileIcon(f.ext);
+        return lkRowHtml("file", lk.folder, f.rel_path, f.file_name, fmtSize(f.size_bytes), [ic[0], "color:" + ic[1]], false);
+      }).join("");
+    }
+    box.innerHTML = html || '<div class="db-empty" style="padding:30px 10px">' + (q ? "Tidak ada yang cocok." : "Tidak ada isi di lokasi ini.") + '</div>';
+  }
+
+  function lkRow(ev, row){
+    if(ev.target.closest("button")) return;
+    const c = row.querySelector('input[type=checkbox]');
+    if(!c || c.disabled) return;
+    if(ev.target !== c) c.checked = !c.checked;
+    lkToggle(c);
+  }
+  function lkToggle(c){
+    if(!lk) return;
+    const t = c.dataset.t, f = decodeURIComponent(c.dataset.f), r = decodeURIComponent(c.dataset.r), n = decodeURIComponent(c.dataset.n);
+    const key = lkKey(t, f, r);
+    if(c.checked) lk.sel.set(key, {type:t, ref:f + (r ? "/" + r : ""), label:n});
+    else lk.sel.delete(key);
+    const row = c.closest(".sc-opt"); if(row) row.classList.toggle("selected", c.checked);
+    lkUpdate();
+  }
+  function lkUpdate(){
+    const n = lk ? lk.sel.size : 0;
+    document.getElementById("lkCount").textContent = n ? n + " dipilih" : "";
+    document.getElementById("lkSave").disabled = !n;
+    document.getElementById("lkPicked").innerHTML = n
+      ? Array.from(lk.sel.values()).map(s=>'<div>\u2022 ' + escapeHtml(s.ref) + '</div>').join("")
+      : "Belum ada yang dipilih.";
+  }
+
+  async function lkSave(){
+    if(!lk || !lk.sel.size || !cur || lk.saving) return;
+    lk.saving = true; lk.busy = true;
+    const btn = document.getElementById("lkSave"); btn.disabled = true;
+    const fd = new FormData();
+    fd.append("dest_folder", cur.folder); fd.append("dest_path", cur.path || "");
+    fd.append("items", JSON.stringify(Array.from(lk.sel.values()).map(s=>({type:s.type, ref:s.ref}))));
+    let res = null;
+    try{
+      res = await api(API + "link_add.php", {method:"POST", body:fd});
+    }catch(e){
+      alert(e.message);
+      if(lk){ lk.saving = false; lk.busy = false; lkUpdate(); }
+      return;
+    }
+    lk.saving = false; lk.busy = false;
+    lkClose();
+    await loadFiles();
+    const sk = res.skipped || [];
+    showToast((res.added || 0) + " pintasan ditambahkan" + (sk.length ? ", " + sk.length + " dilewati" : "") + ".");
+    if(sk.length) alert("Pintasan yang dilewati:\n" + sk.slice(0, 10).map(x=>"- " + x.ref + " (" + x.reason + ")").join("\n") + (sk.length > 10 ? "\n... dan " + (sk.length - 10) + " lainnya" : ""));
+  }
+
+  /* ---------- PRINT SEMUA FILE DI FOLDER ---------- */
+  // Semua PDF dan gambar (JPG/PNG) di folder/subfolder digabung jadi satu PDF di browser, lalu dicetak sekaligus.
+  // File lain (DWG, Excel, dll) tidak bisa dicetak dari browser dan dilewati.
+  const PRINT_EXT = ["pdf","jpg","jpeg","png"];
+  let printing = false, mergedUrl = "", mergedName = "";
+
+  function loadPdfLib(){
+    if(window.PDFLib) return Promise.resolve();
+    return new Promise((ok, fail)=>{
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+      s.onload = ok;
+      s.onerror = ()=>fail(new Error("Library PDF gagal dimuat. Periksa koneksi internet."));
+      document.head.appendChild(s);
+    });
+  }
+
+  function printProgress(text, done, total){
+    const box = document.getElementById("resultBox");
+    box.style.display = "block"; box.className = "result-box";
+    box.innerHTML = '<b style="font-size:12px"><i class="fa-solid fa-print"></i> Menyiapkan cetak...</b>' +
+      '<div class="prog"><div style="width:' + Math.round(done / Math.max(total, 1) * 100) + '%"></div></div>' +
+      '<div class="d-muted">' + done + ' dari ' + total + ' file. ' + escapeHtml(text) + ' Jangan tutup halaman ini.</div>';
+  }
+
+  function printMerged(){
+    if(!mergedUrl) return;
+    const fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    fr.onload = ()=>{
+      try{ fr.contentWindow.focus(); fr.contentWindow.print(); }
+      catch(e){ window.open(mergedUrl, "_blank"); showToast("Dibuka di tab baru, cetak lewat Ctrl+P."); }
+      setTimeout(()=>fr.remove(), 120000);
+    };
+    fr.src = mergedUrl;
+    document.body.appendChild(fr);
+  }
+
+  async function printAll(folder, path){
+    if(printing || uploading) return;
+    path = path || "";
+    let list;
+    try{
+      const j = await api(API + "list.php?folder=" + enc(folder));
+      list = j.data || [];
+    }catch(e){ alert("Gagal membaca isi folder: " + e.message); return; }
+
+    const prefix = path ? path + "/" : "";
+    const scope = list.filter(f=>f.rel_path.indexOf(prefix) === 0);
+    const items = scope.filter(f=>PRINT_EXT.includes(String(f.ext).toLowerCase())).sort((a, b)=>cmp(a.rel_path, b.rel_path));
+    const skippedOther = scope.length - items.length;
+    const label = folder + (path ? "/" + path : "");
+    if(!items.length){ alert('Tidak ada file PDF atau gambar di "' + label + '" yang bisa dicetak.'); return; }
+
+    const total = items.reduce((s, f)=>s + (Number(f.size_bytes) || 0), 0);
+    let msg = 'Print semua file di "' + label + '"?\n\n' + items.length + " file PDF/gambar (" + fmtSize(total) + ") akan digabung jadi satu dokumen, urut sesuai nama folder dan file.";
+    if(skippedOther) msg += "\n" + skippedOther + " file lain (DWG, Excel, dll) tidak bisa dicetak dan dilewati.";
+    if(total > 150 * 1048576) msg += "\n\nUkurannya besar, proses bisa lama dan berat di browser. Sebaiknya cetak per subfolder.";
+    if(!await simConfirm(msg)) return;
+
+    printing = true;
+    printProgress("Memuat library...", 0, items.length);
+    const failed = []; let pages = 0, okFiles = 0;
+    try{
+      await loadPdfLib();
+      const PDFDocument = PDFLib.PDFDocument;
+      const out = await PDFDocument.create();
+      for(let i = 0; i < items.length; i++){
+        const f = items[i], ext = String(f.ext).toLowerCase();
+        printProgress(f.file_name, i, items.length);
+        try{
+          const res = await fetch(API + "file.php?id=" + f.id);
+          if(!res.ok) throw new Error("gagal diunduh (HTTP " + res.status + ")");
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          if(ext === "pdf"){
+            const srcDoc = await PDFDocument.load(bytes, {ignoreEncryption:true});
+            const cp = await out.copyPages(srcDoc, srcDoc.getPageIndices());
+            cp.forEach(p=>{ out.addPage(p); pages++; });
+          }else{
+            const img = ext === "png" ? await out.embedPng(bytes) : await out.embedJpg(bytes);
+            const land = img.width > img.height;
+            const W = land ? 841.89 : 595.28, H = land ? 595.28 : 841.89, M = 24;
+            const sc = Math.min((W - 2 * M) / img.width, (H - 2 * M) / img.height);
+            const w = img.width * sc, h = img.height * sc;
+            const pg = out.addPage([W, H]);
+            pg.drawImage(img, {x:(W - w) / 2, y:(H - h) / 2, width:w, height:h});
+            pages++;
+          }
+          okFiles++;
+        }catch(err){
+          failed.push({file:f.rel_path, reason:err.message || "gagal diproses"});
+        }
+      }
+      if(!pages) throw new Error("Tidak ada halaman yang berhasil diproses.");
+      const data = await out.save();
+      if(mergedUrl) URL.revokeObjectURL(mergedUrl);
+      mergedUrl = URL.createObjectURL(new Blob([data], {type:"application/pdf"}));
+      mergedName = (path ? path.split("/").pop() : folder) + ".pdf";
+    }catch(e){
+      printing = false;
+      const box = document.getElementById("resultBox");
+      box.style.display = "block"; box.className = "result-box";
+      box.innerHTML = '<span class="chip bad"><i class="fa-solid fa-triangle-exclamation"></i> Gagal menyiapkan cetak</span> <span style="font-size:12px">' + escapeHtml(e.message) + '</span>' +
+        '<button type="button" class="btn-custom ms-3" onclick="document.getElementById(\'resultBox\').style.display=\'none\'"><i class="fa-solid fa-xmark"></i> Tutup</button>';
+      return;
+    }
+    printing = false;
+
+    const box = document.getElementById("resultBox");
+    box.style.display = "block"; box.className = "result-box";
+    box.innerHTML = '<div class="d-flex flex-wrap gap-2 align-items-center"><b style="font-size:12px">Siap dicetak: "' + escapeHtml(label) + '"</b>' +
+      '<span class="chip ok"><i class="fa-solid fa-file-pdf"></i> ' + okFiles + ' file, ' + pages + ' halaman</span>' +
+      (skippedOther ? '<span class="chip" style="background:#eef2f7;color:#475569">' + skippedOther + ' file non-PDF/gambar dilewati</span>' : '') +
+      (failed.length ? '<span class="chip bad"><i class="fa-solid fa-triangle-exclamation"></i> ' + failed.length + ' gagal</span>' : '') +
+      '<span class="ms-auto d-flex gap-2 flex-wrap">' +
+        '<button type="button" class="btn-custom primary" onclick="printMerged()"><i class="fa-solid fa-print"></i> Print lagi</button>' +
+        '<a class="btn-custom" href="' + mergedUrl + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Buka PDF</a>' +
+        '<a class="btn-custom" href="' + mergedUrl + '" download="' + escapeHtml(mergedName) + '"><i class="fa-solid fa-download"></i> Simpan</a>' +
+        '<button type="button" class="btn-custom" onclick="document.getElementById(\'resultBox\').style.display=\'none\'"><i class="fa-solid fa-xmark"></i> Tutup</button>' +
+      '</span></div>' +
+      (failed.length ? '<div class="mt-2" style="font-size:11.5px;color:#b42318">' + failed.slice(0, 30).map(x=>escapeHtml(x.file) + " \u2014 " + escapeHtml(x.reason)).join("<br>") + (failed.length > 30 ? "<br>... dan " + (failed.length - 30) + " lainnya" : "") + '</div>' : '');
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+    printMerged();
+  }
+
+  /* ---------- UNDUH ZIP / HAPUS ---------- */
+  function zipFolder(folder, path){
+    location.href = API + "download_folder.php?folder=" + enc(folder) + (path ? "&path=" + enc(path) : "");
+  }
+  function zipHere(){ if(cur) zipFolder(cur.folder, cur.path); }
+
+  async function deleteFolder(folder, path, n){
+    const label = path ? path.split("/").pop() : folder;
+    if(!await simConfirm('Hapus ' + (path ? 'subfolder' : 'folder') + ' "' + label + '"' + (n ? ' beserta ' + n + ' file di dalamnya' : '') + '?\n\nTidak bisa dibatalkan.')) return;
+    const fd = new FormData(); fd.append("folder", folder); if(path) fd.append("path", path);
+    try{
+      const j = await api(API + "delete.php", {method:"POST", body:fd});
+      showToast(j.deleted ? "Dihapus: " + j.deleted + " file." : "Folder dihapus.");
+      if(cur && !path && cur.folder === folder){ backToList(); return; }
+      if(cur) await loadFiles(); else await loadFolders();
+    }catch(e){ alert("Gagal menghapus: " + e.message); }
+  }
+  function deleteHere(){
+    if(!cur) return;
+    const prefix = cur.path ? cur.path + "/" : "";
+    const n = cur.path ? files.filter(f=>f.rel_path.indexOf(prefix) === 0).length : files.length;
+    deleteFolder(cur.folder, cur.path, n);
+  }
+  async function deleteFile(id, name){
+    if(!await simConfirm('Hapus file "' + name + '"?\n\nTidak bisa dibatalkan.')) return;
+    const fd = new FormData(); fd.append("id", id);
+    try{
+      await api(API + "delete.php", {method:"POST", body:fd});
+      showToast("File dihapus.");
+      await loadFiles();
+    }catch(e){ alert("Gagal menghapus: " + e.message); }
+  }
+
+  /* ---------- GANTI NAMA FOLDER ---------- */
+  // path kosong = folder induk (level atas); path terisi = subfolder di dalam folder induk itu.
+  async function renameFolder(folder, path){
+    if(uploading || printing) return;
+    path = path || "";
+    const oldName = path ? path.split("/").pop() : folder;
+    const name = prompt((path ? "Ganti nama subfolder" : "Ganti nama folder") + ' "' + oldName + '" menjadi:', oldName);
+    if(name === null) return;
+    const nn = name.trim();
+    if(!nn || nn === oldName) return;
+    const fd = new FormData();
+    fd.append("folder", folder); fd.append("path", path); fd.append("new_name", nn);
+    try{
+      const j = await api(API + "rename.php", {method:"POST", body:fd});
+      const shown = j.path ? j.path.split("/").pop() : j.folder;
+      showToast('Nama folder diganti menjadi "' + shown + '".');
+      if(cur){
+        if(cur.folder === folder){
+          if(!path){ cur.folder = j.folder; }                       // folder induk diganti: ikut nama baru
+          else if(cur.path === path || cur.path.indexOf(path + "/") === 0){
+            cur.path = j.path + cur.path.slice(path.length);        // lokasi yang sedang dibuka ada di dalam subfolder yang diganti
+          }
+        }
+        await loadFiles();
+      }else{
+        await loadFolders();
+      }
+    }catch(e){ alert("Gagal mengganti nama folder: " + e.message); }
+  }
+  function renameHere(){ if(cur) renameFolder(cur.folder, cur.path); }
+
+  /* ---------- BUAT FOLDER ---------- */
+  // createFolder(false): folder baru di level atas. createFolder(true): subfolder di lokasi yang sedang dibuka.
+  async function createFolder(inCurrent){
+    if(uploading) return;
+    const sub = !!(inCurrent && cur);
+    const where = sub ? cur.folder + (cur.path ? "/" + cur.path : "") : "";
+    const name = prompt(sub ? 'Nama folder baru di "' + where + '":' : "Nama folder baru:");
+    if(name === null || !name.trim()) return;
+    const fd = new FormData();
+    if(sub){ fd.append("folder_name", cur.folder); fd.append("path", cur.path); fd.append("name", name.trim()); }
+    else fd.append("folder_name", name.trim());
+    try{
+      const j = await api(API + "create_folder.php", {method:"POST", body:fd});
+      showToast('Folder "' + (sub ? j.path.split("/").pop() : j.folder) + '" dibuat.');
+      if(sub) await loadFiles();
+      else await openFolder(j.folder, "");      // langsung masuk, siap diisi file
+    }catch(e){ alert("Gagal membuat folder: " + e.message); }
+  }
+
+  /* ---------- UPLOAD ---------- */
+  function pickFolder(){ if(!uploading) document.getElementById("inFolder").click(); }
+  function pickFiles(){ if(uploading || !cur) return; upTarget = {folder:cur.folder, path:cur.path}; document.getElementById("inFiles").click(); }
+  function pickFilesTo(folder, path){ if(uploading) return; upTarget = {folder:folder, path:path || ""}; document.getElementById("inFiles").click(); }
+
+  function judge(name, size){
+    const n = String(name).toLowerCase();
+    if(SKIP_NAMES.includes(n) || n.indexOf("~$") === 0) return "skip";
+    const e = n.indexOf(".") >= 0 ? n.split(".").pop() : "";
+    if(!OK_EXT.includes(e)) return "bad:format ." + e + " tidak didukung";
+    if(size > MAX_FILE) return "bad:lebih dari 200 MB";
+    return "ok";
+  }
+
+  document.getElementById("inFolder").addEventListener("change", e=>{
+    const list = Array.from(e.target.files); e.target.value = "";
+    if(!list.length) return;
+    const root = String(list[0].webkitRelativePath || "").split("/")[0];
+    if(!root){ alert("Browser ini tidak mendukung upload folder. Gunakan Chrome atau Edge."); return; }
+    const items = [], bad = []; let skipped = 0;
+    list.forEach(f=>{
+      const parts = String(f.webkitRelativePath).split("/"); parts.shift();
+      const rel = parts.join("/") || f.name, v = judge(f.name, f.size);
+      if(v === "skip") skipped++;
+      else if(v === "ok") items.push({file:f, rel:rel});
+      else bad.push({file:rel, reason:v.slice(4)});
+    });
+    prepareUpload(root, items, bad, skipped);
+  });
+
+  document.getElementById("inFiles").addEventListener("change", e=>{
+    const list = Array.from(e.target.files); e.target.value = "";
+    if(!list.length || !upTarget) return;
+    const prefix = upTarget.path ? upTarget.path + "/" : "";
+    const items = [], bad = []; let skipped = 0;
+    list.forEach(f=>{
+      const v = judge(f.name, f.size);
+      if(v === "skip") skipped++;
+      else if(v === "ok") items.push({file:f, rel:prefix + f.name});
+      else bad.push({file:f.name, reason:v.slice(4)});
+    });
+    prepareUpload(upTarget.folder, items, bad, skipped, upTarget.folder + (upTarget.path ? "/" + upTarget.path : ""));
+  });
+
+  async function prepareUpload(root, items, bad, skipped, where){
+    if(!items.length){ showResult(root, {added:0, replaced:0, ignored:skipped, rejected:bad}, false); return; }
+    const total = items.reduce((s, it)=>s + it.file.size, 0);
+    const exists = folders.some(f=>String(f.folder_name).toLowerCase() === root.toLowerCase());
+    let msg = 'Upload ke folder "' + (where || root) + '"?\n\n' + items.length + ' file (' + fmtSize(total) + ')';
+    if(bad.length){
+      msg += '\n' + bad.length + ' file dilewati:';
+      bad.slice(0, 8).forEach(b=>{ msg += '\n- ' + b.file + ' (' + b.reason + ')'; });
+      if(bad.length > 8) msg += '\n... dan ' + (bad.length - 8) + ' lainnya';
+    }
+    if(exists) msg += '\n\nFolder sudah ada: file baru ditambahkan, file dengan nama dan lokasi sama akan DIGANTI.';
+    if(!await simConfirm(msg)) return;
+    runUpload(root, items, bad, skipped);
+  }
+
+  function setBusy(b){
+    uploading = b;
+    ["btnUpFolder","btnAddFiles"].forEach(id=>{ const el = document.getElementById(id); if(el) el.disabled = b; });
+  }
+
+  function showProgress(root, done, total){
+    const box = document.getElementById("resultBox");
+    box.style.display = "block"; box.className = "result-box";
+    box.innerHTML = '<b style="font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i> Mengupload ke "' + escapeHtml(root) + '"...</b>' +
+      '<div class="prog"><div style="width:' + Math.round(done / total * 100) + '%"></div></div>' +
+      '<div class="d-muted">' + done + ' dari ' + total + ' file. Jangan tutup halaman ini.</div>';
+  }
+
+  async function runUpload(root, items, bad, skipped){
+    setBusy(true);
+    const chunks = []; let part = [], bytes = 0;
+    items.forEach(it=>{
+      if(part.length && (part.length >= MAX_REQ_FILES || bytes + it.file.size > MAX_REQ_BYTES)){ chunks.push(part); part = []; bytes = 0; }
+      part.push(it); bytes += it.file.size;
+    });
+    if(part.length) chunks.push(part);
+
+    let done = 0, added = 0, replaced = 0, ignored = skipped;
+    const rejected = bad.slice();
+    showProgress(root, 0, items.length);
+    for(const ch of chunks){
+      const fd = new FormData();
+      fd.append("folder_name", root);
+      ch.forEach(it=>{ fd.append("files[]", it.file, it.file.name); fd.append("paths[]", it.rel); });
+      try{
+        const j = await api(API + "upload.php", {method:"POST", body:fd});
+        added += j.added || 0; replaced += j.replaced || 0; ignored += j.ignored || 0;
+        (j.rejected || []).forEach(r=>rejected.push(r));
+      }catch(err){
+        // Kiriman berisi satu file besar yang ditolak server sebelum diproses: biasanya melebihi batas PHP
+        const big = ch.length === 1 && ch[0].file.size > 8 * 1024 * 1024;
+        ch.forEach(it=>rejected.push({
+          file: it.rel,
+          reason: err.message + (big ? " (" + fmtSize(it.file.size) + " \u2014 kemungkinan melebihi batas upload PHP: upload_max_filesize / post_max_size)" : "")
+        }));
+      }
+      done += ch.length;
+      showProgress(root, done, items.length);
+    }
+    setBusy(false);
+    showResult(root, {added:added, replaced:replaced, ignored:ignored, rejected:rejected}, true);
+    if(added + replaced) showToast((added + replaced) + " file tersimpan di folder \"" + root + "\".");
+    await loadFolders();
+    if(cur && cur.folder.toLowerCase() === root.toLowerCase()) await loadFiles();
+  }
+
+  function showResult(root, r, uploaded){
+    const box = document.getElementById("resultBox");
+    box.style.display = "block"; box.className = "result-box";
+    const rej = r.rejected || [];
+    box.innerHTML = '<div class="d-flex flex-wrap gap-2 align-items-center"><b style="font-size:12px">Hasil upload ke "' + escapeHtml(root) + '"</b>' +
+      (r.added ? '<span class="chip ok"><i class="fa-solid fa-plus"></i> ' + r.added + ' file baru</span>' : '') +
+      (r.replaced ? '<span class="chip rev"><i class="fa-solid fa-arrows-rotate"></i> ' + r.replaced + ' file diganti</span>' : '') +
+      (r.ignored ? '<span class="chip" style="background:#eef2f7;color:#475569">' + r.ignored + ' file sistem diabaikan</span>' : '') +
+      (rej.length ? '<span class="chip bad"><i class="fa-solid fa-triangle-exclamation"></i> ' + rej.length + ' ditolak</span>' : '') +
+      (!uploaded && !r.added && !r.replaced ? '<span class="d-muted">Tidak ada file yang bisa diupload.</span>' : '') +
+      '<button type="button" class="btn-custom ms-auto" onclick="document.getElementById(\'resultBox\').style.display=\'none\'"><i class="fa-solid fa-xmark"></i> Tutup</button></div>' +
+      (rej.length ? '<div class="mt-2" style="font-size:11.5px;color:#b42318">' + rej.slice(0, 30).map(x=>escapeHtml(x.file) + ' \u2014 ' + escapeHtml(x.reason)).join("<br>") + (rej.length > 30 ? '<br>... dan ' + (rej.length - 30) + ' lainnya' : '') + '</div>' : '');
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  loadFolders();
+
+  // Admin (berperan Drafter) bisa pindah antara Folder Drafter & Folder Electrical.
+  // Server yang menentukan ruangnya (drafter_folder/space.php); di sini hanya menyamakan tampilan.
+  (async function(){
+    try{
+      const j = await (await fetch(API + "space.php", {credentials:"same-origin", cache:"no-store"})).json();
+      if(!j.success || !j.can_switch) return;
+      const saved = sessionStorage.getItem("trd_folder_space") || "drafter";
+      if(saved !== j.space){ sessionStorage.setItem("trd_folder_space", j.space); location.reload(); return; }
+      const box = document.getElementById("spaceSwitch");
+      box.classList.remove("d-none");
+      box.querySelectorAll("[data-space]").forEach(function(b){
+        const on = b.dataset.space === j.space;
+        b.classList.toggle("primary", on);
+        b.addEventListener("click", async function(){
+          if(on) return;
+          const fd = new FormData(); fd.append("space", b.dataset.space);
+          const r = await (await fetch(API + "space.php", {method:"POST", body:fd, credentials:"same-origin"})).json();
+          if(!r.success){ showToast(r.message || "Gagal berpindah folder."); return; }
+          sessionStorage.setItem("trd_folder_space", r.space);
+          location.href = "drafter-folder.html";   // buka daftar folder dari awal
+        });
+      });
+    }catch(e){ /* bukan Admin / server tidak terjangkau: tampilan biasa */ }
+  })();
+
+  // Dibuka dari pintasan di project: ?folder=NAMA&path=SUB&file=ID -> langsung masuk ke folder itu dan sorot filenya
+  (function(){
+    const p = new URLSearchParams(location.search), f = p.get("folder");
+    if(!f) return;
+    hlFile = Number(p.get("file")) || 0;
+    openFolder(f, p.get("path") || "");
+  })();
+</script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

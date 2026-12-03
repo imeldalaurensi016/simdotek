@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMDOTEK | Project QC</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { min-height:100vh; background:#f4f7fb; color:#1e293b; font-size:14.5px; line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+    a { text-decoration:none; }
+    .project-po,.meta-value,.document-available,.document-empty,.pagination-info,.updated { font-family:'Inter',sans-serif; }
+
+    /* SIDEBAR */
+    .sidebar { position:fixed; top:0; left:0; width:255px; height:100vh; background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%); padding:28px 18px; color:#fff; z-index:1000; box-shadow:5px 0 25px rgba(0,27,72,.14); }
+    .brand { display:flex; align-items:center; gap:10px; padding:0 10px 25px; border-bottom:1px solid rgba(255,255,255,.16); margin-bottom:25px; }
+    .brand-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.16); border-radius:12px; font-size:18px; }
+    .brand-text { line-height:1.25; }
+    .brand-title { font-size:16px; font-weight:700; letter-spacing:.4px; }
+    .brand-subtitle { font-size:11px; font-weight:500; opacity:.8; margin-top:3px; }
+    .user-box { display:flex; align-items:center; gap:10px; padding:10px; margin-bottom:22px; background:rgba(255,255,255,.10); border-radius:12px; }
+    .user-avatar { width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:#fff; color:#023E8A; border-radius:50%; font-size:14px; font-weight:700; }
+    .user-name { font-size:13px; font-weight:600; }
+    .user-role { font-size:11px; opacity:.8; margin-top:2px; }
+    .menu-title { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; opacity:.6; padding:0 12px; margin-bottom:10px; }
+    .menu { list-style:none; padding:0; margin:0; }
+    .menu li { margin-bottom:5px; }
+    .menu-link,.logout-link { display:flex; align-items:center; gap:13px; padding:12px 13px; border-radius:10px; color:rgba(255,255,255,.85); font-size:13.5px; font-weight:500; transition:all .25s ease; }
+    .menu-link i,.logout-link i { width:19px; text-align:center; font-size:14px; }
+    .menu-link:hover { color:#fff; background:rgba(255,255,255,.12); transform:translateX(2px); }
+    .logout-link:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .menu-link.active { color:#023E8A; background:#fff; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,.12); }
+    .sidebar-bottom { position:absolute; bottom:22px; left:18px; right:18px; }
+
+    /* MAIN & TOPBAR */
+    .main-content { margin-left:255px; min-height:100vh; padding:0 32px 35px; font-size:14px; }
+    .topbar { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e4eaf2; margin-bottom:28px; }
+    .page-title h1 { font-size:24px; font-weight:600; color:#0f172a; margin:0; }
+    .page-title p { font-size:13px; color:#56637a; margin:4px 0 0; }
+    .topbar-right { display:flex; align-items:center; gap:16px; }
+    .notification-wrapper { position:relative; }
+    .notification { position:relative; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid #dde6f0; background:#fff; color:#475569; border-radius:11px; cursor:pointer; transition:all .25s ease; }
+    .notification:hover { color:#0466C8; border-color:#bfdbfe; background:#f8fbff; }
+    .notification-badge { position:absolute; top:-4px; right:-4px; width:17px; height:17px; display:flex; align-items:center; justify-content:center; background:#0466C8; color:#fff; border-radius:50%; font-size:9px; font-weight:700; border:2px solid #fff; }
+    .notification-panel { position:absolute; right:0; top:50px; width:340px; background:#fff; border:1px solid #e4eaf2; border-radius:14px; box-shadow:0 15px 40px rgba(15,23,42,.14); display:none; z-index:2000; }
+    .notification-panel.show { display:block; }
+    .notification-header { padding:13px 14px; font-size:13px; font-weight:700; border-bottom:1px solid #eef2f7; }
+    .notification-item { display:flex; gap:10px; padding:12px 14px; border-bottom:1px solid #f1f5f9; }
+    .notification-item i { color:#0466C8; margin-top:2px; }
+    .notification-item strong { display:block; font-size:12px; }
+    .notification-item span { display:block; margin-top:3px; color:#56637a; font-size:11px; }
+    .profile-mini { display:flex; align-items:center; gap:9px; }
+    .profile-avatar { width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#023E8A,#0466C8); color:#fff; border-radius:50%; font-size:13px; font-weight:700; }
+    .profile-info strong { display:block; font-size:13px; font-weight:600; }
+    .profile-info span { display:block; font-size:11px; color:#8493a8; margin-top:1px; }
+
+    /* TOOLBAR */
+    .page-toolbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:22px; }
+    .toolbar-left { display:flex; align-items:center; flex-wrap:wrap; gap:10px; flex:1; }
+    .search-box { position:relative; max-width:350px; width:100%; }
+    .search-box i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#8493a8; font-size:13px; }
+    .search-box input { width:100%; height:44px; border:1px solid #d5e0ec; border-radius:11px; background:#fff; padding:0 15px 0 40px; color:#1e293b; font-size:13.5px; font-weight:500; outline:none; }
+    .search-box input::placeholder { color:#64748b; opacity:1; }
+    .search-box input:focus,.filter-select:focus { border-color:#0466C8; box-shadow:0 0 0 3px rgba(4,102,200,.09); }
+    .filter-select { height:44px; min-width:155px; border:1px solid #d5e0ec; border-radius:11px; background:#fff; padding:0 12px; color:#3b4759; font-size:13px; font-weight:500; outline:none; }
+    .filter-date { min-width:130px; }
+
+    /* PROJECT CARD */
+    .project-card { height:100%; background:#fff; border:1px solid #e4eaf2; border-radius:17px; padding:20px; box-shadow:0 5px 18px rgba(15,23,42,.045); transition:all .25s ease; }
+    .project-card:hover { transform:translateY(-3px); border-color:#cfe1fa; box-shadow:0 12px 28px rgba(15,23,42,.08); }
+    .project-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:17px; }
+    .project-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; background:#e8f1fd; color:#0466C8; border-radius:11px; font-size:15px; }
+    .project-po { margin-top:10px; color:#023E8A; font-size:12px; font-weight:700; letter-spacing:.2px; }
+    .project-name { margin-top:4px; color:#0f172a; font-size:15.5px; font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+
+    .status { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:20px; font-size:10.5px; font-weight:600; white-space:nowrap; }
+    .status::before { content:''; width:6px; height:6px; border-radius:50%; }
+    .status-ready { background:#e4f8ee; color:#05854e; }
+    .status-ready::before { background:#10b981; }
+    .status-process { background:#fff1e6; color:#c2410c; }
+    .status-process::before { background:#f97316; }
+    .status-done { background:#e0ecff; color:#1d4ed8; }
+    .status-done::before { background:#2563eb; }
+    .status-sub { display:block; margin-top:4px; font-size:10.5px; font-weight:600; text-align:right; white-space:nowrap; }
+    /* di kartu project status berada di atas header biru tua */
+    .project-card .status-done { background:#fff; color:#1d4ed8; }
+    .project-card .status-done::before { background:#2563eb; }
+    .project-card .status-sub { color:rgba(255,255,255,.9) !important; text-shadow:0 1px 2px rgba(0,0,0,.25); }
+
+    .project-meta { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:18px; }
+    .meta-box { padding:10px 11px; background:#f8fafc; border-radius:10px; }
+    .meta-label { display:block; color:#8493a8; font-size:10.5px; font-weight:500; margin-bottom:4px; font-family:'Poppins',sans-serif; }
+    .meta-value { display:block; color:#3b4759; font-size:12px; font-weight:600; }
+
+    .document-list { padding-top:15px; border-top:1px solid #edf1f7; margin-bottom:17px; }
+    .document-row { display:flex; align-items:center; justify-content:space-between; padding:7px 0; }
+    .document-name { display:flex; align-items:center; gap:8px; color:#56637a; font-size:12.5px; font-weight:500; }
+    .document-name i { width:16px; color:#8493a8; text-align:center; }
+    .document-available { display:inline-flex; align-items:center; gap:4px; color:#05854e; font-size:11px; font-weight:600; }
+    .document-process { display:inline-flex; align-items:center; gap:4px; color:#c2410c; font-size:11px; font-weight:600; font-family:'Inter',sans-serif; }
+    .document-empty { color:#8493a8; font-size:11px; font-weight:500; }
+    .document-row.is-available .document-name,.document-row.is-available .document-name i { color:#05854e; }
+
+    .project-footer { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid #edf1f7; }
+    .updated { color:#8493a8; font-size:10.5px; }
+    .btn-detail { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border:1px solid #d3e4fa; background:#f8fbff; color:#0466C8; border-radius:8px; font-size:11px; font-weight:600; transition:all .2s ease; cursor:pointer; }
+    .btn-detail:hover { background:#0466C8; color:#fff; border-color:#0466C8; }
+
+    .pagination-wrapper { margin-top:25px; }
+    .pagination-info { color:#8493a8; font-size:11.5px; font-weight:500; }
+
+    /* MODAL */
+    .modal-content { border:0; border-radius:17px; box-shadow:0 20px 50px rgba(15,23,42,.16); overflow:hidden; }
+    .modal-header,.modal-footer { border-color:#edf1f7; padding:17px 22px; }
+    .modal-title { font-size:17px; font-weight:600; color:#0f172a; }
+    .modal-body { padding:22px; background:#fbfdff; }
+
+    /* DETAIL PROJECT selebar halaman (pengganti jendela pop-up) */
+    .detail-page { background:#fff; border:1px solid #e4eaf2; border-radius:17px; box-shadow:0 5px 18px rgba(15,23,42,.045); overflow:hidden; }
+    .detail-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:16px 22px; border-bottom:1px solid #edf1f7; background:#fff; }
+    .detail-head-text small { color:#8493a8; font-size:11.5px; }
+    .detail-title { margin:0; font-size:17px; font-weight:600; color:#0f172a; }
+    .detail-body { padding:22px; background:#fbfdff; }
+    .flow-steps { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 14px; margin-bottom:18px; background:#e8f1fd; border-radius:12px; font-size:11.5px; font-weight:600; color:#023E8A; }
+    .flow-step { display:inline-flex; align-items:center; gap:6px; }
+    .flow-step .num { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:#0466C8; color:#fff; font-size:10px; font-family:'Inter',sans-serif; }
+    .flow-arrow { color:#7da9dc; font-size:10px; }
+    .block-title { font-size:13px; font-weight:700; color:#0f172a; margin-bottom:12px; }
+    .block-title i { color:#0466C8; margin-right:8px; }
+    .file-panel { padding:16px; border:1px solid #e4eaf2; border-radius:12px; margin-bottom:13px; background:#fff; }
+    .file-panel-title { font-size:13px; font-weight:600; color:#0f172a; margin-bottom:10px; }
+    .file-name { font-size:12.5px; color:#334155; overflow-wrap:anywhere; }
+    .file-meta { color:#8493a8; font-size:11px; margin-top:4px; }
+    .btn-file { padding:7px 11px; border:1px solid #d3e4fa; background:#f8fbff; color:#0466C8; border-radius:8px; font-size:11px; font-weight:600; white-space:nowrap; }
+    .btn-file:hover { background:#0466C8; color:#fff; }
+    .revision-section { padding:20px; border:1px solid #d8e6f2; border-radius:13px; background:#fff; margin-top:20px; }
+    .revision-section h6 { font-size:14px; font-weight:700; color:#0f172a; margin-bottom:6px; }
+    .revision-help { color:#56637a; font-size:12px; line-height:1.7; margin-bottom:16px; }
+    .source-info { display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:20px; background:#f1f5f9; color:#3b4759; font-size:11px; font-weight:600; margin-bottom:14px; }
+    .form-label { font-size:12.5px; font-weight:600; color:#3b4759; }
+    .form-control,.form-select { font-size:13px; padding:10px 12px; border:1px solid #d5e0ec; border-radius:10px; }
+    .form-control:focus,.form-select:focus { border-color:#0466C8; box-shadow:0 0 0 3px rgba(4,102,200,.09); }
+    .form-text { color:#8493a8; font-size:11px; }
+    .btn-upload { padding:10px 16px; border:none; border-radius:9px; background:#0466C8; color:#fff; font-size:12.5px; font-weight:600; }
+    .btn-upload:hover { background:#023E8A; color:#fff; }
+    .btn-upload:disabled { opacity:.65; cursor:not-allowed; }
+    .btn-upload-ppic { padding:10px 16px; border:1.5px solid #0466C8; border-radius:9px; background:#fff; color:#0466C8; font-size:12.5px; font-weight:600; }
+    .btn-upload-ppic:hover { background:#0466C8; color:#fff; }
+    .btn-upload-ppic:disabled { opacity:.65; cursor:not-allowed; }
+    .revision-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .revision-actions .is-hidden { display:none; }
+
+    .route-hint { display:flex; align-items:center; gap:8px; margin-top:8px; padding:8px 11px; border-radius:9px; background:#f1f5f9; color:#3b4759; font-size:11.5px; font-weight:500; }
+    .route-hint.route-engineering { background:#e8f1fd; color:#023E8A; }
+    .route-hint.route-ppic { background:#e4f8ee; color:#05854e; }
+    .route-hint.route-any { background:#fff1e6; color:#c2410c; }
+
+    /* KONFIRMASI KE PPIC */
+    .completion-section { padding:20px; border:1px solid #cfe9dc; border-radius:13px; background:#fff; margin-top:20px; }
+    .completion-section h6 { font-size:14px; font-weight:700; color:#0f172a; margin-bottom:6px; }
+    .completion-help { color:#56637a; font-size:12px; line-height:1.7; margin-bottom:16px; }
+    .completion-last { display:none; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 12px; margin-bottom:14px; border-radius:10px; background:#f1f5f9; color:#3b4759; font-size:11.5px; font-weight:500; }
+    .completion-last.show { display:flex; }
+    .completion-last b { font-weight:700; }
+    .completion-options { display:grid; gap:10px; margin-bottom:16px; }
+    .completion-option { position:relative; display:block; cursor:pointer; margin:0; }
+    .completion-option input { position:absolute; opacity:0; pointer-events:none; }
+    .completion-card { display:flex; align-items:flex-start; gap:12px; padding:13px 14px; border:1.5px solid #e4eaf2; border-radius:12px; background:#fff; transition:all .2s ease; }
+    .completion-card:hover { border-color:#bcd3ee; background:#fbfdff; }
+    .completion-icon { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:10px; font-size:14px; }
+    .completion-title { font-size:13px; font-weight:600; color:#0f172a; }
+    .completion-desc { font-size:11.5px; color:#56637a; margin-top:2px; line-height:1.5; }
+    .completion-check { margin-left:auto; flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:2px solid #cbd5e1; display:flex; align-items:center; justify-content:center; color:transparent; font-size:10px; transition:all .2s ease; }
+
+    .opt-done .completion-icon    { background:#e4f8ee; color:#05854e; }
+    .opt-wait .completion-icon    { background:#fff1e6; color:#c2410c; }
+
+    .completion-option input:focus-visible + .completion-card { box-shadow:0 0 0 3px rgba(4,102,200,.18); }
+    .completion-option input:checked + .completion-card .completion-check { color:#fff; }
+    .opt-done input:checked + .completion-card { border-color:#10b981; background:#f3fbf7; }
+    .opt-done input:checked + .completion-card .completion-check { background:#10b981; border-color:#10b981; }
+    .opt-wait input:checked + .completion-card { border-color:#f97316; background:#fff8f2; }
+    .opt-wait input:checked + .completion-card .completion-check { background:#f97316; border-color:#f97316; }
+
+    .btn-complete { padding:10px 16px; border:none; border-radius:9px; background:#05854e; color:#fff; font-size:12.5px; font-weight:600; }
+    .btn-complete:hover { background:#046c40; color:#fff; }
+    .btn-complete:disabled { opacity:.65; cursor:not-allowed; }
+
+    /* RESPONSIVE */
+    @media (max-width:992px) {
+      .sidebar { width:220px; }
+      .main-content { margin-left:220px; padding-left:22px; padding-right:22px; }
+      .profile-info { display:none; }
+    }
+    @media (max-width:768px) {
+      .sidebar { width:72px; padding:20px 10px; }
+      .brand { justify-content:center; padding-left:0; padding-right:0; }
+      .brand-text,.user-box,.menu-title,.menu-link span,.logout-link span { display:none; }
+      .menu-link,.logout-link { justify-content:center; padding:12px; }
+      .sidebar-bottom { left:10px; right:10px; }
+      .main-content { margin-left:72px; padding:0 16px 25px; }
+      .page-toolbar { align-items:stretch; flex-direction:column; }
+      .toolbar-left { width:100%; }
+      .search-box { max-width:none; }
+    }
+    @media (max-width:576px) {
+      .toolbar-left { flex-direction:column; align-items:stretch; }
+      .filter-select { width:100%; }
+      .notification-panel { right:-100px; width:300px; }
+      .modal-body { padding:15px; }
+      .detail-body { padding:15px; }
+      .detail-head { padding:14px 15px; }
+      .revision-actions .btn-upload,.revision-actions .btn-upload-ppic { width:100%; }
+    }
+
+    /* ===== Drawing berbentuk folder (sama dengan Drafter / Produksi) ===== */
+    .dw-thumb{width:36px;height:36px;object-fit:cover;border-radius:7px;border:1px solid #dbe7f3;vertical-align:middle;margin-right:9px;background:#f8fbff}
+    .dw-thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;font-size:15px}
+    .dw-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700}
+    .dw-badge.new{background:#dbeafe;color:#1d4ed8}
+    .dw-badge.upd{background:#fef3c7;color:#92400e}
+    .dw-muted{color:#64748b;font-size:11px}
+    .dw-dash{color:#cbd5e1}
+    .dw-pager{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 0 4px}
+    .dw-folder-item{border:1px solid #e8eef5;border-radius:12px;margin-bottom:10px;background:#fbfdff;overflow:hidden}
+    .dw-folder-item:last-child{margin-bottom:0}
+    .dw-folder-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px}
+    .dw-folder-left{display:flex;align-items:center;gap:12px}
+    .dw-folder-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8;font-size:15px;flex-shrink:0}
+    .dw-folder-name{font-size:12.5px;font-weight:700;color:#1e293b}
+    .dw-folder-body{padding:6px 15px 14px;border-top:1px solid #edf1f7;background:#fff}
+    .btn-history{height:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;background:#f8fbff;border:1px solid #dbe7f3;color:#2563eb;border-radius:7px;font-size:10.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s}
+    .btn-history:hover{background:#0466C8;border-color:#0466C8;color:#fff}
+    .btn-history:disabled{opacity:.45;pointer-events:none}
+    .revision-table{width:100%;border-collapse:collapse}
+    .revision-table th{padding:10px 14px;background:#f1f6fc;color:#475569;font-size:10.5px;text-align:left;white-space:nowrap}
+    .revision-table td{padding:12px 14px;color:#334155;border-bottom:1px solid #eef2f7;font-size:11.5px;vertical-align:middle}
+    .revision-number{color:#0057b8;font-weight:700}
+
+    /* CENTANG DRAWING & KUNCI KONFIRMASI */
+    .dw-review { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:12px; padding:11px 13px; border:1px solid #d3e4fa; border-radius:11px; background:#f8fbff; }
+    .dw-review.is-done { border-color:#bfe6d2; background:#f3fbf7; }
+    .dw-review-info { font-size:12px; color:#3b4759; line-height:1.5; }
+    .dw-review-info b { color:#0f172a; }
+    .dw-review-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .dw-checkall { display:inline-flex; align-items:center; gap:6px; margin:0; font-size:12px; font-weight:600; color:#3b4759; cursor:pointer; }
+    .qc-dw-chk, #dwCheckAll { width:16px; height:16px; cursor:pointer; accent-color:#05854e; }
+    .completion-lock { display:none; align-items:flex-start; gap:10px; padding:11px 13px; margin-bottom:14px; border-radius:10px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:12px; font-weight:500; line-height:1.6; }
+    .completion-section.is-locked .completion-lock { display:flex; }
+    .completion-section.is-locked .completion-options,
+    .completion-section.is-locked #completionNoteWrap,
+    .completion-section.is-locked .btn-complete { opacity:.5; pointer-events:none; filter:grayscale(.5); }
+    /* sudah dikonfirmasi "Selesai" ke PPIC: pilihan & tombol kirim tampak terkunci (hanya "Batalkan Selesai" yang aktif) */
+    .completion-section.is-confirmed .completion-options { opacity:.5; pointer-events:none; filter:grayscale(.6); }
+    .completion-section.is-confirmed #completionBtn { background:#e2e8f0; color:#64748b; opacity:1; cursor:not-allowed; }
+    .completion-section.is-confirmed #completionBtn:hover { background:#e2e8f0; color:#64748b; }
+    .completion-lock.done { background:#ecfdf3; border-color:#abefc6; color:#05603a; }
+    .completion-section.is-confirmed .completion-lock.done { display:flex; }
+    .dw-cad-lock { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:8px; border:1px dashed #cbd5e1; background:#f8fafc; color:#64748b; font-size:11px; font-weight:600; white-space:nowrap; cursor:not-allowed; }
+    /* Report Packing List QC (dari Drafter): isi FINISH -> garis hijau S-Curve; Export PDF -> menu Packing List */
+    .pq-item { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 0; border-top:1px solid #eef2f7; }
+    .pq-item:first-child { border-top:0; padding-top:0; }
+    .pq-pct { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#05854e; background:#e4f8ee; border-radius:20px; padding:3px 10px; }
+    .pq-bar { height:6px; border-radius:6px; background:#eef2f7; overflow:hidden; margin-top:7px; max-width:320px; }
+    .pq-bar i { display:block; height:100%; background:#10b981; }
+    .pq-acts { display:flex; gap:6px; flex-wrap:wrap; }
+    .pq-acts a { text-decoration:none; }
+    .btn-file.solid { background:#0466C8; border-color:#0466C8; color:#fff; }
+    .btn-file:disabled { opacity:.6; cursor:wait; }
+    .pq-ov { position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:4000; }
+    .pq-ov[hidden] { display:none; }
+    .pq-box { background:#fff; border-radius:16px; width:100%; max-width:1050px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 25px 60px rgba(15,23,42,.35); }
+    .pq-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 18px; border-bottom:1px solid #eef2f7; }
+    .pq-title { font-size:13.5px; font-weight:700; color:#0f172a; word-break:break-word; }
+    .pq-meta { font-size:11.5px; color:#64748b; margin-top:3px; }
+    .pq-x { border:0; background:#f1f5f9; border-radius:10px; width:36px; height:36px; font-size:20px; color:#475569; cursor:pointer; flex:none; }
+    .pq-grid { flex:1; overflow:auto; }
+    .pq-grid table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    .pq-grid th { position:sticky; top:0; z-index:1; background:#f8fbff; color:#64748b; font-size:11px; text-transform:uppercase; letter-spacing:.4px; padding:9px 12px; text-align:left; border-bottom:1px solid #e4eaf2; }
+    .pq-grid td { padding:7px 12px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+    .pq-grid tr.pq-sec td { background:#fffbe6; font-weight:700; font-size:11.5px; color:#5b4300; text-transform:uppercase; letter-spacing:.4px; }
+    .pq-grid input { width:90px; padding:6px 8px; border:1px solid #d0dbe8; border-radius:8px; font-size:12.5px; text-align:right; }
+    .pq-grid input:focus { outline:none; border-color:#0466C8; box-shadow:0 0 0 3px rgba(4,102,200,.12); }
+    .pq-grid input.done { background:#ecfdf3; border-color:#a7e5c4; }
+    .pq-grid .minus-neg { color:#d92d20; font-weight:600; }
+    .pq-grid .minus-ok { color:#05854e; font-weight:600; }
+    .pq-foot { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 18px; border-top:1px solid #eef2f7; }
+    .pq-foot .sp { flex:1; }
+    .pq-foot .btn-file { font-size:12.5px; padding:9px 16px; }
+    @media (max-width:700px) { .pq-ov { padding:0; } .pq-box { max-height:100%; border-radius:0; } .pq-grid .hide-m { display:none; } }
+  </style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+
+  <div class="user-box">
+    <div class="user-avatar">QA</div>
+    <div>
+      <div class="user-name">Quality Assurance</div>
+      <div class="user-role">Tim QA (QC &amp; PC)</div>
+    </div>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="qc-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="qc-project.html" class="menu-link active"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="revisi-desain.html" class="menu-link"><i class="fa-solid fa-file-pen"></i><span>Revisi Desain</span></a>
+      <li><a href="qc-folder.html" class="menu-link"><i class="fa-solid fa-folder-tree"></i><span>Packing List</span></a></li>
+    <li><a href="qc-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Project</h1>
+      <p>Periksa dokumen PPIC, kirim revisi ke PPIC atau Engineering, dan konfirmasi penyelesaian ke PPIC</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar">QA</div>
+        <div class="profile-info"><strong>Quality Assurance</strong><span>Tim QA</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="listView">
+  <section class="page-toolbar">
+    <div class="toolbar-left">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchProject" placeholder="Cari nomor PO atau nama project...">
+      </div>
+
+      <select class="filter-select" id="statusFilter">
+        <option value="all">Semua Status</option>
+        <option value="done">Selesai</option>
+        <option value="notdone">Belum Selesai</option>
+        <option value="ready">Belum Selesai &middot; Siap Diperiksa</option>
+        <option value="wait">Belum Selesai &middot; Belum Lengkap</option>
+      </select>
+
+      <select class="filter-select filter-date" id="filterYear" title="Filter berdasarkan tahun tanggal project">
+        <option value="all">Semua Tahun</option>
+      </select>
+
+      <select class="filter-select filter-date" id="filterMonth" title="Filter berdasarkan bulan tanggal project">
+        <option value="all">Semua Bulan</option>
+        <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+        <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+        <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+        <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+      </select>
+
+      <button type="button" class="btn-reset" id="resetFilter" title="Reset semua filter">
+        <i class="fa-solid fa-rotate-left"></i> Reset
+      </button>
+    </div>
+  </section>
+
+  <div id="pageMessage" aria-live="polite"></div>
+
+  <section>
+    <div class="row g-4" id="projectList">
+      <div class="col-12 text-center text-muted py-5">
+        <i class="fa-solid fa-spinner fa-spin me-2"></i>Memuat data project...
+      </div>
+    </div>
+  </section>
+
+  <div class="pagination-wrapper">
+    <div class="pagination-info" id="paginationInfo">Memuat data...</div>
+  </div>
+  </div>
+
+  <!-- DETAIL PROJECT: tampil selebar halaman (bukan jendela pop-up). Kembali ke daftar lewat tombol / Back browser. -->
+  <div class="d-none" id="detailView">
+  <!-- letak tombol sama dengan halaman detail project user lain: di bawah bilah judul -->
+  <a href="qc-project.html" class="back-to-project" onclick="event.preventDefault(); closeDetail();"><i class="fa-solid fa-arrow-left"></i> Kembali ke Project</a>
+  <!-- kepala biru + kartu Informasi Project: sama dengan Detail Project role lain (gaya .pd-* di theme.css) -->
+  <div class="pd-head">
+    <div>
+      <small id="detailTitle">-</small>
+      <h2 id="detailProject">&nbsp;</h2>
+      <p id="detailCustomer">Customer: -</p>
+    </div>
+    <span class="pd-status" id="detailStatus"><i class="fa-solid fa-spinner"></i> -</span>
+  </div>
+
+  <section class="pd-card">
+    <div class="pd-card-header"><div class="pd-card-title"><i class="fa-solid fa-circle-info"></i>Informasi Project</div></div>
+    <div class="pd-card-body">
+      <div class="info-grid pinfo">
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-file-lines"></i></div><div><div class="info-label">Nomor PO</div><div class="info-value" id="infoPo">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-folder-open"></i></div><div><div class="info-label">Nama Project</div><div class="info-value" id="infoProject">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div><div><div class="info-label">Tanggal Project</div><div class="info-value" id="infoDate">-</div></div></div>
+        <div class="info-item"><div class="info-icon"><i class="fa-solid fa-flag-checkered"></i></div><div><div class="info-label">Target Produksi</div><div class="info-value" id="infoTarget">-</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-page">
+    <div class="detail-body">
+
+        <div class="flow-steps">
+          <span class="flow-step"><span class="num">1</span> QC periksa dokumen PPIC</span>
+          <i class="fa-solid fa-chevron-right flow-arrow"></i>
+          <span class="flow-step"><span class="num">2</span> Revisi: Drawing ke Engineering, dokumen lain ke PPIC</span>
+          <i class="fa-solid fa-chevron-right flow-arrow"></i>
+          <span class="flow-step"><span class="num">3</span> Engineering teruskan Drawing ke Drafter</span>
+        </div>
+
+        <div class="block-title"><i class="fa-solid fa-file-lines"></i>Dokumen dari PPIC</div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-drafting-compass text-primary me-2"></i>Drawing</div>
+          <div id="drawingFile"><div class="text-muted small">Memuat daftar drawing...</div></div>
+
+          <div class="dw-review" id="dwReview">
+            <div class="dw-review-info" id="dwReviewInfo">Memuat status pemeriksaan...</div>
+            <div class="dw-review-actions">
+              <label class="dw-checkall"><input type="checkbox" id="dwCheckAll" disabled> Centang semua</label>
+              <button type="button" class="btn-complete" id="dwFinishBtn" disabled>
+                <i class="fa-solid fa-circle-check me-1"></i> Selesai
+              </button>
+            </div>
+          </div>
+          <div id="dwReviewMessage" class="mt-2" aria-live="polite"></div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-calendar-days me-2" style="color:#0466C8"></i>Time Schedule</div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <div class="file-name" id="scheduleFile">Belum ada file</div>
+              <div class="file-meta" id="scheduleFileMeta">-</div>
+            </div>
+            <button type="button" class="btn-file" id="scheduleFileBtn" onclick="viewFile('Time Schedule')" style="display:none">
+              <i class="fa-solid fa-eye me-1"></i> Lihat File
+            </button>
+          </div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-file-lines me-2" style="color:#0466C8"></i>Kartu Order Kerja (KOK)</div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <div class="file-name" id="kokFile">Memuat...</div>
+              <div class="file-meta" id="kokMeta">-</div>
+            </div>
+            <button type="button" class="btn-file" id="kokBtn" onclick="viewExtra('kok')" style="display:none">
+              <i class="fa-solid fa-eye me-1"></i> Lihat File
+            </button>
+          </div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-layer-group me-2" style="color:#0466C8"></i>Nesting</div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <div class="file-name" id="nsFile">Memuat...</div>
+              <div class="file-meta" id="nsMeta">-</div>
+            </div>
+            <button type="button" class="btn-file" id="nsBtn" onclick="viewExtra('ns')" style="display:none">
+              <i class="fa-solid fa-eye me-1"></i> Lihat File
+            </button>
+          </div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-file-excel me-2" style="color:#0466C8"></i>Konsep (dari PPIC)</div>
+          <div id="konsepList"><div class="text-muted small">Memuat...</div></div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span><i class="fa-solid fa-chart-line me-2" style="color:#0466C8"></i>S-Curve</span>
+            <span id="scSheetWrap" style="font-size:11px"></span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <div class="file-name" id="scFile">Memuat...</div>
+              <div class="file-meta" id="scMeta">-</div>
+            </div>
+            <button type="button" class="btn-file" id="scBtn" onclick="viewExtra('sc')" style="display:none">
+              <i class="fa-solid fa-up-right-from-square me-1"></i> Buka File
+            </button>
+          </div>
+          <!-- tampilan S-Curve langsung di halaman (KPI + grafik Kurva S), sama seperti PPIC & Produksi -->
+          <div id="scPreview" class="mt-3" style="display:none;text-align:center"></div>
+        </div>
+
+        <!-- Report Packing List QC dari Drafter: isi FINISH -> garis hijau S-Curve; Export PDF -> menu Packing List -->
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-list-check me-2" style="color:#0466C8"></i>Report Packing List QC (dari Drafter)</div>
+          <div class="pq-meta" style="margin:-4px 0 10px">Isi FINISH langsung di sini, atau Download Excel lalu edit apa saja (MINUS, keterangan, dll.) dan Upload Excel hasil edit. Yang dihitung untuk garis hijau S-Curve hanya FINISH % (total FINISH ÷ total NEED). Export PDF otomatis masuk ke menu Packing List.</div>
+          <div id="pqList"><div class="text-muted small">Memuat...</div></div>
+        </div>
+
+        <div class="file-panel">
+          <div class="file-panel-title"><i class="fa-solid fa-warehouse me-2" style="color:#0466C8"></i>Report (dari PPIC)</div>
+          <div id="reportList"><div class="text-muted small">Memuat...</div></div>
+        </div>
+
+        <div class="revision-section">
+          <h6><i class="fa-solid fa-paper-plane me-2" style="color:#0466C8"></i>Ada revisi? Kirim ke PPIC atau Engineering</h6>
+          <p class="revision-help">
+            Jika ada revisi untuk <b>KOK, Nesting, Time Schedule, atau Report</b>, kirim ke <b>PPIC</b>.
+            Jika revisi untuk <b>Drawing</b>, kirim ke <b>Engineering</b>, lalu Engineering meneruskannya ke <b>Drafter</b>.
+            Tombol tujuan akan muncul otomatis sesuai jenis dokumen yang dipilih.
+            Kalau dokumen sudah sesuai, tidak perlu mengirim apa pun di bagian ini.
+          </p>
+
+          <div class="source-info"><i class="fa-solid fa-building"></i> Asal dokumen: PPIC</div>
+
+          <form id="revisionForm" enctype="multipart/form-data">
+            <input type="hidden" id="revisionSource" name="document_source" value="ppic">
+
+            <div class="mb-3">
+              <label for="revisionType" class="form-label">Dokumen yang direvisi</label>
+              <select id="revisionType" name="document_type" class="form-select" required>
+                <option value="">Pilih jenis dokumen</option>
+                <option value="drawing_pdf">Drawing</option>
+                <option value="time_schedule">Time Schedule</option>
+                <option value="kok">KOK</option>
+                <option value="nesting">Nesting</option>
+                <option value="report">Report</option>
+                <option value="dokumen_lain">Dokumen lainnya</option>
+              </select>
+              <div class="route-hint" id="revisionRouteHint"><i class="fa-solid fa-circle-info"></i><span>Pilih jenis dokumen untuk melihat tujuan pengiriman.</span></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="revisionNote" class="form-label">Komentar / catatan revisi</label>
+              <textarea id="revisionNote" name="revision_note" class="form-control" rows="3"
+                        placeholder="Jelaskan bagian yang perlu diperbaiki..." required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="revisionFile" class="form-label">Dokumen revisi dari QC (PDF)</label>
+              <input type="file" id="revisionFile" name="revision_file" class="form-control" accept=".pdf,application/pdf" required>
+              <div class="form-text">Format PDF saja. Ukuran maksimal 10 MB.</div>
+            </div>
+
+            <div id="revisionMessage" class="mb-3" aria-live="polite"></div>
+
+            <div class="revision-actions">
+              <button type="submit" class="btn-upload is-hidden" id="uploadRevisionBtn" data-target="engineering">
+                <i class="fa-solid fa-paper-plane me-1"></i> Kirim Revisi ke Engineering
+              </button>
+              <button type="submit" class="btn-upload-ppic is-hidden" id="uploadRevisionPpicBtn" data-target="ppic">
+                <i class="fa-solid fa-share me-1"></i> Kirim ke PPIC
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- KONFIRMASI PENYELESAIAN KE PPIC -->
+        <div class="completion-section is-locked" id="completionSection">
+          <h6><i class="fa-solid fa-clipboard-check me-2" style="color:#05854e"></i>Konfirmasi Pemeriksaan ke PPIC</h6>
+          <p class="completion-help">
+            Setelah seluruh dokumen diperiksa, beri tahu <b>PPIC</b> hasil pemeriksaan QC:
+            apakah project sudah selesai atau masih belum selesai.
+          </p>
+
+          <div class="completion-lock" id="completionLock">
+            <i class="fa-solid fa-lock" style="margin-top:3px"></i>
+            <span><b>Terkunci.</b> Centang semua drawing Drafter di atas, lalu tekan <b>Selesai</b> pada bagian Drawing.
+            Setelah itu kotak ini terbuka dan Anda bisa mengirim konfirmasi ke PPIC.</span>
+          </div>
+
+          <div class="completion-lock done">
+            <i class="fa-solid fa-lock" style="margin-top:3px"></i>
+            <span><b>Sudah dikonfirmasi Selesai ke PPIC.</b> Pilihan terkunci. Tekan <b>Batalkan Selesai</b> kalau perlu mengubahnya.</span>
+          </div>
+
+          <div class="completion-last" id="completionLast"></div>
+
+          <form id="completionForm">
+            <div class="completion-options" role="radiogroup" aria-label="Status penyelesaian project">
+
+              <label class="completion-option opt-done">
+                <input type="radio" name="completion_status" value="selesai">
+                <span class="completion-card">
+                  <span class="completion-icon"><i class="fa-solid fa-circle-check"></i></span>
+                  <span>
+                    <span class="completion-title d-block">Selesai</span>
+                    <span class="completion-desc d-block">Semua dokumen sesuai, project dinyatakan selesai.</span>
+                  </span>
+                  <span class="completion-check"><i class="fa-solid fa-check"></i></span>
+                </span>
+              </label>
+
+              <label class="completion-option opt-wait">
+                <input type="radio" name="completion_status" value="belum_selesai">
+                <span class="completion-card">
+                  <span class="completion-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+                  <span>
+                    <span class="completion-title d-block">Belum selesai</span>
+                    <span class="completion-desc d-block">Masih ada yang perlu dilengkapi atau diperbaiki.</span>
+                  </span>
+                  <span class="completion-check"><i class="fa-solid fa-check"></i></span>
+                </span>
+              </label>
+
+            </div>
+
+            <div class="mb-3" id="completionNoteWrap" style="display:none">
+              <label for="completionNote" class="form-label" id="completionNoteLabel">Komentar untuk PPIC</label>
+              <textarea id="completionNote" class="form-control" rows="3" maxlength="1000"
+                        placeholder="Tulis komentar untuk PPIC..."></textarea>
+              <div class="form-text" id="completionNoteHint"></div>
+            </div>
+
+            <div id="completionMessage" class="mb-3" aria-live="polite"></div>
+
+            <button type="submit" class="btn-complete" id="completionBtn">
+              <i class="fa-solid fa-bell me-1"></i> Kirim Konfirmasi ke PPIC
+            </button>
+            <button type="button" class="btn-complete" id="completionCancelBtn" style="display:none;margin-left:6px;background:#fff;color:#b42318;border:1px solid #fecaca">
+              <i class="fa-solid fa-rotate-left me-1"></i> Batalkan Selesai
+            </button>
+          </form>
+        </div>
+
+    </div>
+  </section>
+  </div><!-- /detailView -->
+
+</main>
+
+<!-- tabel isian FINISH (Report Packing List QC) -->
+<div class="pq-ov" id="pqOv" hidden>
+  <div class="pq-box" role="dialog" aria-modal="true" aria-labelledby="pqTitle">
+    <div class="pq-head">
+      <div style="min-width:0"><div class="pq-title" id="pqTitle">Isi FINISH</div>
+        <div class="pq-meta">Ketik jumlah yang sudah selesai (FINISH) per komponen. MINUS = FINISH − NEED. Kosong = belum dikerjakan.</div></div>
+      <button type="button" class="pq-x" aria-label="Tutup" onclick="closeFinish()">&times;</button>
+    </div>
+    <div class="pq-grid"><table>
+      <thead><tr><th>No</th><th>Description</th><th class="hide-m">Dimension</th><th style="text-align:right">NEED</th><th style="text-align:right">FINISH</th><th style="text-align:right">MINUS</th></tr></thead>
+      <tbody id="pqRows"><tr><td colspan="6" class="text-muted text-center">Memuat...</td></tr></tbody>
+    </table></div>
+    <div class="pq-foot">
+      <span class="pq-pct" id="pqLivePct"><i class="fa-solid fa-chart-line"></i> FINISH 0.00%</span>
+      <span class="pq-meta" id="pqLiveSum" style="margin:0"></span>
+      <span class="sp"></span>
+      <button type="button" class="btn-file" onclick="closeFinish()">Batal</button>
+      <button type="button" class="btn-file solid" id="pqSave" onclick="saveFinish()"><i class="fa-solid fa-floppy-disk me-1"></i> Simpan &amp; Perbarui S-Curve</button>
+    </div>
+  </div>
+</div>
+<!-- tempat menggambar halaman PDF (di luar layar) -->
+<div id="pqPdfStage" style="position:fixed;left:-12000px;top:0;width:1100px;background:#fff"></div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- tampilan S-Curve (sama dengan PPIC & Produksi) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="scurve-preview.js"></script>
+<script src="api-client.js"></script>
+<!-- Export PDF Report Packing List QC -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<script>
+  trdRequireRole("qc");
+
+  window.currentPO = null;
+  let qcProjects = [];
+  let extras = {};            // { projectId: {kok: row|null, ns: row|null} }
+  let extrasSig = "";
+  let autoOpened = false;
+  const poParam = new URLSearchParams(window.location.search).get("po") || "";
+
+  const searchInput  = document.getElementById("searchProject");
+  const statusFilter = document.getElementById("statusFilter");
+  const filterYear   = document.getElementById("filterYear");
+  const filterMonth  = document.getElementById("filterMonth");
+  const paginationInfo = document.getElementById("paginationInfo");
+
+  /* Notifikasi */
+  const notificationButton = document.getElementById("notificationButton");
+  const notificationPanel  = document.getElementById("notificationPanel");
+  /* Lonceng ditangani notifications/notification-manager.js */
+  
+
+  /* ================= HELPER ================= */
+  function formatDateID(dateStr) {
+    if (!dateStr || dateStr === "0000-00-00") return "-";
+    const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const parts = String(dateStr).split(" ")[0].split("-");
+    if (parts.length !== 3) return dateStr;
+    return parseInt(parts[2], 10) + " " + bulan[parseInt(parts[1], 10) - 1] + " " + parts[0];
+  }
+
+  function fmtDate(s) {
+    const d = new Date(String(s || "").replace(" ", "T"));
+    return isNaN(d) ? "" : d.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+  }
+
+  function findQcProject(po) {
+    return qcProjects.find(function (p) { return String(p.po_number) === String(po); }) || null;
+  }
+
+  function isReady(p) { return (p.activeDrawings || []).length > 0 && !!p.activeTs; }
+  // Selesai = PPIC sudah menekan "Konfirmasi Project Selesai" (projects.finished_at)
+  function isFinished(p) { return !!p.finished_at; }
+  function statusMatch(p, f) {
+    if (f === "all") return true;
+    if (f === "done") return isFinished(p);
+    if (f === "notdone") return !isFinished(p);
+    return !isFinished(p) && (isReady(p) ? "ready" : "wait") === f;
+  }
+  function statusBadge(p) {
+    if (isFinished(p)) {
+      return '<span class="status status-done">Selesai</span>' +
+        '<span class="status-sub" style="color:#1d4ed8">Dikonfirmasi ' + escapeHtmlTRD(p.finished_by_name || "PPIC") + '</span>';
+    }
+    const ready = isReady(p);
+    return '<span class="status status-process">Belum Selesai</span>' +
+      '<span class="status-sub" style="color:' + (ready ? '#05854e' : '#c2410c') + '">' + (ready ? "Siap diperiksa" : "Dokumen belum lengkap") + '</span>';
+  }
+
+  function activeRows(data) {
+    if (!data) return [];
+    if (Array.isArray(data)) {
+      const out = [];
+      data.forEach(function (item) {
+        if (!item) return;
+        if (item.active) out.push(item.active);
+        else if (item.is_active !== undefined) { if (Number(item.is_active) === 1) out.push(item); }
+        else if (item.active === undefined && item.history === undefined && item.id !== undefined) out.push(item);
+      });
+      return out;
+    }
+    if (typeof data === "object") return data.active ? [data.active] : [];
+    return [];
+  }
+
+  async function safeGet(url) {
+    try {
+      const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return json && json.success ? json.data : null;
+    } catch (e) { return null; }
+  }
+
+  function rowName(r) {
+    if (!r) return "";
+    if (r.file_name) return r.file_name;
+    if (r.original_name) return r.original_name;
+    const path = r.file_path || r.path || r.file_url || r.url || "";
+    return path ? decodeURIComponent(String(path).split("/").pop()) : "File tersedia";
+  }
+
+  function rowUrl(r) { return r ? (r.file_url || r.url || r.file_path || r.path || "") : ""; }
+
+  function nsInfo(ns) {
+    const st = String(ns && ns.status || "").toUpperCase();
+    if (st === "SELESAI")          return { text: "Selesai", process: false };
+    if (st === "PROSES")           return { text: "On Process", process: true };
+    // tidak ada akun tim Nesting: file dari PPIC berstatus BELUM_DIKERJAKAN selamanya, jadi dianggap tersedia
+    // (sama dengan PPIC & Produksi); belum ada file = "On Process" lewat docRow
+    return { text: "Tersedia", process: false };
+  }
+
+  /* ================= FILTER TAHUN & BULAN ================= */
+  function projectYearMonth(p) {
+    const raw = String((p.project_date && p.project_date !== "0000-00-00") ? p.project_date : (p.created_at || ""));
+    return { year: raw.slice(0, 4), month: raw.slice(5, 7) };
+  }
+
+  function populateYearFilter() {
+    const selected = filterYear.value;
+    const years = Array.from(new Set(
+      qcProjects.map(function (p) { return projectYearMonth(p).year; })
+        .filter(function (y) { return /^\d{4}$/.test(y) && y !== "0000"; })
+    )).sort().reverse();
+
+    filterYear.innerHTML = '<option value="all">Semua Tahun</option>' +
+      years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join("");
+    filterYear.value = years.includes(selected) ? selected : "all";
+  }
+
+  /* ================= KARTU PROJECT ================= */
+  function docRow(icon, label, available, processText, availText) {
+    let right;
+    if (processText) right = '<span class="document-process"><i class="fa-solid fa-spinner"></i> ' + processText + '</span>';
+    else if (available) right = '<span class="document-available"><i class="fa-solid fa-check"></i> Tersedia</span>';   // semua role: ada = Tersedia, belum = On Process
+    else right = '<span class="document-process"><i class="fa-solid fa-spinner"></i> On Process</span>';
+
+    return '<div class="document-row ' + (available && !processText ? "is-available" : "") + '">' +
+      '<div class="document-name"><i class="fa-solid ' + icon + '"></i>' + label + '</div>' + right + '</div>';
+  }
+
+  function renderProjects() {
+    const container = document.getElementById("projectList");
+    const keyword = searchInput.value.toLowerCase().trim();
+    const status  = statusFilter.value;
+    const yearV   = filterYear.value;
+    const monthV  = filterMonth.value;
+
+    if (!qcProjects.length) {
+      container.innerHTML = '<div class="col-12 text-center text-muted py-5"><i class="fa-regular fa-folder-open me-2"></i>Belum ada project yang tersedia.</div>';
+      paginationInfo.textContent = "Menampilkan 0 project";
+      return;
+    }
+
+    const filtered = qcProjects.filter(function (p) {
+      const text = (String(p.po_number || "") + " " + String(p.so_number || "") + " " + String(p.project_name || "")).toLowerCase();
+      const ym = projectYearMonth(p);
+      return text.includes(keyword) &&
+        statusMatch(p, status) &&
+        (yearV === "all" || ym.year === yearV) &&
+        (monthV === "all" || ym.month === monthV);
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = '<div class="col-12 text-center text-muted py-5"><i class="fa-solid fa-folder-open me-2"></i>Belum ada project yang cocok.</div>';
+      paginationInfo.textContent = "Menampilkan 0 dari " + qcProjects.length + " project";
+      return;
+    }
+
+    container.innerHTML = filtered.map(function (p) {
+      const drawings = p.activeDrawings || [];
+      const ready = isReady(p);
+      const ex = extras[p.id] || {};
+      const po = escapeHtmlTRD(String(p.po_number || ""));
+      const name = escapeHtmlTRD(String(p.project_name || "-"));
+      const ns = ex.ns ? nsInfo(ex.ns) : null;
+      const konsepCount = Array.isArray(ex.konsep) ? ex.konsep.length : 0;
+      const reportCount = Array.isArray(ex.reports) ? ex.reports.length : 0;
+
+      return '<div class="col-xl-4 col-lg-6">' +
+        '<div class="project-card">' +
+
+          '<div class="project-header">' +
+            '<div>' +
+              '<div class="project-icon"><i class="fa-solid fa-industry"></i></div>' +
+              '<div class="project-po">' + po + '</div>' +
+              (p.so_number ? '<div style="font-size:11.5px;color:#56637a;font-weight:600;margin-top:2px">SO ' + escapeHtmlTRD(String(p.so_number)) + '</div>' : '') +
+              '<div class="project-name">' + name + '</div>' +
+            '</div>' +
+            '<div style="text-align:right">' + statusBadge(p) + '</div>' +
+          '</div>' +
+
+          '<div class="project-meta">' +
+            '<div class="meta-box"><span class="meta-label">Tanggal Project</span><span class="meta-value">' + formatDateID(p.project_date) + '</span></div>' +
+            '<div class="meta-box"><span class="meta-label">Target Selesai</span><span class="meta-value">' + formatDateID(p.target_production) + '</span></div>' +
+          '</div>' +
+
+          '<div class="document-list">' +
+            docRow("fa-drafting-compass", "Drawing", (p.drawingCount || drawings.length) > 0) +
+            docRow("fa-calendar-days", "Time Schedule", !!p.activeTs) +
+            docRow("fa-file-lines", "Kartu Order Kerja", !!ex.kok) +
+            docRow("fa-layer-group", "Nesting", !!ex.ns, ns && ns.process ? ns.text : "", ns && !ns.process ? ns.text : "") +
+            docRow("fa-file-excel", "Konsep", konsepCount > 0) +
+            docRow("fa-chart-line", "S-Curve", !!ex.sc) +
+            docRow("fa-warehouse", "Report", reportCount > 0) +
+          '</div>' +
+
+          '<div class="project-footer">' +
+            '<span class="updated">Dibuat: ' + formatDateID(p.created_at) + '</span>' +
+            '<button type="button" class="btn-detail" data-po="' + po + '" onclick="showDetail(this.dataset.po)">' +
+              '<i class="fa-solid fa-clipboard-check"></i> Detail</button>' +
+          '</div>' +
+
+        '</div></div>';
+    }).join("");
+
+    paginationInfo.textContent = "Menampilkan " + filtered.length + " dari " + qcProjects.length + " project";
+  }
+
+  searchInput.addEventListener("input", renderProjects);
+  statusFilter.addEventListener("change", renderProjects);
+  filterYear.addEventListener("change", renderProjects);
+  filterMonth.addEventListener("change", renderProjects);
+  document.getElementById("resetFilter").addEventListener("click", function () {
+    searchInput.value = "";
+    statusFilter.value = "all";
+    filterYear.value = "all";
+    filterMonth.value = "all";
+    renderProjects();
+  });
+
+  /* ================= DATA ================= */
+  async function loadExtras(projects) {
+    const out = {};
+    await Promise.all(projects.map(async function (p) {
+      if (p.id === undefined || p.id === null) return;
+      const id = encodeURIComponent(p.id);
+      const res = await Promise.all([
+        safeGet("KOK/list.php?project_id=" + id),
+        safeGet("nesting/list.php?project_id=" + id),
+        safeGet("konsep/API.php?action=list&project_id=" + id),
+        safeGet("s_curve/list.php?project_id=" + id),
+        safeGet("warehouse_report/list.php?project_id=" + id)
+      ]);
+      out[p.id] = {
+        kok: activeRows(res[0])[0] || null,
+        ns: activeRows(res[1])[0] || null,
+        konsep: Array.isArray(res[2]) ? res[2] : [],
+        sc: activeRows(res[3])[0] || null,
+        reports: Array.isArray(res[4]) ? res[4] : []
+      };
+    }));
+
+    const sig = JSON.stringify(out);
+    if (sig === extrasSig) return;
+    extrasSig = sig;
+    extras = out;
+    renderProjects();
+
+    if (window.currentPO) {
+      const p = findQcProject(window.currentPO);
+      if (p) fillExtras(p);
+    }
+  }
+
+  function renderQcProjectList(projects) {
+    qcProjects = Array.isArray(projects) ? projects : [];
+    populateYearFilter();
+    renderProjects();
+    loadExtras(qcProjects);
+
+    /* dibuka dari Dashboard: qc-project.html?po=PO-xxx */
+    if (poParam && !autoOpened && findQcProject(poParam)) {
+      autoOpened = true;
+      showDetail(poParam);
+    }
+  }
+
+  trdWatchProjects(renderQcProjectList, {
+    onError: function (err, loaded) {
+      if (!loaded) trdShowError("projectList", err);
+      document.getElementById("pageMessage").innerHTML =
+        '<div class="alert alert-danger">Gagal memuat data project. Periksa koneksi dan konfigurasi API.</div>';
+    }
+  });
+
+  /* ================= DRAWING (pohon folder, mengikuti upload Drafter) =================
+     Sumber: drawing/list.php (QC boleh melihat PDF/gambar drawing aktif, read-only).
+     Folder & subfolder diambil dari folder_name hasil upload Drafter.
+     Drawing yang diupload tanpa folder masuk "Drawing lainnya (tanpa folder)". */
+  var qcDwGroups = [];
+  var qcDwPage = 1;
+  var QC_DW_PAGE = 10;
+  var QC_NONE = "__none__";
+  var QC_MAX_DEPTH = 8;
+  var qcOpenFolder = new Set();
+  var qcFolderPage = {};
+  var qcNodeReg = [];
+
+  function qcDwThumb(row) {
+    if (row && row.is_image && row.pdf_url) {
+      return '<a href="' + escapeHtmlTRD(row.pdf_url) + '" target="_blank" rel="noopener"><img class="dw-thumb" loading="lazy" src="' + escapeHtmlTRD(row.pdf_url) + '" alt=""></a>';
+    }
+    if (row && row.pdf_url) return '<span class="dw-thumb dw-thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>';
+    return '<span class="dw-thumb dw-thumb-ico"><i class="fa-regular fa-image"></i></span>';
+  }
+
+  function qcDwBadge(row) {
+    if (!row || !row.badge) return "";
+    return row.badge === "baru"
+      ? '<span class="dw-badge new">Baru</span>'
+      : '<span class="dw-badge upd">Diperbarui</span>';
+  }
+
+  /* Nama tampil = nama file yang diupload paling baru (sama dengan Drafter / PPIC) */
+  function qcDwName(number, row) {
+    var num = String(number), r = row || {};
+    var ps = [r.pdf_path, r.dwg_path].filter(Boolean);
+    if (!ps.length) return num;
+    var stamp = function (x) { var m = String(x).match(/_(\d{14})_[0-9a-f]{6}\.[A-Za-z0-9]+$/i); return m ? m[1] : ""; };
+    ps.sort(function (x, y) { return stamp(y).localeCompare(stamp(x)); });
+    var base = String(ps[0]).split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/, "").replace(/_\d{14}_[0-9a-f]{6}$/i, "");
+    return (!base || base === num.replace(/[^A-Za-z0-9_-]/g, "_")) ? num : base;
+  }
+
+  function qcDwLink(url) {
+    if (!url) return '<span class="dw-dash">–</span>';
+    return '<a class="btn-history" href="' + escapeHtmlTRD(url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Lihat</a>';
+  }
+
+  function qcPagerHtml(fn, total, page) {
+    var pages = Math.ceil(total / QC_DW_PAGE);
+    if (pages <= 1) return "";
+    return '<div class="dw-pager">' +
+      '<button type="button" class="btn-history" ' + (page <= 1 ? "disabled" : "") + ' onclick="' + fn(page - 1) + '">&lsaquo; Sebelumnya</button>' +
+      '<span class="dw-muted">Halaman ' + page + ' dari ' + pages + '</span>' +
+      '<button type="button" class="btn-history" ' + (page >= pages ? "disabled" : "") + ' onclick="' + fn(page + 1) + '">Berikutnya &rsaquo;</button></div>';
+  }
+
+  function qcHomeKey(g) {
+    var fn = g.active && g.active.folder_name;
+    return fn ? fn : QC_NONE;
+  }
+
+  function qcBuildTree(list) {
+    var nodes = new Map(), roots = [];
+    var ensure = function (key) {
+      var n = nodes.get(key); if (n) return n;
+      if (key === QC_NONE) {
+        n = { key: key, name: "Drawing lainnya (tanpa folder)", children: [], ds: [], latest: "" };
+        nodes.set(key, n); roots.push(n); return n;
+      }
+      var i = key.lastIndexOf("/"), pk = i > 0 ? key.slice(0, i) : null;
+      n = { key: key, name: key.slice(i + 1), children: [], ds: [], latest: "" };
+      nodes.set(key, n);
+      if (pk) ensure(pk).children.push(n); else roots.push(n);
+      return n;
+    };
+    list.forEach(function (g) { ensure(qcHomeKey(g)).ds.push(g); });
+    var walk = function (n) {
+      n.children.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }); });
+      var l = "";
+      n.ds.forEach(function (g) { var t = String(g.active.uploaded_at || ""); if (t > l) l = t; });
+      n.children.forEach(function (c) { walk(c); if (c.latest > l) l = c.latest; });
+      n.latest = l;
+    };
+    roots.forEach(walk);
+    roots.sort(function (a, b) {
+      if (a.key === QC_NONE) return 1; if (b.key === QC_NONE) return -1;
+      return String(b.latest).localeCompare(String(a.latest));
+    });
+    return { nodes: nodes, roots: roots };
+  }
+
+  function qcCountNode(n) { return n.ds.length + n.children.reduce(function (s, c) { return s + qcCountNode(c); }, 0); }
+
+  function qcDrawingRowHtml(g) {
+    var a = g.active;
+    var isChecked = qcDwState.checked.has(Number(a.id));
+    return '<tr>' +
+      // pintasan Folder Drafter bukan drawing project: tidak ikut dicentang / dihitung pemeriksaan QC
+      '<td style="width:34px">' + (a.is_shortcut ? '<i class="fa-solid fa-share dw-muted" title="Pintasan dari Folder Drafter"></i>'
+        : '<input type="checkbox" class="qc-dw-chk" data-id="' + Number(a.id) + '"' + (isChecked ? ' checked' : '') + ' title="Tandai drawing ini sudah diperiksa">') + '</td>' +
+      '<td style="white-space:nowrap">' + qcDwThumb(a) + '<b>' + escapeHtmlTRD(qcDwName(g.drawing_number, a)) + '</b>' + qcDwBadge(a) + '</td>' +
+      '<td><span class="revision-number">Rev.' + Number(a.revision_number || 0) + '</span></td>' +
+      '<td>' + escapeHtmlTRD(fmtDate(a.uploaded_at) || "-") + (a.uploaded_by_name ? '<br><span class="dw-muted">' + escapeHtmlTRD(a.uploaded_by_name) + '</span>' : '') + '</td>' +
+      '<td>' + qcDwLink(a.pdf_url) + '</td>' +
+      '<td>' + qcCadLabel(a) + '</td></tr>';
+  }
+
+  /* file CAD (DWG/DXF/DRW) tidak bisa dibuka di browser -> diunduh (PDF/gambar QC hanya dilihat) */
+  function qcCadLabel(a) {
+    if (!a || !a.cad_ext) return '<span class="dw-muted">–</span>';
+    if (!a.dwg_url) return '<span class="dw-cad-lock" title="Tidak punya akses ke file CAD"><i class="fa-solid fa-lock"></i> ' + escapeHtmlTRD(a.cad_ext) + '</span>';
+    return '<a class="btn-history" href="' + escapeHtmlTRD(a.dwg_url) + '&download=1"><i class="fa-solid fa-download"></i> ' + escapeHtmlTRD(a.cad_ext) + '</a>';
+  }
+
+  function qcFolderBody(n, depth, ni, okey) {
+    var inner = "";
+    if (n.children.length) inner += n.children.map(function (c) { return qcRenderFolder(c, depth); }).join("");
+    if (n.ds.length) {
+      var fp = Math.min(Math.max(qcFolderPage[okey] || 1, 1), Math.ceil(n.ds.length / QC_DW_PAGE));
+      qcFolderPage[okey] = fp;
+      var rows = n.ds.slice((fp - 1) * QC_DW_PAGE, fp * QC_DW_PAGE).map(qcDrawingRowHtml).join("");
+      inner += '<div class="table-responsive" style="margin-top:' + (n.children.length ? 10 : 0) + 'px"><table class="revision-table"><thead><tr>' +
+        '<th style="width:34px">&#10003;</th><th>NO. DRAWING</th><th>REVISI</th><th>DIUPLOAD</th><th>GAMBAR / PDF</th><th>FILE CAD</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="dw-muted" style="margin-top:8px">Menampilkan ' + ((fp - 1) * QC_DW_PAGE + 1) + '–' + Math.min(fp * QC_DW_PAGE, n.ds.length) + ' dari ' + n.ds.length + ' drawing di folder ini</div>' +
+        qcPagerHtml(function (p) { return "qcGotoFolderPage(" + ni + "," + p + ")"; }, n.ds.length, fp);
+    } else if (!n.children.length) {
+      inner += '<div class="dw-muted">Tidak ada drawing aktif di folder ini.</div>';
+    }
+    return '<div class="dw-folder-body">' + inner + '</div>';
+  }
+
+  function qcRenderFolder(n, depth) {
+    if (depth > QC_MAX_DEPTH) return "";
+    var ni = qcNodeReg.length; qcNodeReg.push(n);
+    var open = qcOpenFolder.has(n.key), total = qcCountNode(n), nsub = n.children.length;
+    var sub = total + " drawing aktif" + (nsub ? " &bull; " + nsub + " subfolder" : "");
+    var head = '<div class="dw-folder-head">' +
+      '<div class="dw-folder-left"><div class="dw-folder-ico"><i class="fa-solid fa-folder' + (open ? "-open" : "") + '"></i></div>' +
+        '<div><span class="dw-folder-name">' + escapeHtmlTRD(n.name) + '</span><div class="dw-muted">' + sub + '</div></div></div>' +
+      '<button type="button" class="btn-history" onclick="qcToggleFolder(' + ni + ')"><i class="fa-solid fa-chevron-' + (open ? "up" : "down") + '"></i> ' + (open ? "Tutup" : "Buka isi folder") + '</button>' +
+      '</div>';
+    var body = open ? qcFolderBody(n, depth + 1, ni, n.key) : "";
+    return '<div class="dw-folder-item">' + head + body + '</div>';
+  }
+
+  function qcToggleFolder(ni) { var n = qcNodeReg[ni]; if (!n) return; if (qcOpenFolder.has(n.key)) qcOpenFolder.delete(n.key); else qcOpenFolder.add(n.key); qcPaintDrawings(); }
+  function qcGotoFolderPage(ni, p) { var n = qcNodeReg[ni]; if (!n) return; qcFolderPage[n.key] = p; qcPaintDrawings(); }
+  function qcDwGoto(p) { qcDwPage = p; qcPaintDrawings(); }
+
+  function qcPaintDrawings() {
+    const container = document.getElementById("drawingFile");
+    if (!container) return;
+
+    const actives = qcDwGroups.filter(function (g) { return g.active && (g.active.pdf_url || g.active.is_shortcut); });
+    qcUpdateReviewUI();
+    if (!actives.length) {
+      container.innerHTML = '<div class="text-muted small">Belum ada drawing.</div>';
+      return;
+    }
+
+    const tree = qcBuildTree(actives);
+    qcNodeReg = [];
+
+    const pages = Math.ceil(tree.roots.length / QC_DW_PAGE);
+    if (qcDwPage > pages) qcDwPage = pages;
+    if (qcDwPage < 1) qcDwPage = 1;
+    const slice = tree.roots.slice((qcDwPage - 1) * QC_DW_PAGE, qcDwPage * QC_DW_PAGE);
+
+    container.innerHTML =
+      '<div class="dw-muted" style="margin-bottom:8px">' + actives.length + ' drawing aktif</div>' +
+      slice.map(function (n) { return qcRenderFolder(n, 0); }).join("") +
+      '<div class="dw-muted" style="margin-top:8px">Menampilkan folder ' + ((qcDwPage - 1) * QC_DW_PAGE + 1) + '–' + Math.min(qcDwPage * QC_DW_PAGE, tree.roots.length) + ' dari ' + tree.roots.length + ' folder</div>' +
+      qcPagerHtml(function (p) { return "qcDwGoto(" + p + ")"; }, tree.roots.length, qcDwPage);
+  }
+
+  /* Dipanggil saat detail project dibuka */
+  async function renderQcDrawings(p) {
+    const container = document.getElementById("drawingFile");
+    if (!container) return;
+
+    const po = p.po_number;
+    qcDwPage = 1; qcOpenFolder = new Set(); qcFolderPage = {};
+    qcDwGroups = [];
+    container.innerHTML = '<div class="text-muted small">Memuat daftar drawing...</div>';
+
+    let groups = null;
+    try {
+      const res = await fetch("drawing/list.php?project_id=" + encodeURIComponent(p.id) + "&sort=recent&store=1",
+        { cache: "no-store", credentials: "same-origin" });
+      const json = await res.json();
+      if (json && json.success && Array.isArray(json.data)) groups = json.data;
+    } catch (e) { groups = null; }
+
+    if (window.currentPO !== po) return;   /* modal sudah pindah ke project lain */
+
+    if (groups === null) {
+      /* cadangan: daftar datar dari api-client.js (tanpa folder) */
+      groups = (p.activeDrawings || []).map(function (d) {
+        return { drawing_number: d.drawing_number, active: Object.assign({}, d, {
+          pdf_url: d.pdf_url || (d.pdf_path ? "drawing/file.php?id=" + Number(d.id) + "&type=pdf" : null)
+        }), history: [] };
+      });
+    }
+    qcDwGroups = groups;
+    await qcLoadDwState(p.id);
+    if (window.currentPO !== po) return;
+    qcPaintDrawings();
+  }
+
+  /* ================= S-CURVE & REPORT DI MODAL ================= */
+  function renderScPanel(ex) {
+    const nameEl = document.getElementById("scFile");
+    const metaEl = document.getElementById("scMeta");
+    const btnEl  = document.getElementById("scBtn");
+    if (!nameEl) return;
+
+    const prev = document.getElementById("scPreview");
+
+    if (!ex) { nameEl.textContent = "Memuat..."; metaEl.textContent = "-"; btnEl.style.display = "none"; return; }
+
+    if (ex.sc) {
+      nameEl.textContent = rowName(ex.sc);
+      metaEl.textContent = fmtDate(ex.sc.uploaded_at) || "-";
+      btnEl.style.display = "";
+      // tampilkan grafik S-Curve (hanya digambar ulang kalau file / project berganti)
+      const key = window.currentPO + "|" + ex.sc.id;
+      if (prev && window.SCurvePreview && ex.sc.id != null && prev.dataset.key !== key) {
+        prev.dataset.key = key;
+        prev.style.display = "";
+        SCurvePreview.render({ el: prev, sheetEl: document.getElementById("scSheetWrap"),
+          url: "s_curve/file.php?id=" + encodeURIComponent(ex.sc.id), file: ex.sc });
+      }
+    } else {
+      nameEl.textContent = "Belum ada file"; metaEl.textContent = "-"; btnEl.style.display = "none";
+      if (prev) { prev.style.display = "none"; prev.innerHTML = ""; prev.dataset.key = ""; }
+      const sw = document.getElementById("scSheetWrap"); if (sw) sw.innerHTML = "";
+    }
+  }
+
+  function renderReportPanel(ex) {
+    const box = document.getElementById("reportList");
+    if (!box) return;
+
+    if (!ex) { box.innerHTML = '<div class="text-muted small">Memuat...</div>'; return; }
+
+    const files = Array.isArray(ex.reports) ? ex.reports : [];
+    if (!files.length) { box.innerHTML = '<div class="text-muted small">Belum ada report dari PPIC.</div>'; return; }
+
+    box.innerHTML = files.map(function (f, index) {
+      const by = f.uploaded_by_name ? "Dikirim oleh " + f.uploaded_by_name : "";
+      const meta = [by, fmtDate(f.uploaded_at)].filter(Boolean).join(" • ") || "-";
+      const href = "warehouse_report/file.php?id=" + encodeURIComponent(f.id);
+      const note = f.note
+        ? '<div class="file-meta"><i class="fa-solid fa-comment-dots me-1"></i>' + escapeHtmlTRD(f.note) + '</div>'
+        : "";
+
+      return '<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-2 ' + (index ? "border-top" : "") + '">' +
+        '<div><div class="file-name"><i class="fa-solid fa-file-lines me-2" style="color:#0466C8"></i>' + escapeHtmlTRD(f.file_name || "Report") + '</div>' +
+        '<div class="file-meta">' + escapeHtmlTRD(meta) + '</div>' + note + '</div>' +
+        '<a class="btn-file" style="text-decoration:none;display:inline-block" href="' + escapeHtmlTRD(href) + '" target="_blank" rel="noopener">' +
+        '<i class="fa-solid fa-eye me-1"></i> Lihat File</a></div>';
+    }).join("");
+  }
+  /* ================= KONSEP DI MODAL ================= */
+  function renderKonsepPanel(ex) {
+    const box = document.getElementById("konsepList");
+    if (!box) return;
+
+    if (!ex) { box.innerHTML = '<div class="text-muted small">Memuat...</div>'; return; }
+
+    const files = Array.isArray(ex.konsep) ? ex.konsep : [];
+    if (!files.length) { box.innerHTML = '<div class="text-muted small">Belum ada file Konsep dari PPIC.</div>'; return; }
+
+    box.innerHTML = files.map(function (f, index) {
+      const when = fmtDate(f.uploaded_at);
+      const by = f.uploaded_by_name ? "Dikirim oleh " + f.uploaded_by_name : "";
+      const meta = [by, when].filter(Boolean).join(" • ") || "-";
+      const href = f.file_url || ("konsep/API.php?action=file&id=" + encodeURIComponent(f.id));
+      const note = f.note
+        ? '<div class="file-meta"><i class="fa-solid fa-comment-dots me-1"></i>' + escapeHtmlTRD(f.note) + '</div>'
+        : "";
+
+      return '<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-2 ' + (index ? "border-top" : "") + '">' +
+        '<div><div class="file-name"><i class="fa-solid fa-file-excel me-2" style="color:#16a34a"></i>' + escapeHtmlTRD(f.file_name || "Konsep") + '</div>' +
+        '<div class="file-meta">' + escapeHtmlTRD(meta) + '</div>' + note + '</div>' +
+        '<a class="btn-file" style="text-decoration:none;display:inline-block" href="' + escapeHtmlTRD(href) + '" download>' +
+        '<i class="fa-solid fa-download me-1"></i> Download</a></div>';
+    }).join("");
+  }
+
+  /* ================= KOK & NESTING DI MODAL ================= */
+  function fillExtras(p) {
+    const ex = extras[p.id];
+
+    const kokName = document.getElementById("kokFile");
+    const kokMeta = document.getElementById("kokMeta");
+    const kokBtn  = document.getElementById("kokBtn");
+    const nsName  = document.getElementById("nsFile");
+    const nsMeta  = document.getElementById("nsMeta");
+    const nsBtn   = document.getElementById("nsBtn");
+
+    renderKonsepPanel(ex);
+    renderScPanel(ex);
+    renderReportPanel(ex);
+
+    if (!ex) {
+      kokName.textContent = "Memuat..."; kokMeta.textContent = "-"; kokBtn.style.display = "none";
+      nsName.textContent  = "Memuat..."; nsMeta.textContent  = "-"; nsBtn.style.display  = "none";
+      return;
+    }
+
+    if (ex.kok) {
+      kokName.textContent = rowName(ex.kok);
+      kokMeta.textContent = fmtDate(ex.kok.uploaded_at || ex.kok.created_at) || "-";
+      kokBtn.style.display = rowUrl(ex.kok) ? "" : "none";
+    } else {
+      kokName.textContent = "Belum ada file"; kokMeta.textContent = "-"; kokBtn.style.display = "none";
+    }
+
+    if (ex.ns) {
+      const info = nsInfo(ex.ns);
+      const when = fmtDate(ex.ns.uploaded_at || ex.ns.created_at);
+      nsName.textContent = rowName(ex.ns);
+      nsMeta.textContent = "Status: " + info.text + (when ? " • " + when : "");
+      nsBtn.style.display = rowUrl(ex.ns) ? "" : "none";
+    } else {
+      nsName.textContent = "Belum ada file"; nsMeta.textContent = "-"; nsBtn.style.display = "none";
+    }
+  }
+
+  function viewExtra(kind) {
+    const p = findQcProject(window.currentPO);
+    if (!p) { alert("Pilih project terlebih dahulu."); return; }
+
+    const ex = extras[p.id] || {};
+    const row = kind === "kok" ? ex.kok : kind === "sc" ? ex.sc : ex.ns;
+    const fileEndpoint = { kok: "KOK/file.php?id=", ns: "nesting/file.php?id=", sc: "s_curve/file.php?id=" }[kind];
+    const url = row && row.id !== undefined && row.id !== null
+      ? fileEndpoint + encodeURIComponent(row.id)
+      : rowUrl(row);
+
+    if (!url) { alert("File belum tersedia."); return; }
+    window.open(url, "_blank", "noopener");
+  }
+
+  /* ================= DETAIL ================= */
+  function showDetail(po) {
+    const p = findQcProject(po);
+    if (!p) { alert("Data project tidak ditemukan."); return; }
+
+    window.currentPO = po;
+
+    document.getElementById("detailTitle").textContent = po + (p.so_number ? " \u2022 SO " + p.so_number : "");
+    document.getElementById("detailProject").textContent = p.project_name || "-";
+    document.getElementById("detailCustomer").textContent = "Customer: " + (p.customer_name || "-");
+    // status project sama dengan role lain: Selesai kalau PPIC sudah Konfirmasi Project Selesai
+    document.getElementById("detailStatus").innerHTML =
+      '<i class="fa-solid ' + (trdProjectFinished(p) ? "fa-circle-check" : "fa-spinner") + '"></i> ' + escapeHtmlTRD(trdProjectStatusLabel(p));
+    document.getElementById("infoPo").textContent = p.po_number || "-";
+    document.getElementById("infoProject").textContent = p.project_name || "-";
+    document.getElementById("infoDate").textContent = formatDateID(p.project_date);
+    document.getElementById("infoTarget").textContent = formatDateID(p.target_production);
+
+    renderQcDrawings(p);
+
+    fillFileQc("scheduleFile", "scheduleFileMeta", "scheduleFileBtn", p.activeTs,
+      p.activeTs ? trdUploadMeta("Time Schedule", p.activeTs) : "-");
+
+    fillExtras(p);
+
+    document.getElementById("revisionForm").reset();
+    document.getElementById("revisionSource").value = "ppic";
+    document.getElementById("revisionMessage").innerHTML = "";
+    updateRevisionRoute();
+
+    resetCompletionForm();
+    qcDwState = qcEmptyDwState();
+    qcUpdateReviewUI();
+    loadCompletionStatus(po);
+    loadPackingQc(po);
+
+    // tampil selebar halaman: daftar project disembunyikan, detail ditampilkan
+    document.getElementById("listView").classList.add("d-none");
+    document.getElementById("detailView").classList.remove("d-none");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!history.state || history.state.qcDetail !== po) history.pushState({ qcDetail: po }, "", "#detail");
+  }
+
+  /* Kembali ke daftar project (tombol "Kembali" atau tombol Back browser) */
+  function closeDetail(fromHistory) {
+    document.getElementById("detailView").classList.add("d-none");
+    document.getElementById("listView").classList.remove("d-none");
+    if (!fromHistory && history.state && history.state.qcDetail) history.back();
+  }
+  window.closeDetail = closeDetail;
+  window.addEventListener("popstate", function () {
+    if (!document.getElementById("detailView").classList.contains("d-none")) closeDetail(true);
+  });
+
+  /* ================= REPORT PACKING LIST QC (packing_progress/API.php) =================
+     Drafter mengirim packing list Excel; QC/PC mengisi FINISH -> FINISH % masuk ke garis hijau S-Curve.
+     Export PDF digambar di browser lalu otomatis masuk ke Folder Packing List project ini (menu Packing List). */
+  const PQ = "packing_progress/API.php";
+  let pqList = [], pqCur = null, pqRows = [], pqBusy = false;
+  const pqEl = id => document.getElementById(id);
+  const pqEsc = s => escapeHtmlTRD(s == null ? "" : String(s));
+  const pqNum = v => (v === null || v === undefined || v === "") ? "" : (Math.round(Number(v) * 1000) / 1000).toString();
+  const pqToast = (message, type) => window.TRDToast ? TRDToast.show({ type: type || "success", message: message }) : alert(message);
+
+  async function loadPackingQc(po) {
+    const box = pqEl("pqList");
+    box.innerHTML = '<div class="text-muted small">Memuat...</div>';
+    let j = null;
+    try { j = await (await fetch(PQ + "?action=list&po=" + encodeURIComponent(po), { cache: "no-store" })).json(); } catch (e) {}
+    if (po !== window.currentPO) return;   // project sudah berganti
+    pqList = j && j.success ? (j.data || []) : [];
+    if (!j || !j.success) { box.innerHTML = '<div class="text-muted small">' + pqEsc((j && j.message) || "Gagal memuat.") + '</div>'; return; }
+    if (!pqList.length) { box.innerHTML = '<div class="text-muted small">Belum ada packing list dari Drafter untuk project ini.</div>'; return; }
+    box.innerHTML = pqList.map(function (r) {
+      const pct = Number(r.finish_pct) || 0;
+      const who = Number(r.rev_no) > 0
+        ? "Terakhir diisi " + pqEsc(r.updated_by_name || "QC/PC") + " • " + pqEsc(fmtDate(r.updated_at))
+        : "Dikirim " + pqEsc(r.uploaded_by_name || "Drafter") + " • " + pqEsc(fmtDate(r.uploaded_at)) + " • belum diisi";
+      return '<div class="pq-item"><div style="min-width:0;flex:1">' +
+        '<div class="file-name"><i class="fa-solid fa-file-excel me-2" style="color:#16a34a"></i>' + pqEsc(r.file_name) + '</div>' +
+        '<div class="file-meta">' + who + (r.scurve_week ? ' • masuk S-Curve <b>' + pqEsc(r.scurve_week) + '</b>' : '') + '</div>' +
+        '<div style="margin-top:7px"><span class="pq-pct"><i class="fa-solid fa-circle-check"></i> FINISH ' + pct.toFixed(2) + '%</span></div>' +
+        '<div class="pq-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div></div>' +
+        '<div class="pq-acts">' +
+          '<button class="btn-file solid" type="button" onclick="openFinish(' + r.id + ')"><i class="fa-solid fa-pen-to-square me-1"></i> Isi FINISH</button>' +
+          '<a class="btn-file" href="' + PQ + '?action=file&id=' + r.id + '" title="Unduh untuk diedit di Microsoft Excel"><i class="fa-solid fa-download me-1"></i> Download Excel</a>' +
+          '<button class="btn-file" type="button" id="pqUp' + r.id + '" onclick="pickEditedExcel(' + r.id + ')" title="Upload Excel yang sudah diedit; FINISH % & S-Curve dihitung ulang"><i class="fa-solid fa-file-arrow-up me-1"></i> Upload Excel hasil edit</button>' +
+          '<button class="btn-file" type="button" id="pqPdf' + r.id + '" onclick="exportPackingPdf(' + r.id + ')"><i class="fa-solid fa-file-pdf me-1"></i> Export PDF</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  async function openFinish(id) {
+    pqCur = pqList.find(x => Number(x.id) === Number(id)); if (!pqCur) return;
+    pqEl("pqTitle").textContent = "Isi FINISH — " + pqCur.file_name;
+    pqEl("pqRows").innerHTML = '<tr><td colspan="6" class="text-muted text-center">Memuat...</td></tr>';
+    pqEl("pqOv").hidden = false; document.body.style.overflow = "hidden";
+    let j = null;
+    try { j = await (await fetch(PQ + "?action=rows&id=" + id, { cache: "no-store" })).json(); } catch (e) {}
+    if (!j || !j.success) { pqEl("pqRows").innerHTML = '<tr><td colspan="6" class="text-muted text-center">' + pqEsc((j && j.message) || "Gagal memuat.") + '</td></tr>'; return; }
+    pqRows = j.data.rows || [];
+    let sec = null, html = "";
+    pqRows.forEach(function (r, i) {
+      if (r.section !== sec) {
+        sec = r.section;
+        html += '<tr class="pq-sec"><td colspan="5">' + pqEsc(sec || "Komponen") + '</td>' +
+          '<td style="text-align:right"><button type="button" class="btn-file" onclick="fillSection(' + JSON.stringify(sec).replace(/"/g, "&quot;") + ')"><i class="fa-solid fa-check-double me-1"></i>Semua selesai</button></td></tr>';
+      }
+      html += '<tr><td>' + pqEsc(r.no) + '</td><td>' + pqEsc(r.desc) + '</td><td class="hide-m">' + pqEsc(r.dim) + '</td>' +
+        '<td style="text-align:right">' + pqNum(r.need) + ' <span class="pq-meta">' + pqEsc(r.unit) + '</span></td>' +
+        '<td style="text-align:right"><input type="number" min="0" step="any" data-i="' + i + '" value="' + pqNum(r.finish) + '"></td>' +
+        '<td style="text-align:right" id="pqMin' + i + '"></td></tr>';
+    });
+    pqEl("pqRows").innerHTML = html || '<tr><td colspan="6" class="text-muted text-center">Tidak ada komponen.</td></tr>';
+    pqEl("pqRows").querySelectorAll("input[data-i]").forEach(inp => inp.addEventListener("input", pqLive));
+    pqLive();
+  }
+  function fillSection(sec) {
+    pqEl("pqRows").querySelectorAll("input[data-i]").forEach(function (inp) { const r = pqRows[+inp.dataset.i]; if (r.section === sec) inp.value = pqNum(r.need); });
+    pqLive();
+  }
+  function pqLive() {
+    let tn = 0, tf = 0;
+    pqEl("pqRows").querySelectorAll("input[data-i]").forEach(function (inp) {
+      const i = +inp.dataset.i, r = pqRows[i], f = inp.value === "" ? 0 : Math.max(0, Number(inp.value) || 0);
+      tn += r.need; tf += f;
+      inp.classList.toggle("done", inp.value !== "" && f >= r.need);
+      const cell = pqEl("pqMin" + i);
+      if (r.minus !== null && r.minus !== undefined) {   // MINUS diketik manual di Excel: ditampilkan apa adanya
+        cell.textContent = typeof r.minus === "number" ? pqNum(r.minus) : r.minus; cell.className = ""; cell.title = "Diisi manual di Excel (tidak memengaruhi S-Curve)";
+        return;
+      }
+      const m = f - r.need;
+      cell.textContent = pqNum(m); cell.className = m < 0 ? "minus-neg" : "minus-ok";
+    });
+    const pct = tn > 0 ? tf / tn * 100 : 0;
+    pqEl("pqLivePct").innerHTML = '<i class="fa-solid fa-chart-line"></i> FINISH ' + pct.toFixed(2) + "%";
+    pqEl("pqLiveSum").textContent = "Total NEED " + pqNum(tn) + " • FINISH " + pqNum(tf) + " • MINUS " + pqNum(tf - tn);
+  }
+  async function closeFinish(force) {
+    if (!force && pqRows.some(function (r, i) { const inp = pqEl("pqRows").querySelector('input[data-i="' + i + '"]'); return inp && inp.value !== pqNum(r.finish); })
+        && !await simConfirm("Isian FINISH belum disimpan. Tutup tanpa menyimpan?")) return;
+    pqEl("pqOv").hidden = true; document.body.style.overflow = "";
+  }
+  async function saveFinish() {
+    if (!pqCur || pqBusy) return;
+    const finish = {};
+    pqEl("pqRows").querySelectorAll("input[data-i]").forEach(inp => { finish[pqRows[+inp.dataset.i].row] = inp.value === "" ? null : Number(inp.value); });
+    pqBusy = true;
+    const btn = pqEl("pqSave"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Menyimpan...';
+    try {
+      const fd = new FormData();
+      fd.append("action", "save"); fd.append("id", pqCur.id); fd.append("finish", JSON.stringify(finish));
+      const j = await (await fetch(PQ, { method: "POST", body: fd })).json();
+      if (!j.success) throw new Error(j.message || "Gagal menyimpan.");
+      pqToast(j.message);
+      const sc = j.data && j.data.scurve;
+      if (sc && sc.message) setTimeout(() => pqToast(sc.message, sc.ok ? "success" : "warning"), 700);
+      closeFinish(true);
+      await loadPackingQc(window.currentPO);
+      loadExtras(qcProjects);   // grafik S-Curve di atas ikut memakai versi terbaru
+    } catch (e) { pqToast(e.message, "error"); }
+    pqBusy = false; btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-floppy-disk me-1"></i> Simpan &amp; Perbarui S-Curve';
+  }
+
+  /* ---------- Upload ulang Excel hasil edit: isi apa saja boleh diubah di Excel, yang dihitung untuk S-Curve hanya FINISH (÷ NEED) ---------- */
+  function pickEditedExcel(id) {
+    if (pqBusy) return;
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".xlsx";
+    inp.onchange = () => { if (inp.files[0]) uploadEditedExcel(id, inp.files[0]); };
+    inp.click();
+  }
+  async function uploadEditedExcel(id, file) {
+    const r = pqList.find(x => Number(x.id) === Number(id)); if (!r || pqBusy) return;
+    if (!/\.xlsx$/i.test(file.name)) { pqToast("Format harus Excel .xlsx.", "error"); return; }
+    if (!await simConfirm('Ganti "' + r.file_name + '" dengan Excel hasil edit "' + file.name + '"?\nFINISH % dihitung ulang dari kolom FINISH dan NEED, lalu garis hijau S-Curve ikut diperbarui.')) return;
+    pqBusy = true;
+    const btn = pqEl("pqUp" + id); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Mengupload...'; }
+    try {
+      const fd = new FormData();
+      fd.append("action", "replace"); fd.append("id", id); fd.append("file", file);
+      const j = await (await fetch(PQ, { method: "POST", body: fd })).json();
+      if (!j.success) throw new Error(j.message || "Upload gagal.");
+      pqToast(j.message);
+      const sc = j.data && j.data.scurve;
+      if (sc && sc.message) setTimeout(() => pqToast(sc.message, sc.ok ? "success" : "warning"), 700);
+      await loadPackingQc(window.currentPO);
+      loadExtras(qcProjects);   // grafik S-Curve di atas ikut memakai versi terbaru
+    } catch (e) { pqToast(e.message, "error"); if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-arrow-up me-1"></i> Upload Excel hasil edit'; } }
+    pqBusy = false;
+  }
+
+  /* ---------- Export PDF: tabel packing list (dengan gambar drawing & kolom REPORT) per halaman A4 ---------- */
+  function pqLoadImages(root) {
+    return Promise.all([...root.querySelectorAll("img")].map(im => im.complete ? null : new Promise(res => { im.onload = im.onerror = res; })));
+  }
+  async function exportPackingPdf(id) {
+    const r = pqList.find(x => Number(x.id) === Number(id)); if (!r || pqBusy) return;
+    const PO = window.currentPO;
+    if (typeof html2canvas === "undefined" || !window.jspdf) { pqToast("Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.", "error"); return; }
+    if (!await simConfirm('Export "' + r.file_name + '" ke PDF?\nPDF otomatis masuk ke menu Packing List project ini, lalu bisa dikirim ke Customer / Engineer.')) return;
+    pqBusy = true;
+    const btn = pqEl("pqPdf" + id); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Membuat PDF...'; }
+    const stage = pqEl("pqPdfStage");
+    let done = false;
+    try {
+      const j = await (await fetch(PQ + "?action=sheet&id=" + id, { cache: "no-store" })).json();
+      if (!j.success) throw new Error(j.message || "Data packing list gagal dimuat.");
+      const d = j.data, nCol = d.head[0].length, rf = d.report_from;
+      const cs = "border:1px solid #333;padding:4px 6px;font-size:11px;vertical-align:middle;";
+      // judul kolom (dengan sel gabungan)
+      const covered = new Set(); let thead = "";
+      d.head.forEach(function (line, ri) {
+        thead += "<tr>";
+        line.forEach(function (txt, ci) {
+          if (covered.has(ri + ":" + ci)) return;
+          const m = d.merges.find(x => x.r === ri && x.c === ci);
+          if (m) for (let a = 0; a < m.rs; a++) for (let b = 0; b < m.cs; b++) if (a || b) covered.add((ri + a) + ":" + (ci + b));
+          const bg = ci >= rf ? "#cfe8d0" : "#00e58f";
+          thead += "<th " + (m ? 'rowspan="' + m.rs + '" colspan="' + m.cs + '" ' : "") + 'style="' + cs + "background:" + bg + ';color:#000;font-weight:700;letter-spacing:0;text-transform:none;text-align:center;white-space:normal">' + pqEsc(txt) + "</th>";
+        });
+        thead += "</tr>";
+      });
+      const rowHtml = b => b.section
+        ? '<tr><td colspan="' + nCol + '" style="' + cs + 'background:#ffff00;font-weight:700">' + pqEsc(b.cells.find(x => x) || "") + "</td></tr>"
+        : "<tr>" + b.cells.map(function (t, ci) {
+            let inner = pqEsc(t);
+            if (d.img_col && ci === d.img_col - 1 && b.images.length)
+              inner = b.images.map(n => '<img src="' + PQ + "?action=image&id=" + id + "&n=" + n + '" style="max-width:150px;max-height:70px;display:block;margin:auto">').join("");
+            const right = ci >= rf || /^-?\d+(\.\d+)?%?$/.test(t);
+            const bg = ci === rf + 1 ? "background:#c6e5b3;" : "";
+            return '<td style="' + cs + bg + "text-align:" + (right ? "center" : "left") + '">' + inner + "</td>";
+          }).join("") + "</tr>";
+      const sumHtml = d.summary.map(line => "<tr>" + line.map((t, ci) => '<td style="border:0;padding:4px 6px;font-size:11px;font-weight:700;text-align:' + (ci >= rf ? "center" : "left") + (ci === rf + 1 && t ? ";background:#c6e5b3" : "") + '">' + pqEsc(t) + "</td>").join("") + "</tr>").join("");
+      const titleHtml = '<div style="border:1px solid #333;border-bottom:0;padding:8px;text-align:center;font-weight:700;font-size:13px">' + pqEsc(d.title || r.file_name) + "</div>";
+      // gambar semua baris dulu untuk mengukur tinggi, lalu dipecah per halaman A4
+      stage.innerHTML = '<div style="padding:24px;font-family:Arial,Helvetica,sans-serif;color:#000">' + titleHtml +
+        '<table style="width:100%;border-collapse:collapse"><thead>' + thead + "</thead><tbody>" + d.body.map(rowHtml).join("") + "</tbody></table></div>";
+      await pqLoadImages(stage);
+      const pageH = Math.floor(1100 * 297 / 210) - 48;
+      const headH = stage.querySelector("thead").offsetHeight + stage.firstChild.firstChild.offsetHeight;
+      const heights = [...stage.querySelectorAll("tbody tr")].map(tr => tr.offsetHeight);
+      const pages = []; let cur = [], h = headH;
+      d.body.forEach(function (b, i) { if (h + heights[i] > pageH && cur.length) { pages.push(cur); cur = []; h = headH; } cur.push(b); h += heights[i]; });
+      if (cur.length) pages.push(cur);
+      const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      for (let p = 0; p < pages.length; p++) {
+        const last = p === pages.length - 1;
+        stage.innerHTML = '<div style="padding:24px;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff">' + (p === 0 ? titleHtml : "") +
+          '<table style="width:100%;border-collapse:collapse"><thead>' + thead + "</thead><tbody>" + pages[p].map(rowHtml).join("") + (last ? sumHtml : "") + "</tbody></table>" +
+          '<div style="margin-top:8px;font-size:10px;color:#555;text-align:right">' + pqEsc((d.po_number || PO) + " • halaman " + (p + 1) + " dari " + pages.length) + "</div></div>";
+        await pqLoadImages(stage);
+        const canvas = await html2canvas(stage.firstChild, { scale: 2, backgroundColor: "#ffffff" });
+        const w = 200, hmm = Math.min(287, canvas.height * w / canvas.width);
+        if (p) pdf.addPage();
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 5, 5, hmm < 287 ? w : canvas.width * 287 / canvas.height, hmm);
+      }
+      stage.innerHTML = "";
+      const name = r.file_name.replace(/\.xlsx$/i, "") + " - FINISH " + (Number(r.finish_pct) || 0).toFixed(2) + "%.pdf";
+      const fd = new FormData();
+      fd.append("files[]", pdf.output("blob"), name); fd.append("po_no", PO);
+      const up = await (await fetch("qc/API.php?action=upload", { method: "POST", body: fd })).json();
+      if (!up.success) throw new Error(up.message || "PDF gagal disimpan ke Folder Packing List.");
+      done = name;
+    } catch (e) { stage.innerHTML = ""; pqToast(e.message || "Export PDF gagal.", "error"); }
+    pqBusy = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-pdf me-1"></i> Export PDF'; }
+    // PDF sudah ada di menu Packing List: tawarkan langsung ke sana untuk dikirim ke Customer / Engineer
+    if (done && await simConfirm('PDF "' + done + '" sudah masuk ke menu Packing List.\nBuka menu Packing List sekarang untuk mengirimnya ke Customer / Engineer?'))
+      window.location.href = "qc-folder.html?po=" + encodeURIComponent(PO);
+  }
+  pqEl("pqOv").addEventListener("keydown", e => { if (e.key === "Escape") closeFinish(); });
+
+  function fillFileQc(nameId, metaId, btnId, file, metaLabel) {
+    const nameEl = document.getElementById(nameId);
+    const metaEl = document.getElementById(metaId);
+    const btnEl  = document.getElementById(btnId);
+
+    if (file) {
+      nameEl.textContent = file.file_name || "-";
+      metaEl.textContent = metaLabel || "-";
+      btnEl.style.display = "";
+    } else {
+      nameEl.textContent = "Belum ada file";
+      metaEl.textContent = "-";
+      btnEl.style.display = "none";
+    }
+  }
+
+  /* ================= BUKA FILE ================= */
+  function viewDrawing(index) {
+    const p = findQcProject(window.currentPO);
+    if (!p) { alert("Pilih project terlebih dahulu."); return; }
+
+    const file = (p.activeDrawings || [])[Number(index)];
+    if (!file) { alert("File drawing tidak ditemukan."); return; }
+
+    trdOpenFile("drawing_pdf", file, "Drawing");
+  }
+
+  function viewFile(type) {
+    const p = findQcProject(window.currentPO);
+    if (!p) { alert("Pilih project terlebih dahulu."); return; }
+
+    if (type === "Time Schedule") {
+      if (!p.activeTs) { alert("Time Schedule belum tersedia."); return; }
+      trdOpenFile("time_schedule", p.activeTs, "Time Schedule");
+    }
+  }
+
+  /* ================= KIRIM REVISI: QC -> PPIC / ENGINEERING =================
+     Aturan tujuan berdasarkan jenis dokumen:
+       drawing_pdf                                  -> Engineering (lalu diteruskan ke Drafter)
+       time_schedule, kok, nesting, report          -> PPIC
+       dokumen_lain                                 -> QC pilih sendiri (dua tombol muncul)
+     Tujuan dikirim ke backend sebagai field "target_role" (engineering | ppic). */
+  const REVISION_ROUTE = {
+    drawing_pdf:   "engineering",
+    time_schedule: "ppic",
+    kok:           "ppic",
+    nesting:       "ppic",
+    report:        "ppic",
+    dokumen_lain:  "any"
+  };
+
+  const REVISION_BTN = {
+    engineering: { el: document.getElementById("uploadRevisionBtn"),
+                   html: '<i class="fa-solid fa-paper-plane me-1"></i> Kirim Revisi ke Engineering',
+                   ok: 'Revisi terkirim ke Engineering. Engineering akan meneruskannya ke Drafter.' },
+    ppic:        { el: document.getElementById("uploadRevisionPpicBtn"),
+                   html: '<i class="fa-solid fa-share me-1"></i> Kirim ke PPIC',
+                   ok: 'Revisi terkirim ke PPIC.' }
+  };
+
+  const revisionTypeSel = document.getElementById("revisionType");
+  const revisionHint    = document.getElementById("revisionRouteHint");
+
+  function updateRevisionRoute() {
+    const route = REVISION_ROUTE[revisionTypeSel.value] || "";
+
+    REVISION_BTN.engineering.el.classList.toggle("is-hidden", !(route === "engineering" || route === "any"));
+    REVISION_BTN.ppic.el.classList.toggle("is-hidden", !(route === "ppic" || route === "any"));
+
+    revisionHint.className = "route-hint" + (route ? " route-" + route : "");
+    if (route === "engineering") {
+      revisionHint.innerHTML = '<i class="fa-solid fa-arrow-right"></i><span>Revisi Drawing dikirim ke <b>Engineering</b>, lalu diteruskan ke Drafter.</span>';
+    } else if (route === "ppic") {
+      revisionHint.innerHTML = '<i class="fa-solid fa-arrow-right"></i><span>Revisi ini dikirim ke <b>PPIC</b>.</span>';
+    } else if (route === "any") {
+      revisionHint.innerHTML = '<i class="fa-solid fa-circle-question"></i><span>Dokumen lainnya: pilih tujuan pengiriman, <b>Engineering</b> atau <b>PPIC</b>.</span>';
+    } else {
+      revisionHint.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Pilih jenis dokumen untuk melihat tujuan pengiriman.</span>';
+    }
+  }
+
+  revisionTypeSel.addEventListener("change", updateRevisionRoute);
+  updateRevisionRoute();
+
+  function setRevisionSending(target) {
+    Object.keys(REVISION_BTN).forEach(function (k) { REVISION_BTN[k].el.disabled = true; });
+    REVISION_BTN[target].el.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Mengirim...';
+  }
+
+  function resetRevisionButtons() {
+    Object.keys(REVISION_BTN).forEach(function (k) {
+      REVISION_BTN[k].el.disabled = false;
+      REVISION_BTN[k].el.innerHTML = REVISION_BTN[k].html;
+    });
+  }
+
+  document.getElementById("revisionForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById("revisionMessage");
+    const source  = document.getElementById("revisionSource").value;
+    const type    = revisionTypeSel.value;
+    const note    = document.getElementById("revisionNote").value.trim();
+    const file    = document.getElementById("revisionFile").files[0];
+
+    message.innerHTML = "";
+
+    if (!window.currentPO) {
+      message.innerHTML = '<div class="alert alert-danger">Pilih project terlebih dahulu.</div>';
+      return;
+    }
+
+    if (!source || !type || !note || !file) {
+      message.innerHTML = '<div class="alert alert-warning">Lengkapi jenis dokumen, komentar, dan PDF revisi sebelum mengirim.</div>';
+      return;
+    }
+
+    /* tentukan tujuan: otomatis dari jenis dokumen, kecuali "dokumen lainnya" */
+    const route = REVISION_ROUTE[type];
+    let target;
+    if (route === "engineering" || route === "ppic") {
+      target = route;
+    } else if (route === "any") {
+      const sub = event.submitter && event.submitter.dataset ? event.submitter.dataset.target : "";
+      if (sub !== "engineering" && sub !== "ppic") {
+        message.innerHTML = '<div class="alert alert-warning">Pilih tujuan pengiriman: Engineering atau PPIC.</div>';
+        return;
+      }
+      target = sub;
+    } else {
+      message.innerHTML = '<div class="alert alert-warning">Jenis dokumen tidak dikenali.</div>';
+      return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (extension !== "pdf" || (file.type && file.type !== "application/pdf")) {
+      message.innerHTML = '<div class="alert alert-danger">File harus berformat PDF.</div>';
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      message.innerHTML = '<div class="alert alert-warning">Ukuran file melebihi batas maksimal 10 MB.</div>';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("po_number", window.currentPO);
+    formData.append("document_source", source);
+    formData.append("document_type", type);
+    formData.append("revision_note", note);
+    formData.append("revision_file", file);
+    formData.append("target_role", target);
+
+    setRevisionSending(target);
+
+    try {
+      const response = await fetch("qc/upload-revision.php", { method: "POST", body: formData, credentials: "same-origin" });
+
+      let result;
+      try { result = await response.json(); }
+      catch (_) { throw new Error("Server tidak mengembalikan JSON yang valid. Periksa endpoint upload."); }
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Pengiriman revisi gagal.");
+      }
+
+      message.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-circle-check me-1"></i>' +
+        escapeHtmlTRD(REVISION_BTN[target].ok) + '</div>';
+
+      document.getElementById("revisionForm").reset();
+      document.getElementById("revisionSource").value = "ppic";
+      updateRevisionRoute();
+
+    } catch (error) {
+      message.innerHTML = '<div class="alert alert-danger">' + escapeHtmlTRD(error.message || "Terjadi kesalahan saat mengirim revisi.") +
+        '<br><small>Periksa koneksi server, endpoint upload, dan konfigurasi database.</small></div>';
+    } finally {
+      resetRevisionButtons();
+    }
+  });
+
+  /* ================= KONFIRMASI PENYELESAIAN: QC -> PPIC ================= */
+  /* Backend (satu file, aksi lewat parameter action):
+       POST qc/completion.php?action=submit   JSON: { po_number, completion_status, completion_note }
+       GET  qc/completion.php?action=status&po_number=...   -> { success, data: { completion_status, completion_note, created_at } }
+     completion_status: selesai | belum_selesai  (selesai_dengan_komentar hanya untuk data lama)
+     Selesai / Selesai dengan komentar -> tombol "Konfirmasi Project Selesai" PPIC aktif. */
+  const COMPLETION_API_SUBMIT = "qc/completion.php?action=submit";
+  const COMPLETION_API_STATUS = "qc/completion.php?action=status";
+
+  const COMPLETION_LABEL = {
+    selesai_dengan_komentar: "Selesai dengan komentar",
+    selesai: "Selesai",
+    belum_selesai: "Belum selesai"
+  };
+
+  const completionForm  = document.getElementById("completionForm");
+  const completionNoteWrap  = document.getElementById("completionNoteWrap");
+  const completionNote  = document.getElementById("completionNote");
+  const completionNoteLabel = document.getElementById("completionNoteLabel");
+  const completionNoteHint  = document.getElementById("completionNoteHint");
+  const completionMessage   = document.getElementById("completionMessage");
+  const completionBtn   = document.getElementById("completionBtn");
+  const completionLast  = document.getElementById("completionLast");
+
+  function selectedCompletion() {
+    const el = completionForm.querySelector('input[name="completion_status"]:checked');
+    return el ? el.value : "";
+  }
+
+  function updateCompletionNoteUI() {
+    const val = selectedCompletion();
+
+    if (val === "belum_selesai") {
+      completionNoteWrap.style.display = "";
+      completionNoteLabel.textContent = "Alasan / catatan (opsional)";
+      completionNote.placeholder = "Jelaskan apa yang belum selesai...";
+      completionNoteHint.textContent = "Boleh dikosongkan, tapi sebaiknya jelaskan apa yang masih kurang.";
+    } else {
+      completionNoteWrap.style.display = "none";
+      completionNote.value = "";
+      completionNoteHint.textContent = "";
+    }
+  }
+
+  completionForm.querySelectorAll('input[name="completion_status"]').forEach(function (r) {
+    r.addEventListener("change", updateCompletionNoteUI);
+  });
+
+  // konfirmasi terbaru ke PPIC; status "Selesai" mengunci form sampai dibatalkan
+  var qcLastCompletion = null;
+  const completionCancelBtn = document.getElementById("completionCancelBtn");
+  function qcIsConfirmedDone() {
+    return !!qcLastCompletion && (qcLastCompletion.completion_status === "selesai" || qcLastCompletion.completion_status === "selesai_dengan_komentar");
+  }
+
+  function resetCompletionForm() {
+    completionForm.reset();
+    completionMessage.innerHTML = "";
+    completionLast.classList.remove("show");
+    completionLast.innerHTML = "";
+    qcLastCompletion = null;
+    updateCompletionNoteUI();
+    qcApplyCompletionLock();
+  }
+
+  async function loadCompletionStatus(po) {
+    const data = await safeGet(COMPLETION_API_STATUS + "&po_number=" + encodeURIComponent(po));
+    if (po !== window.currentPO) return;   // modal sudah pindah project
+    qcLastCompletion = data && data.completion_status ? data : null;
+    if (!qcLastCompletion) {
+      completionLast.classList.remove("show"); completionLast.innerHTML = "";
+      qcApplyCompletionLock();
+      return;
+    }
+
+    const label = COMPLETION_LABEL[data.completion_status] || data.completion_status;
+    const when = fmtDate(data.created_at);
+    let html = '<i class="fa-solid fa-clock-rotate-left"></i> Konfirmasi terakhir: <b>' + escapeHtmlTRD(label) + '</b>';
+    if (when) html += ' • ' + escapeHtmlTRD(when);
+    if (data.completion_note) html += '<div class="w-100" style="color:#56637a">Catatan: ' + escapeHtmlTRD(data.completion_note) + '</div>';
+
+    completionLast.innerHTML = html;
+    completionLast.classList.add("show");
+    qcApplyCompletionLock();
+  }
+
+  completionCancelBtn.addEventListener("click", async function () {
+    if (!window.currentPO || !qcIsConfirmedDone()) return;
+    if (!await simConfirm("Batalkan konfirmasi Selesai untuk " + window.currentPO + "?\nPPIC akan diberi tahu dan tombol Konfirmasi Project Selesai di PPIC terkunci lagi (kalau PPIC sudah menyelesaikan project, status selesainya ikut dibatalkan).")) return;
+    const btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Membatalkan...';
+    completionMessage.innerHTML = "";
+    try {
+      const response = await fetch("qc/completion.php?action=cancel", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ po_number: window.currentPO })
+      });
+      let result = null;
+      try { result = await response.json(); } catch (_) { /* bukan JSON */ }
+      if (!response.ok || !result || result.success !== true) throw new Error((result && result.message) || "Gagal membatalkan konfirmasi.");
+      completionMessage.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-circle-check me-1"></i>' + escapeHtmlTRD(result.message) + '</div>';
+      await loadCompletionStatus(window.currentPO);
+    } catch (error) {
+      completionMessage.innerHTML = '<div class="alert alert-danger">' + escapeHtmlTRD(error.message) + '</div>';
+    }
+    btn.innerHTML = '<i class="fa-solid fa-rotate-left me-1"></i> Batalkan Selesai';
+    qcApplyCompletionLock();
+  });
+
+  completionForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    completionMessage.innerHTML = "";
+
+    if (!window.currentPO) {
+      completionMessage.innerHTML = '<div class="alert alert-danger">Pilih project terlebih dahulu.</div>';
+      return;
+    }
+
+    if (!qcDwState.done) {
+      completionMessage.innerHTML = '<div class="alert alert-warning">Konfirmasi masih terkunci. Tekan Selesai pada pemeriksaan drawing terlebih dahulu.</div>';
+      return;
+    }
+
+    const status = selectedCompletion();
+    const note = completionNote.value.trim();
+
+    if (!status) {
+      completionMessage.innerHTML = '<div class="alert alert-warning">Pilih salah satu status terlebih dahulu.</div>';
+      return;
+    }
+
+    const label = COMPLETION_LABEL[status];
+    if (!await simConfirm('Kirim status "' + label + '" untuk ' + window.currentPO + ' ke PPIC?')) return;
+
+    completionBtn.disabled = true;
+    completionBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Mengirim...';
+
+    try {
+      const response = await fetch(COMPLETION_API_SUBMIT, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          po_number: window.currentPO,
+          completion_status: status,
+          completion_note: note
+        })
+      });
+
+      let result = null;
+      try { result = await response.json(); } catch (_) { /* bukan JSON */ }
+
+      if (response.status === 404 || !result) {
+        throw new Error("Endpoint " + COMPLETION_API_SUBMIT + " tidak ditemukan di server. Pastikan file qc/completion.php sudah diupload.");
+      }
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Pengiriman konfirmasi gagal.");
+      }
+
+      completionMessage.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-circle-check me-1"></i>' +
+        'Konfirmasi "' + escapeHtmlTRD(label) + '" terkirim ke PPIC.</div>';
+
+      completionForm.reset();
+      updateCompletionNoteUI();
+      await loadCompletionStatus(window.currentPO);
+
+    } catch (error) {
+      completionMessage.innerHTML = '<div class="alert alert-danger">' +
+        escapeHtmlTRD(error.message || "Terjadi kesalahan saat mengirim konfirmasi.") + '</div>';
+    } finally {
+      qcApplyCompletionLock();   // tombol & teks mengikuti status terbaru (terkunci kalau sudah Selesai)
+    }
+  });
+
+  /* ================= CENTANG DRAWING & KUNCI KONFIRMASI =================
+     QC mencentang tiap drawing Drafter, lalu menekan "Selesai" (hanya menandai, tidak ke PPIC).
+     Setelah itu kotak "Konfirmasi Pemeriksaan ke PPIC" terbuka dan QC mengirim konfirmasinya sendiri.
+       GET  qc/drawing_check.php?action=status&project_id=ID
+       POST qc/drawing_check.php?action=toggle  { project_id, drawing_ids, checked }
+       POST qc/drawing_check.php?action=finish  { project_id } */
+  const DWCHECK_API = "qc/drawing_check.php";
+
+  function qcEmptyDwState() {
+    return { checked: new Set(), total: 0, checkedCount: 0, done: false, doneAt: "", doneBy: "" };
+  }
+  var qcDwState = qcEmptyDwState();
+
+  function qcSetDwState(d) {
+    qcDwState = {
+      checked: new Set((d.checked || []).map(Number)),
+      total: Number(d.total || 0),
+      checkedCount: Number(d.checked_count || 0),
+      done: !!d.done,
+      doneAt: d.done_at || "",
+      doneBy: d.done_by_name || ""
+    };
+  }
+
+  async function qcDwCall(action, body) {
+    const opt = { credentials: "same-origin", cache: "no-store" };
+    let url = DWCHECK_API + "?action=" + action;
+    if (body) {
+      opt.method = "POST";
+      opt.headers = { "Content-Type": "application/json" };
+      opt.body = JSON.stringify(body);
+    } else {
+      url += "&project_id=" + encodeURIComponent((findQcProject(window.currentPO) || {}).id || "");
+    }
+    const res = await fetch(url, opt);
+    let json = null;
+    try { json = await res.json(); } catch (_) { /* bukan JSON */ }
+    if (!json) throw new Error("Endpoint " + DWCHECK_API + " tidak ditemukan di server. Pastikan qc/drawing_check.php dan config/qc_drawing_helper.php sudah diupload.");
+    if (!res.ok || json.success !== true) throw new Error(json.message || "Permintaan gagal.");
+    return json.data;
+  }
+
+  async function qcLoadDwState(projectId) {
+    try {
+      qcSetDwState(await qcDwCall("status"));
+    } catch (e) {
+      qcDwState = qcEmptyDwState();
+    }
+    qcUpdateReviewUI();
+  }
+
+  function qcUpdateReviewUI() {
+    const info = document.getElementById("dwReviewInfo");
+    if (!info) return;
+
+    const box   = document.getElementById("dwReview");
+    const btn   = document.getElementById("dwFinishBtn");
+    const all   = document.getElementById("dwCheckAll");
+    const s     = qcDwState;
+    const hasDw = s.total > 0;
+
+    all.disabled = !hasDw;
+    all.checked  = hasDw && s.checkedCount === s.total;
+    box.classList.toggle("is-done", s.done);
+
+    if (s.done) {
+      info.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#05854e"></i> <b>Drawing sudah diperiksa semua.</b> Ditandai selesai' +
+        (s.doneBy ? ' oleh ' + escapeHtmlTRD(s.doneBy) : '') + (s.doneAt ? ' • ' + escapeHtmlTRD(fmtDate(s.doneAt)) : '') + '. Kirim konfirmasi ke PPIC di kotak di bawah.';
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i> Sudah Selesai';
+    } else {
+      info.innerHTML = hasDw
+        ? 'Diperiksa: <b>' + s.checkedCount + ' / ' + s.total + '</b> drawing. Centang semua drawing, lalu tekan <b>Selesai</b>.'
+        : 'Belum ada drawing dari Drafter untuk diperiksa.';
+      btn.disabled = !(hasDw && s.checkedCount === s.total);
+      btn.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i> Selesai';
+    }
+
+    qcApplyCompletionLock();
+  }
+
+  function qcApplyCompletionLock() {
+    const locked = !qcDwState.done;
+    const confirmed = qcIsConfirmedDone();   // sudah dikirim "Selesai" ke PPIC -> form terkunci, bisa dibatalkan
+    const sec = document.getElementById("completionSection");
+    if (sec) { sec.classList.toggle("is-locked", locked); sec.classList.toggle("is-confirmed", !locked && confirmed); }
+
+    completionForm.querySelectorAll("input, textarea, button").forEach(function (el) {
+      el.disabled = el === completionCancelBtn ? false : (locked || confirmed);
+    });
+    completionBtn.innerHTML = confirmed
+      ? '<i class="fa-solid fa-circle-check me-1"></i> Sudah Dikonfirmasi Selesai'
+      : '<i class="fa-solid fa-bell me-1"></i> Kirim Konfirmasi ke PPIC';
+    completionCancelBtn.style.display = confirmed ? "" : "none";
+  }
+
+  async function qcToggleChecks(ids, checked) {
+    const p = findQcProject(window.currentPO);
+    if (!p || !ids.length) return;
+    const msg = document.getElementById("dwReviewMessage");
+    msg.innerHTML = "";
+
+    try {
+      qcSetDwState(await qcDwCall("toggle", { project_id: p.id, drawing_ids: ids, checked: checked }));
+      if (!checked) loadCompletionStatus(window.currentPO);
+    } catch (e) {
+      msg.innerHTML = '<div class="alert alert-danger py-2 mb-0">' + escapeHtmlTRD(e.message) + '</div>';
+    }
+    qcPaintDrawings();
+  }
+
+  document.getElementById("drawingFile").addEventListener("change", async function (e) {
+    const el = e.target;
+    if (!el.classList || !el.classList.contains("qc-dw-chk")) return;
+    if (qcDwState.done && !el.checked && !await simConfirm("Membatalkan centang akan mengunci kembali konfirmasi ke PPIC. Lanjutkan?")) {
+      el.checked = true;
+      return;
+    }
+    qcToggleChecks([Number(el.dataset.id)], el.checked);
+  });
+
+  document.getElementById("dwCheckAll").addEventListener("change", async function (e) {
+    const checked = e.target.checked;
+    if (qcDwState.done && !checked && !await simConfirm("Membatalkan centang akan mengunci kembali konfirmasi ke PPIC. Lanjutkan?")) {
+      e.target.checked = true;
+      return;
+    }
+    const ids = qcDwGroups
+      .filter(function (g) { return g.active && g.active.pdf_url && !g.active.is_shortcut; })
+      .map(function (g) { return Number(g.active.id); });
+    qcToggleChecks(ids, checked);
+  });
+
+  document.getElementById("dwFinishBtn").addEventListener("click", async function () {
+    const p = findQcProject(window.currentPO);
+    if (!p) return;
+    if (!await simConfirm("Tandai semua drawing " + p.po_number + " selesai diperiksa?")) return;
+
+    const btn = this, msg = document.getElementById("dwReviewMessage");
+    msg.innerHTML = "";
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Menyimpan...';
+
+    try {
+      qcSetDwState(await qcDwCall("finish", { project_id: p.id }));
+      msg.innerHTML = '<div class="alert alert-success py-2 mb-0"><i class="fa-solid fa-circle-check me-1"></i>Pemeriksaan drawing ditandai selesai. Kirim konfirmasi ke PPIC lewat kotak <b>Konfirmasi Pemeriksaan ke PPIC</b> di bawah.</div>';
+      loadCompletionStatus(window.currentPO);
+    } catch (e) {
+      msg.innerHTML = '<div class="alert alert-danger py-2 mb-0">' + escapeHtmlTRD(e.message) + '</div>';
+    }
+    qcUpdateReviewUI();
+  });
+
+  /* ================= LOGOUT ================= */
+  document.getElementById("logoutBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+    trdLogout(["qc_selected_project"]);
+  });
+</script>
+
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

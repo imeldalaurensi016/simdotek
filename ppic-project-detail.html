@@ -1,0 +1,5165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRD EDMS | Detail Project PPIC</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#001B48;
+    --blue:#004AAD;
+    --primary:#0066ff;
+    --dark:#0f172a;
+    --text:#1e293b;
+    --muted:#64748b;
+    --soft:#94a3b8;
+    --line:#dbe4ee;
+    --line-soft:#e8eef5;
+    --bg:#f5f8fc;
+    --white:#fff;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+}
+
+button,input{
+    font-family:inherit;
+}
+
+a{text-decoration:none}
+
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:255px;
+    padding:28px 18px;
+    background:linear-gradient(180deg,#001B48 0%,#004AAD 55%,#0A84FF 100%);
+    color:white;
+    box-shadow:5px 0 25px rgba(0,27,72,.12);
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 10px 25px;
+    margin-bottom:25px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+}
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,255,255,.15);
+    border-radius:12px;
+}
+
+.brand-title{
+    font-size:15px;
+    font-weight:700;
+}
+
+.brand-subtitle{
+    font-size:10px;
+    opacity:.72;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    margin-bottom:22px;
+    background:rgba(255,255,255,.08);
+    border-radius:12px;
+}
+
+.user-avatar{
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    background:white;
+    color:var(--blue);
+    border-radius:50%;
+    font-size:14px;
+    font-weight:700;
+}
+
+.user-name{
+    font-size:12.5px;
+    font-weight:600;
+}
+
+.user-role{
+    font-size:10px;
+    opacity:.7;
+}
+
+.menu-title{
+    padding:0 12px;
+    margin-bottom:10px;
+    font-size:10px;
+    letter-spacing:1.2px;
+    opacity:.55;
+}
+
+.menu{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.menu li{
+    margin-bottom:5px;
+}
+
+.menu-link{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 13px;
+    color:rgba(255,255,255,.82);
+    border-radius:10px;
+    font-size:13px;
+    transition:.2s;
+}
+
+.menu-link i{
+    width:19px;
+    text-align:center;
+}
+
+.menu-link:hover{
+    color:white;
+    background:rgba(255,255,255,.10);
+}
+
+.menu-link.active{
+    color:var(--blue);
+    background:white;
+    font-weight:600;
+    box-shadow:0 6px 18px rgba(0,0,0,.10);
+}
+
+.sidebar-bottom{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:22px;
+}
+
+.logout-link{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 13px;
+    color:rgba(255,255,255,.75);
+    border-radius:10px;
+    font-size:13px;
+}
+
+.logout-link:hover{
+    color:white;
+    background:rgba(255,255,255,.10);
+}
+
+/* MAIN */
+.main-content{
+    min-height:100vh;
+    margin-left:255px;
+    padding:0 32px 45px;
+}
+
+/* TOPBAR */
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.page-title h1{
+    margin:0;
+    color:var(--dark);
+    font-size:23px;
+    font-weight:700;
+}
+
+.page-title p{
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+/* NOTIFICATION */
+.notification-wrapper{
+    position:relative;
+}
+
+.notification{
+    position:relative;
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid #e2e8f0;
+    background:white;
+    color:#475569;
+    border-radius:11px;
+    cursor:pointer;
+}
+
+.notification:hover{
+    color:var(--primary);
+    border-color:#bfdbfe;
+}
+
+.notification-badge{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    width:17px;
+    height:17px;
+    display:grid;
+    place-items:center;
+    background:var(--primary);
+    color:white;
+    border:2px solid white;
+    border-radius:50%;
+    font-size:8px;
+}
+
+.notification-panel{
+    position:absolute;
+    top:50px;
+    right:0;
+    width:330px;
+    display:none;
+    background:white;
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(15,23,42,.14);
+    z-index:2000;
+}
+
+.notification-panel.show{
+    display:block;
+}
+
+.notification-header{
+    padding:12px;
+    border-bottom:1px solid #eef2f7;
+    font-size:12px;
+    font-weight:700;
+}
+
+.notification-item{
+    display:flex;
+    gap:10px;
+    padding:11px;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.notification-item i{
+    margin-top:2px;
+    color:var(--primary);
+}
+
+.notification-item strong{
+    display:block;
+    font-size:10.5px;
+}
+
+.notification-item span{
+    display:block;
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9.5px;
+}
+
+/* PROFILE */
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.profile-avatar{
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--blue),#0A84FF);
+    color:white;
+    border-radius:50%;
+    font-size:13px;
+    font-weight:700;
+}
+
+.profile-info strong{
+    display:block;
+    color:var(--dark);
+    font-size:12px;
+}
+
+.profile-info span{
+    display:block;
+    color:var(--soft);
+    font-size:10px;
+}
+
+/* BACK */
+.back-button{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-bottom:17px;
+    color:var(--primary);
+    font-size:10.5px;
+    font-weight:600;
+}
+
+/* PROJECT */
+.project-header{
+    margin-bottom:20px;
+    padding:22px;
+    background:white;
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(15,23,42,.04);
+}
+
+.project-header-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.project-code{
+    color:#0057b8;
+    font-size:11px;
+    font-weight:700;
+}
+
+.project-name{
+    margin-top:4px;
+    color:var(--dark);
+    font-size:21px;
+    font-weight:700;
+}
+
+.project-customer{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.project-status{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 12px;
+    background:#ecfdf5;
+    color:#047857;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.project-status i{
+    font-size:7px;
+}
+
+.project-info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.info-box{
+    padding:13px;
+    background:#f8fbff;
+    border:1px solid #e7eef7;
+    border-radius:11px;
+}
+
+.info-label{
+    color:var(--muted);
+    font-size:8.5px;
+}
+
+.info-value{
+    margin-top:4px;
+    color:var(--dark);
+    font-size:11px;
+    font-weight:700;
+}
+
+/* SECTION */
+.section-card{
+    background:white;
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(15,23,42,.04);
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:17px 20px;
+    border-bottom:1px solid #eef2f7;
+}
+
+.section-title{
+    color:var(--dark);
+    font-size:13px;
+    font-weight:700;
+}
+
+.section-title i{
+    margin-right:7px;
+    color:var(--primary);
+}
+
+.section-subtitle{
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.section-body{
+    padding:20px;
+}
+
+/* STATUS */
+.file-status{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.file-ready{
+    background:#ecfdf5;
+    color:#047857;
+}
+
+.file-locked{
+    background:#f1f5f9;
+    color:#64748b;
+}
+
+.file-process{
+    background:#fff7ed;
+    color:#c2410c;
+}
+
+.file-blue{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+/* DOCUMENT */
+.document-card{
+    padding:17px;
+    background:white;
+    border:1px solid var(--line-soft);
+    border-radius:13px;
+}
+
+.document-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid #eef2f7;
+}
+
+.meta-label{
+    color:var(--muted);
+    font-size:8px;
+}
+
+.meta-value{
+    margin-top:3px;
+    color:var(--dark);
+    font-size:9px;
+    font-weight:600;
+}
+
+/* HISTORY */
+.history-container{
+    margin-top:15px;
+    padding-top:15px;
+    border-top:1px solid #eef2f7;
+}
+
+.history-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+    color:var(--dark);
+    font-size:9.5px;
+    font-weight:700;
+}
+
+.history-title span:last-child{
+    color:var(--muted);
+    font-size:8px;
+    font-weight:500;
+}
+
+.history-item{
+    display:flex;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.history-item:last-child{
+    border-bottom:0;
+}
+
+.history-icon{
+    width:30px;
+    height:30px;
+    display:grid;
+    flex-shrink:0;
+    place-items:center;
+    background:#f1f5f9;
+    color:#64748b;
+    border-radius:8px;
+    font-size:10px;
+}
+
+.history-item.active-file .history-icon{
+    background:#eff6ff;
+    color:var(--primary);
+}
+
+.history-content{
+    flex:1;
+    min-width:0;
+}
+
+.history-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.history-name{
+    color:var(--dark);
+    font-size:9.5px;
+    font-weight:700;
+    word-break:break-word;
+}
+
+.history-meta{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:7.5px;
+    line-height:1.5;
+}
+
+.separator{
+    margin:0 4px;
+    color:#cbd5e1;
+}
+
+.history-replaced{
+    margin-top:5px;
+    color:#94a3b8;
+    font-size:7.5px;
+}
+
+.history-actions{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:9px;
+    flex-wrap:wrap;
+}
+
+.btn-history{
+    height:28px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:0 9px;
+    background:#f8fbff;
+    border:1px solid #dbe7f3;
+    color:#2563eb;
+    border-radius:7px;
+    font-size:7.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-history:hover{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:white;
+}
+
+.btn-history.locked-view{
+    color:#64748b;
+    border-color:#dce3ea;
+    background:#f8fafc;
+}
+
+.btn-history.locked-view:hover{
+    background:#64748b;
+    color:white;
+}
+
+/* DRAWING */
+.drawing-main{
+    padding:20px;
+    background:linear-gradient(135deg,#f8fbff,#f1f7ff);
+    border:1px solid #dfeaf7;
+    border-radius:13px;
+}
+
+.drawing-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.drawing-revision{
+    display:inline-flex;
+    padding:5px 9px;
+    background:#eff6ff;
+    color:#2563eb;
+    border-radius:20px;
+    font-size:8.5px;
+    font-weight:700;
+}
+
+.drawing-title{
+    margin-top:7px;
+    color:var(--dark);
+    font-size:14px;
+    font-weight:700;
+}
+
+.drawing-file{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.drawing-info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:18px;
+}
+
+/* TABLE */
+.table-responsive{
+    overflow-x:auto;
+}
+
+.revision-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.revision-table th{
+    padding:11px 15px;
+    background:#f1f6fc;
+    color:#475569;
+    font-size:9px;
+    text-align:left;
+    white-space:nowrap;
+}
+
+.revision-table td{
+    padding:13px 15px;
+    color:#334155;
+    border-bottom:1px solid #eef2f7;
+    font-size:9px;
+    vertical-align:middle;
+}
+
+.revision-old{
+    background:#fafbfc;
+}
+
+.revision-number{
+    color:#0057b8;
+    font-weight:700;
+}
+
+/* IMPORT */
+.import-empty{
+    padding:30px 18px;
+    text-align:center;
+    background:#f8fbff;
+    border:1.5px dashed #cbdbea;
+    border-radius:13px;
+}
+
+.import-icon{
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 12px;
+    background:#eaf3ff;
+    color:var(--primary);
+    border-radius:12px;
+    font-size:19px;
+}
+
+.import-title{
+    color:var(--dark);
+    font-size:11px;
+    font-weight:700;
+}
+
+.import-desc{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:8.5px;
+    line-height:1.6;
+}
+
+.import-button{
+    height:34px;
+    margin-top:13px;
+    padding:0 13px;
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    font-size:8.5px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.import-button:hover{
+    background:#004dcc;
+}
+
+/* BUTTON */
+.btn-primary-custom{
+    height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:0 12px;
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    font-size:9px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-outline-custom{
+    height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:0 12px;
+    border:1px solid #bfdbfe;
+    background:#f8fbff;
+    color:var(--primary);
+    border-radius:8px;
+    font-size:9px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* MODAL */
+.modal-content{
+    border:0;
+    border-radius:16px;
+    box-shadow:0 20px 50px rgba(15,23,42,.16);
+}
+
+.modal-header{
+    padding:18px 20px;
+    border-bottom:1px solid #eef2f7;
+}
+
+.modal-title{
+    font-size:14px;
+    font-weight:700;
+}
+
+.modal-subtitle{
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.modal-body{
+    padding:20px;
+}
+
+.upload-zone{
+    padding:25px 18px;
+    text-align:center;
+    background:#f8fbff;
+    border:1.5px dashed #bfd3e8;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.upload-zone > i{
+    margin-bottom:10px;
+    color:var(--primary);
+    font-size:28px;
+}
+
+.upload-zone-title{
+    color:var(--dark);
+    font-size:11px;
+    font-weight:700;
+}
+
+.upload-zone-text{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:8.5px;
+}
+
+.upload-file-preview{
+    display:none;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+    padding:11px;
+    text-align:left;
+    background:white;
+    border:1px solid #dce7f2;
+    border-radius:10px;
+}
+
+.upload-file-preview.show{
+    display:flex;
+}
+
+.upload-file-preview-icon{
+    width:36px;
+    height:36px;
+    display:grid;
+    flex-shrink:0;
+    place-items:center;
+    background:#eff6ff;
+    color:var(--primary);
+    border-radius:8px;
+}
+
+.upload-file-preview-name{
+    flex:1;
+    color:var(--dark);
+    font-size:9.5px;
+    font-weight:600;
+    word-break:break-word;
+}
+
+.upload-file-preview-size{
+    margin-top:2px;
+    color:var(--muted);
+    font-size:8px;
+}
+
+.modal-footer{
+    padding:13px 20px;
+    border-top:1px solid #eef2f7;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+    .sidebar{
+        width:220px;
+    }
+
+    .main-content{
+        margin-left:220px;
+        padding-left:22px;
+        padding-right:22px;
+    }
+
+    .project-info-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .drawing-info{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .sidebar{
+        width:72px;
+        padding:20px 10px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .user-box,
+    .menu-title,
+    .menu-link span,
+    .logout-link span{
+        display:none;
+    }
+
+    .menu-link,
+    .logout-link{
+        justify-content:center;
+    }
+
+    .main-content{
+        margin-left:72px;
+        padding:0 16px 30px;
+    }
+
+    .profile-info{
+        display:none;
+    }
+
+    .project-header-top{
+        flex-direction:column;
+    }
+}
+
+@media(max-width:576px){
+    .project-info-grid,
+    .drawing-info{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        height:auto;
+        padding:18px 0;
+        gap:15px;
+    }
+
+    .profile-mini{
+        display:none;
+    }
+
+    .notification-panel{
+        right:-100px;
+        width:300px;
+    }
+
+    .history-top{
+        flex-direction:column;
+    }
+}
+
+/* ===== PENYESUAIAN FONT DETAIL PROJECT PPIC ===== */
+body{font-size:14px}
+.page-title h1{font-size:25px}
+.page-title p{font-size:13px}
+.brand-title{font-size:16px}
+.brand-subtitle{font-size:11px}
+.user-name{font-size:13.5px}
+.user-role{font-size:11px}
+.menu-title{font-size:11px}
+.menu-link,.logout-link{font-size:14px}
+.profile-info strong{font-size:13px}
+.profile-info span{font-size:11px}
+.back-button{font-size:12px}
+
+.project-code{font-size:12.5px}
+.project-name{font-size:24px}
+.project-customer{font-size:12px}
+.project-status{font-size:10.5px}
+.info-label{font-size:10px}
+.info-value{font-size:12.5px}
+
+.section-title{font-size:15px}
+.section-subtitle{font-size:10.5px}
+.file-status{font-size:9.5px}
+.meta-label{font-size:9.5px}
+.meta-value{font-size:10.5px}
+.history-title{font-size:10.5px}
+.history-title span:last-child{font-size:9px}
+.history-name{font-size:10.5px}
+.history-meta,.history-replaced{font-size:8.5px}
+.btn-history{font-size:9px}
+.drawing-revision{font-size:9.5px}
+.drawing-title{font-size:15px}
+.drawing-file{font-size:10px}
+.revision-table th{font-size:10px}
+.revision-table td{font-size:10px}
+.import-title{font-size:12px}
+.import-desc{font-size:9.5px}
+.import-button{font-size:9.5px}
+.btn-primary-custom,.btn-outline-custom{font-size:10px}
+.modal-title{font-size:15px}
+.modal-subtitle{font-size:10px}
+.upload-zone-title{font-size:12px}
+.upload-zone-text{font-size:9.5px}
+.upload-file-preview-name{font-size:10.5px}
+.upload-file-preview-size{font-size:9px}
+
+
+/* DRAWING (sistem baru: per nomor drawing, Rev.0 dst) */
+.dw-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dw-input{height:32px;border:1px solid #dbe7f3;border-radius:8px;padding:0 10px;font-size:10px;background:#fff;color:#334155}
+.dw-thumb{width:34px;height:34px;object-fit:cover;border-radius:7px;border:1px solid #dbe7f3;vertical-align:middle;margin-right:9px;background:#f8fbff}
+.dw-thumb-ico{display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;font-size:14px}
+.dw-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:700}
+.dw-badge.new{background:#dbeafe;color:#1d4ed8}
+.dw-badge.upd{background:#fef3c7;color:#92400e}
+.dw-lock{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:20px;background:#f1f5f9;color:#64748b;font-size:8px;font-weight:700}
+.dw-muted{color:#64748b;font-size:9px}
+.dw-dash{color:#cbd5e1}
+.dw-pager{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 0 4px}
+.dw-pager button:disabled{opacity:.45;pointer-events:none}
+a.btn-history{text-decoration:none}
+/* DRAWING AKTIF: tampilan folder (disamakan dengan Drafter) */
+.dw-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:8.5px;font-weight:700}
+.dw-chip.ok{background:#e4f8ee;color:#05854e}
+.dw-chip.rev{background:#fff4d6;color:#a16207}
+.dw-lock{background:#fff4d6;color:#8a5a00}
+.dw-folder-item{border:1px solid #e8eef5;border-radius:12px;margin-bottom:10px;background:#fbfdff;overflow:hidden}
+.dw-folder-item:last-child{margin-bottom:0}
+.dw-folder-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px}
+.dw-folder-left{display:flex;align-items:center;gap:12px}
+.dw-folder-ico{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#e8f1fd;color:#0466C8;font-size:14px;flex-shrink:0}
+.dw-folder-name{font-size:11px;font-weight:700;color:#1e293b}
+.dw-folder-body{padding:6px 15px 14px;border-top:1px solid #edf1f7;background:#fff}
+.dw-btn-dots{border:1px solid transparent;background:transparent;color:#56637a;width:30px;height:30px;border-radius:50%;cursor:pointer;vertical-align:middle}
+.dw-btn-dots:hover{background:#e8f1fd;color:#0466C8}
+.dw-ctx-menu{display:none;position:fixed;z-index:4000;min-width:190px;background:#fff;border:1px solid #e4eaf2;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:6px}
+.dw-ctx-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:9px 12px;border-radius:8px;font-size:10.5px;color:#1e293b;cursor:pointer}
+.dw-ctx-menu button:hover{background:#f1f6fd}
+.dw-ctx-menu button i{width:16px;text-align:center;color:#0466C8}
+.dw-ctx-menu button.danger,.dw-ctx-menu button.danger i{color:#b42318}
+.dw-ico-wrap{position:relative;display:inline-block;vertical-align:middle;margin-right:9px}
+.dw-ico-wrap .dw-thumb{margin-right:0}
+.dw-sc-arrow{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #bcd4ef;color:#0466C8;font-size:7px}
+.dw-thumb-sc{border-style:dashed}
+.dw-sc-chip{display:inline-block;font-size:8px;font-weight:700;color:#5b21b6;background:#efe9fe;border-radius:999px;padding:2px 8px;margin-left:4px}
+.dw-sc-row td{background:#fcfbff}
+.dw-sc-folder{border:1px dashed #cbbdf3;border-radius:12px;margin-top:10px;background:#fcfbff;overflow:hidden}
+.dw-sc-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3500;align-items:center;justify-content:center;padding:18px}
+.dw-sc-modal{background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dw-sc-head{padding:18px 20px 10px}
+.dw-sc-body{padding:0 20px;overflow:auto;flex:1}
+.dw-sc-foot{padding:14px 20px;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #edf1f7}
+.dw-sc-opt{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fbfdff}
+.dw-sc-opt:hover{border-color:#0466C8}
+.dw-sc-opt.selected{border-color:#0466C8;background:#eaf3fe}
+.dw-sc-opt.disabled{opacity:.55;cursor:not-allowed}
+.dw-sc-opt.disabled:hover{border-color:#e8eef5}
+.btn-history:disabled{opacity:.45;pointer-events:none}
+
+/* [KUNCI] Kunci KOK & Nesting selama belum ada drawing aktif */
+.import-empty.is-locked{background:#f8fafc;border-color:#cbd5e1}
+.import-empty.is-locked .import-icon{background:#f1f5f9;color:#94a3b8}
+.import-button:disabled{background:#cbd5e1;cursor:not-allowed}
+.lock-note{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;color:#9a3412;font-size:10px;line-height:1.5}
+
+/* Excel Table Preview Styling */
+.excel-preview-table { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; }
+.excel-preview-table th { background: #f1f5f9; color: #334155; font-weight: 600; padding: 7px 10px; border: 1px solid #cbd5e1; text-align: left; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+.excel-preview-table td { padding: 6px 10px; border: 1px solid #e2e8f0; color: #1e293b; white-space: nowrap; }
+.excel-preview-table tr:nth-child(even) td { background: #f8fafc; }
+.excel-preview-table tr:hover td { background: #f1f6fc; }
+.preview-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-top: 14px; padding: 14px; }
+
+    /* High-Fidelity S-Curve & Excel Preview */
+    .excel-table-wrapper { max-height: 500px; overflow: auto; border: 1px solid #dbe4ee; border-radius: 8px; background: #fff; }
+    .excel-preview-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: 'Inter', -apple-system, sans-serif; background: #fff; }
+    .excel-preview-table th, .excel-preview-table td { padding: 6px 10px; border: 1px solid #cbd5e1; white-space: nowrap; }
+    .excel-preview-table tr:hover td { background: #f0f7ff; }
+    .scurve-kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .scurve-kpi-card { background: linear-gradient(145deg, #f8fbff, #ffffff); border: 1px solid #dbe4ee; border-radius: 12px; padding: 14px 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,27,72,.03); }
+    .scurve-kpi-label { font-size: 10.5px; font-weight: 700; color: #64748b; letter-spacing: .5px; text-transform: uppercase; }
+    .scurve-kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; font-family: 'Inter', sans-serif; }
+    .scurve-chart-card { background: #fff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,27,72,.03); }
+    .xl-zoombar { display:inline-flex; align-items:center; gap:5px; }
+    .xl-zoombar .btn-history { width:30px; padding:0; font-size:12px; }
+    .xl-zoom-val { min-width:42px; text-align:center; font-size:11px; font-weight:700; color:#334155; }
+    .sc-view-tabs { display:flex; gap:6px; margin-bottom:12px; }
+    .sc-view-tab { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; border:1px solid #dbe7f3; background:#f8fbff; color:#2563eb; border-radius:8px; font-size:11px; font-weight:600; cursor:pointer; transition:.2s; }
+    .sc-view-tab:hover { background:#eaf3ff; }
+    .sc-view-tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .scurve-meta-banner { padding: 10px 14px; background: #f0f7ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 11px; color: #1e3a8a; margin-bottom: 14px; }
+    
+</style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<style>
+/* lebar sidebar halaman ini */
+:root{--sidebar-w:255px}
+@media(max-width:992px){:root{--sidebar-w:220px}}
+@media(max-width:768px){:root{--sidebar-w:72px}}
+
+/* sel gabungan (riwayat drawing & Excel): jangan kena ikon "kosong" tema */
+.section-card .revision-table td[colspan]{text-align:left;color:inherit;padding:14px 18px}
+.section-card .excel-preview-table td[colspan]{text-align:left;color:inherit;padding:6px 10px}
+.section-card .revision-table td[colspan]::before,
+.section-card .excel-preview-table td[colspan]::before{display:none}
+
+/* tabel Excel tetap ukuran asli */
+.section-card .excel-preview-table th,
+.section-card .excel-preview-table td{padding:6px 10px;font-size:11px;letter-spacing:0;text-transform:none}
+
+/* badge Bootstrap di preview S-Curve */
+.section-card .badge[class*="bg-"]{padding:.4em .7em;gap:0;font-weight:600}
+.section-card .badge[class*="bg-"]::before{display:none}
+
+/* kolom cari & filter drawing */
+.section-card input.dw-input,.section-card select.dw-input{height:38px;font-size:12px}
+.section-card .form-select-sm{height:34px;font-size:12px}
+
+/* Time Schedule = tampilan Excel */
+.sched-xl{border-collapse:collapse;table-layout:fixed;background:#fff;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:11px;color:#000}
+.sched-xl td{border:1px solid #e5e7eb;padding:1px 4px;overflow:hidden;white-space:nowrap;line-height:1.25;letter-spacing:0;text-transform:none}
+.sched-xl td::before{display:none!important}
+.section-card .sched-xl td[colspan],.section-card .sched-xl td[rowspan]{padding:1px 4px;color:inherit}
+#schedulePreviewContent{background:#fff}
+</style>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+<!-- =====================================================
+SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-file-lines"></i>
+        </div>
+
+        <div class="brand-text">
+            <div class="brand-title">SIMDOTEK</div>
+            <div class="brand-subtitle">Document &amp; Drawing Management</div>
+        </div>
+    </div>
+
+    <div class="user-box">
+        <div class="user-avatar">P</div>
+
+        <div>
+            <div class="user-name">PPIC</div>
+            <div class="user-role">Production Planning</div>
+        </div>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="ppic-dashboard.html?v=3" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+          <a href="ppic-workorder.html?v=3" class="menu-link">
+            <i class="fa-solid fa-file-signature"></i>
+            <span>Work Order &amp; PO/SO</span>
+          </a>
+        </li>
+
+        <li>
+            <a href="ppic-project.html?v=3" class="menu-link active">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Project</span>
+            </a>
+        </li>
+        <li>
+        <a href="ppic-stock.html?v=3" class="menu-link">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Stok Barang</span>
+        </a>
+      </li>
+        <li>
+        <a href="ppic-berita-acara.html?v=3" class="menu-link">
+          <i class="fa-solid fa-file-pen"></i>
+          <span>Form Permintaan</span>
+        </a>
+      </li>
+        <li>
+            <a href="ppic-monitoring.html?v=3" class="menu-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Monitoring</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="ppic-profile.html?v=3" class="menu-link">
+                <i class="fa-solid fa-user"></i>
+                <span>Profil</span>
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="sidebar-bottom">
+
+        <a href="index.html" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+MAIN
+===================================================== -->
+
+<main class="main-content">
+
+<header class="topbar">
+
+    <div class="page-title">
+        <h1>Detail Project</h1>
+        <p>Informasi lengkap project dan dokumen terkait</p>
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="notification-wrapper">
+
+            <button type="button"
+                    class="notification icon-btn"
+                    id="notificationButton">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-badge"></span>
+
+            </button>
+
+            <div class="notification-panel" id="notificationPanel">
+                <div class="notification-header">Notifikasi</div>
+                <div class="notification-list-body" id="notificationList"></div>
+            </div>
+
+        </div>
+
+        <div class="profile-mini">
+
+            <div class="profile-avatar">P</div>
+
+            <div class="profile-info">
+                <strong>PPIC</strong>
+                <span>Production Planning</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<a href="ppic-project.html?v=3" class="back-to-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Project</a>
+
+
+<!-- =====================================================
+PROJECT HEADER
+===================================================== -->
+
+<!-- kepala biru + kartu Informasi Project: sama dengan Detail Project role lain (gaya .pd-* di theme.css) -->
+<div class="pd-head">
+  <div>
+    <small id="dtPoNumberTop">Memuat...</small>
+    <h2 id="dtProjectNameTop">&nbsp;</h2>
+    <p id="dtCustomer">Customer: -</p>
+  </div>
+  <span class="pd-status" id="dtStatus"><i class="fa-solid fa-spinner"></i> Memuat...</span>
+</div>
+
+<section class="pd-card">
+  <div class="pd-card-header">
+    <div class="pd-card-title"><i class="fa-solid fa-circle-info"></i>Informasi Project</div>
+    <!-- tombol Konfirmasi Project Selesai (khusus PPIC) -->
+    <div id="finishBox" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"></div>
+  </div>
+  <div class="pd-card-body">
+    <div class="info-grid pinfo">
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div><div class="info-label">Nomor PO</div><div class="info-value" id="dtPoNumber">-</div></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <div><div class="info-label">Nama Project</div><div class="info-value" id="dtProjectName">-</div></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <div><div class="info-label">Tanggal Project</div><div class="info-value" id="dtProjectDate">-</div></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+        <div><div class="info-label">Target Produksi</div><div class="info-value" id="dtTargetProduction">-</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =====================================================
+TIME SCHEDULE
+===================================================== -->
+
+<section class="section-card mb-4">
+
+    <div class="section-header">
+
+        <div>
+            <div class="section-title">
+                <i class="fa-solid fa-calendar-days"></i>
+                Time Schedule
+            </div>
+
+            <div class="section-subtitle">
+                Jadwal pekerjaan project
+            </div>
+        </div>
+
+        <span id="scheduleStatus"
+              class="file-status file-process">
+            Memuat...
+        </span>
+
+    </div>
+
+
+    <div class="section-body">
+
+        <div id="scheduleEmpty"
+             class="import-empty"
+             style="display:none;">
+
+            <div class="import-icon">
+                <i class="fa-solid fa-file-import"></i>
+            </div>
+
+            <div class="import-title">
+                File Time Schedule belum tersedia
+            </div>
+
+            <div class="import-desc">
+                Import file Time Schedule project.
+                <br>
+                Format: XLSX / XLS
+            </div>
+
+            <button type="button"
+                    class="import-button"
+                    onclick="openImportModal('schedule')">
+
+                <i class="fa-solid fa-plus"></i>
+                Import Time Schedule
+
+            </button>
+
+        </div>
+
+
+        <div id="scheduleFile"
+             class="document-card"
+             style="display:none;">
+
+            <div class="document-meta"
+                 style="margin-top:0;border-top:0;padding-top:0;">
+
+                <div>
+                    <div class="meta-label">Nama File</div>
+                    <div class="meta-value" id="scheduleFileName">-</div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Status</div>
+                    <div class="meta-value">
+                        <span class="file-status file-ready">
+                            <i class="fa-solid fa-circle-check"></i>
+                            AKTIF
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Upload terakhir</div>
+                    <div class="meta-value" id="scheduleUploadedAt">-</div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Upload oleh</div>
+                    <div class="meta-value" id="scheduleUploadedBy">-</div>
+                </div>
+
+            </div>
+
+                        <div class="history-actions" id="scheduleActions"></div>
+
+            <!-- PREVIEW: isi Time Schedule tampil di halaman web -->
+            <div id="schedulePreviewBox" class="preview-card" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--dark);">
+                        <i class="fa-solid fa-table me-2" style="color:var(--primary);"></i>
+                        <span id="schedulePreviewTitle">Isi File Time Schedule</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span id="scheduleSheetSelectWrap" style="font-size:11px;"></span>
+                        <button type="button" class="btn-history" onclick="toggleSchedulePreview()" id="btnToggleSchedulePreview">
+    <i class="fa-solid fa-chevron-up"></i> Sembunyikan
+</button>
+                    </div>
+                </div>
+                <div id="schedulePreviewContent" style="border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;overflow:hidden;">
+                    <div class="text-muted text-center py-4"><i class="fa-solid fa-spinner fa-spin me-1"></i> Memuat isi Time Schedule...</div>
+                </div>
+            </div>
+
+            <div class="history-container"
+                 id="scheduleHistoryBox"
+                 style="display:none;">
+
+                <div class="history-title">
+                    <span>Riwayat File Time Schedule</span>
+                    <span id="scheduleHistoryCount">0 file</span>
+                </div>
+
+                <div id="scheduleHistory"></div>
+
+            </div>
+
+            <div class="history-replaced" style="margin-top:8px;">
+                <i class="fa-solid fa-circle-info"></i>
+                Time Schedule baru otomatis menjadi AKTIF dan Time Schedule sebelumnya menjadi TERKUNCI.
+                Jika file AKTIF dihapus, versi terbaru yang tersisa menjadi AKTIF lagi.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+S-CURVE
+===================================================== -->
+
+<section class="section-card mb-4">
+
+    <div class="section-header">
+
+        <div>
+            <div class="section-title">
+                <i class="fa-solid fa-chart-line"></i>
+                S-Curve
+            </div>
+
+            <div class="section-subtitle">
+                Grafik &amp; kemajuan project (S-Curve)
+            </div>
+        </div>
+
+        <span id="scurveStatus"
+              class="file-status file-process">
+            Memuat...
+        </span>
+
+    </div>
+
+
+    <div class="section-body">
+
+        <div id="scurveEmpty"
+             class="import-empty"
+             style="display:none;">
+
+            <div class="import-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div class="import-title">
+                File S-Curve belum tersedia
+            </div>
+
+            <div class="import-desc">
+                Import file S-Curve project.
+                <br>
+                Format: XLSX / XLS / PNG / JPG / PDF
+            </div>
+
+            <button type="button"
+                    class="import-button"
+                    onclick="openImportModal('scurve')">
+
+                <i class="fa-solid fa-plus"></i>
+                Import S-Curve
+
+            </button>
+
+        </div>
+
+
+        <div id="scurveFile"
+             class="document-card"
+             style="display:none;">
+
+            <div class="document-meta"
+                 style="margin-top:0;border-top:0;padding-top:0;">
+
+                <div>
+                    <div class="meta-label">Nama File</div>
+                    <div class="meta-value" id="scurveFileName">-</div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Status</div>
+                    <div class="meta-value">
+                        <span class="file-status file-ready">
+                            <i class="fa-solid fa-circle-check"></i>
+                            AKTIF
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Upload terakhir</div>
+                    <div class="meta-value" id="scurveUploadedAt">-</div>
+                </div>
+
+                <div>
+                    <div class="meta-label">Upload oleh</div>
+                    <div class="meta-value" id="scurveUploadedBy">-</div>
+                </div>
+
+            </div>
+
+            <div class="history-actions" id="scurveActions"></div>
+
+            <!-- PREVIEW: isi S-Curve tampil di halaman web -->
+            <div id="scurvePreviewBox" class="preview-card" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--dark);">
+                        <i class="fa-solid fa-eye me-2" style="color:var(--primary);"></i>
+                        Tampilan S-Curve
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span id="scurveSheetSelectWrap" style="font-size:11px;"></span>
+                        <button type="button" class="btn-history" onclick="toggleSCurvePreview()" id="btnToggleSCurvePreview">
+                            <i class="fa-solid fa-chevron-up"></i> Sembunyikan
+                        </button>
+                    </div>
+                </div>
+                <div id="scurvePreviewContent" style="max-height:550px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;padding:12px;text-align:center;">
+                    <div class="text-muted py-4"><i class="fa-solid fa-spinner fa-spin me-1"></i> Memuat tampilan S-Curve...</div>
+                </div>
+            </div>
+
+            <div class="history-container"
+                 id="scurveHistoryBox"
+                 style="display:none;">
+
+                <div class="history-title">
+                    <span>Riwayat File S-Curve</span>
+                    <span id="scurveHistoryCount">0 file</span>
+                </div>
+
+                <div id="scurveHistory"></div>
+
+            </div>
+
+            <div class="history-replaced" style="margin-top:8px;">
+                <i class="fa-solid fa-circle-info"></i>
+                S-Curve baru otomatis menjadi AKTIF dan S-Curve sebelumnya menjadi TERKUNCI.
+                Jika file AKTIF dihapus, versi terbaru yang tersisa menjadi AKTIF lagi.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+KOK + NESTING
+===================================================== -->
+
+<section class="mb-4">
+
+<div class="row g-4">
+
+<!-- KOK -->
+
+<div class="col-lg-6">
+
+<div class="section-card">
+
+    <div class="section-header">
+
+        <div>
+            <div class="section-title">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Kartu Order Kerja
+            </div>
+
+            <div class="section-subtitle">
+                File KOK project
+            </div>
+        </div>
+
+        <span id="kokStatus"
+              class="file-status file-ready">
+            <i class="fa-solid fa-circle-check"></i>
+            Tersedia
+        </span>
+
+    </div>
+
+
+    <div class="section-body">
+
+        <div id="kokEmpty"
+             class="import-empty"
+             style="display:none;">
+
+            <div class="import-icon">
+                <i class="fa-solid fa-file-import"></i>
+            </div>
+
+            <div class="import-title">
+                File KOK belum tersedia
+            </div>
+
+            <div class="import-desc">
+                Import file Kartu Order Kerja.
+                <br>
+                Format: XLSX / XLS
+            </div>
+
+            <button type="button"
+                    class="import-button"
+                    onclick="openImportModal('kok')">
+
+                <i class="fa-solid fa-plus"></i>
+                Import File KOK
+
+            </button>
+
+        </div>
+
+
+        <div id="kokFile"
+             class="document-card">
+
+            <div class="document-meta"
+                 style="margin-top:0;padding-top:0;border-top:0;">
+
+                <div>
+                    <div class="meta-label">
+                        File Aktif
+                    </div>
+
+                    <div class="meta-value"
+                         id="kokFileName">
+                        KOK-024-v2.xlsx
+                    </div>
+                </div>
+
+                <div>
+                    <div class="meta-label">
+                        Status
+                    </div>
+
+                    <div class="meta-value">
+                        <span class="file-status file-ready">
+                            <i class="fa-solid fa-circle-check"></i>
+                            AKTIF
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="history-container">
+
+                <div class="history-title">
+
+                    <span>
+                        Riwayat File KOK
+                    </span>
+
+                    <span id="kokHistoryCount">
+                        2 file
+                    </span>
+
+                </div>
+
+                <div id="kokHistory"></div>
+                <div class="history-replaced" style="margin-top:8px;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    KOK baru otomatis menjadi AKTIF dan KOK sebelumnya menjadi TERKUNCI.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- NESTING -->
+
+<div class="col-lg-6">
+
+<div class="section-card">
+
+    <div class="section-header">
+
+        <div>
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                Nesting
+            </div>
+
+            <div class="section-subtitle">
+                File Nesting project
+            </div>
+        </div>
+
+        <span id="nestingStatus"
+              class="file-status file-ready">
+
+            <i class="fa-solid fa-circle-check"></i>
+            Tersedia
+
+        </span>
+
+    </div>
+
+
+    <div class="section-body">
+
+        <div id="nestingEmpty"
+             class="import-empty"
+             style="display:none;">
+
+            <div class="import-icon">
+                <i class="fa-solid fa-file-import"></i>
+            </div>
+
+            <div class="import-title">
+                File Nesting belum tersedia
+            </div>
+
+            <div class="import-desc">
+                Import file Nesting project.
+                <br>
+                Format mengikuti file yang digunakan perusahaan.
+            </div>
+
+            <button type="button"
+                    class="import-button"
+                    onclick="openImportModal('nesting')">
+
+                <i class="fa-solid fa-plus"></i>
+                Import File Nesting
+
+            </button>
+
+        </div>
+
+
+        <div id="nestingFile"
+             class="document-card">
+
+            <div class="document-meta"
+                 style="margin-top:0;padding-top:0;border-top:0;">
+
+                <div>
+                    <div class="meta-label">
+                        File Aktif
+                    </div>
+
+                    <div class="meta-value"
+                         id="nestingFileName">
+                        Nesting-024-v2
+                    </div>
+                </div>
+
+                <div>
+                    <div class="meta-label">
+                        Status
+                    </div>
+
+                    <div class="meta-value">
+
+                        <span class="file-status file-ready">
+                            <i class="fa-solid fa-circle-check"></i>
+                            AKTIF
+                        </span>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="history-container">
+
+                <div class="history-title">
+
+                    <span>
+                        Riwayat File Nesting
+                    </span>
+
+                    <span id="nestingHistoryCount">
+                        2 file
+                    </span>
+
+                </div>
+
+                <div id="nestingHistory"></div>
+                <div class="history-replaced" style="margin-top:8px;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Nesting baru otomatis menjadi AKTIF dan Nesting sebelumnya menjadi TERKUNCI.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+REPORT KE WAREHOUSE
+===================================================== -->
+
+<section class="section-card mb-4">
+
+<div class="section-header">
+
+    <div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-warehouse"></i>
+            Report ke Warehouse &amp; Produksi
+        </div>
+
+        <div class="section-subtitle">
+            Upload report project dan kirim ke Warehouse dan Produksi. Keduanya menerima notifikasi setiap ada report baru.
+        </div>
+
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+
+        <span id="wrStatus" class="file-status file-process">
+            Belum Ada Report
+        </span>
+
+        <button type="button"
+                class="import-button"
+                onclick="openImportModal('warehouse')">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Upload &amp; Kirim Report
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="section-body">
+
+    <div id="wrEmpty"
+         class="import-empty"
+         style="display:none;">
+
+        <div class="import-icon">
+            <i class="fa-solid fa-file-import"></i>
+        </div>
+
+        <div class="import-title">
+            Belum ada report yang dikirim
+        </div>
+
+        <div class="import-desc">
+            Upload report project untuk dikirim ke Warehouse dan Produksi.
+            <br>
+            Format: XLSX / XLS / PDF / DOC / DOCX / CSV
+        </div>
+
+    </div>
+
+    <div class="history-container" id="wrListBox" style="display:none;margin-top:0;">
+
+        <div class="history-title">
+            <span>Report Terkirim</span>
+            <span id="wrCount">0 report</span>
+        </div>
+
+        <div id="wrList"></div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+KONSEP KE WAREHOUSE & QC
+===================================================== -->
+
+<section class="section-card mb-4">
+
+<div class="section-header">
+
+    <div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-file-excel"></i>
+            Konsep ke Warehouse &amp; QC
+        </div>
+
+        <div class="section-subtitle">
+            Upload file Excel Konsep. File ini hanya dikirim ke Warehouse dan QC, role lain tidak bisa melihatnya.
+        </div>
+
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+
+        <span id="knStatus" class="file-status file-process">
+            Belum Ada Konsep
+        </span>
+
+        <button type="button"
+                class="import-button"
+                onclick="openImportModal('konsep')">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Upload &amp; Kirim Konsep
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="section-body">
+
+    <div id="knEmpty"
+         class="import-empty"
+         style="display:none;">
+
+        <div class="import-icon">
+            <i class="fa-solid fa-file-excel"></i>
+        </div>
+
+        <div class="import-title">
+            Belum ada file Konsep yang dikirim
+        </div>
+
+        <div class="import-desc">
+            Upload file Konsep untuk dikirim ke Warehouse dan QC.
+            <br>
+            Format: XLSX / XLS
+        </div>
+
+    </div>
+
+    <div class="history-container" id="knListBox" style="display:none;margin-top:0;">
+
+        <div class="history-title">
+            <span>Konsep Terkirim</span>
+            <span id="knCount">0 file</span>
+        </div>
+
+        <div id="knList"></div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+REVISI DARI QC (Time Schedule, KOK, Nesting, Report, Dokumen lainnya -> PPIC)
+===================================================== -->
+
+<section class="section-card mb-4">
+
+<div class="section-header">
+
+    <div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-clipboard-check"></i>
+            Revisi dari QC
+        </div>
+
+        <div class="section-subtitle">
+            Komentar dan PDF revisi yang dikirim QC ke PPIC untuk project ini.
+        </div>
+
+    </div>
+
+    <span id="qrStatus" class="file-status file-process">Memuat...</span>
+
+</div>
+
+<div class="section-body" id="qrBody">
+    <div style="text-align:center;color:#8493a8;font-size:12.5px;padding:18px 0;">Memuat revisi dari QC...</div>
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PEMAKAIAN BARANG (hanya lihat, dicatat oleh Warehouse)
+===================================================== -->
+
+<section class="section-card mb-4">
+
+<div class="section-header">
+
+    <div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Pemakaian Barang
+        </div>
+
+        <div class="section-subtitle">
+            Barang yang diambil dari gudang untuk project ini, dicatat Warehouse. Hanya untuk dilihat.
+        </div>
+
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+
+        <span id="usStatus" class="file-status file-process">Memuat...</span>
+
+        <button type="button" class="btn-primary-custom" id="usExport">
+            <i class="fa-solid fa-file-excel"></i>
+            Export Excel
+        </button>
+
+    </div>
+
+</div>
+
+<div class="section-body" id="usBody">
+    <div style="text-align:center;color:#8493a8;font-size:12.5px;padding:18px 0;">Memuat pemakaian barang...</div>
+</div>
+
+</section>
+
+
+<!-- =====================================================
+DRAWING (aktif + riwayat terkunci per nomor drawing)
+===================================================== -->
+
+<section class="section-card">
+
+<div class="section-header">
+
+    <div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-drafting-compass"></i>
+            Drawing
+        </div>
+
+        <div class="section-subtitle">
+            Drawing aktif dari Drafter, dikelompokkan per folder upload. Revisi lama otomatis terkunci dan tersimpan di Riwayat.
+        </div>
+
+    </div>
+
+    <div class="dw-tools">
+
+        <input id="dwSearch" class="dw-input" type="search"
+               placeholder="Cari no. drawing..."
+               oninput="dwPage=1;renderDrawings()">
+
+        <select id="dwFilter" class="dw-input"
+                onchange="dwPage=1;renderDrawings()">
+            <option value="all">Semua drawing aktif</option>
+            <option value="updated">Hanya yang baru / diperbarui</option>
+        </select>
+
+        <span id="drawingCount" class="file-status file-ready">
+            0 drawing
+        </span>
+
+    </div>
+
+</div>
+
+<div class="section-body" id="drawingList">
+    <div class="dw-muted">Memuat drawing...</div>
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+IMPORT MODAL
+===================================================== -->
+
+<div class="modal fade"
+     id="importModal"
+     tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<div>
+
+<div class="modal-title"
+     id="importModalTitle">
+    Import File
+</div>
+
+<div class="modal-subtitle"
+     id="importModalSubtitle">
+    Upload file ke project
+</div>
+
+</div>
+
+<button type="button"
+        class="btn-close"
+        data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+<input type="file"
+       id="fileInput"
+       hidden>
+
+
+<div class="upload-zone"
+     id="uploadZone">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<div class="upload-zone-title">
+    Pilih file yang akan diimport
+</div>
+
+<div class="upload-zone-text"
+     id="uploadZoneText">
+    Format file yang didukung
+</div>
+
+<button type="button"
+        class="import-button"
+        id="chooseFileButton">
+    Pilih File
+</button>
+
+
+<div class="upload-file-preview"
+     id="uploadPreview">
+
+<div class="upload-file-preview-icon">
+    <i class="fa-solid fa-file"></i>
+</div>
+
+<div class="upload-file-preview-name">
+
+<span id="uploadPreviewName">
+    -
+</span>
+
+<div class="upload-file-preview-size"
+     id="uploadPreviewSize">
+    -
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="wrNoteBox" style="display:none;margin-top:12px;">
+
+<label for="wrNote"
+       id="wrNoteLabel"
+       style="display:block;font-size:9px;font-weight:700;color:#475569;margin-bottom:5px;">
+    Catatan untuk Warehouse (opsional)
+</label>
+
+<textarea id="wrNote"
+          maxlength="255"
+          rows="3"
+          placeholder="Contoh: Mohon siapkan material sesuai report ini."
+          style="width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;font-size:10px;resize:vertical;font-family:inherit;"></textarea>
+
+</div>
+
+<div id="importInfoBox" style="
+margin-top:12px;
+padding:10px 12px;
+background:#fff7ed;
+border:1px solid #fed7aa;
+border-radius:9px;
+color:#9a3412;
+font-size:8.5px;
+line-height:1.6;
+">
+
+<i class="fa-solid fa-circle-info"></i>
+
+File sebelumnya
+<strong>tidak dihapus</strong>.
+
+Jika file baru diimport,
+file lama otomatis menjadi
+<strong>TERKUNCI</strong>
+dan tetap tersimpan di riwayat.
+
+</div>
+
+</div>
+
+
+<div class="modal-footer">
+
+<button type="button"
+        class="btn-outline-custom"
+        data-bs-dismiss="modal">
+
+    Batal
+
+</button>
+
+<button type="button"
+        class="btn-primary-custom"
+        id="importConfirmButton"
+        disabled>
+
+    <i class="fa-solid fa-file-import"></i>
+
+    Import File
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="usage-export.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+
+
+
+<script>
+/* =====================================================
+   PPIC PROJECT DETAIL — DATABASE VERSION
+   Project, KOK, Nesting, dan Drawing dibaca dari server.
+===================================================== */
+
+let currentPO = null;
+let currentProjectData = null;
+let projectFiles = { kok: [], nesting: [], schedule: [], scurve: [] };
+let drawingGroups = [];
+let dwPage = 1;
+const DW_PAGE_SIZE = 10;
+const dwOpen = new Set();
+let selectedFile = null;
+let currentImportType = null;
+let warehouseReports = [];
+let konsepFiles = [];
+let qcCompletion = null;   /* konfirmasi terbaru dari QC (null = belum ada) */
+let drawingsOk = false;   /* [KUNCI] true bila daftar drawing berhasil dimuat (supaya error jaringan tidak ikut mengunci) */
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function formatDateID(dateStr) {
+  if (!dateStr || dateStr === "0000-00-00") return "-";
+  const bulan = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+  const parts = String(dateStr).split(" ")[0].split("-");
+  if (parts.length !== 3) return dateStr;
+  const [y, m, d] = parts;
+  return `${parseInt(d, 10)} ${bulan[parseInt(m, 10) - 1]} ${y}`;
+}
+
+function formatDateTimeFromDB(value) {
+  if (!value) return "-";
+  const d = new Date(String(value).replace(" ", "T"));
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString("id-ID", {
+    day: "2-digit", month: "long", year: "numeric"
+  }) + " • " + d.toLocaleTimeString("id-ID", {
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+
+// Durasi dari detik: "12 hari 4 jam", "5 jam 20 menit", "< 1 menit"
+function formatDuration(sec) {
+  sec = Number(sec);
+  if (!Number.isFinite(sec) || sec < 0) return "-";
+  const d = Math.floor(sec / 86400);
+  const h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (d > 0) return d + " hari" + (h ? " " + h + " jam" : "");
+  if (h > 0) return h + " jam" + (m ? " " + m + " menit" : "");
+  return m > 0 ? m + " menit" : "< 1 menit";
+}
+
+// Kotak durasi: Work Order dikirim customer -> Konfirmasi Selesai PPIC
+function durationInfoHtml(p) {
+  if (p.duration_seconds === null || p.duration_seconds === undefined) return "";
+  const running = !!p.duration_running;
+  return `<div style="text-align:right;font-size:11px;color:${running ? "#a16207" : "#05854e"};font-weight:600;">
+      <i class="fa-solid fa-stopwatch"></i>
+      ${running ? "Berjalan" : "Durasi total"}: ${escapeHTML(formatDuration(p.duration_seconds))}
+      <div style="font-weight:400;color:#8493a8;font-size:10.5px;">
+        Sejak Work Order dikirim ${escapeHTML(formatDateTimeFromDB(p.wo_submitted_at))}
+      </div>
+    </div>`;
+}
+
+function formatFileSize(bytes) {
+  const n = Number(bytes || 0);
+  if (!n) return "-";
+  const units = ["Bytes", "KB", "MB", "GB"];
+  const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
+  return `${parseFloat((n / Math.pow(1024, i)).toFixed(2))} ${units[i]}`;
+}
+
+function showToast(message, type = "success") {
+  TRDToast.show({ type, message });   // toast.js
+}
+
+async function fetchJSON(url, options = {}) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    ...options
+  });
+
+  const text = await response.text();
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    console.error("Response bukan JSON:", text);
+    throw new Error("Server mengembalikan response yang tidak valid.");
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || `Request gagal (${response.status}).`);
+  }
+
+  return data;
+}
+
+/* =====================================================
+   LOAD DETAIL PROJECT DARI DATABASE
+===================================================== */
+async function loadProjectDetail() {
+  const params = new URLSearchParams(window.location.search);
+  const poNumber = params.get("po");
+  const projectId = params.get("id");
+
+  if (!poNumber && !projectId) {
+    alert("Project tidak ditemukan pada URL. Kembali ke daftar project.");
+    window.location.href = "ppic-project.html";
+    return;
+  }
+
+  try {
+    const detailUrl = projectId
+      ? "project/detail.php?id=" + encodeURIComponent(projectId)
+      : "project/detail.php?po=" + encodeURIComponent(poNumber);
+
+    const result = await fetchJSON(detailUrl);
+
+    const p = result.data;
+    currentPO = p.po_number;
+    currentProjectData = p;
+
+    document.getElementById("dtPoNumberTop").textContent = (p.po_number || "-") + (p.so_number ? " • SO " + p.so_number : "");
+    document.getElementById("dtProjectNameTop").textContent = p.project_name || "-";
+    document.getElementById("dtCustomer").textContent =
+      "Customer: " + (p.customer_name || "-");
+
+    document.getElementById("dtPoNumber").textContent = p.po_number || "-";
+    document.getElementById("dtProjectName").textContent = p.project_name || "-";
+    document.getElementById("dtProjectDate").textContent = formatDateID(p.project_date);
+    document.getElementById("dtTargetProduction").textContent = p.target_production || "-";
+
+    // Selesai hanya jika PPIC sudah menekan Konfirmasi Project Selesai
+    const isReady = String(p.status || "").toUpperCase() === "READY";
+    const stLabel = p.finished_at ? "Selesai" : (isReady ? "Siap Produksi" : "On Process");
+    document.getElementById("dtStatus").innerHTML =
+      `<i class="fa-solid ${p.finished_at ? "fa-circle-check" : "fa-spinner"}"></i> ${stLabel}`;
+
+    document.title = `SIMDOTEK | ${p.po_number || ""} - ${p.project_name || ""}`;
+
+    projectFiles.kok = Array.isArray(p.kok) ? p.kok : [];
+    projectFiles.nesting = Array.isArray(p.nesting) ? p.nesting : [];
+    projectFiles.schedule = Array.isArray(p.time_schedule) ? p.time_schedule : [];
+    projectFiles.scurve = Array.isArray(p.s_curve) ? p.s_curve : [];
+
+    /* [KUNCI] drawing dimuat lebih dulu: ada/tidaknya drawing menentukan KOK & Nesting terkunci */
+    await loadDrawings();
+    renderKOK();
+    renderNesting();
+    applyDocLocks();
+    renderSchedule();
+    renderSCurve();
+    await loadWarehouseReports();
+    await loadKonsep();
+    await loadQcRevisions();
+    await loadUsage();
+    await loadQcCompletion();
+    renderFinish();
+
+  } catch (error) {
+    console.error("Gagal memuat detail project:", error);
+    alert(error.message || "Project tidak dapat dimuat.");
+    window.location.href = "ppic-project.html";
+  }
+}
+
+/* =====================================================
+   KUNCI KOK & NESTING
+   Selama project belum punya drawing aktif, import / ganti
+   KOK dan Nesting tidak bisa dilakukan (terkunci).
+===================================================== */
+function docsLocked() {
+  return drawingsOk && !drawingGroups.some(g => g.active);
+}
+
+const DOC_LOCK_CFG = {
+  kok: {
+    label: "KOK", empty: "kokEmpty", status: "kokStatus", file: "kokFile",
+    title: "File KOK belum tersedia",
+    desc: "Import file Kartu Order Kerja.<br>Format: XLSX / XLS",
+    btn: '<i class="fa-solid fa-plus"></i> Import File KOK'
+  },
+  nesting: {
+    label: "Nesting", empty: "nestingEmpty", status: "nestingStatus", file: "nestingFile",
+    title: "File Nesting belum tersedia",
+    desc: "Import file Nesting project.<br>Format mengikuti file yang digunakan perusahaan.",
+    btn: '<i class="fa-solid fa-plus"></i> Import File Nesting'
+  }
+};
+
+function applyDocLocks() {
+  const locked = docsLocked();
+
+  Object.keys(DOC_LOCK_CFG).forEach(function (key) {
+    const c = DOC_LOCK_CFG[key];
+    const empty = document.getElementById(c.empty);
+    const fileBox = document.getElementById(c.file);
+    const status = document.getElementById(c.status);
+    const body = empty.parentElement;
+    const emptyShown = empty.style.display !== "none";
+
+    /* catatan terkunci di atas kartu */
+    let note = document.getElementById(key + "LockNote");
+    if (!note) {
+      note = document.createElement("div");
+      note.id = key + "LockNote";
+      note.className = "lock-note";
+      note.innerHTML = '<i class="fa-solid fa-lock"></i><span>Terkunci: import dan penggantian ' +
+        c.label + ' dibuka setelah Drafter mengupload drawing project ini.</span>';
+      body.insertBefore(note, body.firstChild);
+    }
+    note.style.display = locked ? "flex" : "none";
+
+    /* kondisi belum ada file */
+    empty.classList.toggle("is-locked", locked);
+    empty.querySelector(".import-icon").innerHTML =
+      locked ? '<i class="fa-solid fa-lock"></i>' : '<i class="fa-solid fa-file-import"></i>';
+    empty.querySelector(".import-title").textContent = locked ? c.label + " terkunci" : c.title;
+    empty.querySelector(".import-desc").innerHTML =
+      locked ? "Drawing belum tersedia.<br>Menunggu Drafter mengupload drawing." : c.desc;
+    const btn = empty.querySelector(".import-button");
+    btn.disabled = locked;
+    btn.innerHTML = locked ? '<i class="fa-solid fa-lock"></i> Terkunci' : c.btn;
+
+    /* badge status di header kartu (hanya bila belum ada file) */
+    if (locked && emptyShown) {
+      status.className = "file-status file-locked";
+      status.innerHTML = '<i class="fa-solid fa-lock"></i> Terkunci';
+    }
+
+    /* kartu yang sudah berisi file: tombol Ganti dinonaktifkan */
+    fileBox.querySelectorAll('button[onclick*="openImportModal"]').forEach(function (b) {
+      b.disabled = locked;
+    });
+  });
+}
+
+/* =====================================================
+   KOK
+===================================================== */
+function renderKOK() {
+  const files = projectFiles.kok;
+  const empty = document.getElementById("kokEmpty");
+  const fileBox = document.getElementById("kokFile");
+  const status = document.getElementById("kokStatus");
+  const activeFile = files.find(file => Number(file.is_active) === 1);
+
+  if (!activeFile) {
+    empty.style.display = "block";
+    fileBox.style.display = "none";
+    status.className = "file-status file-process";
+    status.innerHTML = "Belum Diimport";
+    document.getElementById("kokHistoryCount").textContent = `${files.length} file`;
+    document.getElementById("kokHistory").innerHTML = "";
+    return;
+  }
+
+  empty.style.display = "none";
+  fileBox.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tersedia';
+  document.getElementById("kokFileName").textContent = activeFile.file_name;
+  document.getElementById("kokHistoryCount").textContent = `${files.length} file`;
+  renderKOKHistory();
+}
+
+function renderKOKHistory() {
+  const container = document.getElementById("kokHistory");
+  container.innerHTML = "";
+
+  const files = [...projectFiles.kok].sort((a, b) => {
+    const aa = Number(a.is_active) === 1 ? 1 : 0;
+    const bb = Number(b.is_active) === 1 ? 1 : 0;
+    if (aa !== bb) return bb - aa;
+    return String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || ""));
+  });
+
+  files.forEach(file => {
+    const active = Number(file.is_active) === 1;
+    const item = document.createElement("div");
+    item.className = "history-item" + (active ? " active-file" : "");
+
+    // dibuka lewat endpoint berizin (folder uploads dikunci dari akses langsung)
+    const fileUrl = file.id ? "KOK/file.php?id=" + encodeURIComponent(file.id) : "";
+
+    item.innerHTML = `
+      <div class="history-icon">
+        <i class="fa-solid ${active ? "fa-file-excel" : "fa-lock"}"></i>
+      </div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(file.file_name)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(file.uploaded_at))}
+              <span class="separator">•</span>
+              Upload oleh <strong>${escapeHTML(file.uploaded_by_name || "PPIC")}</strong>
+            </div>
+          </div>
+          <span class="file-status ${active ? "file-ready" : "file-locked"}">
+            <i class="fa-solid ${active ? "fa-circle-check" : "fa-lock"}"></i>
+            ${active ? "AKTIF" : "TERKUNCI"}
+          </span>
+        </div>
+
+        ${!active ? `<div class="history-replaced"><i class="fa-solid fa-lock"></i> File ini digantikan oleh versi terbaru.</div>` : ""}
+
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick='openServerFile(${JSON.stringify(fileUrl)}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-eye"></i> Lihat
+          </button>
+          <button type="button" class="btn-history" onclick='downloadServerFile(${JSON.stringify(fileUrl)}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          ${active ? `<button type="button" class="btn-history" onclick="openImportModal('kok')"><i class="fa-solid fa-rotate"></i> Ganti</button>` : `<button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick='deleteKokFile(${file.id}, ${JSON.stringify(file.file_name)})'><i class="fa-solid fa-trash"></i> Hapus</button>`}
+        </div>
+      </div>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+/* =====================================================
+   NESTING
+===================================================== */
+function renderNesting() {
+  const files = projectFiles.nesting;
+  const empty = document.getElementById("nestingEmpty");
+  const fileBox = document.getElementById("nestingFile");
+  const status = document.getElementById("nestingStatus");
+  const activeFile = files.find(file => Number(file.is_active) === 1);
+
+  if (!activeFile) {
+    empty.style.display = "block";
+    fileBox.style.display = "none";
+    status.className = "file-status file-process";
+    status.innerHTML = "Belum Diimport";
+    document.getElementById("nestingHistoryCount").textContent = `${files.length} file`;
+    document.getElementById("nestingHistory").innerHTML = "";
+    return;
+  }
+
+  empty.style.display = "none";
+  fileBox.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tersedia';
+  document.getElementById("nestingFileName").textContent = activeFile.file_name;
+  document.getElementById("nestingHistoryCount").textContent = `${files.length} file`;
+  renderNestingHistory();
+}
+
+function renderNestingHistory() {
+  const container = document.getElementById("nestingHistory");
+  container.innerHTML = "";
+
+  const files = [...projectFiles.nesting].sort((a, b) => {
+    const aa = Number(a.is_active) === 1 ? 1 : 0;
+    const bb = Number(b.is_active) === 1 ? 1 : 0;
+    if (aa !== bb) return bb - aa;
+    return String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || ""));
+  });
+
+  files.forEach(file => {
+    const active = Number(file.is_active) === 1;
+    const item = document.createElement("div");
+    item.className = "history-item" + (active ? " active-file" : "");
+    // dibuka lewat endpoint berizin (folder uploads dikunci dari akses langsung)
+    const fileUrl = file.id ? "nesting/file.php?id=" + encodeURIComponent(file.id) : "";
+
+    item.innerHTML = `
+      <div class="history-icon">
+        <i class="fa-solid ${active ? "fa-layer-group" : "fa-lock"}"></i>
+      </div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(file.file_name)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(file.uploaded_at))}
+              <span class="separator">•</span>
+              Upload oleh <strong>${escapeHTML(file.uploaded_by_name || "PPIC")}</strong>
+            </div>
+            ${file.status ? `<div class="history-meta">Status: <strong>${escapeHTML(file.status)}</strong></div>` : ""}
+          </div>
+          <span class="file-status ${active ? "file-ready" : "file-locked"}">
+            <i class="fa-solid ${active ? "fa-circle-check" : "fa-lock"}"></i>
+            ${active ? "AKTIF" : "TERKUNCI"}
+          </span>
+        </div>
+
+        ${!active ? `<div class="history-replaced"><i class="fa-solid fa-lock"></i> File ini digantikan oleh versi terbaru.</div>` : ""}
+
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick='openServerFile(${JSON.stringify(fileUrl)}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-eye"></i> Lihat
+          </button>
+          <button type="button" class="btn-history" onclick='downloadServerFile(${JSON.stringify(fileUrl)}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          ${active ? `<button type="button" class="btn-history" onclick="openImportModal('nesting')"><i class="fa-solid fa-rotate"></i> Ganti</button>` : `<button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick='deleteNestingFile(${file.id}, ${JSON.stringify(file.file_name)})'><i class="fa-solid fa-trash"></i> Hapus</button>`}
+        </div>
+      </div>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+/* =====================================================
+   KONFIRMASI PROJECT SELESAI (hanya PPIC)
+   Status Selesai TIDAK otomatis dari tanggal; PPIC yang mengonfirmasi.
+   Lewat target produksi tapi belum dikonfirmasi => tampil "Terlambat".
+===================================================== */
+function daysLate(dateStr) {
+  if (!dateStr || dateStr === "0000-00-00") return 0;
+  const p = String(dateStr).split(" ")[0].split("-");
+  if (p.length !== 3) return 0;
+  const target = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  if (isNaN(target.getTime())) return 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.round((today.getTime() - target.getTime()) / 86400000);
+  return diff > 0 ? diff : 0;
+}
+
+function renderFinish() {
+  const p = currentProjectData;
+  const box = document.getElementById("finishBox");
+  if (!p || !box) return;
+
+  if (p.finished_at) {
+    box.innerHTML = `
+      <div class="dw-muted" style="text-align:right;">
+        Dikonfirmasi ${escapeHTML(p.finished_by_name || "PPIC")} • ${escapeHTML(formatDateTimeFromDB(p.finished_at))}
+      </div>
+      ${durationInfoHtml(p)}
+      <button type="button" class="btn-outline-custom" style="color:#b42318;border-color:#fecaca;" onclick="setProjectFinished(false)">
+        <i class="fa-solid fa-rotate-left"></i> Batalkan Selesai
+      </button>`;
+    return;
+  }
+
+  const late = daysLate(p.target_production);
+  const canFinish = qcAllowsFinish();
+
+  box.innerHTML =
+    (late > 0
+      ? `<div style="color:#b42318;font-size:10.5px;font-weight:600;text-align:right;">
+           <i class="fa-solid fa-triangle-exclamation"></i> Terlambat ${late} hari dari target produksi
+         </div>`
+      : "") +
+    durationInfoHtml(p) +
+    qcCompletionInfoHtml() +
+    `<button type="button" class="btn-primary-custom" ${canFinish ? "" : "disabled"}
+       style="${canFinish ? "" : "opacity:.5;cursor:not-allowed;"}"
+       title="${canFinish ? "" : "Menunggu QC menyatakan project selesai"}"
+       onclick="setProjectFinished(true)">
+       <i class="fa-solid fa-flag-checkered"></i> Konfirmasi Project Selesai
+     </button>`;
+}
+
+/* =====================================================
+   KONFIRMASI QC -> PPIC
+   Tombol "Konfirmasi Project Selesai" hanya aktif kalau konfirmasi
+   QC terbaru = "Selesai" atau "Selesai dengan komentar".
+   (Dicek juga di server: project/Set_finished.php)
+===================================================== */
+const QC_STATUS_LABEL = {
+  selesai: "Selesai",
+  selesai_dengan_komentar: "Selesai dengan komentar",
+  belum_selesai: "Belum selesai"
+};
+
+async function loadQcCompletion() {
+  qcCompletion = null;
+  if (!currentProjectData?.id) return;
+
+  try {
+    const result = await fetchJSON(
+      "qc/completion.php?action=status&project_id=" + encodeURIComponent(currentProjectData.id)
+    );
+    qcCompletion = result.data && result.data.completion_status ? result.data : null;
+  } catch (error) {
+    // gagal memuat status QC tidak boleh menggagalkan halaman; tombol tetap terkunci
+    console.error("Gagal memuat konfirmasi QC:", error);
+    qcCompletion = null;
+  }
+}
+
+/* Pantau konfirmasi QC selama halaman terbuka: kalau QC mengirim / membatalkan "Selesai",
+   tombol Konfirmasi Project Selesai (dan status selesai project) langsung ikut berubah
+   tanpa perlu muat ulang manual. Dicek tiap 20 detik dan saat tab dibuka lagi. */
+let qcWatchBusy = false;
+async function qcWatch() {
+  if (qcWatchBusy || document.hidden || !currentProjectData?.id) return;
+  qcWatchBusy = true;
+  try {
+    const r = await fetchJSON("qc/completion.php?action=status&project_id=" + encodeURIComponent(currentProjectData.id));
+    const d = r.data && r.data.completion_status ? r.data : null;
+    const now = d ? d.completion_status + "|" + d.created_at : "";
+    const was = qcCompletion ? qcCompletion.completion_status + "|" + qcCompletion.created_at : "";
+    if (now !== was) {
+      await loadProjectDetail();   // status selesai project bisa ikut berubah (dibatalkan QC)
+      showToast(d && (d.completion_status === "selesai" || d.completion_status === "selesai_dengan_komentar")
+        ? "QC mengonfirmasi project selesai. Tombol Konfirmasi Project Selesai aktif."
+        : "Konfirmasi QC berubah: tombol Konfirmasi Project Selesai terkunci.");
+    }
+  } catch (e) { /* coba lagi di putaran berikutnya */ }
+  qcWatchBusy = false;
+}
+setInterval(qcWatch, 20000);
+document.addEventListener("visibilitychange", qcWatch);
+
+function qcAllowsFinish() {
+  return !!qcCompletion &&
+    (qcCompletion.completion_status === "selesai" || qcCompletion.completion_status === "selesai_dengan_komentar");
+}
+
+function qcCompletionInfoHtml() {
+  if (!qcCompletion) {
+    return `<div class="dw-muted" style="text-align:right;">
+      <i class="fa-solid fa-hourglass-half"></i> Menunggu konfirmasi QC
+    </div>`;
+  }
+
+  const st = qcCompletion.completion_status;
+  const ok = qcAllowsFinish();
+  const color = ok ? "#05854e" : "#c2410c";
+  const icon = ok ? "fa-circle-check" : "fa-hourglass-half";
+
+  return `<div style="text-align:right;font-size:10.5px;font-weight:600;color:${color};">
+      <i class="fa-solid ${icon}"></i> QC: ${escapeHTML(QC_STATUS_LABEL[st] || st)}
+      <span class="dw-muted" style="font-weight:400;">• ${escapeHTML(formatDateTimeFromDB(qcCompletion.created_at))}</span>
+    </div>` +
+    (qcCompletion.completion_note
+      ? `<div class="dw-muted" style="text-align:right;max-width:340px;"><i class="fa-solid fa-comment-dots"></i> ${escapeHTML(qcCompletion.completion_note)}</div>`
+      : "");
+}
+
+async function setProjectFinished(finished) {
+  const p = currentProjectData;
+  if (!p) return;
+
+  if (finished && !qcAllowsFinish()) {
+    showToast("Belum bisa dikonfirmasi selesai: QC belum menyatakan project ini selesai.", "error");
+    return;
+  }
+
+  const label = (p.po_number || "") + " — " + (p.project_name || "");
+  let msg;
+
+  if (finished) {
+    msg = `Konfirmasi project "${label}" sudah SELESAI?\nDivisi lain akan diberi tahu.`;
+
+    const miss = [];
+    if (!projectFiles.schedule.some(f => Number(f.is_active) === 1)) miss.push("Time Schedule");
+    if (!drawingGroups.some(g => g.active)) miss.push("Drawing");
+    if (!projectFiles.kok.some(f => Number(f.is_active) === 1)) miss.push("KOK");
+    if (!projectFiles.nesting.some(f => Number(f.is_active) === 1)) miss.push("Nesting");
+    if (miss.length) msg += "\n\nPerhatian: belum tersedia: " + miss.join(", ") + ".";
+  } else {
+    msg = `Batalkan status SELESAI untuk project "${label}"?\nStatus kembali mengikuti kelengkapan dokumen.`;
+  }
+
+  if (!await simConfirm(msg)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("project_id", p.id);
+    formData.append("finished", finished ? "1" : "0");
+    await fetchJSON("project/set_finished.php", { method: "POST", body: formData });
+    showToast(finished ? "Project dikonfirmasi selesai." : "Status selesai dibatalkan.");
+    await loadProjectDetail();
+  } catch (error) {
+    showToast(error.message || "Gagal menyimpan status project.", "error");
+  }
+}
+
+/* =====================================================
+   TIME SCHEDULE
+   Upload = ganti: file baru jadi AKTIF, file lama TERKUNCI (tetap di riwayat).
+   Hapus: baris database + file server dihapus (hanya PPIC).
+===================================================== */
+function scheduleUrl(id) {
+  return "time_schedule/file.php?id=" + encodeURIComponent(id);
+}
+
+function renderSchedule() {
+  const files = projectFiles.schedule;
+  const empty = document.getElementById("scheduleEmpty");
+  const box = document.getElementById("scheduleFile");
+  const status = document.getElementById("scheduleStatus");
+  const active = files.find(f => Number(f.is_active) === 1);
+
+  if (!active) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.innerHTML = "Belum Diimport";
+    return;
+  }
+
+  empty.style.display = "none";
+  box.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tersedia';
+
+  document.getElementById("scheduleFileName").textContent = active.file_name || "-";
+  document.getElementById("scheduleUploadedAt").textContent = formatDateTimeFromDB(active.uploaded_at);
+  document.getElementById("scheduleUploadedBy").textContent = active.uploaded_by_name || "PPIC";
+
+  document.getElementById("scheduleActions").innerHTML = `
+    <button type="button" class="btn-history" onclick="openScheduleFile(${Number(active.id)})">
+      <i class="fa-solid fa-eye"></i> Lihat
+    </button>
+    <button type="button" class="btn-history" onclick="downloadScheduleFile(${Number(active.id)})">
+      <i class="fa-solid fa-download"></i> Download
+    </button>
+    <button type="button" class="btn-history" onclick="openImportModal('schedule')">
+      <i class="fa-solid fa-rotate"></i> Ganti
+    </button>
+    <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick="deleteScheduleFile(${Number(active.id)})">
+      <i class="fa-solid fa-trash"></i> Hapus
+    </button>
+  `;
+
+  renderScheduleHistory();
+  renderSchedulePreview(active);
+}
+
+function renderScheduleHistory() {
+  const old = projectFiles.schedule
+    .filter(f => Number(f.is_active) !== 1)
+    .sort((a, b) => String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || "")));
+
+  const histBox = document.getElementById("scheduleHistoryBox");
+  const list = document.getElementById("scheduleHistory");
+
+  if (!old.length) {
+    histBox.style.display = "none";
+    list.innerHTML = "";
+    return;
+  }
+
+  histBox.style.display = "block";
+  document.getElementById("scheduleHistoryCount").textContent = `${old.length} file lama`;
+
+  list.innerHTML = old.map(f => `
+    <div class="history-item">
+      <div class="history-icon"><i class="fa-solid fa-lock"></i></div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(f.file_name)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(f.uploaded_at))}
+              <span class="separator">•</span>
+              Upload oleh <strong>${escapeHTML(f.uploaded_by_name || "PPIC")}</strong>
+            </div>
+          </div>
+          <span class="file-status file-locked"><i class="fa-solid fa-lock"></i> TERKUNCI</span>
+        </div>
+        <div class="history-replaced"><i class="fa-solid fa-lock"></i> File ini digantikan oleh versi terbaru.</div>
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick="openScheduleFile(${Number(f.id)})">
+            <i class="fa-solid fa-eye"></i> Lihat
+          </button>
+          <button type="button" class="btn-history" onclick="downloadScheduleFile(${Number(f.id)})">
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick="deleteScheduleFile(${Number(f.id)})">
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function downloadScheduleFile(id) {
+  const f = projectFiles.schedule.find(x => Number(x.id) === Number(id));
+  const link = document.createElement("a");
+  link.href = scheduleUrl(id);
+  link.download = (f && f.file_name) || "time-schedule";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+async function deleteScheduleFile(id) {
+  const f = projectFiles.schedule.find(x => Number(x.id) === Number(id));
+  if (!f) return;
+
+  const others = projectFiles.schedule.length > 1;
+  const msg = Number(f.is_active) === 1
+    ? `Hapus Time Schedule AKTIF "${f.file_name}"?` +
+      (others ? "\nVersi terbaru yang tersisa akan menjadi AKTIF lagi." : "\nProject akan belum punya Time Schedule.") +
+      "\nTindakan ini tidak bisa dibatalkan."
+    : `Hapus file lama "${f.file_name}"? Tindakan ini tidak bisa dibatalkan.`;
+
+  if (!await simConfirm(msg)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("time_schedule/delete.php", { method: "POST", body: formData });
+    showToast("File Time Schedule berhasil dihapus.");
+    await loadProjectDetail();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus file Time Schedule.", "error");
+  }
+}
+
+
+/* =====================================================
+   EXCEL & TIME SCHEDULE PREVIEW DI WEB (HIGH-FIDELITY)
+===================================================== */
+let scheduleWorkbook = null;
+let scurveWorkbook = null;
+
+async function loadAndRenderExcel(fileUrl, contentElId, selectWrapElId, isSCurve = false) {
+  const contentEl = document.getElementById(contentElId);
+  const selectWrapEl = document.getElementById(selectWrapElId);
+  if (!contentEl) return;
+
+  try {
+    contentEl.innerHTML = '<div class="text-muted text-center py-4"><i class="fa-solid fa-spinner fa-spin me-1"></i> Membaca data spreadsheet...</div>';
+
+    if (typeof XLSX === "undefined") {
+      contentEl.innerHTML = '<div class="text-danger text-center py-3"><i class="fa-solid fa-triangle-exclamation me-1"></i> Library spreadsheet (SheetJS) belum termuat.</div>';
+      return;
+    }
+
+    const res = await fetch(fileUrl, { credentials: "same-origin", cache: "no-store" });
+    if (!res.ok) throw new Error("Gagal mengunduh file spreadsheet (HTTP " + res.status + ").");
+
+    const arrayBuffer = await res.arrayBuffer();
+    const wb = XLSX.read(new Uint8Array(arrayBuffer), {
+      type: "array",
+      cellFormula: true,
+      cellHTML: true,
+      cellNF: true,
+      cellText: true,
+      cellDates: true
+    });
+
+    if (isSCurve) scurveWorkbook = wb;
+    else scheduleWorkbook = wb;
+
+    if (!wb.SheetNames || wb.SheetNames.length === 0) {
+      contentEl.innerHTML = '<div class="text-muted text-center py-3">Spreadsheet tidak memiliki lembar kerja.</div>';
+      if (selectWrapEl) selectWrapEl.innerHTML = '';
+      return;
+    }
+
+    if (selectWrapEl) {
+      if (wb.SheetNames.length > 1) {
+        let opts = wb.SheetNames.map((name, i) => `<option value="${escapeHTML(name)}" ${i === 0 ? "selected" : ""}>Sheet: ${escapeHTML(name)}</option>`).join("");
+        selectWrapEl.innerHTML = `<select class="form-select form-select-sm d-inline-block w-auto" onchange="switchExcelSheet('${contentElId}', this.value, ${isSCurve})">${opts}</select>`;
+      } else {
+        selectWrapEl.innerHTML = `<span class="badge bg-light text-secondary border">Sheet: ${escapeHTML(wb.SheetNames[0])}</span>`;
+      }
+    }
+
+    renderExcelSheetView(wb, wb.SheetNames[0], contentEl, isSCurve);
+  } catch (err) {
+    console.error("Gagal preview spreadsheet:", err);
+    contentEl.innerHTML = `<div class="text-danger text-center py-3"><i class="fa-solid fa-triangle-exclamation me-1"></i> Gagal menampilkan isi spreadsheet: ${escapeHTML(err.message)}</div>`;
+  }
+}
+
+function switchExcelSheet(contentElId, sheetName, isSCurve) {
+  const wb = isSCurve ? scurveWorkbook : scheduleWorkbook;
+  const contentEl = document.getElementById(contentElId);
+  if (!wb || !contentEl) return;
+  renderExcelSheetView(wb, sheetName, contentEl, isSCurve);
+}
+
+function renderExcelSheetView(wb, sheetName, contentEl, isSCurve) {
+  const ws = wb.Sheets[sheetName];
+  if (!ws) {
+    contentEl.innerHTML = '<div class="text-muted text-center py-3">Sheet tidak ditemukan.</div>';
+    return;
+  }
+
+  let scurveVisualHtml = "";
+  let scurveData = null;
+  if (isSCurve) {
+    scurveData = extractSCurveData(ws);
+    if (scurveData && scurveData.labels.length > 0) {
+      const bannerHtml = (scurveData.projTitle || scurveData.poDate) ? `
+        <div class="scurve-meta-banner">
+          ${scurveData.projTitle ? `<div class="fw-bold mb-1"><i class="fa-solid fa-folder-open me-1"></i> ${escapeHTML(scurveData.projTitle)}</div>` : ''}
+          <div class="text-muted" style="font-size:10px;">
+            ${escapeHTML(scurveData.poDate)} ${scurveData.finishDate ? ' • ' + escapeHTML(scurveData.finishDate) : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const devClass = scurveData.deviasiVal.startsWith("-") ? "text-danger" : (scurveData.deviasiVal === "0.00%" || scurveData.deviasiVal === "0%" ? "text-secondary" : "text-success");
+      const devBadge = scurveData.deviasiVal.startsWith("-") ? '<span class="badge bg-danger-subtle text-danger ms-1" style="font-size:10px;">Terlambat</span>' : '<span class="badge bg-success-subtle text-success ms-1" style="font-size:10px;">On Track</span>';
+
+      scurveVisualHtml = `
+        ${bannerHtml}
+        <div class="scurve-kpi-container">
+          <div class="scurve-kpi-card">
+            <div class="scurve-kpi-label"><i class="fa-solid fa-bullseye me-1"></i> Target Selesai</div>
+            <div class="scurve-kpi-val text-primary">${escapeHTML(scurveData.targetVal)}</div>
+          </div>
+          <div class="scurve-kpi-card">
+            <div class="scurve-kpi-label"><i class="fa-solid fa-circle-check me-1"></i> Progres Aktual</div>
+            <div class="scurve-kpi-val text-success">${escapeHTML(scurveData.actualVal)}</div>
+          </div>
+          <div class="scurve-kpi-card">
+            <div class="scurve-kpi-label"><i class="fa-solid fa-chart-simple me-1"></i> Deviasi</div>
+            <div class="scurve-kpi-val ${devClass}">${escapeHTML(scurveData.deviasiVal)} ${devBadge}</div>
+          </div>
+        </div>
+
+        <div class="scurve-chart-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="fw-bold" style="font-size:12px;color:var(--dark);">
+              <i class="fa-solid fa-chart-line me-1" style="color:var(--primary);"></i>
+              Grafik Kurva S (Rencana vs Realisasi)
+            </div>
+            <span class="badge bg-light text-secondary border" style="font-size:10px;">Persentase Kumulatif</span>
+          </div>
+          <div style="position:relative;height:320px;width:100%;">
+            <canvas id="scurveCanvas_${contentEl.id}"></canvas>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  let rawTableHtml = XLSX.utils.sheet_to_html(ws, { editable: false });
+  rawTableHtml = rawTableHtml.replace('<table', '<table class="excel-preview-table"');
+
+  const tableSectionHtml = `
+    <div style="margin-top:12px;text-align:left;">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-bold" style="font-size:11px;color:var(--dark);">
+          <i class="fa-solid fa-table me-1"></i> Tabel Lembar Kerja (${escapeHTML(sheetName)})
+        </span>
+        <div class="d-flex align-items-center gap-2">
+          ${xlZoomBar(contentEl.id + "_tblWrap")}
+          <button type="button" class="btn-history" onclick="toggleTableCollapse('${contentEl.id}_tblWrap', this)">
+            <i class="fa-solid fa-chevron-up"></i> Sembunyikan Tabel
+          </button>
+        </div>
+      </div>
+      <div id="${contentEl.id}_tblWrap" class="excel-table-wrapper">
+        ${rawTableHtml}
+      </div>
+    </div>
+  `;
+
+  const hasChart = isSCurve && scurveData && scurveData.labels.length > 0;
+
+  // S-Curve yang cocok template: tampilkan GRAFIK saja (banner + KPI + kurva S).
+  // Kalau file bukan S-Curve / tidak cocok template: tampilkan tabel Excel agar tidak kosong.
+  contentEl.innerHTML = hasChart ? scurveVisualHtml : (scurveVisualHtml + tableSectionHtml);
+
+  if (hasChart) {
+    setTimeout(() => {
+      renderSCurveChart(`scurveCanvas_${contentEl.id}`, scurveData);
+    }, 50);
+  }
+}
+
+function switchSCurveView(contentElId, view, btn) {
+  const chartEl = document.getElementById(contentElId + "_viewChart");
+  const excelEl = document.getElementById(contentElId + "_viewExcel");
+  if (!chartEl || !excelEl) return;
+  chartEl.style.display = view === "chart" ? "block" : "none";
+  excelEl.style.display = view === "excel" ? "block" : "none";
+  const tabs = btn && btn.parentElement ? btn.parentElement.querySelectorAll(".sc-view-tab") : [];
+  tabs.forEach(t => t.classList.toggle("active", t === btn));
+  if (view === "chart") {
+    const ch = window["chart_scurveCanvas_" + contentElId];
+    if (ch) { try { ch.resize(); } catch (e) {} }
+  }
+}
+
+/* ===== ZOOM TABEL EXCEL (perbesar / perkecil) ===== */
+const xlZoomState = {};
+
+function xlZoomBar(wrapId) {
+  return `
+    <div class="xl-zoombar">
+      <button type="button" class="btn-history" title="Perkecil" onclick="zoomExcelTable('${wrapId}','out')">
+        <i class="fa-solid fa-magnifying-glass-minus"></i>
+      </button>
+      <span class="xl-zoom-val" id="${wrapId}_zv">100%</span>
+      <button type="button" class="btn-history" title="Perbesar" onclick="zoomExcelTable('${wrapId}','in')">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+      </button>
+      <button type="button" class="btn-history" title="Sesuaikan lebar" onclick="zoomExcelTable('${wrapId}','fit')">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+      <button type="button" class="btn-history" title="Ukuran asli (100%)" onclick="zoomExcelTable('${wrapId}','reset')">
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+    </div>`;
+}
+
+function zoomExcelTable(wrapId, action) {
+  const wrap = document.getElementById(wrapId);
+  const table = wrap ? wrap.querySelector("table") : null;
+  if (!table) return;
+
+  let z = xlZoomState[wrapId] || 100;
+  if (action === "in") z += 10;
+  else if (action === "out") z -= 10;
+  else if (action === "reset") z = 100;
+  else if (action === "fit") {
+    table.style.zoom = 1;
+    const natural = table.scrollWidth || table.offsetWidth || 1;
+    z = Math.floor((wrap.clientWidth * 0.97 / natural) * 100);   // 0.97 = sisa ruang agar tidak muncul scroll horizontal
+  }
+  z = Math.max(20, Math.min(250, z));
+
+  xlZoomState[wrapId] = z;
+  table.style.zoom = z / 100;
+  const lbl = document.getElementById(wrapId + "_zv");
+  if (lbl) lbl.textContent = z + "%";
+}
+
+function toggleTableCollapse(wrapId, btn) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap || !btn) return;
+  if (wrap.style.display === "none") {
+    wrap.style.display = "block";
+    btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Sembunyikan Tabel';
+  } else {
+    wrap.style.display = "none";
+    btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Tampilkan Tabel';
+  }
+}
+
+/* Ubah sel Excel menjadi angka persen (0..100).
+   - Sel numerik: pakai nilai asli (cell.v), bukan teks tampilan -> presisi terjaga.
+   - Format persen (0.55%) -> v*100.  Angka biasa 0..1 -> dianggap pecahan.
+   - Fallback teks: kalau mengandung "%", JANGAN dikali lagi. */
+function cellToPct(cell) {
+  if (!cell) return null;
+  if (typeof cell.v === "number") {
+    const isPctFmt = String(cell.z || "").includes("%") || String(cell.w || "").includes("%");
+    if (isPctFmt) return cell.v * 100;
+    return Math.abs(cell.v) <= 1 ? cell.v * 100 : cell.v;
+  }
+  const s = String(cell.w ?? cell.v ?? "").trim();
+  const n = parseFloat(s.replace(/[^0-9.-]/g, ""));
+  if (isNaN(n)) return null;
+  if (s.includes("%")) return n;
+  return Math.abs(n) <= 1 ? n * 100 : n;
+}
+
+function extractSCurveData(ws) {
+  if (!ws) return null;
+  const range = XLSX.utils.decode_range(ws["!ref"] || "A1:Z60");
+
+  // grid sel asli + versi teks (untuk pencarian kata kunci)
+  const grid = [], rows = [];
+  for (let R = range.s.r; R <= range.e.r; ++R) {
+    const gRow = [], tRow = [];
+    for (let C = range.s.c; C <= range.e.c; ++C) {
+      const cell = ws[XLSX.utils.encode_cell({ c: C, r: R })];
+      gRow.push(cell || null);
+      tRow.push(cell ? (cell.w !== undefined ? cell.w : (cell.v !== undefined ? cell.v : "")) : "");
+    }
+    grid.push(gRow);
+    rows.push(tRow);
+  }
+
+  // 1) Cari baris Rencana, Aktual, dan baris minggu (W1, W2, ...)
+  let planRowIdx = -1, actRowIdx = -1, weekRowIdx = -1, monthRowIdx = -1;
+  for (let r = 0; r < rows.length; r++) {
+    const line = rows[r].map(c => String(c).toLowerCase()).join(" ");
+    if (planRowIdx === -1 && line.includes("kumulatif") && line.includes("rencana")) planRowIdx = r;
+    if (actRowIdx === -1 && line.includes("kumulatif") && line.includes("aktual")) actRowIdx = r;
+    if (weekRowIdx === -1) {
+      // baris minggu = minimal 3 sel yang isinya persis W1, W2, W3 ...
+      const weekCells = rows[r].filter(c => /^w\d+$/i.test(String(c).trim())).length;
+      if (weekCells >= 3) { weekRowIdx = r; monthRowIdx = r - 1; }
+    }
+  }
+  if (weekRowIdx === -1 || (planRowIdx === -1 && actRowIdx === -1)) return null;
+
+  // 2) Label + data per minggu
+  const labels = [], planData = [], actData = [];
+  let curMonth = "";
+  const round2 = v => Math.round(v * 100) / 100;
+
+  for (let c = 0; c < rows[weekRowIdx].length; c++) {
+    if (monthRowIdx >= 0 && rows[monthRowIdx][c]) {
+      const mStr = String(rows[monthRowIdx][c]).trim();
+      if (mStr.length >= 3 && !/^[0-9]+$/.test(mStr)) {
+        const m = mStr.replace(/[^A-Za-z]/g, "").substring(0, 3);
+        if (m) curMonth = m;
+      }
+    }
+    const wVal = String(rows[weekRowIdx][c] || "").trim();
+    if (!/^w\d+$/i.test(wVal)) continue;
+
+    labels.push((curMonth ? curMonth + " " : "") + wVal.toUpperCase());
+
+    const p = planRowIdx >= 0 ? cellToPct(grid[planRowIdx][c]) : null;
+    planData.push(p === null ? null : round2(p));
+
+    const a = actRowIdx >= 0 ? cellToPct(grid[actRowIdx][c]) : null;
+    actData.push(a === null ? null : round2(a));
+  }
+
+  // 3) Info header + KPI (Target / Aktual / Deviasi = sel di bawah judulnya)
+  let targetVal = "100.00%", actualVal = "0.00%", deviasiVal = "0.00%";
+  let projTitle = "", poDate = "", finishDate = "";
+  const below = (r, c) => (grid[r + 1] ? cellToPct(grid[r + 1][c]) : null);
+
+  for (let r = 0; r < Math.min(rows.length, 10); r++) {
+    const line = rows[r].map(c => String(c)).join(" ").trim();
+    if (r === 0 && rows[r][0]) projTitle = String(rows[r][0]).trim();
+    if (/TANGGAL PO|PO\s*:/i.test(line)) poDate = line;
+    if (/TARGET FINISH/i.test(line)) finishDate = line;
+
+    for (let c = 0; c < rows[r].length; c++) {
+      const txt = String(rows[r][c]).trim().toUpperCase();
+      if (txt === "TARGET") {
+        const v = below(r, c);
+        if (v !== null) targetVal = v.toFixed(2) + "%";
+      } else if (txt === "AKTUAL") {
+        const v = below(r, c);
+        if (v !== null) actualVal = v.toFixed(2) + "%";
+      } else if (txt.startsWith("DEVIASI")) {
+        const v = below(r, c);
+        if (v !== null) deviasiVal = (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+      }
+    }
+  }
+
+  // cadangan: kalau Aktual di header kosong, pakai nilai aktual terakhir
+  if (actualVal === "0.00%") {
+    const nz = actData.filter(v => v !== null && v > 0);
+    if (nz.length) actualVal = nz[nz.length - 1].toFixed(2) + "%";
+  }
+
+  return { labels, planData, actData, targetVal, actualVal, deviasiVal, projTitle, poDate, finishDate };
+}
+
+function renderSCurveChart(canvasId, scurveData) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || typeof Chart === "undefined") return;
+
+  if (window['chart_' + canvasId]) {
+    try { window['chart_' + canvasId].destroy(); } catch(e){}
+  }
+
+  window['chart_' + canvasId] = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: scurveData.labels,
+      datasets: [
+        {
+          label: 'Kumulatif Rencana (%)',
+          data: scurveData.planData,
+          borderColor: '#023E8A',
+          backgroundColor: 'rgba(2, 62, 138, 0.08)',
+          borderWidth: 2.5,
+          tension: 0.35,
+          fill: true,
+          pointBackgroundColor: '#001B48',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        },
+        {
+          label: 'Kumulatif Aktual (%)',
+          data: scurveData.actData,
+          borderColor: '#059669',
+          backgroundColor: 'rgba(5, 150, 105, 0.08)',
+          borderWidth: 2.5,
+          tension: 0.35,
+          fill: false,
+          pointBackgroundColor: '#047857',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: {
+            boxWidth: 10,
+            usePointStyle: true,
+            font: { family: 'Poppins', size: 11, weight: '600' }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              return ' ' + ctx.dataset.label + ': ' + (ctx.raw != null ? ctx.raw + '%' : '-');
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: { font: { size: 9.5, family: 'Inter' } }
+        },
+        y: {
+          min: 0,
+          suggestedMax: 100,
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: {
+            font: { size: 10, family: 'Inter' },
+            callback: function(v) { return v + '%'; }
+          }
+        }
+      }
+    }
+  });
+}
+
+
+/* ===== PREVIEW TIME SCHEDULE = TAMPILAN EXCEL ASLI ===== */
+let schedToken = 0;
+let schedXJS = null;
+const XL_THEME = ["FFFFFF","000000","E7E6E6","44546A","4472C4","ED7D31","A5A5A5","FFC000","5B9BD5","70AD47"];
+const XL_INDEXED = {8:"000000",9:"FFFFFF",10:"FF0000",11:"00FF00",12:"0000FF",13:"FFFF00",14:"FF00FF",15:"00FFFF",64:"000000"};
+
+function xlTint(hex, t) {
+  if (!t) return hex;
+  const c = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16));
+  return c.map(v => Math.max(0, Math.min(255, Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)))))
+          .map(v => v.toString(16).padStart(2, "0")).join("");
+}
+
+function xlColor(c) {
+  if (!c) return null;
+  let hex = null;
+  if (c.argb) hex = String(c.argb).slice(-6);
+  else if (c.theme != null) hex = xlTint(XL_THEME[c.theme] || "000000", c.tint);
+  else if (c.indexed != null) hex = XL_INDEXED[c.indexed] || null;
+  return hex ? "#" + hex : null;
+}
+
+function xlBorder(b) {
+  if (!b || !b.style) return null;
+  const w = { thin: 1, hair: 1, medium: 2, thick: 3, double: 3 }[b.style] || 1;
+  const st = /dash/i.test(b.style) ? "dashed" : (/dot|hair/i.test(b.style) ? "dotted" : (b.style === "double" ? "double" : "solid"));
+  return w + "px " + st + " " + (xlColor(b.color) || "#000");
+}
+
+function xlAddr(a) {
+  const m = /^([A-Z]+)(\d+)$/.exec(a);
+  let c = 0;
+  for (const ch of m[1]) c = c * 26 + ch.charCodeAt(0) - 64;
+  return { r: +m[2], c: c };
+}
+
+function xlText(cell) {
+  try {
+    const v = cell.value;
+    if (v === null || v === undefined) return "";
+    if (v instanceof Date) {
+      const f = String(cell.numFmt || ""), o = { timeZone: "UTC" };
+      if (/d/i.test(f)) o.day = "numeric";
+      if (/m/i.test(f)) o.month = "short";
+      if (/y/i.test(f)) o.year = "2-digit";
+      if (!o.day && !o.month && !o.year) { o.day = "2-digit"; o.month = "short"; o.year = "numeric"; }
+      return v.toLocaleDateString("id-ID", o);
+    }
+    return cell.text || "";
+  } catch (e) { return ""; }
+}
+
+function xlCellStyle(cell) {
+  const s = [];
+  const f = cell.fill;
+  if (f && f.type === "pattern" && f.pattern === "solid") {
+    const bg = xlColor(f.fgColor);
+    if (bg) s.push("background:" + bg);
+  }
+  const ft = cell.font || {};
+  if (ft.bold) s.push("font-weight:700");
+  if (ft.italic) s.push("font-style:italic");
+  if (ft.underline) s.push("text-decoration:underline");
+  if (ft.size) s.push("font-size:" + Math.round(ft.size * 1.333 * 10) / 10 + "px");
+  const fc = xlColor(ft.color);
+  if (fc) s.push("color:" + fc);
+  const al = cell.alignment || {};
+  if (al.horizontal) s.push("text-align:" + (al.horizontal === "centerContinuous" ? "center" : al.horizontal));
+  s.push("vertical-align:" + (al.vertical === "middle" || al.vertical === "center" ? "middle" : (al.vertical === "top" ? "top" : "bottom")));
+  if (al.wrapText) s.push("white-space:normal;word-break:break-word");
+  const b = cell.border || {};
+  [["top", "border-top"], ["left", "border-left"], ["bottom", "border-bottom"], ["right", "border-right"]]
+    .forEach(function (p) { const v = xlBorder(b[p[0]]); if (v) s.push(p[1] + ":" + v); });
+  return s.join(";");
+}
+
+function renderSchedSheet(idx) {
+  const content = document.getElementById("schedulePreviewContent");
+  const sheets = schedXJS && schedXJS.sheets;
+  if (!content || !sheets || !sheets[idx]) return;
+  const ws = sheets[idx];
+
+  const dim = ws.dimensions || {};
+  const rowCount = Math.min(dim.bottom || ws.rowCount || 1, 1000);
+  const colCount = Math.min(dim.right || ws.columnCount || 1, 300);
+
+  const merges = {}, skip = new Set();
+  ((ws.model && ws.model.merges) || []).forEach(function (rng) {
+    const p = rng.split(":"), a = xlAddr(p[0]), b = xlAddr(p[1] || p[0]);
+    merges[a.r + "," + a.c] = { rs: b.r - a.r + 1, cs: b.c - a.c + 1 };
+    for (let r = a.r; r <= b.r; r++) for (let c = a.c; c <= b.c; c++) if (r !== a.r || c !== a.c) skip.add(r + "," + c);
+  });
+
+  let totalW = 0, cols = "";
+  const hiddenCols = new Set();
+  for (let c = 1; c <= colCount; c++) {
+    const col = ws.getColumn(c);
+    if (col.hidden) { hiddenCols.add(c); continue; }
+    const w = Math.round((col.width || 8.43) * 7 + 5);
+    totalW += w;
+    cols += '<col style="width:' + w + 'px">';
+  }
+
+  let body = "";
+  for (let r = 1; r <= rowCount; r++) {
+    const row = ws.getRow(r);
+    if (row.hidden) continue;
+    const h = row.height ? Math.round(row.height * 1.333) : 20;
+    let tds = "";
+    for (let c = 1; c <= colCount; c++) {
+      if (hiddenCols.has(c) || skip.has(r + "," + c)) continue;
+      const cell = row.getCell(c), m = merges[r + "," + c];
+      tds += "<td" + (m && m.rs > 1 ? ' rowspan="' + m.rs + '"' : "") + (m && m.cs > 1 ? ' colspan="' + m.cs + '"' : "") +
+             ' style="' + xlCellStyle(cell) + '">' + escapeHTML(xlText(cell)) + "</td>";
+    }
+    body += '<tr style="height:' + h + 'px">' + tds + "</tr>";
+  }
+
+  const wrapId = "schedXlWrap";
+  delete xlZoomState[wrapId];
+  content.style.padding = "0";
+  content.style.textAlign = "left";
+  content.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap;">' +
+      '<span style="font-size:11px;font-weight:700;color:#334155;"><i class="fa-solid fa-table me-1"></i> ' + escapeHTML(ws.name) + "</span>" +
+      xlZoomBar(wrapId) +
+    "</div>" +
+    '<div id="' + wrapId + '" style="max-height:600px;overflow:auto;background:#fff;">' +
+      '<table class="sched-xl" style="width:' + totalW + 'px"><colgroup>' + cols + "</colgroup><tbody>" + body + "</tbody></table>" +
+    "</div>" +
+    ((dim.bottom > 1000) ? '<div class="dw-muted" style="padding:6px 10px;">Hanya 1000 baris pertama yang ditampilkan.</div>' : "");
+
+  const wrap = document.getElementById(wrapId);
+  if (totalW > wrap.clientWidth) zoomExcelTable(wrapId, "fit");
+}
+
+async function loadScheduleExcel(url) {
+  const my = ++schedToken;
+  const content = document.getElementById("schedulePreviewContent");
+  const selWrap = document.getElementById("scheduleSheetSelectWrap");
+  if (!content) return;
+  content.style.display = "block";
+  content.innerHTML = '<div class="text-muted text-center py-4"><i class="fa-solid fa-spinner fa-spin me-1"></i> Memuat isi Time Schedule...</div>';
+  if (selWrap) selWrap.innerHTML = "";
+
+  try {
+    const res = await fetch(url, { credentials: "same-origin", cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = await res.arrayBuffer();
+    if (my !== schedToken) return;
+
+    const u8 = new Uint8Array(buf);
+    const isXlsx = u8[0] === 0x50 && u8[1] === 0x4B;   // file xlsx = zip ("PK")
+
+    if (isXlsx && typeof ExcelJS !== "undefined") {
+      try {
+        const wb = new ExcelJS.Workbook();
+        await wb.xlsx.load(buf);
+        if (my !== schedToken) return;
+        const sheets = wb.worksheets.filter(w => w.state !== "hidden" && w.state !== "veryHidden");
+        if (!sheets.length) throw new Error("Tidak ada lembar kerja.");
+        schedXJS = { sheets: sheets };
+        if (selWrap) {
+          selWrap.innerHTML = sheets.length > 1
+            ? '<select class="form-select form-select-sm d-inline-block w-auto" onchange="renderSchedSheet(+this.value)">' +
+              sheets.map((s, i) => '<option value="' + i + '">Sheet: ' + escapeHTML(s.name) + "</option>").join("") + "</select>"
+            : '<span class="badge bg-light text-secondary border">Sheet: ' + escapeHTML(sheets[0].name) + "</span>";
+        }
+        renderSchedSheet(0);
+        return;
+      } catch (e) {
+        console.warn("ExcelJS gagal, pakai SheetJS:", e);
+      }
+    }
+
+    // cadangan (.xls atau ExcelJS gagal): tabel polos tanpa warna
+    await loadAndRenderExcel(url, "schedulePreviewContent", "scheduleSheetSelectWrap", false);
+  } catch (err) {
+    console.error("Gagal preview Time Schedule:", err);
+    content.innerHTML = '<div class="text-danger text-center py-3"><i class="fa-solid fa-triangle-exclamation me-1"></i> Gagal menampilkan Time Schedule: ' + escapeHTML(err.message) + "</div>";
+  }
+}
+
+function setScheduleToggleLabel(open) {
+  const btn = document.getElementById("btnToggleSchedulePreview");
+  if (btn) btn.innerHTML = open
+    ? '<i class="fa-solid fa-chevron-up"></i> Sembunyikan'
+    : '<i class="fa-solid fa-chevron-down"></i> Tampilkan';
+}
+
+// tampil otomatis untuk file AKTIF setiap halaman dimuat / setelah upload
+function renderSchedulePreview(active) {
+  const box = document.getElementById("schedulePreviewBox");
+  if (!box || !active || !active.id) { if (box) box.style.display = "none"; return; }
+  const title = document.getElementById("schedulePreviewTitle");
+  if (title) title.textContent = "Isi File: " + (active.file_name || "Time Schedule");
+  box.style.display = "block";
+  setScheduleToggleLabel(true);
+  loadScheduleExcel(scheduleUrl(active.id));
+}
+
+// tombol "Lihat" (file aktif maupun file lama di riwayat)
+function openScheduleFile(id) {
+  const f = projectFiles.schedule.find(x => Number(x.id) === Number(id));
+  const box = document.getElementById("schedulePreviewBox");
+  const title = document.getElementById("schedulePreviewTitle");
+  if (!box) return;
+  if (title) title.textContent = "Isi File: " + ((f && f.file_name) || "Time Schedule");
+  box.style.display = "block";
+  setScheduleToggleLabel(true);
+  loadScheduleExcel(scheduleUrl(id));
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function toggleSchedulePreview() {
+  const content = document.getElementById("schedulePreviewContent");
+  if (!content) return;
+  const hide = content.style.display !== "none";
+  content.style.display = hide ? "none" : "block";
+  setScheduleToggleLabel(!hide);
+}
+
+/* =====================================================
+   S-CURVE
+===================================================== */
+function scurveUrl(id) {
+  return "s_curve/file.php?id=" + encodeURIComponent(id);
+}
+
+function renderSCurve() {
+  const files = projectFiles.scurve || [];
+  const empty = document.getElementById("scurveEmpty");
+  const box = document.getElementById("scurveFile");
+  const status = document.getElementById("scurveStatus");
+  const active = files.find(f => Number(f.is_active) === 1);
+
+  if (!active) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.innerHTML = "Belum Diimport";
+    return;
+  }
+
+  empty.style.display = "none";
+  box.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tersedia';
+
+  document.getElementById("scurveFileName").textContent = active.file_name || "-";
+  document.getElementById("scurveUploadedAt").textContent = formatDateTimeFromDB(active.uploaded_at);
+  document.getElementById("scurveUploadedBy").textContent = active.uploaded_by_name || "PPIC";
+
+  document.getElementById("scurveActions").innerHTML = `
+    <button type="button" class="btn-history" onclick="openSCurveFile(${Number(active.id)})">
+      <i class="fa-solid fa-eye"></i> Lihat File
+    </button>
+    <button type="button" class="btn-history" onclick="downloadSCurveFile(${Number(active.id)})">
+      <i class="fa-solid fa-download"></i> Download
+    </button>
+    <button type="button" class="btn-history" onclick="openImportModal('scurve')">
+      <i class="fa-solid fa-rotate"></i> Ganti
+    </button>
+    <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick="deleteSCurveFile(${Number(active.id)})">
+      <i class="fa-solid fa-trash"></i> Hapus
+    </button>
+  `;
+
+  renderSCurveHistory();
+  renderSCurvePreview(active);
+}
+
+function renderSCurveHistory() {
+  const old = (projectFiles.scurve || [])
+    .filter(f => Number(f.is_active) !== 1)
+    .sort((a, b) => String(b.uploaded_at || "").localeCompare(String(a.uploaded_at || "")));
+
+  const histBox = document.getElementById("scurveHistoryBox");
+  const list = document.getElementById("scurveHistory");
+
+  if (!old.length) {
+    histBox.style.display = "none";
+    list.innerHTML = "";
+    return;
+  }
+
+  histBox.style.display = "block";
+  document.getElementById("scurveHistoryCount").textContent = `${old.length} file lama`;
+
+  list.innerHTML = old.map(f => `
+    <div class="history-item">
+      <div class="history-icon"><i class="fa-solid fa-lock"></i></div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(f.file_name)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(f.uploaded_at))}
+              <span class="separator">•</span>
+              Upload oleh <strong>${escapeHTML(f.uploaded_by_name || "PPIC")}</strong>
+            </div>
+          </div>
+          <span class="file-status file-locked"><i class="fa-solid fa-lock"></i> TERKUNCI</span>
+        </div>
+        <div class="history-replaced"><i class="fa-solid fa-lock"></i> File ini digantikan oleh versi terbaru.</div>
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick="openSCurveFile(${Number(f.id)})">
+            <i class="fa-solid fa-eye"></i> Lihat
+          </button>
+          <button type="button" class="btn-history" onclick="downloadSCurveFile(${Number(f.id)})">
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick="deleteSCurveFile(${Number(f.id)})">
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openSCurveFile(id) {
+  window.open(scurveUrl(id), "_blank", "noopener,noreferrer");
+}
+
+function downloadSCurveFile(id) {
+  const f = (projectFiles.scurve || []).find(x => Number(x.id) === Number(id));
+  const link = document.createElement("a");
+  link.href = scurveUrl(id);
+  link.download = (f && f.file_name) || "s-curve";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+async function deleteSCurveFile(id) {
+  const f = (projectFiles.scurve || []).find(x => Number(x.id) === Number(id));
+  if (!f) return;
+
+  const others = (projectFiles.scurve || []).length > 1;
+  const msg = Number(f.is_active) === 1
+    ? `Hapus S-Curve AKTIF "${f.file_name}"?` +
+      (others ? "\nVersi terbaru yang tersisa akan menjadi AKTIF lagi." : "\nProject akan belum punya S-Curve.") +
+      "\nTindakan ini tidak bisa dibatalkan."
+    : `Hapus file lama "${f.file_name}"? Tindakan ini tidak bisa dibatalkan.`;
+
+  if (!await simConfirm(msg)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("s_curve/delete.php", { method: "POST", body: formData });
+    showToast("File S-Curve berhasil dihapus.");
+    await loadProjectDetail();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus file S-Curve.", "error");
+  }
+}
+
+function renderSCurvePreview(active) {
+  const previewBox = document.getElementById("scurvePreviewBox");
+  const contentEl = document.getElementById("scurvePreviewContent");
+  const selectWrapEl = document.getElementById("scurveSheetSelectWrap");
+  if (!previewBox || !contentEl) return;
+
+  if (!active || !active.id) {
+    previewBox.style.display = "none";
+    return;
+  }
+
+  previewBox.style.display = "block";
+  const ext = String(active.file_name || "").split(".").pop().toLowerCase();
+  const isImage = ["png", "jpg", "jpeg"].includes(ext) || active.file_type === "image";
+  const isPdf = ext === "pdf";
+
+  if (selectWrapEl) selectWrapEl.innerHTML = "";
+
+  if (isImage) {
+    contentEl.innerHTML = `
+      <div style="padding:10px;">
+        <img src="${scurveUrl(active.id)}"
+             alt="Preview S-Curve"
+             class="img-fluid"
+             style="max-width:100%;max-height:500px;border-radius:10px;box-shadow:0 4px 18px rgba(0,27,72,.12);border:1px solid var(--line);">
+      </div>
+    `;
+  } else if (isPdf) {
+    contentEl.innerHTML = `
+      <iframe src="${scurveUrl(active.id)}"
+              style="width:100%;height:480px;border:none;border-radius:8px;">
+      </iframe>
+    `;
+  } else {
+    // Spreadsheet
+    loadAndRenderExcel(scurveUrl(active.id), "scurvePreviewContent", "scurveSheetSelectWrap", true);
+  }
+}
+
+function toggleSCurvePreview() {
+  const content = document.getElementById("scurvePreviewContent");
+  const btn = document.getElementById("btnToggleSCurvePreview");
+  if (!content || !btn) return;
+
+  if (content.style.display === "none") {
+    content.style.display = "block";
+    btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Sembunyikan';
+  } else {
+    content.style.display = "none";
+    btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Tampilkan';
+  }
+}
+
+/* =====================================================
+   DRAWING
+   Sumber data: drawing/list.php (dikelompokkan per nomor drawing).
+   PPIC hanya melihat (View). Upload & revisi dilakukan Drafter.
+   Revisi dimulai dari Rev.0, lalu Rev.1, Rev.2, dst.
+===================================================== */
+async function loadDrawings() {
+  if (!currentProjectData) return;
+
+  try {
+    const result = await fetchJSON(
+      "drawing/list.php?project_id=" +
+      encodeURIComponent(currentProjectData.id) + "&sort=recent&store=1"
+    );
+    drawingGroups = Array.isArray(result.data) ? result.data : [];
+    drawingsOk = true;     /* [KUNCI] */
+  } catch (error) {
+    console.error("Gagal memuat drawing:", error);
+    drawingGroups = [];
+    drawingsOk = false;    /* [KUNCI] */
+    showToast(error.message || "Gagal memuat drawing.", "error");
+  }
+
+  await loadShortcuts();
+  await loadBatches();   // loadBatches juga merender Drawing Aktif (dikelompokkan per folder upload)
+}
+
+/* ---------- DATA PENDUKUNG: riwayat upload (untuk folder lama) & pintasan ---------- */
+let batches = [];
+let shortcuts = [];
+
+async function loadBatches() {
+  try {
+    const result = await fetchJSON("drawing/history.php?project_id=" + encodeURIComponent(currentProjectData.id));
+    batches = Array.isArray(result.data) ? result.data : [];
+    // id folder bisa bernama lain di history.php: samakan menjadi b.id
+    batches.forEach(b => {
+      if (b.id == null) {
+        const alt = b.batch_id ?? b.upload_batch_id ?? b.upload_id ?? b.folder_id;
+        if (alt != null) b.id = alt;
+      }
+    });
+  } catch (e) { batches = []; }
+  renderDrawings();
+}
+
+async function loadShortcuts() {
+  shortcuts = [];   // PPIC read-only: fitur pintasan tidak dipakai di halaman ini
+}
+
+/* ---------- ELEMEN KECIL ---------- */
+function dwThumb(row) {
+  if (row && row.is_image && row.pdf_url) {
+    return `<a href="${escapeHTML(row.pdf_url)}" target="_blank" rel="noopener"><img class="dw-thumb" loading="lazy" src="${escapeHTML(row.pdf_url)}" alt=""></a>`;
+  }
+  if (row && row.pdf_url) {
+    return `<span class="dw-thumb dw-thumb-ico"><i class="fa-solid fa-file-pdf"></i></span>`;
+  }
+  return `<span class="dw-thumb dw-thumb-ico"><i class="fa-regular fa-image"></i></span>`;
+}
+
+function dwBadge(row) {
+  if (!row || !row.badge) return "";
+  return row.badge === "baru"
+    ? `<span class="dw-badge new">Baru</span>`
+    : `<span class="dw-badge upd">Diperbarui</span>`;
+}
+
+// Nama tampil drawing = nama file yang DIUPLOAD paling baru (dibaca dari nama simpanan di server).
+// Kalau sama dengan nomor drawing, tampil seperti biasa; kalau revisi memakai nama file baru, nama baru itulah yang tampil.
+function dwName(number, row) {
+  const num = String(number), r = row || {};
+  const ps = [r.pdf_path, r.dwg_path].filter(Boolean);
+  if (!ps.length) return num;
+  const stamp = x => { const m = String(x).match(/_(\d{14})_[0-9a-f]{6}\.[A-Za-z0-9]+$/i); return m ? m[1] : ""; };
+  ps.sort((x, y) => stamp(y).localeCompare(stamp(x)));
+  const base = String(ps[0]).split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/, "").replace(/_\d{14}_[0-9a-f]{6}$/i, "");
+  return (!base || base === num.replace(/[^A-Za-z0-9_-]/g, "_")) ? num : base;
+}
+
+// Riwayat revisi untuk pintasan drawing (kunci: id pintasan)
+const scOpen = new Set();
+function scHistToggle(id) {
+  id = Number(id);
+  if (scOpen.has(id)) scOpen.delete(id); else scOpen.add(id);
+  renderDrawings();
+}
+
+function dwLink(url, icon, text, locked) {
+  if (!url) return `<span class="dw-dash">–</span>`;
+  return `<a class="btn-history ${locked ? "locked-view" : ""}" href="${escapeHTML(url)}" target="_blank" rel="noopener"><i class="${icon}"></i> ${text}</a>`;
+}
+
+function dwToggle(key) {
+  if (dwOpen.has(key)) dwOpen.delete(key); else dwOpen.add(key);
+  renderDrawings();
+}
+
+function dwGoto(page) {
+  dwPage = page;
+  renderDrawings();
+}
+
+function dwPagerHtml(total, page) {
+  const pages = Math.ceil(total / DW_PAGE_SIZE);
+  if (pages <= 1) return "";
+  return `<div class="dw-pager">
+    <button type="button" class="btn-history" ${page <= 1 ? "disabled" : ""} onclick="dwGoto(${page - 1})">&lsaquo; Sebelumnya</button>
+    <span class="dw-muted">Halaman ${page} dari ${pages}</span>
+    <button type="button" class="btn-history" ${page >= pages ? "disabled" : ""} onclick="dwGoto(${page + 1})">Berikutnya &rsaquo;</button>
+  </div>`;
+}
+
+function dwHistoryRow(group) {
+  const hist = [...(group.history || [])].sort(
+    (x, y) => Number(y.revision_number) - Number(x.revision_number)
+  );
+
+  const rows = hist.map(h => `
+    <tr class="revision-old">
+      <td>
+        <span class="dw-lock"><i class="fa-solid fa-lock"></i> Rev.${Number(h.revision_number)} Terkunci</span>
+        <div class="dw-muted">${escapeHTML(dwName(group.drawing_number, h))}</div>
+      </td>
+      <td>
+        ${escapeHTML(formatDateTimeFromDB(h.uploaded_at))}<br>
+        <span class="dw-muted">Upload oleh ${escapeHTML(h.uploaded_by_name || "Drafter")}</span>
+      </td>
+      <td>${dwLink(h.pdf_url, "fa-solid fa-eye", "Lihat", true)}</td>
+      <td>${dwLink(h.dwg_url, "fa-solid fa-download", "DWG", true)}</td>
+    </tr>
+  `).join("");
+
+  return `
+    <tr>
+      <td colspan="6" style="background:#f8fbff;">
+        <div class="dw-muted" style="margin-bottom:8px;">
+          Versi sebelumnya dari <b>${escapeHTML(group.drawing_number)}</b>
+          <span class="dw-lock"><i class="fa-solid fa-lock"></i> hanya terlihat oleh PPIC &amp; Drafter</span>
+        </div>
+        <div class="table-responsive">
+          <table class="revision-table">
+            <thead>
+              <tr><th>REVISI</th><th>TANGGAL & JAM</th><th>GAMBAR / PDF</th><th>DWG</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+/* ---------- FOLDER (pohon folder, termasuk subfolder) & PINTASAN ----------
+   Kunci folder: path "Induk/Sub" (dari nama folder saat upload) atau "batch:<id>" untuk upload lama.
+   Pintasan hanya REFERENSI (nomor drawing / path folder): file asli tidak digandakan. */
+const openFolder = new Set();     // kunci folder yang isinya sedang dibuka
+const openSc = new Set();         // pintasan folder yang isinya sedang dibuka
+const folderPage = {};            // halaman tabel di dalam tiap folder
+const NONE_KEY = "__none__";
+const MAX_DEPTH = 8;
+let nodeReg = [];                 // folder yang sedang digambar (tombol memakai indeks ini)
+let assignCache = new Map();      // nomor drawing (lowercase) -> kunci folder upload lama
+let fullTree = { nodes: new Map(), roots: [] };
+const lc = s => String(s).toLowerCase();
+
+function batchKey(b) { return "batch:" + String(b.id != null ? b.id : b.started_at); }
+function gotoFolderPage(ni, p) { const e = nodeReg[ni]; if (!e) return; folderPage[e.ns + e.node.key] = p; renderDrawings(); }
+function toggleFolder(ni) { const e = nodeReg[ni]; if (!e) return; const k = e.ns + e.node.key; openFolder.has(k) ? openFolder.delete(k) : openFolder.add(k); renderDrawings(); }
+function toggleSc(k) { openSc.has(k) ? openSc.delete(k) : openSc.add(k); renderDrawings(); }
+
+function folderPagerHtml(ni, total, page) {
+  const pages = Math.ceil(total / DW_PAGE_SIZE);
+  if (pages <= 1) return "";
+  return `<div class="dw-pager">
+    <button type="button" class="btn-history" ${page <= 1 ? "disabled" : ""} onclick="gotoFolderPage(${ni},${page - 1})">&lsaquo; Sebelumnya</button>
+    <span class="dw-muted">Halaman ${page} dari ${pages}</span>
+    <button type="button" class="btn-history" ${page >= pages ? "disabled" : ""} onclick="gotoFolderPage(${ni},${page + 1})">Berikutnya &rsaquo;</button>
+  </div>`;
+}
+
+// Upload lama (tanpa nama folder): kelompokkan per upload
+function buildAssign() {
+  const m = new Map();
+  batches.forEach(b => {
+    const key = batchKey(b);
+    (b.items || []).forEach(it => {
+      if (!it.is_active) return;
+      const n = lc(it.drawing_number);
+      if (!m.has(n)) m.set(n, key);
+    });
+  });
+  assignCache = m;
+  return m;
+}
+
+function homeKey(g) {
+  const fn = g.active && g.active.folder_name;
+  if (fn) return fn;
+  return assignCache.get(lc(g.drawing_number)) || NONE_KEY;
+}
+
+// Bangun pohon folder dari drawing aktif (+ folder tujuan pintasan)
+function buildTree(list, scs) {
+  const nodes = new Map(), roots = [];
+  const ensure = key => {
+    let n = nodes.get(key); if (n) return n;
+    if (key === NONE_KEY) {
+      n = { key: key, name: "Drawing lainnya (tanpa folder)", legacy: null, children: [], ds: [], latest: "" };
+      nodes.set(key, n); roots.push(n); return n;
+    }
+    if (key.indexOf("batch:") === 0) {
+      const b = batches.find(x => batchKey(x) === key) || null;
+      n = { key: key, name: b ? formatDateTimeFromDB(b.started_at) : "Upload", legacy: b, children: [], ds: [], latest: "" };
+      nodes.set(key, n); roots.push(n); return n;
+    }
+    const i = key.lastIndexOf("/"), pk = i > 0 ? key.slice(0, i) : null;
+    n = { key: key, name: key.slice(i + 1), legacy: null, children: [], ds: [], latest: "" };
+    nodes.set(key, n);
+    if (pk) ensure(pk).children.push(n); else roots.push(n);
+    return n;
+  };
+  list.forEach(g => ensure(homeKey(g)).ds.push(g));
+  scs.forEach(s => ensure(s.dest_folder));
+  const walk = n => {
+    n.children.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    let l = "";
+    n.ds.forEach(g => { const t = String(g.active.uploaded_at || ""); if (t > l) l = t; });
+    n.children.forEach(c => { walk(c); if (c.latest > l) l = c.latest; });
+    n.latest = l;
+  };
+  roots.forEach(walk);
+  roots.sort((a, b) => {
+    if (a.key === NONE_KEY) return 1; if (b.key === NONE_KEY) return -1;
+    return String(b.latest).localeCompare(String(a.latest));
+  });
+  return { nodes: nodes, roots: roots };
+}
+
+function countNode(n) { return n.ds.length + n.children.reduce((s, c) => s + countNode(c), 0); }
+function rootKeyOf(key) { return (key === NONE_KEY || key.indexOf("batch:") === 0) ? key : key.split("/")[0]; }
+function folderLabel(n) {
+  if (n.legacy) return n.name + " • " + (n.legacy.uploaded_by_name || "Drafter");
+  return n.key === NONE_KEY ? n.name : n.key;
+}
+
+// Siklus: folder tujuan berada di dalam folder asli (langsung / lewat pintasan lain)
+function inside(x, t) { return x === t || (t.indexOf("batch:") !== 0 && x.indexOf(t + "/") === 0); }
+function wouldCycle(dest, target) {
+  const queue = [target], seen = new Set();
+  while (queue.length) {
+    const t = queue.pop();
+    if (seen.has(t)) continue; seen.add(t);
+    if (inside(dest, t)) return true;
+    shortcuts.forEach(s => { if (s.target_type === "folder" && inside(s.dest_folder, t)) queue.push(s.target_ref); });
+  }
+  return false;
+}
+
+/* ---------- MENU TIGA TITIK ---------- */
+/* PPIC hanya melihat drawing: tidak ada menu tindakan / pintasan. */
+function dotsBtn() { return ""; }
+
+/* ---------- TAMPILAN ---------- */
+function scIcon(inner) { return `<span class="dw-ico-wrap">${inner}<span class="dw-sc-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>`; }
+
+function scDrawingRow(s, o) {
+  const g = drawingGroups.find(x => lc(x.drawing_number) === lc(s.target_ref));
+  const menu = o.readonly ? "" : dotsBtn("menuShortcut(event," + Number(s.id) + ")");
+  if (!g || !g.active) {
+    return `<tr class="dw-sc-row"><td style="white-space:nowrap">${scIcon('<span class="dw-thumb dw-thumb-ico dw-thumb-sc"><i class="fa-regular fa-file"></i></span>')}<b>${escapeHTML(s.target_ref)}</b> <span class="dw-lock">Drawing asli tidak tersedia</span></td><td>–</td><td>–</td><td>–</td><td>–</td><td style="white-space:nowrap">${menu}</td></tr>`;
+  }
+  const a = g.active;   // selalu versi aktif terbaru
+  const nh = (g.history || []).length, openH = !o.readonly && nh > 0 && scOpen.has(Number(s.id));
+  const hbtn = (!o.readonly && nh) ? `<button type="button" class="btn-history locked-view" onclick="scHistToggle(${Number(s.id)})"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat (${nh})</button> ` : "";
+  return `<tr class="dw-sc-row"><td style="white-space:nowrap">${scIcon(dwThumb(a))}<b>${escapeHTML(dwName(g.drawing_number, a))}</b> <span class="dw-sc-chip">Pintasan</span>${dwBadge(a)}</td>
+    <td><span class="revision-number">Rev.${Number(a.revision_number)}</span></td>
+    <td>${escapeHTML(formatDateTimeFromDB(a.uploaded_at))}</td>
+    <td>${dwLink(a.pdf_url, "fa-solid fa-eye", "Lihat", false)}</td>
+    <td>${dwLink(a.dwg_url, "fa-solid fa-download", "DWG", false)}</td>
+    <td style="white-space:nowrap">${hbtn}${menu}</td></tr>${openH ? dwHistoryRow(g) : ""}`;
+}
+
+function shortcutsHtml(list, o) {
+  const dr = list.filter(s => s.target_type === "drawing"), fo = list.filter(s => s.target_type === "folder");
+  let h = "";
+  if (dr.length) h += `<div class="table-responsive"><table class="revision-table"><thead><tr><th>NO. DRAWING</th><th>REVISI</th><th>DIUPLOAD</th><th>GAMBAR / PDF</th><th>DWG</th><th></th></tr></thead><tbody>${dr.map(s => scDrawingRow(s, o)).join("")}</tbody></table></div>`;
+  h += fo.map(s => scFolderItem(s, o)).join("");
+  return h;
+}
+
+// Pintasan folder: isi folder asli (termasuk subfolder) bisa dibuka dari folder tujuan
+function scFolderItem(s, o) {
+  const id = Number(s.id), menu = o.readonly ? "" : dotsBtn("menuShortcut(event," + id + ")");
+  const t = fullTree.nodes.get(s.target_ref);
+  if (!t) {
+    return `<div class="dw-sc-folder"><div class="dw-folder-head"><div class="dw-folder-left">${scIcon('<div class="dw-folder-ico"><i class="fa-solid fa-folder"></i></div>')}
+      <div><span class="dw-folder-name">${escapeHTML(s.target_ref)}</span> <span class="dw-lock">Folder asli tidak tersedia</span></div></div>${menu}</div></div>`;
+  }
+  const k = o.ns + "sc" + id, open = openSc.has(k);
+  let body = "";
+  if (open) {
+    if (o.depth >= MAX_DEPTH) body = `<div class="dw-folder-body"><div class="dw-muted">Tingkat pintasan terlalu dalam, isi tidak ditampilkan.</div></div>`;
+    else {
+      const o2 = { ns: k + ":", readonly: true, depth: o.depth + 1, scs: shortcuts, forceOpen: false };
+      const ni = nodeReg.length; nodeReg.push({ node: t, ns: o2.ns });
+      body = folderBody(t, o2, ni, o2.ns + t.key);
+    }
+  }
+  return `<div class="dw-sc-folder"><div class="dw-folder-head"><div class="dw-folder-left">${scIcon('<div class="dw-folder-ico"><i class="fa-solid fa-folder"></i></div>')}
+    <div><span class="dw-folder-name">${escapeHTML(t.legacy ? folderLabel(t) : t.name)}</span> <span class="dw-sc-chip">Pintasan folder</span><div class="dw-muted">${countNode(t)} drawing aktif (di lokasi asli)</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn-history" onclick="toggleSc('${k}')"><i class="fa-solid fa-chevron-${open ? "up" : "down"}"></i> ${open ? "Tutup" : "Buka isi folder"}</button>${menu}</div></div>${body}</div>`;
+}
+
+// satu baris drawing aktif (PPIC: hanya lihat; Revisi dilakukan Drafter)
+function drawingRowHtml(g) {
+  const a = g.active, key = String(g.drawing_number), n = (g.history || []).length;
+  const open = dwOpen.has(key) && n > 0;
+  const main = `<tr>
+    <td style="white-space:nowrap">${dwThumb(a)}<b>${escapeHTML(dwName(g.drawing_number, a))}</b>${dwBadge(a)}</td>
+    <td><span class="revision-number">Rev.${Number(a.revision_number)}</span></td>
+    <td>${escapeHTML(formatDateTimeFromDB(a.uploaded_at))}${a.uploaded_by_name ? `<br><span class="dw-muted">${escapeHTML(a.uploaded_by_name)}</span>` : ""}</td>
+    <td>${dwLink(a.pdf_url, "fa-solid fa-eye", "Lihat", false)}</td>
+    <td>${dwLink(a.dwg_url, "fa-solid fa-download", "DWG", false)}</td>
+    <td style="white-space:nowrap">${n ? `<button type="button" class="btn-history locked-view" data-key="${escapeHTML(key)}" onclick="dwToggle(this.dataset.key)"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat (${n})</button> ` : ""}${dotsBtn("menuDrawing(event,this.dataset.key)", key)}</td>
+  </tr>`;
+  return main + (open ? dwHistoryRow(g) : "");
+}
+
+// baris hanya-lihat (dipakai di dalam pintasan folder)
+function roRowHtml(g) {
+  const a = g.active;
+  return `<tr><td style="white-space:nowrap">${dwThumb(a)}<b>${escapeHTML(dwName(g.drawing_number, a))}</b>${dwBadge(a)}</td>
+    <td><span class="revision-number">Rev.${Number(a.revision_number)}</span></td>
+    <td>${escapeHTML(formatDateTimeFromDB(a.uploaded_at))}</td>
+    <td>${dwLink(a.pdf_url, "fa-solid fa-eye", "Lihat", false)}</td>
+    <td>${dwLink(a.dwg_url, "fa-solid fa-download", "DWG", false)}</td><td></td></tr>`;
+}
+
+// Isi satu folder: subfolder, lalu drawing, lalu pintasan yang diletakkan di folder ini
+function folderBody(n, o, ni, okey) {
+  const myScs = o.scs.filter(s => s.dest_folder === n.key);
+  let inner = "";
+  if (n.children.length) inner += n.children.map(c => renderFolder(c, o)).join("");
+  if (n.ds.length) {
+    const fp = Math.min(Math.max(folderPage[okey] || 1, 1), Math.ceil(n.ds.length / DW_PAGE_SIZE));
+    folderPage[okey] = fp;
+    const rows = n.ds.slice((fp - 1) * DW_PAGE_SIZE, fp * DW_PAGE_SIZE).map(o.readonly ? roRowHtml : drawingRowHtml).join("");
+    inner += `<div class="table-responsive" style="margin-top:${n.children.length ? 10 : 0}px"><table class="revision-table"><thead><tr><th>NO. DRAWING</th><th>REVISI</th><th>DIUPLOAD</th><th>GAMBAR / PDF</th><th>DWG</th><th>${o.readonly ? "" : "AKSI"}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="dw-muted" style="margin-top:8px">Menampilkan ${(fp - 1) * DW_PAGE_SIZE + 1}–${Math.min(fp * DW_PAGE_SIZE, n.ds.length)} dari ${n.ds.length} drawing di folder ini</div>
+      ${folderPagerHtml(ni, n.ds.length, fp)}`;
+  } else if (!n.children.length && !myScs.length) {
+    inner += `<div class="dw-muted">Tidak ada drawing aktif di folder ini.</div>`;
+  }
+  if (myScs.length) inner += `<div class="dw-muted" style="margin:14px 0 8px"><i class="fa-solid fa-link"></i> Pintasan di folder ini</div>` + shortcutsHtml(myScs, o);
+  return `<div class="dw-folder-body">${inner}</div>`;
+}
+
+function renderFolder(n, o) {
+  if (o.depth > MAX_DEPTH) return "";
+  const ni = nodeReg.length; nodeReg.push({ node: n, ns: o.ns });
+  const okey = o.ns + n.key, open = o.forceOpen || openFolder.has(okey);
+  const b = n.legacy, total = countNode(n), nsub = n.children.length;
+  const myScs = o.scs.filter(s => s.dest_folder === n.key);
+  const sub = (b ? escapeHTML(b.uploaded_by_name || "Drafter") + " &bull; " : "") + total + " drawing aktif" +
+    (nsub ? " &bull; " + nsub + " subfolder" : "") + (myScs.length ? " &bull; " + myScs.length + " pintasan" : "");
+  const head = `<div class="dw-folder-head">
+    <div class="dw-folder-left"><div class="dw-folder-ico"><i class="fa-solid fa-folder${open ? "-open" : ""}"></i></div>
+      <div><span class="dw-folder-name">${escapeHTML(n.name)}</span><div class="dw-muted">${sub}</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      ${b && b.baru ? `<span class="dw-chip ok">${b.baru} baru</span>` : ""}
+      ${b && b.revisi ? `<span class="dw-chip rev">${b.revisi} revisi</span>` : ""}
+      <button type="button" class="btn-history" onclick="toggleFolder(${ni})"><i class="fa-solid fa-chevron-${open ? "up" : "down"}"></i> ${open ? "Tutup" : "Buka isi folder"}</button>
+      ${(o.readonly || n.key === NONE_KEY) ? "" : dotsBtn("menuFolder(event," + ni + ")")}
+    </div></div>`;
+  const body = open ? folderBody(n, Object.assign({}, o, { depth: o.depth + 1 }), ni, okey) : "";
+  return `<div class="dw-folder-item" data-fkey="${escapeHTML(o.ns ? "" : n.key)}">${head}${body}</div>`;
+}
+
+// Drawing Aktif: folder yang diupload (beserta subfolder), isinya dibuka lewat tombol di sampingnya
+function renderDrawings() {
+  const box = document.getElementById("drawingList");
+  if (!box) return;
+
+  const filter = document.getElementById("dwFilter").value;
+  const q = (document.getElementById("dwSearch").value || "").trim().toLowerCase();
+
+  const actives = drawingGroups.filter(g => g.active);
+  let list = filter === "updated" ? actives.filter(g => g.active.badge) : actives;
+  if (q) list = list.filter(g => String(g.drawing_number).toLowerCase().includes(q) || dwName(g.drawing_number, g.active).toLowerCase().includes(q));
+
+  document.getElementById("drawingCount").textContent = `${actives.length} drawing`;
+
+  buildAssign();
+  fullTree = buildTree(actives, shortcuts);
+
+  // pintasan yang ikut tampil sesuai pencarian / filter (pintasan folder hanya tampil tanpa pencarian & filter)
+  const scAllowed = s => {
+    if (filter === "all" && !q) return true;
+    if (s.target_type !== "drawing") return false;
+    if (q && !lc(s.target_ref).includes(q)) return false;
+    if (filter === "updated") { const g = drawingGroups.find(x => lc(x.drawing_number) === lc(s.target_ref)); return !!(g && g.active && g.active.badge); }
+    return true;
+  };
+  const scs = shortcuts.filter(scAllowed);
+  const tree = (filter === "all" && !q) ? fullTree : buildTree(list, scs);
+  nodeReg = [];
+
+  if (!tree.roots.length) {
+    box.innerHTML = `<div class="dw-muted">${
+      q ? `Tidak ada drawing yang cocok dengan "${escapeHTML(q)}".`
+        : filter === "updated" ? "Tidak ada drawing yang baru / diperbarui dalam 24 jam terakhir."
+        : "Belum ada drawing aktif untuk project ini."
+    }</div>`;
+    return;
+  }
+
+  const pages = Math.ceil(tree.roots.length / DW_PAGE_SIZE);
+  if (dwPage > pages) dwPage = pages;
+  if (dwPage < 1) dwPage = 1;
+  const slice = tree.roots.slice((dwPage - 1) * DW_PAGE_SIZE, dwPage * DW_PAGE_SIZE);
+  const o = { ns: "", readonly: false, depth: 0, scs: scs, forceOpen: !!q };   // saat mencari, folder yang cocok otomatis terbuka
+
+  box.innerHTML = slice.map(n => renderFolder(n, o)).join("") +
+    `<div class="dw-muted" style="margin-top:8px">Menampilkan folder ${(dwPage - 1) * DW_PAGE_SIZE + 1}–${Math.min(dwPage * DW_PAGE_SIZE, tree.roots.length)} dari ${tree.roots.length} folder</div>` +
+    dwPagerHtml(tree.roots.length, dwPage);
+}
+
+/* =====================================================
+   SERVER FILE ACTION
+===================================================== */
+function openServerFile(path, name) {
+  if (!path) {
+    showToast("File tidak tersedia.", "error");
+    return;
+  }
+  window.open(path, "_blank", "noopener,noreferrer");
+}
+
+function downloadServerFile(path, name) {
+  if (!path) {
+    showToast("File tidak tersedia.", "error");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = path;
+  link.download = name || "download";
+  link.target = "_blank";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/* =====================================================
+   REPORT KE WAREHOUSE
+   Setiap upload = 1 report terkirim (tidak saling menimpa).
+   Gagal memuat report tidak boleh menggagalkan seluruh halaman.
+===================================================== */
+function warehouseReportUrl(id, download) {
+  return "warehouse_report/file.php?id=" + encodeURIComponent(id) + (download ? "&download=1" : "");
+}
+
+function warehouseReportIcon(name) {
+  const ext = String(name || "").split(".").pop().toLowerCase();
+  if (ext === "pdf") return "fa-file-pdf";
+  if (ext === "xlsx" || ext === "xls" || ext === "csv") return "fa-file-excel";
+  if (ext === "doc" || ext === "docx") return "fa-file-word";
+  return "fa-file";
+}
+
+async function loadWarehouseReports() {
+  if (!currentProjectData?.id) return;
+
+  try {
+    const result = await fetchJSON(
+      "warehouse_report/list.php?project_id=" + encodeURIComponent(currentProjectData.id)
+    );
+    warehouseReports = Array.isArray(result.data) ? result.data : [];
+    renderWarehouseReports();
+  } catch (error) {
+    console.error("Gagal memuat report warehouse:", error);
+    warehouseReports = [];
+    renderWarehouseReports(error.message || "Report warehouse tidak dapat dimuat.");
+  }
+}
+
+function renderWarehouseReports(errorMessage) {
+  const empty = document.getElementById("wrEmpty");
+  const box = document.getElementById("wrListBox");
+  const status = document.getElementById("wrStatus");
+  const list = document.getElementById("wrList");
+  const files = warehouseReports;
+
+  list.innerHTML = "";
+
+  if (errorMessage) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.textContent = "Gagal Dimuat";
+    empty.querySelector(".import-title").textContent = "Report tidak dapat dimuat";
+    empty.querySelector(".import-desc").textContent = errorMessage;
+    return;
+  }
+
+  empty.querySelector(".import-title").textContent = "Belum ada report yang dikirim";
+  empty.querySelector(".import-desc").innerHTML =
+    "Upload report project untuk dikirim ke Warehouse dan Produksi.<br>Format: XLSX / XLS / PDF / DOC / DOCX / CSV";
+
+  if (!files.length) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.textContent = "Belum Ada Report";
+    return;
+  }
+
+  empty.style.display = "none";
+  box.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + files.length + " Report Terkirim";
+  document.getElementById("wrCount").textContent = files.length + " report";
+
+  files.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "history-item" + (index === 0 ? " active-file" : "");
+    const rev = Number(file.rev_no) || 0;
+    // diperbarui Produksi (Upload Update): versi berlaku + riwayat versi sebelumnya
+    const updHtml = rev > 0 ? `
+        <div class="history-replaced" style="background:#f0faf5;border-color:#cdeedd;color:#05854e">
+          <i class="fa-solid fa-pen-to-square"></i>
+          Diperbarui <strong>${escapeHTML(file.updated_by_name || "Produksi")}</strong> (Produksi) • ${escapeHTML(formatDateTimeFromDB(file.updated_at))}
+          ${file.update_note ? `<div style="margin-top:4px;color:#475569">Catatan: ${escapeHTML(file.update_note)}</div>` : ""}
+        </div>` : "";
+    const histHtml = (file.versions || []).length ? `
+        <details style="margin-top:8px;font-size:12px;color:#475569">
+          <summary style="cursor:pointer;color:#0466C8;font-weight:600"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat versi (${file.versions.length})</summary>
+          ${file.versions.map(v => `
+            <div style="padding:6px 0;border-bottom:1px dashed #e4eaf2">
+              <span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#fff4d6;color:#a16207;font-size:10.5px;font-weight:700">${v.rev_no > 0 ? "Report " + v.rev_no : "Asli dari PPIC"}</span>
+              ${escapeHTML(v.file_name)} • ${v.uploaded_role === "produksi" ? "Produksi" : "PPIC"} •${escapeHTML(formatDateTimeFromDB(v.uploaded_at))}
+              ${v.note ? `<div style="color:#8493a8">${escapeHTML(v.note)}</div>` : ""}
+              <a href="warehouse_report/file.php?v=${v.id}" target="_blank" rel="noopener" style="font-weight:600">Lihat</a> ·
+              <a href="warehouse_report/file.php?v=${v.id}&download=1" style="font-weight:600">Download</a>
+            </div>`).join("")}
+        </details>` : "";
+
+    item.innerHTML = `
+      <div class="history-icon">
+        <i class="fa-solid ${warehouseReportIcon(file.file_name)}"></i>
+      </div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(file.file_name)} ${rev > 0 ? `<span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#fff4d6;color:#a16207;font-size:10.5px;font-weight:700;vertical-align:middle">Report ${rev}</span>` : ""}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(file.uploaded_at))}
+              <span class="separator">•</span>
+              Dikirim oleh <strong>${escapeHTML(file.uploaded_by_name || "PPIC")}</strong>
+              <span class="separator">•</span>
+              Penerima: <strong>Warehouse &amp; Produksi</strong>
+            </div>
+          </div>
+          <span class="file-status file-ready">
+            <i class="fa-solid ${file.done_at ? "fa-circle-check" : rev > 0 ? "fa-pen-to-square" : "fa-paper-plane"}"></i>
+            ${file.done_at ? "SELESAI DIUPDATE PRODUKSI" : rev > 0 ? "DIPERBARUI PRODUKSI" : "TERKIRIM"}
+          </span>
+        </div>
+
+        ${file.note ? `<div class="history-replaced"><i class="fa-solid fa-comment-dots"></i> ${escapeHTML(file.note)}</div>` : ""}
+        ${updHtml}
+        ${file.done_at ? `
+        <div class="history-replaced" style="background:#e4f8ee;border-color:#b7e8cf;color:#05854e">
+          <i class="fa-solid fa-circle-check"></i>
+          <strong>Selesai diupdate</strong> • ditandai ${escapeHTML(file.done_by_name || "Produksi")} (Produksi) • ${escapeHTML(formatDateTimeFromDB(file.done_at))}
+        </div>` : ""}
+        ${histHtml}
+
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick='openServerFile(${JSON.stringify(warehouseReportUrl(file.id))}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-eye"></i> Lihat
+          </button>
+          <button type="button" class="btn-history" onclick='downloadServerFile(${JSON.stringify(warehouseReportUrl(file.id, true))}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick='deleteWarehouseReport(${file.id}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    `;
+
+    list.appendChild(item);
+  });
+}
+
+async function deleteWarehouseReport(id, name) {
+  if (!await simConfirm(`Hapus report "${name}"? Report beserta semua versi update Produksi ikut hilang dari Warehouse dan Produksi dan tidak bisa dikembalikan.`)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("warehouse_report/delete.php", { method: "POST", body: formData });
+    showToast("Report berhasil dihapus.");
+    await loadWarehouseReports();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus report.", "error");
+  }
+}
+
+/* =====================================================
+   KONSEP KE WAREHOUSE & QC
+   File Excel, hanya dikirim ke Warehouse dan QC.
+   Setiap upload = 1 file terkirim (tidak saling menimpa).
+===================================================== */
+function konsepUrl(id) {
+  return "konsep/API.php?action=file&id=" + encodeURIComponent(id);
+}
+
+async function loadKonsep() {
+  if (!currentProjectData?.id) return;
+
+  try {
+    const result = await fetchJSON(
+      "konsep/API.php?action=list&project_id=" + encodeURIComponent(currentProjectData.id)
+    );
+    konsepFiles = Array.isArray(result.data) ? result.data : [];
+    renderKonsep();
+  } catch (error) {
+    console.error("Gagal memuat Konsep:", error);
+    konsepFiles = [];
+    renderKonsep(error.message || "Konsep tidak dapat dimuat.");
+  }
+}
+
+function renderKonsep(errorMessage) {
+  const empty = document.getElementById("knEmpty");
+  const box = document.getElementById("knListBox");
+  const status = document.getElementById("knStatus");
+  const list = document.getElementById("knList");
+  const files = konsepFiles;
+
+  list.innerHTML = "";
+
+  if (errorMessage) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.textContent = "Gagal Dimuat";
+    empty.querySelector(".import-title").textContent = "Konsep tidak dapat dimuat";
+    empty.querySelector(".import-desc").textContent = errorMessage;
+    return;
+  }
+
+  empty.querySelector(".import-title").textContent = "Belum ada file Konsep yang dikirim";
+  empty.querySelector(".import-desc").innerHTML =
+    "Upload file Konsep untuk dikirim ke Warehouse dan QC.<br>Format: XLSX / XLS";
+
+  if (!files.length) {
+    empty.style.display = "block";
+    box.style.display = "none";
+    status.className = "file-status file-process";
+    status.textContent = "Belum Ada Konsep";
+    return;
+  }
+
+  empty.style.display = "none";
+  box.style.display = "block";
+  status.className = "file-status file-ready";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + files.length + " Konsep Terkirim";
+  document.getElementById("knCount").textContent = files.length + " file";
+
+  files.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "history-item" + (index === 0 ? " active-file" : "");
+
+    item.innerHTML = `
+      <div class="history-icon">
+        <i class="fa-solid fa-file-excel"></i>
+      </div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(file.file_name)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(file.uploaded_at))}
+              <span class="separator">•</span>
+              Dikirim oleh <strong>${escapeHTML(file.uploaded_by_name || "PPIC")}</strong>
+              <span class="separator">•</span>
+              Penerima: <strong>Warehouse &amp; QC</strong>
+            </div>
+          </div>
+          <span class="file-status file-ready">
+            <i class="fa-solid fa-paper-plane"></i>
+            TERKIRIM
+          </span>
+        </div>
+
+        ${file.note ? `<div class="history-replaced"><i class="fa-solid fa-comment-dots"></i> ${escapeHTML(file.note)}</div>` : ""}
+
+        <div class="history-actions">
+          <button type="button" class="btn-history" onclick='downloadServerFile(${JSON.stringify(konsepUrl(file.id))}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button type="button" class="btn-history" style="color:#dc2626;border-color:#fecaca;" onclick='deleteKonsep(${file.id}, ${JSON.stringify(file.file_name)})'>
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    `;
+
+    list.appendChild(item);
+  });
+}
+
+/* =====================================================
+   REVISI DARI QC (hanya yang ditujukan ke PPIC; qc/list.php menyaring per role)
+===================================================== */
+async function loadQcRevisions() {
+  const body = document.getElementById("qrBody");
+  const status = document.getElementById("qrStatus");
+  if (!body || !currentProjectData?.id) return;
+
+  let rows = [];
+  try {
+    const result = await fetchJSON("qc/list.php?project_id=" + encodeURIComponent(currentProjectData.id));
+    rows = Array.isArray(result.data) ? result.data : [];
+  } catch (error) {
+    status.className = "file-status file-process";
+    status.textContent = "Gagal Dimuat";
+    body.innerHTML = `<div style="text-align:center;color:#b42318;font-size:12.5px;padding:18px 0;">${escapeHTML(error.message || "Revisi dari QC tidak dapat dimuat.")}</div>`;
+    return;
+  }
+
+  if (!rows.length) {
+    status.className = "file-status file-ready";
+    status.textContent = "Tidak Ada Revisi";
+    body.innerHTML = '<div style="text-align:center;color:#8493a8;font-size:12.5px;padding:18px 0;">Belum ada revisi dari QC untuk project ini.</div>';
+    return;
+  }
+
+  status.className = "file-status file-process";
+  status.innerHTML = '<i class="fa-solid fa-comment-dots"></i> ' + rows.length + " Revisi";
+
+  body.innerHTML = rows.map((r, index) => `
+    <div class="history-item${index === 0 ? " active-file" : ""}">
+      <div class="history-icon"><i class="fa-solid fa-file-pdf"></i></div>
+      <div class="history-content">
+        <div class="history-top">
+          <div>
+            <div class="history-name">${escapeHTML(r.type_label || r.document_type)}</div>
+            <div class="history-meta">
+              ${escapeHTML(formatDateTimeFromDB(r.uploaded_at))}
+              <span class="separator">•</span>
+              Dikirim oleh <strong>${escapeHTML(r.uploaded_by_name || "QC")}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="history-replaced"><i class="fa-solid fa-comment-dots"></i> ${escapeHTML(r.revision_note)}</div>
+        <div class="history-actions">
+          <a class="btn-history" href="${escapeHTML(r.file_url)}" target="_blank" rel="noopener" style="text-decoration:none">
+            <i class="fa-solid fa-eye"></i> Lihat PDF
+          </a>
+          <a class="btn-history" href="${escapeHTML(r.file_url)}&download=1" style="text-decoration:none">
+            <i class="fa-solid fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* =====================================================
+   PEMAKAIAN BARANG (dari stok Warehouse, hanya lihat)
+===================================================== */
+function usFmt(n) {
+  return (Number(n) || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+}
+
+/* hanya mencatat barang yang diambil dari gudang untuk project (KELUAR di stok) */
+function renderUsage(rows, supported, errorMessage) {
+  const body = document.getElementById("usBody");
+  const status = document.getElementById("usStatus");
+  const msg = (text, color) =>
+    `<div style="text-align:center;color:${color || "#8493a8"};font-size:12.5px;padding:18px 0;">${escapeHTML(text)}</div>`;
+
+  if (errorMessage) {
+    status.className = "file-status file-process";
+    status.textContent = "Gagal Dimuat";
+    body.innerHTML = msg(errorMessage, "#b42318");
+    return;
+  }
+
+  if (supported === false) {
+    status.className = "file-status file-process";
+    status.textContent = "Belum Aktif";
+    body.innerHTML = msg("Fitur project di stok barang belum diaktifkan oleh admin.");
+    return;
+  }
+
+  if (!rows.length) {
+    status.className = "file-status file-process";
+    status.textContent = "Belum Ada";
+    body.innerHTML = msg("Belum ada barang yang diambil dari gudang untuk project ini.");
+    return;
+  }
+
+  status.className = "file-status file-ready";
+  status.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${rows.length} Barang`;
+
+  const tr = rows.map(r => `
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;">
+        <div style="font-weight:600;color:#0f172a;">${escapeHTML(r.name)}</div>
+        <div style="font-size:11px;color:#8493a8;">${escapeHTML(r.code)}</div>
+      </td>
+      <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;text-align:right;font-weight:700;color:#05854e;white-space:nowrap;">${usFmt(r.out_qty)} ${escapeHTML(r.unit)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;white-space:nowrap;">${escapeHTML(formatDateTimeFromDB(r.last_at))}</td>
+    </tr>`).join("");
+
+  const th = "padding:9px 12px;background:#f8fafc;color:#56637a;font-size:10.5px;font-weight:600;text-transform:uppercase;border-bottom:1px solid #e4eaf2;";
+  body.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <thead><tr>
+          <th style="${th}text-align:left;">Barang</th>
+          <th style="${th}text-align:right;">Jumlah</th>
+          <th style="${th}text-align:left;">Update Terakhir</th>
+        </tr></thead>
+        <tbody>${tr}</tbody>
+      </table>
+    </div>`;
+}
+
+async function loadUsage() {
+  if (!currentProjectData?.id) return;
+
+  try {
+    const result = await fetchJSON(
+      "warehouse_stock/API.php?action=project_usage&project_id=" + encodeURIComponent(currentProjectData.id)
+    );
+    renderUsage(Array.isArray(result.data) ? result.data : [], result.supported !== false);
+  } catch (error) {
+    // gagal memuat pemakaian barang tidak boleh menggagalkan halaman
+    console.error("Gagal memuat pemakaian barang:", error);
+    renderUsage([], true, error.message || "Pemakaian barang tidak dapat dimuat.");
+  }
+}
+
+/* ---------- EXPORT EXCEL: BARANG KELUAR (hanya baca dari stok Warehouse) ---------- */
+function usFileSafe(t) {
+  return String(t || "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "project";
+}
+
+function usStamp(v) {
+  const m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  return m ? m[3] + "/" + m[2] + "/" + m[1] + " " + m[4] + ":" + m[5] : String(v || "");
+}
+
+function usNowParts() {
+  const d = new Date();
+  const z = n => String(n).padStart(2, "0");
+  return {
+    date: d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()),
+    text: z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " " + z(d.getHours()) + ":" + z(d.getMinutes())
+  };
+}
+
+async function exportUsage() {
+  if (!currentProjectData?.id) return;
+
+  const btn = document.getElementById("usExport");
+  btn.disabled = true;
+
+  try {
+    const res = await fetchJSON(
+      "warehouse_stock/API.php?action=project_out&project_id=" + encodeURIComponent(currentProjectData.id)
+    );
+
+    if (res.supported === false) {
+      showToast("Fitur project di stok barang belum aktif.", "error");
+      return;
+    }
+
+    const rows = Array.isArray(res.data) ? res.data : [];
+    if (!rows.length) {
+      showToast("Belum ada barang yang diambil untuk project ini.", "error");
+      return;
+    }
+
+    /* ringkasan: total keluar per barang */
+    const sum = {};
+    const order = [];
+    rows.forEach(r => {
+      if (!sum[r.code]) {
+        sum[r.code] = { code: r.code, name: r.name, unit: r.unit, qty: 0, last: "" };
+        order.push(r.code);
+      }
+      sum[r.code].qty = Math.round((sum[r.code].qty + Number(r.qty)) * 100) / 100;
+      if (String(r.created_at || "") > sum[r.code].last) sum[r.code].last = String(r.created_at || "");
+    });
+    const summary = order
+      .map(k => sum[k])
+      .sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name));
+
+    const now = usNowParts();
+    const fname = "Pemakaian-Barang_" + usFileSafe(currentProjectData.po_number) + "_" + now.date;
+
+    /* Excel bergaya (usage-export.js / ExcelJS) */
+    if (window.trdExportUsageExcel && await trdExportUsageExcel({
+      project: currentProjectData, summary, rows, nowText: now.text, fname, stamp: usStamp
+    })) {
+      showToast("File Excel berhasil dibuat.");
+      return;
+    }
+
+    /* cadangan: Excel polos (.xlsx) kalau ExcelJS gagal dimuat */
+    if (typeof XLSX !== "undefined") {
+      const s1 = [
+        ["PEMAKAIAN BARANG - " + (currentProjectData.project_name || "")],
+        ["PO", currentProjectData.po_number || ""],
+        ["Diexport", now.text],
+        [],
+        ["No", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Update Terakhir"]
+      ];
+      summary.forEach((r, i) => s1.push([i + 1, r.code, r.name, r.qty, r.unit, usStamp(r.last)]));
+      s1.push([]);
+      s1.push(["", "", "Total jenis barang", summary.length]);
+
+      const s2 = [["No", "Tanggal & Waktu", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Dicatat Oleh"]];
+      rows.forEach((r, i) => s2.push([i + 1, usStamp(r.created_at), r.code, r.name, Number(r.qty), r.unit, r.user_name]));
+
+      const ws1 = XLSX.utils.aoa_to_sheet(s1);
+      const ws2 = XLSX.utils.aoa_to_sheet(s2);
+      ws1["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 38 }, { wch: 15 }, { wch: 10 }, { wch: 17 }];
+      ws2["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 18 }, { wch: 38 }, { wch: 15 }, { wch: 10 }, { wch: 20 }];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws1, "Ringkasan");
+      XLSX.utils.book_append_sheet(wb, ws2, "Detail Transaksi");
+      XLSX.writeFile(wb, fname + ".xlsx");
+      showToast("File Excel berhasil dibuat.");
+      return;
+    }
+
+    /* cadangan: CSV (bisa dibuka di Excel) kalau pustaka Excel gagal dimuat */
+    const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [["No", "Tanggal & Waktu", "Kode Barang", "Nama Barang", "Jumlah", "Satuan", "Dicatat Oleh"].map(q).join(";")];
+    rows.forEach((r, i) => {
+      lines.push([i + 1, usStamp(r.created_at), r.code, r.name, String(r.qty).replace(".", ","), r.unit, r.user_name].map(q).join(";"));
+    });
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    showToast("Pustaka Excel tidak termuat, file dibuat dalam format CSV.");
+  } catch (error) {
+    showToast(error.message || "Gagal membuat file Excel.", "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("usExport").addEventListener("click", exportUsage);
+
+async function deleteKonsep(id, name) {
+  if (!await simConfirm(`Hapus file Konsep "${name}"? File juga hilang dari Warehouse dan QC dan tidak bisa dikembalikan.`)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("konsep/API.php?action=delete", { method: "POST", body: formData });
+    showToast("File Konsep berhasil dihapus.");
+    await loadKonsep();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus file Konsep.", "error");
+  }
+}
+
+/* =====================================================
+   DELETE KOK / NESTING FILE
+===================================================== */
+async function deleteKokFile(id, name) {
+  if (!await simConfirm(`Hapus file KOK "${name}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("KOK/delete.php", { method: "POST", body: formData });
+    showToast("File KOK berhasil dihapus.");
+    await loadProjectDetail();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus file KOK.", "error");
+  }
+}
+
+async function deleteNestingFile(id, name) {
+  if (!await simConfirm(`Hapus file Nesting "${name}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    await fetchJSON("nesting/delete.php", { method: "POST", body: formData });
+    showToast("File Nesting berhasil dihapus.");
+    await loadProjectDetail();
+  } catch (error) {
+    showToast(error.message || "Gagal menghapus file Nesting.", "error");
+  }
+}
+
+/* =====================================================
+   IMPORT MODAL
+===================================================== */
+function openImportModal(type) {
+  /* [KUNCI] penjaga: KOK & Nesting tidak bisa dibuka selama belum ada drawing aktif */
+  if ((type === "kok" || type === "nesting") && docsLocked()) {
+    showToast("Terkunci: drawing belum tersedia. Menunggu Drafter mengupload drawing.", "error");
+    return;
+  }
+
+  currentImportType = type;
+  selectedFile = null;
+
+  const modalElement = document.getElementById("importModal");
+  const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+  const title = document.getElementById("importModalTitle");
+  const subtitle = document.getElementById("importModalSubtitle");
+  const zoneText = document.getElementById("uploadZoneText");
+  const fileInput = document.getElementById("fileInput");
+
+  if (type === "kok") {
+    title.textContent = "Import Kartu Order Kerja";
+    subtitle.textContent = `Upload file KOK ke ${currentPO}`;
+    zoneText.textContent = "Format yang didukung: XLSX / XLS / PDF";
+    fileInput.accept = ".xlsx,.xls,.pdf";
+    } else if (type === "scurve") {
+    title.textContent = "Import S-Curve";
+    subtitle.textContent = `Upload file S-Curve ke ${currentPO}`;
+    zoneText.textContent = "Format yang didukung: XLSX / XLS / PNG / JPG / PDF";
+    fileInput.accept = ".xlsx,.xls,.png,.jpg,.jpeg,.pdf";
+  } else if (type === "schedule") {
+    title.textContent = "Import Time Schedule";
+    subtitle.textContent = `Upload file Time Schedule ke ${currentPO}`;
+    zoneText.textContent = "Format yang didukung: XLSX / XLS";
+    fileInput.accept = ".xlsx,.xls";
+  } else if (type === "warehouse") {
+    title.textContent = "Upload Report ke Warehouse & Produksi";
+    subtitle.textContent = `Kirim report project ${currentPO} ke Warehouse dan Produksi`;
+    zoneText.textContent = "Format: XLSX / XLS / PDF / DOC / DOCX / CSV";
+    fileInput.accept = ".xlsx,.xls,.pdf,.doc,.docx,.csv";
+  } else if (type === "konsep") {
+    title.textContent = "Upload Konsep";
+    subtitle.textContent = `Kirim file Konsep project ${currentPO} ke Warehouse dan QC`;
+    zoneText.textContent = "Format: XLSX / XLS";
+    fileInput.accept = ".xlsx,.xls";
+  } else {
+    title.textContent = "Import Nesting";
+    subtitle.textContent = `Upload file Nesting ke ${currentPO}`;
+    zoneText.textContent = "Format: NC / NC1 / DXF / DWG / PDF / XLSX / XLS / ZIP";
+    fileInput.accept = ".nc,.nc1,.dxf,.dwg,.pdf,.xlsx,.xls,.zip";
+  }
+
+  const isWarehouse = type === "warehouse";
+  const isKonsep = type === "konsep";
+  const isSend = isWarehouse || isKonsep;
+  document.getElementById("wrNoteBox").style.display = isSend ? "block" : "none";
+  document.getElementById("importInfoBox").style.display = isSend ? "none" : "block";
+  document.getElementById("wrNote").value = "";
+  document.getElementById("wrNoteLabel").textContent = isKonsep
+    ? "Catatan untuk Warehouse dan QC (opsional)"
+    : "Catatan untuk Warehouse dan Produksi (opsional)";
+  document.getElementById("wrNote").placeholder = isKonsep
+    ? "Contoh: Konsep sesuai KOK dan nesting terbaru."
+    : "Contoh: Mohon siapkan material sesuai report ini.";
+  document.getElementById("importConfirmButton").innerHTML = isWarehouse
+    ? '<i class="fa-solid fa-paper-plane"></i> Kirim ke Warehouse &amp; Produksi'
+    : isKonsep
+      ? '<i class="fa-solid fa-paper-plane"></i> Kirim ke Warehouse &amp; QC'
+      : '<i class="fa-solid fa-file-import"></i> Import File';
+
+  fileInput.value = "";
+  document.getElementById("uploadPreview").classList.remove("show");
+  document.getElementById("importConfirmButton").disabled = true;
+  modal.show();
+}
+
+document.getElementById("chooseFileButton").addEventListener("click", function(event) {
+  event.stopPropagation();
+  document.getElementById("fileInput").click();
+});
+
+document.getElementById("uploadZone").addEventListener("click", function(event) {
+  if (event.target.closest("#chooseFileButton")) return;
+  document.getElementById("fileInput").click();
+});
+
+document.getElementById("fileInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const ext = file.name.split(".").pop().toLowerCase();
+  const allowedKOK = ["xlsx", "xls", "pdf"];
+  const allowedNesting = ["nc", "nc1", "dxf", "dwg", "pdf", "xlsx", "xls", "zip"];
+
+  if (currentImportType === "kok" && !allowedKOK.includes(ext)) {
+    showToast("Format KOK harus XLSX, XLS, atau PDF.", "error");
+    return;
+  }
+
+    const allowedSCurve = ["xlsx", "xls", "png", "jpg", "jpeg", "pdf"];
+  if (currentImportType === "scurve" && !allowedSCurve.includes(ext)) {
+    showToast("Format S-Curve harus XLSX, XLS, PNG, JPG, atau PDF.", "error");
+    return;
+  }
+
+  if (currentImportType === "schedule" && !["xlsx", "xls"].includes(ext)) {
+    showToast("Format Time Schedule harus XLSX atau XLS.", "error");
+    return;
+  }
+
+  if (currentImportType === "warehouse" && !["xlsx", "xls", "pdf", "doc", "docx", "csv"].includes(ext)) {
+    showToast("Format report harus XLSX, XLS, PDF, DOC, DOCX, atau CSV.", "error");
+    return;
+  }
+
+  if (currentImportType === "konsep" && !["xlsx", "xls"].includes(ext)) {
+    showToast("Format Konsep harus XLSX atau XLS.", "error");
+    return;
+  }
+
+  if (currentImportType === "nesting" && !allowedNesting.includes(ext)) {
+    showToast("Format file Nesting tidak didukung.", "error");
+    return;
+  }
+
+  selectedFile = file;
+  document.getElementById("uploadPreviewName").textContent = file.name;
+  document.getElementById("uploadPreviewSize").textContent = formatFileSize(file.size);
+  document.getElementById("uploadPreview").classList.add("show");
+  document.getElementById("importConfirmButton").disabled = false;
+});
+
+document.getElementById("importConfirmButton").addEventListener("click", confirmImport);
+
+/* =====================================================
+   UPLOAD KOK / NESTING KE DATABASE
+===================================================== */
+async function confirmImport() {
+  if (!selectedFile || !currentImportType || !currentProjectData?.id) return;
+
+  const button = document.getElementById("importConfirmButton");
+  button.disabled = true;
+
+  try {
+    const formData = new FormData();
+    formData.append("project_id", currentProjectData.id);
+    formData.append("file", selectedFile);
+
+    const isWarehouse = currentImportType === "warehouse";
+    const isKonsep = currentImportType === "konsep";
+    if (isWarehouse || isKonsep) {
+      formData.append("note", document.getElementById("wrNote").value.trim());
+    }
+
+    const endpoint = currentImportType === "kok"
+      ? "KOK/upload.php"
+      : currentImportType === "scurve"
+        ? "s_curve/upload.php"
+        : currentImportType === "schedule"
+          ? "time_schedule/upload.php"
+          : isWarehouse
+            ? "warehouse_report/upload.php"
+            : isKonsep
+              ? "konsep/API.php?action=upload"
+              : "nesting/upload.php";
+
+    const result = await fetchJSON(endpoint, {
+      method: "POST",
+      body: formData
+    });
+
+    const typeText = currentImportType === "kok" ? "KOK"
+      : currentImportType === "scurve" ? "S-Curve"
+      : currentImportType === "schedule" ? "Time Schedule" : "Nesting";
+    showToast(isWarehouse
+      ? "Report berhasil dikirim ke Warehouse dan Produksi."
+      : isKonsep
+        ? "Konsep berhasil dikirim ke Warehouse dan QC."
+        : `${typeText} berhasil diimport ke database.`);
+
+    const modal = bootstrap.Modal.getInstance(document.getElementById("importModal"));
+    if (modal) modal.hide();
+
+    selectedFile = null;
+    currentImportType = null;
+
+    // Ambil ulang project + KOK + Nesting + Drawing dari database.
+    await loadProjectDetail();
+
+  } catch (error) {
+    console.error("Upload gagal:", error);
+    showToast(error.message || "Gagal mengupload file.", "error");
+    button.disabled = false;
+  }
+}
+
+document.getElementById("importModal").addEventListener("hidden.bs.modal", function() {
+  selectedFile = null;
+  currentImportType = null;
+  document.getElementById("wrNote").value = "";
+  document.getElementById("fileInput").value = "";
+  document.getElementById("uploadPreview").classList.remove("show");
+  document.getElementById("importConfirmButton").disabled = true;
+});
+
+/* =====================================================
+   TIME SCHEDULE
+===================================================== */
+function viewSchedule() {
+  window.location.href = "ppic-time-schedule.html";   // halaman Time Schedule (semua project)
+}
+
+/* =====================================================
+   INITIAL
+===================================================== */
+document.addEventListener("DOMContentLoaded", function() {
+  // Dari notifikasi drawing: ?filter=updated langsung menyaring drawing yang baru / diperbarui.
+  if (new URLSearchParams(window.location.search).get("filter") === "updated") {
+    const f = document.getElementById("dwFilter");
+    if (f) f.value = "updated";
+  }
+  loadProjectDetail();
+});
+</script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

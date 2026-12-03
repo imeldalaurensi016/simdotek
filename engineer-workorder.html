@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Work Order Engineer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:#f4f7fb;color:#1e293b;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.stat-number,.project-table,.po-number{font-family:'Inter',sans-serif}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%);padding:28px 18px;color:#fff;z-index:1000;box-shadow:5px 0 25px rgba(0,27,72,.14)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 25px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:25px}
+.brand-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border-radius:12px;font-size:18px}
+.brand-text{line-height:1.25}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+.brand-subtitle{font-size:11px;font-weight:500;opacity:.8;margin-top:3px}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:22px;background:rgba(255,255,255,.10);border-radius:12px}
+.user-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;color:#023E8A;border-radius:50%;font-size:14px;font-weight:700}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;opacity:.8;margin-top:2px}
+.menu-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;opacity:.6;padding:0 12px;margin-bottom:10px}
+.menu{list-style:none;padding:0;margin:0}
+.menu li{margin-bottom:5px}
+.menu-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500;transition:all .25s ease}
+.menu-link i{width:19px;text-align:center;font-size:14px}
+.menu-link:hover{color:#fff;background:rgba(255,255,255,.12);transform:translateX(2px)}
+.menu-link.active{color:#023E8A;background:#fff;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sidebar-bottom{position:absolute;bottom:22px;left:18px;right:18px}
+.logout-link{display:flex;align-items:center;gap:13px;padding:12px 13px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-radius:10px;transition:all .25s ease}
+.logout-link:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* MAIN + TOPBAR */
+.main-content{margin-left:255px;min-height:100vh;padding:0 32px 35px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf2;margin-bottom:28px}
+.page-title h1{font-size:24px;font-weight:600;color:#0f172a;margin:0}
+.page-title p{font-size:13px;color:#56637a;margin:4px 0 0}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.notification{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #dde6f0;background:#fff;color:#475569;border-radius:11px;cursor:pointer;transition:all .25s ease}
+.notification:hover{color:#0466C8;border-color:#bfdbfe;background:#f8fbff}
+.notification-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;background:#0466C8;color:#fff;border-radius:50%;font-size:9px;font-weight:600;border:2px solid #fff}
+.profile-mini{display:flex;align-items:center;gap:9px}
+.profile-avatar{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#023E8A,#0466C8);color:#fff;border-radius:50%;font-size:13px;font-weight:600}
+.profile-info strong{display:block;font-size:13px;font-weight:600}
+.profile-info span{display:block;font-size:11px;color:#94a3b8;margin-top:1px}
+
+/* WELCOME */
+.welcome-box{position:relative;overflow:hidden;padding:25px 28px;border-radius:18px;background:linear-gradient(135deg,#001B48,#023E8A,#0466C8);color:#fff;margin-bottom:25px;box-shadow:0 12px 30px rgba(0,74,173,.18)}
+.welcome-box::after{content:'';position:absolute;width:220px;height:220px;right:-80px;top:-120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.welcome-box h2{position:relative;z-index:1;font-size:20px;font-weight:600;margin-bottom:5px}
+.welcome-box p{position:relative;z-index:1;font-size:13px;opacity:.9;margin:0}
+
+/* STAT */
+.stat-card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;padding:20px;height:100%;box-shadow:0 5px 18px rgba(15,23,42,.045);transition:all .25s ease}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,23,42,.08)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.stat-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:15px}
+.icon-blue{background:#e8f1fd;color:#0466C8}.icon-orange{background:#fff1e6;color:#ea580c}.icon-purple{background:#f2edfd;color:#7c3aed}.icon-green{background:#e4f8ee;color:#059669}
+.stat-label{color:#56637a;font-size:12.5px;font-weight:500}
+.stat-number{color:#0f172a;font-size:28px;font-weight:700;line-height:1.15;margin-top:4px}
+.stat-desc{margin-top:8px;font-size:11.5px;color:#8493a8}
+
+/* SECTION */
+.section-card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.045)}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid #edf1f7}
+.section-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#1e293b}
+.section-title i{color:#0466C8;font-size:13px}
+.section-link{color:#0466C8;font-size:12px;font-weight:600}
+.section-link:hover{text-decoration:underline}
+
+/* ATTENTION */
+.attention-item{display:flex;align-items:center;gap:13px;padding:14px 20px;border-bottom:1px solid #f1f5f9}
+.attention-item:last-child{border-bottom:none}
+.attention-icon{width:37px;height:37px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff1e6;color:#ea580c;border-radius:10px;font-size:13px}
+.attention-content{flex:1;min-width:0}
+.attention-content strong{display:block;font-size:13px;font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attention-content span{display:block;margin-top:3px;color:#56637a;font-size:11.5px}
+.btn-detail{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;transition:all .2s ease;white-space:nowrap}
+.btn-detail:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+
+/* TABLE + STATUS */
+.table-wrapper{overflow-x:auto}
+.project-table{width:100%;margin:0;border-collapse:collapse}
+.project-table th{padding:12px 20px;background:#f8fafc;color:#56637a;font-size:10.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;border-bottom:1px solid #e4eaf2;text-align:left}
+.project-table td{padding:14px 20px;color:#3b4759;font-size:12.5px;vertical-align:middle;border-bottom:1px solid #f1f5f9}
+.project-table tbody tr:last-child td{border-bottom:none}
+.project-table tbody tr:hover{background:#fbfdff}
+.po-number{color:#023E8A;font-weight:700}
+.project-name{color:#0f172a;font-weight:500;font-family:'Poppins',sans-serif}
+.cell-sub{display:block;margin-top:2px;color:#8493a8;font-size:11px}
+.empty-cell{text-align:center!important;color:#8493a8!important;padding:30px 20px!important}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.status::before{content:'';width:6px;height:6px;border-radius:50%}
+.status-ready{background:#e4f8ee;color:#05854e}.status-ready::before{background:#10b981}
+.status-process{background:#fff1e6;color:#c2410c}.status-process::before{background:#f97316}
+.status-info{background:#e8f1fd;color:#0452a3}.status-info::before{background:#0466C8}
+.status-wait{background:#f1f5f9;color:#56637a}.status-wait::before{background:#94a3b8}
+
+/* RESPONSIVE */
+@media(max-width:992px){.sidebar{width:220px}.main-content{margin-left:220px;padding-left:22px;padding-right:22px}.profile-info{display:none}}
+@media(max-width:768px){.sidebar{width:72px;padding:20px 10px}.brand{justify-content:center;padding-left:0;padding-right:0}.brand-text,.user-box,.menu-title,.menu-link span,.logout-link span{display:none}.menu-link,.logout-link{justify-content:center;padding:12px}.menu-link i,.logout-link i{margin:0}.sidebar-bottom{left:10px;right:10px}.main-content{margin-left:72px;padding:0 16px 25px}.topbar{height:70px}.page-title h1{font-size:19px}.page-title p{font-size:10px}.welcome-box{padding:20px}}
+@media(max-width:576px){.profile-info{display:none}.welcome-box h2{font-size:17px}.stat-number{font-size:22px}}
+
+/* ---- Work Order Engineer ---- */
+.status-danger{background:#fee4e2;color:#b42318}.status-danger::before{background:#ef4444}
+.status-wait{background:#f1f5f9;color:#475569}.status-wait::before{background:#94a3b8}
+.wo-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wo-search{height:38px;width:230px;border:1px solid #dde6f0;border-radius:20px;padding:0 14px;font-size:12.5px;outline:none}
+.wo-search:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+.wo-select{height:38px;border:1px solid #dde6f0;border-radius:20px;padding:0 12px;font-size:12.5px;background:#fff;outline:none}
+.countdown{font-family:'Inter',sans-serif;font-weight:700;font-size:12.5px;color:#475569;white-space:nowrap}
+.countdown.warn{color:#c2410c}.countdown.crit{color:#b42318}
+.det-row{display:grid;grid-template-columns:210px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.det-row:last-child{border-bottom:0}.det-row .k{color:#8493a8;font-size:12px}
+.det-head{font-size:12px;font-weight:600;color:#0466C8;margin:16px 0 4px}
+.review-box{background:#f8fbff;border:1px solid #d3e4fa;border-radius:14px;padding:16px;margin-top:18px}
+.review-box textarea{width:100%;min-height:80px;border:1px solid #dde6f0;border-radius:10px;padding:10px 12px;font-size:13px;outline:none;resize:vertical}
+.review-box textarea:focus{border-color:#0466C8;box-shadow:0 0 0 3px rgba(4,102,200,.12)}
+.btn-act{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:0;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;color:#fff;transition:all .2s ease}
+.btn-act:disabled{opacity:.6;cursor:not-allowed}
+.btn-ok{background:#059669}.btn-ok:hover:not(:disabled){background:#047857}
+.btn-no{background:#dc2626}.btn-no:hover:not(:disabled){background:#b91c1c}
+.btn-plain{background:#fff;color:#475569;border:1px solid #dde6f0}.btn-plain:hover:not(:disabled){background:#f1f5f9}
+.note-info{border-radius:12px;padding:12px 14px;font-size:12.5px;margin-bottom:14px}
+.note-wait{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.note-ret{background:#fef2f2;border:1px solid #fecaca;color:#7a1d16}
+.note-ok{background:#ecfdf3;border:1px solid #abefc6;color:#05603a}
+
+/* ---- Dokumen Work Order (tampilan seperti PDF form) ---- */
+.doc-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.doc-wrap{background:#e9eef5;border-radius:12px;padding:16px;overflow-x:auto}
+.wo-doc{background:#fff;color:#000;max-width:794px;min-width:620px;margin:0 auto;padding:26px 34px 30px;border:1px solid #cbd5e1;box-shadow:0 4px 14px rgba(15,23,42,.08);font-size:12.5px;line-height:1.45}
+.wo-doc,.wo-doc *{font-family:Arial,Helvetica,sans-serif}
+.doc-head{width:100%;border-collapse:collapse;margin-bottom:18px}
+.doc-head td{border:1px solid #000;vertical-align:middle;padding:0}
+.doc-logo{width:100px;text-align:center;padding:8px!important}
+.doc-logo img{width:70px;height:auto;display:block;margin:0 auto}
+.doc-title{text-align:center;font-weight:700;font-size:14px;line-height:1.4;padding:8px 10px!important}
+.doc-meta{width:250px}
+.doc-meta table{width:100%;border-collapse:collapse}
+.doc-meta td{border:0;border-bottom:1px solid #000;padding:2px 6px;font-size:11px}
+.doc-meta tr:last-child td{border-bottom:0}
+.doc-meta td:first-child{width:78px}
+.doc-meta td:nth-child(2){width:10px}
+.doc-sec{font-weight:700;text-decoration:underline;margin:16px 0 6px;font-size:13px}
+.doc-row{display:grid;grid-template-columns:230px 12px 1fr;padding:3px 0;align-items:start}
+.doc-row .v{word-break:break-word}
+.doc-row a{color:#0b57d0;text-decoration:underline}
+.doc-note{white-space:pre-wrap}
+.doc-sign{border:1px solid #000;margin-top:26px;padding:12px 14px;text-align:center}
+.doc-sign .sig-space{height:70px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b}
+.doc-sign .sig-name{font-weight:400}
+.doc-sign .sig-stmt{text-align:left;margin-top:12px;border-top:1px solid #000;padding-top:8px;font-size:12px}
+.reject-box{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #d3e4fa}
+.reject-box.show{display:block}
+/* nomor revisi drawing penawaran + riwayat revisi lama */
+.rev-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font-size:10px;font-weight:700;background:#eef5ff;color:#0466C8;vertical-align:middle}
+.rev-badge.up{background:#fff7ed;color:#c2410c}
+.btn-revhist{border:0;background:none;padding:0;margin-left:8px;font-size:11px;font-weight:600;color:#0466C8;cursor:pointer}
+.rev-hist{margin:0 0 8px 14px;padding:6px 10px;border-left:2px solid #d3e4fa}
+.rev-hist-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 0;font-size:12px;color:#475569}
+.rev-hist-row + .rev-hist-row{border-top:1px dashed #e8eef5}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body *{visibility:hidden}
+  #woDoc,#woDoc *{visibility:visible}
+  #woDoc{position:absolute;left:0;top:0;width:100%;max-width:none;min-width:0;border:0;box-shadow:none;padding:0}
+  .modal{position:absolute!important;overflow:visible!important}
+  .modal-dialog,.modal-dialog-scrollable .modal-content,.modal-dialog-scrollable .modal-body{max-height:none!important;height:auto!important;overflow:visible!important}
+  .modal-backdrop{display:none!important}
+}
+@media(max-width:576px){.doc-row{grid-template-columns:130px 10px 1fr}.wo-doc{padding:18px 16px}}
+.tab-bar{display:flex;gap:8px;margin-bottom:22px;border-bottom:1px solid #e4eaf2}
+.tab-btn{display:flex;align-items:center;gap:8px;padding:11px 18px;background:none;border:none;border-bottom:3px solid transparent;color:#56637a;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s ease}
+.tab-btn:hover{color:#0466C8}
+.tab-btn.active{color:#023E8A;border-bottom-color:#0466C8}
+.tab-badge{min-width:20px;height:20px;padding:0 6px;display:none;align-items:center;justify-content:center;background:#f59e0b;color:#fff;border-radius:10px;font-size:11px;font-weight:700}
+.tab-badge.show{display:inline-flex}
+.tab-pane-x{display:none}
+.tab-pane-x.active{display:block}
+/* komentar drawing penawaran (sama dengan halaman Drafter) */
+.btn-cmt{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d3e4fa;background:#f8fbff;color:#0466C8;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s ease}
+.btn-cmt:hover{background:#0466C8;color:#fff;border-color:#0466C8}
+.btn-cmt .cnt{display:inline-block;min-width:18px;padding:1px 6px;border-radius:20px;background:#0466C8;color:#fff;font-size:10px;text-align:center}
+.btn-cmt:hover .cnt{background:#fff;color:#0466C8}
+.cmt-thread{margin:-2px 0 10px;padding:12px;border:1px solid #e8eef5;border-radius:12px;background:#fff}
+.cmt-list{max-height:260px;overflow:auto;margin-bottom:10px}
+.cmt-item{padding:10px 12px;border:1px solid #e8eef5;border-radius:10px;margin-bottom:8px;background:#fbfdff}
+.cmt-item.mine{background:#eef5ff;border-color:#cfe0f7}
+.cmt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cmt-who{font-size:12.5px;font-weight:600}
+.cmt-role{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:#e8f1fd;color:#0466C8;font-size:10px;font-weight:600;text-transform:capitalize}
+.cmt-time{font-size:11px;color:#8493a8}
+.cmt-text{font-size:13px;white-space:pre-wrap;word-break:break-word}
+.cmt-del{border:0;background:transparent;color:#dc2626;font-size:11px;cursor:pointer;padding:0;margin-left:8px}
+.cmt-del:hover{text-decoration:underline}
+.cmt-thread textarea{width:100%;border:1px solid #dde6f0;border-radius:10px;padding:9px 12px;font-size:13px;outline:none;resize:vertical}
+</style>
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+  <div class="user-box">
+    <div class="user-avatar sideAvatar">E</div>
+    <div>
+      <div class="user-name sideName">Engineer</div>
+      <div class="user-role">Engineer Produksi</div>
+    </div>
+  </div>
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="engineer-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="engineer-workorder.html" class="menu-link active"><i class="fa-solid fa-file-signature"></i><span>Work Order</span></a></li>
+    <li><a href="engineer-project.html" class="menu-link"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="revisi-desain.html" class="menu-link"><i class="fa-solid fa-file-pen"></i><span>Revisi Desain</span></a></li>
+    <li><a href="engineer-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Work Order</h1>
+      <p>Periksa dokumen Work Order dari Customer (maks. 1x24 jam), lalu kirim instruksi pengerjaan ke Tim Drawing setelah PO masuk dari PPIC.</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <div class="notification" id="notificationButton">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </div>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar sideAvatar">E</div>
+        <div class="profile-info"><strong class="sideName">Engineer</strong><span>Engineer Produksi</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="msgBox" class="alert d-none"></div>
+
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tabReview"><i class="fa-solid fa-file-signature"></i> Review Customer <span class="tab-badge" id="badgeReview"></span></button>
+    <button type="button" class="tab-btn" data-tab="tabRiwayat"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Work Order <span class="tab-badge" id="badgeHist"></span></button>
+  </div>
+
+  <div id="tabReview" class="tab-pane-x active">
+
+  <section class="mb-4">
+    <div class="row g-3">
+      <div class="col-xl-3 col-md-6"><div class="stat-card">
+        <div class="stat-top"><div><div class="stat-label">Menunggu Review</div><div class="stat-number" id="stMenunggu">0</div></div><div class="stat-icon icon-orange"><i class="fa-solid fa-hourglass-half"></i></div></div>
+        <div class="stat-desc">Perlu keputusan Anda</div>
+      </div></div>
+      <div class="col-xl-3 col-md-6"><div class="stat-card">
+        <div class="stat-top"><div><div class="stat-label">Hampir Habis</div><div class="stat-number" id="stMendesak">0</div></div><div class="stat-icon icon-purple"><i class="fa-solid fa-triangle-exclamation"></i></div></div>
+        <div class="stat-desc">Sisa waktu kurang dari 6 jam</div>
+      </div></div>
+      <div class="col-xl-3 col-md-6"><div class="stat-card">
+        <div class="stat-top"><div><div class="stat-label">Disetujui</div><div class="stat-number" id="stSetuju">0</div></div><div class="stat-icon icon-green"><i class="fa-solid fa-thumbs-up"></i></div></div>
+        <div class="stat-desc">Diteruskan ke Drafter</div>
+      </div></div>
+      <div class="col-xl-3 col-md-6"><div class="stat-card">
+        <div class="stat-top"><div><div class="stat-label">Tidak Disetujui</div><div class="stat-number" id="stKembali">0</div></div><div class="stat-icon icon-blue"><i class="fa-solid fa-rotate-left"></i></div></div>
+        <div class="stat-desc">Dikembalikan ke Customer</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-file-signature"></i>Daftar Work Order</div>
+      <div class="wo-toolbar">
+        <input type="search" id="woSearch" class="wo-search" placeholder="Cari no. WO / judul / pemohon">
+        <select id="woStatus" class="wo-select">
+          <option value="MENUNGGU_ENGINEER">Menunggu Review</option>
+          <option value="">Semua Status</option>
+          <option value="DISETUJUI">Disetujui</option>
+          <option value="DIKEMBALIKAN">Tidak Disetujui / Dikembalikan</option>
+          <option value="DIPROSES">Diproses Drafter</option>
+          <option value="SELESAI">Selesai</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="project-table m-cards">
+        <thead><tr><th>NO. WO</th><th>PEKERJAAN</th><th>PEMOHON</th><th>DEADLINE CUSTOMER</th><th>STATUS</th><th>SISA WAKTU REVIEW</th><th>AKSI</th></tr></thead>
+        <tbody id="woBody"><tr><td colspan="7" class="empty-cell">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  </div><!-- /tabReview -->
+
+  <div id="tabRiwayat" class="tab-pane-x">
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i>Riwayat Work Order Terkirim</div>
+        <div class="wo-toolbar">
+          <input type="search" id="hisSearch" class="wo-search" placeholder="Cari no. WO / judul / pemohon / PO">
+          <select id="hisStatus" class="wo-select">
+            <option value="">Semua Status</option>
+            <option value="DISETUJUI">Disetujui</option>
+            <option value="DIPROSES">Diproses Drafter</option>
+            <option value="SELESAI">Selesai</option>
+            <option value="DIKEMBALIKAN">Tidak Disetujui</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="project-table m-cards">
+          <thead><tr><th>NO. WO</th><th>PEKERJAAN</th><th>PEMOHON</th><th>DIKIRIM</th><th>STATUS</th><th>PROJECT (PO)</th><th>AKSI</th></tr></thead>
+          <tbody id="hisBody"><tr><td colspan="7" class="empty-cell">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div><!-- /tabRiwayat -->
+</main>
+
+
+<!-- MODAL DOKUMEN + REVIEW -->
+<div class="modal fade" id="detModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content" style="border-radius:16px">
+      <div class="modal-header">
+        <div>
+          <h6 class="modal-title" style="font-weight:700" id="detTitle">Dokumen Work Order</h6>
+          <div class="cell-sub" id="detSub"></div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="detBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL INSTRUKSI KE TIM DRAWING (komentar opsional) -->
+<div class="modal fade" id="sendModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px">
+      <div class="modal-header"><div><h6 class="modal-title" style="font-weight:700">Instruksi ke Tim Drawing</h6><div class="cell-sub" id="sendSub"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body">
+        <div class="cell-sub" style="margin:0 0 10px" id="sendWhat">Dokumen customer yang disetujui dan semua drawing penawaran (revisi terbaru) otomatis masuk ke Dokumen Engineer di project, lalu upload Drafter terbuka.</div>
+        <label class="form-label">Komentar / instruksi untuk Tim Drawing <span class="cell-sub" style="display:inline;margin:0">(opsional)</span></label>
+        <textarea id="sendNote" class="form-control" rows="4" maxlength="500" placeholder="Contoh: Kerjakan sesuai dokumen customer, prioritas komponen utama dulu. Boleh dikosongkan."></textarea>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn-act btn-plain" data-bs-dismiss="modal">Batal</button><button type="button" class="btn-act btn-ok" id="btnSendGo"><i class="fa-solid fa-paper-plane"></i> Kirim ke Drafter</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (sessionStorage.getItem("trd_logged_in") !== "true" || sessionStorage.getItem("trd_user_role") !== "engineer") {
+    window.location.replace("index.html"); return;
+  }
+
+  var API = "workorder/API.php";
+  var BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ var d=document.createElement("div"); d.textContent = s==null ? "" : s; return d.innerHTML; }
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function fmtDate(v){
+    if(!v) return "-";
+    var d = new Date(String(v).replace(" ","T")); if(isNaN(d)) return v;
+    return d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear()+" \u2022 "+pad(d.getHours())+":"+pad(d.getMinutes());
+  }
+  function fmtDay(v){
+    if(!v || v==="0000-00-00") return "-";
+    var p = String(v).split(" ")[0].split("-"); if(p.length!==3) return v;
+    return parseInt(p[2],10)+" "+(BULAN[parseInt(p[1],10)-1]||p[1])+" "+p[0];
+  }
+  // dd/mm/yyyy hh:mm:ss  (format tanggal di header form)
+  function fmtFull(v){
+    if(!v) return "";
+    var d = new Date(String(v).replace(" ","T")); if(isNaN(d)) return v;
+    return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+  }
+  function goLogin(){ try{sessionStorage.clear();}catch(e){} window.location.replace("index.html"); }
+  function showMsg(type, msg){
+    var a = $("msgBox"); a.className = "alert alert-"+type; a.textContent = msg;
+    clearTimeout(showMsg._t);
+    if(type === "success") showMsg._t = setTimeout(function(){ a.classList.add("d-none"); }, 7000);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  async function call(url, opts){
+    var res = await fetch(url, Object.assign({credentials:"same-origin", cache:"no-store"}, opts || {}));
+    var data = null; try{ data = await res.json(); }catch(e){}
+    if(res.status === 401){ goLogin(); throw new Error("Sesi login berakhir."); }
+    if(!res.ok || !data || data.success === false) throw new Error((data && data.message) || ("Request gagal (HTTP "+res.status+")"));
+    return data;
+  }
+
+  var name = sessionStorage.getItem("trd_user_name") || "Engineer";
+  document.querySelectorAll(".sideName").forEach(function(e){ e.textContent = name; });
+  document.querySelectorAll(".sideAvatar").forEach(function(e){ e.textContent = name.trim().charAt(0).toUpperCase() || "E"; });
+
+  document.querySelector(".logout-link").addEventListener("click", function(ev){
+    ev.preventDefault();
+    fetch("auth/logout.php",{method:"POST",credentials:"same-origin"}).catch(function(){}).then(goLogin);
+  });
+
+  /* ---------- STATUS & COUNTDOWN ---------- */
+  var STATUS = {
+    MENUNGGU_ENGINEER: ["status-process","Menunggu Review"],
+    DISETUJUI:         ["status-info","Disetujui"],
+    DIKEMBALIKAN:      ["status-danger","Tidak Disetujui"],
+    DIPROSES:          ["status-info","Diproses Drafter"],
+    SELESAI:           ["status-ready","Selesai"]
+  };
+  function chip(st){ var s = STATUS[st] || ["status-wait", st || "-"]; return '<span class="status '+s[0]+'">'+esc(s[1])+'</span>'; }
+
+  var rows = [];
+  var loadedAt = 0;
+
+  function fmtLeft(sec){
+    if(sec <= 0) return "Habis";
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    return pad(h)+":"+pad(m)+":"+pad(s);
+  }
+  function leftNow(r){
+    if(r.seconds_left == null) return null;
+    return Math.max(0, r.seconds_left - Math.floor((Date.now() - loadedAt)/1000));
+  }
+  function cdClass(sec){ return sec < 3600 ? "crit" : (sec < 6*3600 ? "warn" : ""); }
+
+  /* ---------- DAFTAR ---------- */
+  async function load(){
+    try{
+      var r = await call(API + "?action=list");
+      rows = r.data || []; loadedAt = Date.now();
+      renderStats(); renderList();
+    }catch(e){
+      $("woBody").innerHTML = '<tr><td colspan="7" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>';
+    }
+  }
+
+  function renderStats(){
+    var m = 0, urgent = 0, ok = 0, ret = 0;
+    rows.forEach(function(r){
+      if(r.status === "MENUNGGU_ENGINEER"){ m++; if(r.seconds_left != null && r.seconds_left < 6*3600) urgent++; }
+      else if(r.status === "DISETUJUI" || r.status === "DIPROSES" || r.status === "SELESAI") ok++;
+      else if(r.status === "DIKEMBALIKAN") ret++;
+    });
+    $("stMenunggu").textContent = m; $("stMendesak").textContent = urgent;
+    $("stSetuju").textContent = ok;  $("stKembali").textContent = ret;
+  }
+
+  // keterangan drawing penawaran di bawah status: perlu diperiksa / disetujui / revisi berjalan
+  function drwTag(r){
+    if(r.drawing_approved_at) return '<span class="cell-sub" style="color:#05854e;font-weight:600"><i class="fa-solid fa-circle-check"></i> Drawing disetujui</span>';
+    if(r.status === "SELESAI") return '<span class="cell-sub" style="color:#c2410c;font-weight:600"><i class="fa-solid fa-magnifying-glass"></i> Drawing perlu diperiksa</span>';
+    if(r.open_revreq) return '<span class="cell-sub" style="color:#c2410c;font-weight:600"><i class="fa-solid fa-rotate-left"></i> Revisi drawing berjalan</span>';
+    return '';
+  }
+
+  function renderList(){
+    var q = ($("woSearch").value || "").trim().toLowerCase(), st = $("woStatus").value;
+    var list = rows.filter(function(r){
+      if(st && r.status !== st) return false;
+      if(!q) return true;
+      return [r.wo_number, r.title, r.nama_pemohon, r.pemohon].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    if(!list.length){
+      $("woBody").innerHTML = '<tr><td colspan="7" class="empty-cell">'+(rows.length ? 'Tidak ada work order pada filter ini.' : 'Belum ada work order dari Customer.')+'</td></tr>';
+      return;
+    }
+    $("woBody").innerHTML = list.map(function(r){
+      var cd = '-';
+      if(r.status === "MENUNGGU_ENGINEER"){ var s = leftNow(r); cd = '<span class="countdown '+cdClass(s)+'" data-id="'+r.id+'">'+fmtLeft(s)+'</span>'; }
+      return '<tr>'+
+        '<td><span class="po-number">'+esc(r.wo_number || ("#"+r.id))+'</span>'+(r.resubmit_count>0?'<span class="cell-sub">kirim ulang ke-'+r.resubmit_count+'</span>':'')+'</td>'+
+        '<td><span class="project-name">'+esc(r.title || "-")+'</span><span class="cell-sub">'+esc(r.unit_category)+' \u2022 '+esc(r.output_type)+'</span></td>'+
+        '<td>'+esc(r.nama_pemohon)+'<span class="cell-sub">'+esc(r.pemohon)+'</span></td>'+
+        '<td>'+fmtDay(r.deadline)+'</td>'+
+        '<td>'+chip(r.status)+drwTag(r)+'</td>'+
+        '<td>'+cd+'</td>'+
+        '<td><button type="button" class="btn-detail" data-id="'+r.id+'"><i class="fa-solid fa-file-lines"></i> '+(r.status === "MENUNGGU_ENGINEER" ? 'Buka Dokumen' : 'Lihat Dokumen')+'</button></td>'+
+      '</tr>';
+    }).join("");
+  }
+
+  $("woSearch").addEventListener("input", renderList);
+  $("woStatus").addEventListener("change", renderList);
+
+  // hitung mundur; saat ada yang habis, muat ulang (server otomatis mengembalikan)
+  setInterval(function(){
+    var expired = false;
+    document.querySelectorAll(".countdown[data-id]").forEach(function(el){
+      var r = rows.find(function(x){ return String(x.id) === el.getAttribute("data-id"); });
+      if(!r) return;
+      var s = leftNow(r);
+      el.textContent = fmtLeft(s);
+      el.className = "countdown " + cdClass(s);
+      if(s <= 0) expired = true;
+    });
+    if(expired) load();
+  }, 1000);
+  setInterval(function(){ if(!document.hidden) load(); }, 30000);
+
+  /* ---------- DOKUMEN WORK ORDER (susunan sama dengan PDF form) ---------- */
+  var detModal = null, current = null;
+
+  var STMT_OK = "Saya menyatakan bahwa semua data yang saya isi sudah benar dan saya menyetujui syarat & ketentuan yang berlaku.";
+  var STMT_NO = "Pemohon belum menyatakan persetujuan.";
+
+  /* ---------- DOKUMEN LAMA (fallback: work order yang dibuat sebelum fitur PDF tersimpan) ---------- */
+  function drow(row){
+    var v = row.value, html;
+    if(v === "") html = "-";
+    else if(row.type === "file" && WOPDF.isUrl(v)) html = '<a href="'+esc(WOPDF.absUrl(v))+'" target="_blank" rel="noopener">'+esc(WOPDF.absUrl(v))+'</a>';
+    else if(row.type === "file") html = '<i class="fa-solid fa-paperclip" style="font-size:10px"></i> '+esc(v);
+    else html = esc(v);
+    return '<div class="doc-row"><div>'+esc(row.label)+'</div><div>:</div><div class="v'+(row.multiline ? ' doc-note' : '')+'">'+html+'</div></div>';
+  }
+  function docTanggal(d){ return fmtFull(d.submitted_at || d.created_at); }
+  function imgUrl(d, key){ return API + "?action=img&id=" + encodeURIComponent(d.id) + "&key=" + encodeURIComponent(key); }
+
+  function buildDoc(d){
+    var m = WOPDF.model(d.answers, docTanggal(d), d.img_keys), h = '';
+    h += '<table class="doc-head"><tr>'+
+      '<td class="doc-logo"><img src="triratnadiesel.png" alt="TRD"></td>'+
+      '<td class="doc-title">PT. TRI RATNA DIESEL INDONESIA<br>FORM WORK ORDER ENGINEERING</td>'+
+      '<td class="doc-meta"><table>'+
+        '<tr><td>Form No</td><td>:</td><td><i>ENG.001/TRD-MNF/00</i></td></tr>'+
+        '<tr><td>No. Rev</td><td>:</td><td><i>00</i></td></tr>'+
+        '<tr><td>Tanggal</td><td>:</td><td>'+esc(m.tanggal)+'</td></tr>'+
+        '<tr><td>Lampiran ke</td><td>:</td><td></td></tr>'+
+      '</table></td></tr></table>';
+    m.sections.forEach(function(s){
+      h += '<div class="doc-sec">'+esc(s.title)+'</div>';
+      s.rows.forEach(function(r){
+        h += drow(r);
+        if(r.type === "file" && r.value && m.imgKeys.indexOf(r.key) >= 0){
+          h += '<div style="padding:2px 0 6px 242px"><img src="'+esc(imgUrl(d, r.key))+'" alt="" style="max-width:100%;max-height:260px;border:1px solid #cbd5e1"></div>';
+        }
+      });
+    });
+    var sigInner = m.sign.hasImg
+      ? '<img src="'+esc(imgUrl(d, "tanda_tangan"))+'" alt="Tanda tangan" style="max-height:66px;max-width:220px">'
+      : (m.sign.text ? '<span><i class="fa-solid fa-signature"></i> '+esc(m.sign.text)+'</span>' : '');
+    h += '<div class="doc-sign"><div>Pemohon</div><div class="sig-space">'+sigInner+'</div>'+
+      '<div class="sig-name">'+esc(m.sign.nama)+'</div>'+
+      '<div class="sig-stmt">"'+esc(m.sign.agreed ? STMT_OK : STMT_NO)+'"</div></div>';
+    return h;
+  }
+
+  async function downloadLegacyPdf(d){
+    var doc = await WOPDF.make(d.answers, {
+      tanggal: docTanggal(d), revNo: d.resubmit_count || 0, imgKeys: d.img_keys,
+      imageSrc: function(k){ return (d.img_keys || []).indexOf(k) >= 0 ? imgUrl(d, k) : null; }
+    });
+    doc.save("Work-Order-" + String(d.wo_number || ("WO-" + d.id)).replace(/[^A-Za-z0-9_-]+/g, "_") + ".pdf");
+  }
+
+  /* ---------- DOKUMEN PDF TERSIMPAN + RIWAYAT REVISI ---------- */
+  var REV_STATUS = {
+    MENUNGGU_ENGINEER: ["status-process","Menunggu Review"],
+    DISETUJUI: ["status-ready","Disetujui"],
+    DIKEMBALIKAN: ["status-danger","Ditolak / Revisi"]
+  };
+  function revChip(st){ var x = REV_STATUS[st] || ["status-wait", st || "-"]; return '<span class="status '+x[0]+'">'+esc(x[1])+'</span>'; }
+
+  async function loadDocArea(d){
+    var box = $("revArea"); if(!box) return;
+    var list = [];
+    try{ list = (await call(API + "?action=revisions&id=" + encodeURIComponent(d.id))).data || []; }
+    catch(e){ box.innerHTML = '<div class="cell-sub" style="margin:0;color:#dc2626">'+esc(e.message)+'</div>'; return; }
+
+    // work order lama (belum punya PDF tersimpan): tampilkan dokumen dari data + unduh PDF buatan browser
+    if(!list.length){
+      box.innerHTML =
+        '<div class="doc-tools"><div class="cell-sub" style="margin:0">Dokumen dibuat dari isian Customer (work order ini dibuat sebelum fitur PDF tersimpan).</div>'+
+        '<button type="button" class="btn-act btn-ok" id="btnLegacyPdf"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</button></div>'+
+        '<div class="doc-wrap"><div class="wo-doc" id="woDoc">'+buildDoc(d)+'</div></div>';
+      $("btnLegacyPdf").addEventListener("click", async function(){
+        var b = this, html = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Membuat PDF...';
+        try{ await downloadLegacyPdf(d); }catch(e){ showMsg("danger", e.message || "Gagal membuat PDF."); }
+        finally{ b.disabled = false; b.innerHTML = html; }
+      });
+      return;
+    }
+
+    var cur = list[0];
+    var h = '<div class="doc-tools"><div class="cell-sub" style="margin:0" id="pdfLabel"></div>'+
+      '<div class="d-flex gap-2 flex-wrap">'+
+        '<a class="btn-act btn-plain" id="pdfOpen" target="_blank" rel="noopener" style="text-decoration:none"><i class="fa-solid fa-up-right-from-square"></i> Buka</a>'+
+        '<a class="btn-act btn-ok" id="pdfDl" style="text-decoration:none"><i class="fa-solid fa-download"></i> Unduh PDF</a>'+
+        '<button type="button" class="btn-act btn-plain" id="pdfPrint"><i class="fa-solid fa-print"></i> Cetak</button>'+
+      '</div></div>'+
+      '<iframe id="pdfFrame" title="PDF Work Order" style="width:100%;height:72vh;border:1px solid #cbd5e1;border-radius:12px;background:#e9eef5"></iframe>';
+
+    h += '<div class="det-head">Riwayat Revisi</div>';
+    list.forEach(function(r, i){
+      var dec = r.status === "MENUNGGU_ENGINEER" ? '<span class="cell-sub">Belum diputuskan</span>' :
+        '<span class="cell-sub">'+(r.return_type === "AUTO" ? 'Dikembalikan otomatis (lewat 24 jam)' : (r.status === "DISETUJUI" ? 'Disetujui' : 'Ditolak')+(r.decided_by_name ? ' oleh '+esc(r.decided_by_name) : ''))+' \u2022 '+esc(fmtDate(r.decided_at))+'</span>'+
+        (r.decision_note ? '<span class="cell-sub" style="color:#334155"><b>Komentar:</b> '+esc(r.decision_note)+'</span>' : '');
+      h += '<div class="det-row" style="grid-template-columns:1fr auto;align-items:center">'+
+        '<div><b>Rev '+esc(r.rev_no)+'</b> '+revChip(r.status)+(i === 0 ? ' <span class="cell-sub" style="display:inline">(terbaru)</span>' : '')+
+        '<span class="cell-sub">Dikirim '+esc(r.submitted_by_name || "Customer")+' \u2022 '+esc(fmtDate(r.submitted_at))+'</span>'+dec+'</div>'+
+        '<div class="d-flex gap-1 flex-wrap">'+(r.pdf_url ?
+          '<button type="button" class="btn-detail rev-view" data-i="'+i+'"><i class="fa-solid fa-eye"></i> Lihat</button>'+
+          '<a class="btn-detail" href="'+esc(r.download_url)+'" style="text-decoration:none"><i class="fa-solid fa-download"></i> Unduh</a>' : '<span class="cell-sub">PDF tidak ada</span>')+'</div></div>';
+    });
+    box.innerHTML = h;
+
+    function show(i){
+      var r = list[i];
+      $("pdfFrame").src = r.pdf_url;
+      $("pdfOpen").href = r.pdf_url;
+      $("pdfDl").href = r.download_url;
+      $("pdfLabel").textContent = "PDF Revisi " + r.rev_no + (i === 0 ? " (terbaru)" : "") + " \u2022 dikirim " + fmtDate(r.submitted_at);
+    }
+    show(0);
+    $("pdfPrint").addEventListener("click", function(){
+      var f = $("pdfFrame");
+      try{ f.contentWindow.focus(); f.contentWindow.print(); }
+      catch(e){ window.open($("pdfOpen").href, "_blank"); }
+    });
+    box.querySelectorAll(".rev-view").forEach(function(b){
+      b.addEventListener("click", function(){ show(parseInt(b.getAttribute("data-i"), 10)); $("pdfFrame").scrollIntoView({behavior:"smooth", block:"center"}); });
+    });
+  }
+
+  /* ---------- BUKA DOKUMEN ---------- */
+  $("woBody").addEventListener("click", async function(ev){
+    var b = ev.target.closest(".btn-detail"); if(!b) return;
+    try{
+      var r = await call(API + "?action=detail&id=" + encodeURIComponent(b.getAttribute("data-id")));
+      showDetail(r.data);
+    }catch(e){ showMsg("danger", e.message); }
+  });
+
+  function showDetail(d){
+    current = d;
+    var h = "";
+    h += '<div class="mb-2">'+chip(d.status)+(d.resubmit_count > 0 ? ' <span class="cell-sub" style="display:inline;margin-left:6px">Dikirim ulang '+esc(d.resubmit_count)+'x</span>' : '')+'</div>';
+
+    if(d.status === "MENUNGGU_ENGINEER"){
+      h += '<div class="note-info note-wait"><i class="fa-solid fa-hourglass-half me-1"></i>Batas review: <b>'+esc(fmtDate(d.review_deadline))+'</b>. Jika lewat, work order otomatis dikembalikan ke Customer.</div>';
+    } else if(d.status === "DIKEMBALIKAN"){
+      h += '<div class="note-info note-ret"><b>'+(d.return_type === "AUTO" ? 'Dikembalikan otomatis' : 'Tidak disetujui'+(d.reviewed_by_name ? ' oleh '+esc(d.reviewed_by_name) : ''))+'</b><br>Komentar: '+esc(d.return_reason || "-")+'</div>';
+    } else {
+      h += '<div class="note-info note-ok">Disetujui'+(d.reviewed_by_name ? ' oleh <b>'+esc(d.reviewed_by_name)+'</b>' : '')+' pada '+esc(fmtDate(d.reviewed_at))+'.'+(d.engineer_note ? '<br>Catatan: '+esc(d.engineer_note) : '')+'</div>';
+    }
+
+    h += '<div id="revArea"><div class="cell-sub" style="margin:0">Memuat dokumen...</div></div>';
+
+    if(d.status === "DISETUJUI" || d.status === "DIPROSES" || d.status === "SELESAI"){
+      h += '<div class="det-head">Drawing Penawaran dari Drafter</div><div id="engFiles"><div class="cell-sub" style="margin:0">Memuat...</div></div>';
+    }
+    if(d.status === "DIPROSES" || d.status === "SELESAI") h += revReqBox(d);
+
+    if(d.status === "MENUNGGU_ENGINEER"){
+      h += '<div class="review-box">'+
+        '<div class="det-head" style="margin-top:0">Keputusan Engineer</div>'+
+        '<div class="cell-sub" style="margin:0 0 10px">Periksa PDF di atas. Jika ada yang tidak sesuai, pilih Reject dan tulis komentar revisi \u2014 dokumen otomatis kembali ke Customer untuk diperbaiki dan dikirim ulang.</div>'+
+        '<div class="d-flex gap-2 flex-wrap" id="decideBtns">'+
+          '<button type="button" class="btn-act btn-ok" id="btnApprove"><i class="fa-solid fa-thumbs-up"></i> Approve &amp; Teruskan ke Drafter</button>'+
+          '<button type="button" class="btn-act btn-no" id="btnReject"><i class="fa-solid fa-thumbs-down"></i> Reject (Minta Revisi)</button>'+
+        '</div>'+
+        '<div class="reject-box" id="rejectBox">'+
+          '<label class="det-head" style="margin-top:0" for="reviewNote">Komentar Revisi untuk Customer <span style="color:#dc2626">*</span></label>'+
+          '<textarea id="reviewNote" maxlength="500" placeholder="Jelaskan bagian mana yang tidak sesuai / perlu diperbaiki Customer"></textarea>'+
+          '<div class="d-flex gap-2 flex-wrap mt-3">'+
+            '<button type="button" class="btn-act btn-no" id="btnSendReject"><i class="fa-solid fa-paper-plane"></i> Kirim Reject ke Customer</button>'+
+            '<button type="button" class="btn-act btn-plain" id="btnCancelReject">Batal</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    }
+
+    $("detTitle").textContent = (d.wo_number || ("WO #"+d.id)) + " \u2014 " + (d.title || "Work Order");
+    $("detSub").textContent = "Diajukan " + fmtDate(d.submitted_at || d.created_at);
+    $("detBody").innerHTML = h;
+
+    if($("btnApprove")){
+      $("btnApprove").addEventListener("click", function(){ decide("approve"); });
+      $("btnReject").addEventListener("click", function(){
+        $("rejectBox").classList.add("show");
+        $("decideBtns").style.display = "none";
+        $("reviewNote").focus();
+      });
+      $("btnCancelReject").addEventListener("click", function(){
+        $("rejectBox").classList.remove("show");
+        $("decideBtns").style.display = "";
+        $("reviewNote").value = ""; $("reviewNote").style.borderColor = "";
+      });
+      $("btnSendReject").addEventListener("click", function(){ decide("return"); });
+    }
+    if($("btnRevReq")){
+      $("btnRevReq").addEventListener("click", function(){ $("revReqForm").classList.add("show"); $("drwBtns").style.display = "none"; $("revReqNote").focus(); });
+      $("btnRevCancel").addEventListener("click", function(){
+        $("revReqForm").classList.remove("show"); $("drwBtns").style.display = "";
+        $("revReqNote").value = ""; $("revReqNote").style.borderColor = "";
+      });
+      $("btnRevSend").addEventListener("click", sendRevReq);
+    }
+    if($("btnDrwApprove")) $("btnDrwApprove").addEventListener("click", approveDrawing);
+    if($("btnDrwUnapprove")) $("btnDrwUnapprove").addEventListener("click", unapproveDrawing);
+    if(!detModal) detModal = bootstrap.Modal.getOrCreateInstance($("detModal"));
+    detModal.show();
+    loadDocArea(d);
+    if($("engFiles")) loadDrawings(d.id);
+  }
+
+  /* ---------- KOMENTAR ENGINEER PADA DRAWING PENAWARAN (dibaca Drafter di halamannya) ---------- */
+  var cmtCache = {}, cmtOpen = {}, cmtWoId = null, cmtRedraw = null, revOpen = {};
+  async function cmtLoad(woId){
+    cmtWoId = woId;
+    try{
+      var r = await call(API + "?action=comments&id=" + encodeURIComponent(woId));
+      cmtCache = {};
+      (r.data || []).forEach(function(c){ (cmtCache[c.file_id] = cmtCache[c.file_id] || []).push(c); });
+    }catch(e){ cmtCache = {}; }
+  }
+  function cmtButton(fid){
+    var n = (cmtCache[fid] || []).length;
+    return '<button type="button" class="btn-cmt" data-cfid="'+fid+'"><i class="fa-regular fa-comment-dots"></i> Komentar'+(n ? ' <span class="cnt">'+n+'</span>' : '')+'</button>';
+  }
+  function cmtThread(fid){
+    var list = cmtCache[fid] || [];
+    var h = '<div class="cmt-thread" data-tfid="'+fid+'" style="display:'+(cmtOpen[fid] ? 'block' : 'none')+'">';
+    h += list.length ? '<div class="cmt-list">'+list.map(function(c){
+      return '<div class="cmt-item'+(c.mine ? ' mine' : '')+'">'+
+        '<div class="cmt-head"><div><span class="cmt-who">'+esc(c.created_by_name || "-")+'</span><span class="cmt-role">'+esc(c.created_by_role || "")+'</span></div>'+
+        '<div><span class="cmt-time">'+fmtDate(c.created_at)+'</span>'+(c.mine ? '<button type="button" class="cmt-del" data-cid="'+c.id+'"><i class="fa-solid fa-trash-can"></i> Hapus</button>' : '')+'</div></div>'+
+        '<div class="cmt-text">'+esc(c.comment)+'</div></div>';
+    }).join("")+'</div>' : '<div class="cell-sub" style="margin:0 0 8px">Belum ada komentar untuk drawing ini.</div>';
+    h += '<textarea rows="2" maxlength="1000" data-cinput="'+fid+'" placeholder="Tulis koreksi / masukan untuk Drafter pada drawing ini..."></textarea>';
+    h += '<div class="d-flex justify-content-end mt-2"><button type="button" class="btn-act btn-ok" data-csend="'+fid+'" style="padding:8px 14px"><i class="fa-solid fa-paper-plane"></i> Kirim ke Tim Drawing</button></div></div>';
+    return h;
+  }
+  $("detBody").addEventListener("click", async function(ev){
+    var rh = ev.target.closest(".btn-revhist");
+    if(rh){
+      var hf = rh.getAttribute("data-hfid"); revOpen[hf] = !revOpen[hf];
+      var hb = document.querySelector('.rev-hist[data-hist="'+hf+'"]'); if(hb) hb.style.display = revOpen[hf] ? "block" : "none";
+      return;
+    }
+    var tb = ev.target.closest(".btn-cmt");
+    if(tb){
+      var f = tb.getAttribute("data-cfid"); cmtOpen[f] = !cmtOpen[f];
+      var t = document.querySelector('.cmt-thread[data-tfid="'+f+'"]');
+      if(t){ t.style.display = cmtOpen[f] ? "block" : "none"; if(cmtOpen[f]){ var ta = t.querySelector("textarea"); if(ta) ta.focus(); } }
+      return;
+    }
+    var sb = ev.target.closest("[data-csend]");
+    if(sb){
+      var fid = sb.getAttribute("data-csend");
+      var ta2 = document.querySelector('[data-cinput="'+fid+'"]');
+      var text = ta2 ? ta2.value.trim() : "";
+      if(!text){ TRDToast.show({ type:"warning", message:"Komentar tidak boleh kosong." }); return; }
+      sb.disabled = true;
+      try{
+        var fd = new FormData();
+        fd.append("action", "add_comment"); fd.append("id", cmtWoId); fd.append("file_id", fid); fd.append("comment", text);
+        await call(API, {method:"POST", body:fd});
+        cmtOpen[fid] = true;
+        await cmtLoad(cmtWoId); if(cmtRedraw) cmtRedraw();
+        TRDToast.show({ type:"success", message:"Komentar terkirim ke Drafter." });
+      }catch(e){ sb.disabled = false; TRDToast.show({ type:"error", message:e.message }); }
+      return;
+    }
+    var db = ev.target.closest(".cmt-del");
+    if(db){
+      if(!await simConfirm("Hapus komentar ini?")) return;
+      db.disabled = true;
+      try{
+        var fd2 = new FormData(); fd2.append("action", "delete_comment"); fd2.append("comment_id", db.getAttribute("data-cid"));
+        await call(API, {method:"POST", body:fd2});
+        await cmtLoad(cmtWoId); if(cmtRedraw) cmtRedraw();
+      }catch(e){ db.disabled = false; TRDToast.show({ type:"error", message:e.message }); }
+    }
+  });
+
+  async function loadDrawings(id){
+    var box = $("engFiles");
+    try{
+      var r = await call(API + "?action=files&id=" + encodeURIComponent(id));
+      var list = r.data || [];
+      if(!list.length){ box.innerHTML = '<div class="cell-sub" style="margin:0">Drafter belum mengupload drawing penawaran.</div>'; return; }
+      cmtOpen = {};
+      await cmtLoad(id);
+
+      box.innerHTML =
+        '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">'+
+          '<div class="cell-sub" style="margin:0" id="engCount"></div>'+
+          (list.length > 5 ? '<input type="search" class="form-control form-control-sm" id="engSearch" placeholder="Cari nama drawing..." style="max-width:260px">' : '')+
+        '</div>'+
+        '<div id="engList" style="max-height:50vh;overflow:auto"></div>';
+
+      function draw(q){
+        q = (q || "").trim().toLowerCase();
+        var shown = q ? list.filter(function(f){ return String(f.title).toLowerCase().indexOf(q) !== -1; }) : list;
+        $("engCount").textContent = q ? (shown.length+" dari "+list.length+" drawing") : (list.length+" drawing penawaran");
+        $("engList").innerHTML = shown.length ? shown.map(function(f){
+          var links = (f.pdf_url ? '<a class="btn-detail me-1" target="_blank" href="'+esc(f.pdf_url)+'"><i class="fa-solid fa-eye"></i> PDF</a>' : "") +
+                      (f.dwg_url ? '<a class="btn-detail" href="'+esc(f.dwg_url)+'&download=1"><i class="fa-solid fa-file-excel"></i> Excel</a>' : "");
+          var hs = f.history || [];
+          var hist = hs.length ? '<div class="rev-hist" data-hist="'+f.id+'" style="display:'+(revOpen[f.id] ? 'block' : 'none')+'">'+hs.map(function(h){
+            return '<div class="rev-hist-row"><span><b>Rev.'+h.revision_no+'</b> \u2022 '+esc(h.uploaded_by_name || "Drafter")+' \u2022 '+fmtDate(h.uploaded_at)+'</span>'+
+              '<span class="d-flex gap-1">'+(h.pdf_url ? '<a class="btn-detail" target="_blank" href="'+esc(h.pdf_url)+'"><i class="fa-solid fa-eye"></i> PDF</a>' : '')+
+              (h.dwg_url ? '<a class="btn-detail" href="'+esc(h.dwg_url)+'&download=1"><i class="fa-solid fa-file-excel"></i> Excel</a>' : '')+'</span></div>';
+          }).join("")+'</div>' : '';
+          return '<div class="det-row" style="grid-template-columns:1fr auto;align-items:center"><div><b>'+esc(f.title)+'</b>'+
+            '<span class="rev-badge'+(f.revision_no ? ' up' : '')+'">Rev.'+(f.revision_no || 0)+'</span>'+
+            (hs.length ? '<button type="button" class="btn-revhist" data-hfid="'+f.id+'"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat revisi ('+hs.length+')</button>' : '')+
+            '<span class="cell-sub">'+esc(f.uploaded_by_name || "Drafter")+' \u2022 '+fmtDate(f.uploaded_at)+(f.note ? ' \u2022 '+esc(f.note) : '')+'</span></div>'+
+            '<div class="d-flex gap-1 flex-wrap justify-content-end">'+links+cmtButton(f.id)+'</div></div>'+hist+cmtThread(f.id);
+        }).join("") : '<div class="cell-sub" style="margin:0">Tidak ada drawing yang cocok.</div>';
+      }
+      draw("");
+      cmtRedraw = function(){ draw($("engSearch") ? $("engSearch").value : ""); };
+      if($("engSearch")) $("engSearch").addEventListener("input", function(){ draw(this.value); });
+    }catch(e){ box.innerHTML = '<div class="cell-sub" style="margin:0;color:#dc2626">'+esc(e.message)+'</div>'; }
+  }
+
+  /* ---------- MINTA REVISI DRAWING PENAWARAN (WO kembali DIPROSES, Drafter upload revisi) ---------- */
+  function revReqBox(d){
+    var list = d.revreqs || [];
+    var h = '<div class="review-box"><div class="det-head" style="margin-top:0">Pemeriksaan Drawing Penawaran</div>';
+    // persetujuan drawing: setelah Drafter Tandai Selesai; WO baru masuk Riwayat Drafter setelah disetujui
+    if(d.drawing_approved_at){
+      h += '<div class="note-info note-ok"><b><i class="fa-solid fa-circle-check me-1"></i>Drawing penawaran disetujui</b>'+
+        (d.drawing_approved_by_name ? ' oleh '+esc(d.drawing_approved_by_name) : '')+' • '+esc(fmtDate(d.drawing_approved_at))+'</div>';
+    } else if(d.status === "SELESAI"){
+      h += '<div class="note-info note-wait"><b><i class="fa-solid fa-magnifying-glass me-1"></i>Drafter sudah menandai selesai.</b> Periksa drawing penawaran di atas, lalu setujui atau minta revisi.</div>';
+    } else {
+      h += '<div class="cell-sub" style="margin:0 0 10px">Drafter masih mengerjakan. Kalau drawing penawaran di atas sudah sesuai, Engineer bisa langsung menyetujui semuanya — work order otomatis selesai.</div>';
+    }
+    h += list.length ? list.map(function(q){
+      return '<div class="note-info '+(q.resolved_at ? 'note-ok' : 'note-wait')+'" style="margin-bottom:8px">'+
+        '<b>'+(q.resolved_at ? '<i class="fa-solid fa-circle-check me-1"></i>Sudah direvisi' : '<i class="fa-solid fa-hourglass-half me-1"></i>Menunggu revisi Drafter')+'</b>'+
+        ' • diminta '+esc(q.created_by_name || "Engineer")+' '+esc(fmtDate(q.created_at))+
+        (q.resolved_at ? ' • selesai '+esc(fmtDate(q.resolved_at)) : '')+
+        '<div style="margin-top:4px;white-space:pre-wrap;color:#334155">'+esc(q.note)+'</div></div>';
+    }).join("") : (d.drawing_approved_at ? '' : '<div class="cell-sub" style="margin:0 0 10px">Ada yang perlu diperbaiki pada drawing penawaran? Kirim permintaan revisi — work order kembali ke Drafter (status Diproses) agar drawing revisinya bisa diupload.</div>');
+    // sudah disetujui: hanya bisa dibatalkan (revisi diminta setelah persetujuan dibatalkan)
+    if(d.drawing_approved_at){
+      return h + '<div class="d-flex gap-2 flex-wrap"><button type="button" class="btn-act btn-plain" id="btnDrwUnapprove"><i class="fa-solid fa-rotate-left"></i> Batal Setujui</button></div></div>';
+    }
+    h += '<div class="d-flex gap-2 flex-wrap" id="drwBtns">'+
+      '<button type="button" class="btn-act btn-ok" id="btnDrwApprove"><i class="fa-solid fa-circle-check"></i> Setujui Semua Drawing</button>'+
+      '<button type="button" class="btn-act btn-no" id="btnRevReq"><i class="fa-solid fa-rotate-left"></i> Minta Revisi Drawing</button></div>'+
+      '<div class="reject-box" id="revReqForm">'+
+        '<label class="det-head" style="margin-top:0" for="revReqNote">Catatan revisi untuk Drafter <span style="color:#dc2626">*</span></label>'+
+        '<textarea id="revReqNote" maxlength="1000" placeholder="Sebutkan drawing mana dan bagian apa yang perlu direvisi"></textarea>'+
+        '<div class="d-flex gap-2 flex-wrap mt-3">'+
+          '<button type="button" class="btn-act btn-no" id="btnRevSend"><i class="fa-solid fa-paper-plane"></i> Kirim Revisi ke Drafter</button>'+
+          '<button type="button" class="btn-act btn-plain" id="btnRevCancel">Batal</button>'+
+        '</div></div></div>';
+    return h;
+  }
+  async function sendRevReq(){
+    var ta = $("revReqNote"), note = (ta.value || "").trim();
+    if(!note){ ta.focus(); ta.style.borderColor = "#dc2626"; showMsg("danger", "Tulis dulu bagian drawing yang perlu direvisi."); return; }
+    if(!await simConfirm("Kirim permintaan revisi ke Drafter? Work order akan kembali berstatus Diproses.")) return;
+    var b = $("btnRevSend"); b.disabled = true;
+    try{
+      var fd = new FormData(); fd.append("action", "request_revision"); fd.append("id", current.id); fd.append("note", note);
+      var r = await call(API, {method:"POST", body:fd});
+      showMsg("success", r.message || "Permintaan revisi terkirim.");
+      showDetail((await call(API + "?action=detail&id=" + encodeURIComponent(current.id))).data);
+      load(); loadHist();
+    }catch(e){ b.disabled = false; showMsg("danger", e.message); }
+  }
+
+  async function approveDrawing(){
+    if(!await simConfirm("Setujui SEMUA drawing penawaran work order ini?\nWork order otomatis berstatus Selesai dan Drafter diberi tahu.")) return;
+    var b = $("btnDrwApprove"); b.disabled = true;
+    try{
+      var fd = new FormData(); fd.append("action", "approve_drawing"); fd.append("id", current.id);
+      var r = await call(API, {method:"POST", body:fd});
+      showMsg("success", r.message || "Drawing penawaran disetujui.");
+      showDetail((await call(API + "?action=detail&id=" + encodeURIComponent(current.id))).data);
+      load(); loadHist();
+    }catch(e){ b.disabled = false; showMsg("danger", e.message); }
+  }
+
+  async function unapproveDrawing(){
+    if(!await simConfirm("Batalkan persetujuan drawing penawaran?\nWork order keluar dari Riwayat Drafter, lalu Engineer bisa menyetujui lagi atau meminta revisi. Drafter akan diberi tahu.")) return;
+    var b = $("btnDrwUnapprove"); b.disabled = true;
+    try{
+      var fd = new FormData(); fd.append("action", "unapprove_drawing"); fd.append("id", current.id);
+      var r = await call(API, {method:"POST", body:fd});
+      showMsg("success", r.message || "Persetujuan dibatalkan.");
+      showDetail((await call(API + "?action=detail&id=" + encodeURIComponent(current.id))).data);
+      load(); loadHist();
+    }catch(e){ b.disabled = false; showMsg("danger", e.message); }
+  }
+
+  /* ---------- KEPUTUSAN: setuju / tidak disetujui ---------- */
+  var deciding = false;
+  async function decide(decision){
+    if(!current || deciding) return;
+    var note = $("reviewNote") ? ($("reviewNote").value || "").trim() : "";
+
+    if(decision === "return" && note === ""){
+      $("reviewNote").focus();
+      $("reviewNote").style.borderColor = "#dc2626";
+      showMsg("danger", "Komentar wajib diisi saat work order tidak disetujui.");
+      return;
+    }
+    var msg = decision === "approve"
+      ? "Setujui work order ini dan teruskan ke Drafter?"
+      : "Tidak setujui work order ini dan kembalikan ke Customer beserta komentar Anda?";
+    if(!await simConfirm(msg)) return;
+
+    deciding = true;
+    var btns = ["btnApprove","btnReject","btnSendReject","btnCancelReject"].map($).filter(Boolean);
+    btns.forEach(function(b){ b.disabled = true; });
+    try{
+      var fd = new FormData();
+      fd.append("action", "review"); fd.append("id", current.id);
+      fd.append("decision", decision);
+      fd.append("note", decision === "return" ? note : "");
+      var r = await call(API, {method:"POST", body:fd});
+      detModal.hide();
+      showMsg("success", r.message || "Keputusan tersimpan.");
+      load();
+    }catch(e){
+      btns.forEach(function(b){ b.disabled = false; });
+      showMsg("danger", e.message);
+    }finally{
+      deciding = false;
+    }
+  }
+
+  /* ================= TAB: RIWAYAT WORK ORDER ================= */
+  var hRows = [], hLoaded = false, hDeleting = false;
+
+  document.querySelectorAll(".tab-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".tab-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
+      document.querySelectorAll(".tab-pane-x").forEach(function(p){ p.classList.toggle("active", p.id === b.dataset.tab); });
+      if(b.dataset.tab === "tabRiwayat") loadHist();
+    });
+  });
+
+  // Instruksi ke Tim Drawing = dokumen customer + drawing penawaran (revisi terbaru, harus sudah fix) ke project PO
+  function sendBtn(r){
+    if(!r.project_id) return '<span class="cell-sub" style="margin:0">Menunggu PO dari PPIC</span>';
+    if(r.doc_sent && !r.pen_unsent) return '<span class="status status-ready">Dokumen terkirim</span>';
+    var label = r.doc_sent ? 'Kirim Drawing Penawaran ('+r.pen_unsent+')' : 'Instruksi ke Tim Drawing';
+    if(!r.approved_docs) return '<button type="button" class="btn-act btn-ok" disabled title="Dokumen customer yang disetujui tidak ada"><i class="fa-solid fa-paper-plane"></i> '+label+'</button>';
+    if(!r.drawing_fix) return '<button type="button" class="btn-act btn-ok" disabled title="Drawing penawaran belum fix: setujui drawing penawarannya dulu"><i class="fa-solid fa-lock"></i> '+label+'</button>';
+    return '<button type="button" class="btn-act btn-ok" data-send="'+r.id+'"><i class="fa-solid fa-paper-plane"></i> '+label+'</button>';
+  }
+  // WO yang masih menunggu tindakan Engineer: drawing selesai belum disetujui, atau instruksi ke Tim Drawing belum dikirim
+  function histTodo(r){
+    var needApprove = r.status === "SELESAI" && !r.drawing_approved_at && r.file_count > 0;
+    var needSend = !!r.project_id && r.drawing_fix && r.approved_docs > 0 && (!r.doc_sent || r.pen_unsent > 0);
+    return needApprove || needSend;
+  }
+  function renderHist(){
+    var q = ($("hisSearch").value || "").trim().toLowerCase(), st = $("hisStatus").value;
+    // angka di tab = yang perlu ditindaklanjuti (bukan total riwayat), hilang kalau semuanya sudah beres
+    var todo = hRows.filter(histTodo).length, bd = $("badgeHist");
+    bd.textContent = todo; bd.classList.toggle("show", todo > 0);
+    bd.title = todo ? todo+" work order perlu ditindaklanjuti (setujui drawing / kirim instruksi ke Tim Drawing)" : "";
+    var list = hRows.filter(function(r){
+      if(st && r.status !== st) return false;
+      return !q || [r.wo_number, r.title, r.nama_pemohon, r.pemohon, r.po_number, r.project_name].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    if(!list.length){ $("hisBody").innerHTML = '<tr><td colspan="7" class="empty-cell">'+(hRows.length ? 'Tidak ada data pada filter ini.' : 'Belum ada riwayat. Work order masuk ke sini setelah Anda menyetujui atau mengembalikannya di tab Review Customer.')+'</td></tr>'; return; }
+    $("hisBody").innerHTML = list.map(function(r){
+      var proj = r.project_id
+        ? '<span class="status status-ready"><i class="fa-solid fa-circle-check"></i> Sudah PO</span><span class="po-number" style="display:block;margin-top:4px">PO '+esc(r.po_number)+'</span><span class="cell-sub">'+esc(r.project_name)+'</span>'
+        : '<span class="cell-sub" style="margin:0">Belum ada project</span>';
+      return '<tr>'+
+        '<td><span class="po-number">'+esc(r.wo_number || ("#"+r.id))+'</span>'+(r.resubmit_count>0?'<span class="cell-sub">kirim ulang ke-'+r.resubmit_count+'</span>':'')+'</td>'+
+        '<td><span class="project-name">'+esc(r.title || "-")+'</span><span class="cell-sub">'+esc(r.unit_category)+' \u2022 '+esc(r.output_type)+'</span></td>'+
+        '<td>'+esc(r.nama_pemohon)+'<span class="cell-sub">'+esc(r.pemohon)+'</span></td>'+
+        // rev_count menghitung semua pengiriman (Rev 0 = kiriman pertama), jadi revisi = rev_count - 1
+        '<td>'+fmtDate(r.submitted_at || r.created_at)+'<span class="cell-sub">'+
+          (r.rev_count > 1 ? (r.rev_count - 1)+' kali direvisi' : 'Belum pernah direvisi')+' \u2022 '+
+          (r.file_count > 0 ? r.file_count+' drawing penawaran' : 'Belum ada drawing penawaran')+'</span></td>'+
+        '<td>'+chip(r.status)+drwTag(r)+'</td>'+
+        '<td>'+proj+'</td>'+
+        '<td><div class="d-flex gap-2 flex-wrap">'+
+          '<button type="button" class="btn-act btn-plain" data-hdet="'+r.id+'"><i class="fa-solid fa-eye"></i> Detail</button>'+
+          sendBtn(r)+'<button type="button" class="btn-act btn-no" data-del="'+r.id+'"><i class="fa-solid fa-trash"></i> Hapus</button></div></td></tr>';
+    }).join("");
+  }
+  async function loadHist(){
+    try{ hRows = (await call(API+"?action=history")).data || []; hLoaded = true; renderHist(); }
+    catch(e){ $("hisBody").innerHTML = '<tr><td colspan="7" class="empty-cell" style="color:#dc2626!important">'+esc(e.message)+'</td></tr>'; }
+  }
+  $("hisSearch").addEventListener("input", renderHist);
+  $("hisStatus").addEventListener("change", renderHist);
+
+  var hSending = false, sendId = 0;
+  var sendModal = new bootstrap.Modal($("sendModal"));
+  $("btnSendGo").addEventListener("click", async function(){
+    if(hSending || !sendId) return;
+    hSending = true; this.disabled = true;
+    try{
+      var fd2 = new FormData(); fd2.append("action","send_to_project"); fd2.append("id", sendId);
+      fd2.append("note", $("sendNote").value.trim());   // boleh kosong
+      var r2 = await call(API, {method:"POST", body:fd2});
+      sendModal.hide(); showMsg("success", r2.message); await loadHist();
+    }catch(e){ sendModal.hide(); showMsg("danger", e.message); }
+    finally{ hSending = false; this.disabled = false; }
+  });
+  $("hisBody").addEventListener("click", async function(ev){
+    // Detail: PDF work order, riwayat revisi, dan drawing penawaran dari Drafter
+    var db = ev.target.closest("button[data-hdet]");
+    if(db){
+      try{ showDetail((await call(API + "?action=detail&id=" + encodeURIComponent(db.dataset.hdet))).data); }
+      catch(e){ showMsg("danger", e.message); }
+      return;
+    }
+    var sb = ev.target.closest("button[data-send]");
+    if(sb){
+      if(hSending) return;
+      var sid = parseInt(sb.dataset.send, 10);
+      var sr = hRows.filter(function(x){ return x.id === sid; })[0]; if(!sr) return;
+      sendId = sid;
+      $("sendSub").textContent = (sr.wo_number || ("#"+sr.id)) + " \u2022 PO " + sr.po_number + " \u2022 " + (sr.project_name || "");
+      $("sendWhat").textContent = sr.doc_sent
+        ? "Dokumen customer sudah terkirim sebelumnya. Yang dikirim sekarang: "+sr.pen_unsent+" drawing penawaran (revisi terbaru) ke Dokumen Engineer di project."
+        : "Dokumen customer yang disetujui dan "+sr.pen_unsent+" drawing penawaran (revisi terbaru) otomatis masuk ke Dokumen Engineer di project, lalu upload Drafter terbuka.";
+      $("sendNote").value = "";
+      sendModal.show();
+      return;
+    }
+    var b = ev.target.closest("button[data-del]"); if(!b || hDeleting) return;
+    var id = parseInt(b.dataset.del, 10);
+    var r = hRows.filter(function(x){ return x.id === id; })[0]; if(!r) return;
+    var msg = "Hapus work order " + (r.wo_number || ("#"+r.id)) + " (" + (r.title || "-") + ")?\n\n" +
+      "Yang ikut terhapus PERMANEN:\n" +
+      "- Riwayat revisi & PDF dokumen customer\n" +
+      "- Drawing penawaran Drafter + komentar\n" +
+      (r.project_id ? "- PROJECT PO " + r.po_number + " (" + r.project_name + ") beserta seluruh datanya (upload Engineer, drawing, KOK, nesting, jadwal)\n" : "") +
+      "\nTindakan ini tidak bisa dibatalkan.";
+    if(!await simConfirm(msg)) return;
+    hDeleting = true; b.disabled = true;
+    try{
+      var fd = new FormData(); fd.append("action","delete_wo"); fd.append("id", id);
+      var res = await call(API, {method:"POST", body:fd});
+      showMsg("success", res.message);
+      await Promise.all([loadHist(), load()]);
+    }catch(e){ showMsg("danger", e.message); b.disabled = false; }
+    finally{ hDeleting = false; }
+  });
+
+  loadHist();   // muat di awal supaya jumlah riwayat langsung tampil
+
+  load();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="workorder-pdf.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

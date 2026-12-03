@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMDOTEK | Detail Packing List</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:#001B48; --blue:#023E8A; --primary:#0466C8; --dark:#0f172a; --text:#1e293b;
+      --muted:#56637a; --muted2:#3b4759; --soft:#8493a8; --line:#d5e0ec; --line-soft:#e4eaf2; --bg:#f4f7fb;
+      --ok:#05854e; --err:#dc2626;
+    }
+    * { box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+    a { text-decoration:none; }
+
+    /* SIDEBAR */
+    .sidebar { position:fixed; inset:0 auto 0 0; width:255px; padding:28px 18px; background:linear-gradient(180deg,#001B48 0%,#023E8A 60%,#0466C8 100%); color:#fff; box-shadow:5px 0 25px rgba(0,27,72,.14); z-index:1000; }
+    .brand { display:flex; align-items:center; gap:10px; padding:0 10px 25px; border-bottom:1px solid rgba(255,255,255,.16); margin-bottom:25px; }
+    .brand-icon { width:42px; height:42px; display:grid; place-items:center; background:rgba(255,255,255,.16); border-radius:12px; font-size:18px; }
+    .brand-title { font-size:16px; font-weight:700; letter-spacing:.4px; }
+    .brand-subtitle { font-size:11px; font-weight:500; opacity:.8; margin-top:3px; }
+    .user-box { display:flex; align-items:center; gap:10px; padding:10px; margin-bottom:22px; background:rgba(255,255,255,.10); border-radius:12px; }
+    .user-avatar { width:38px; height:38px; display:grid; place-items:center; background:#fff; color:var(--blue); border-radius:50%; font-size:14px; font-weight:700; }
+    .user-name { font-size:13px; font-weight:600; }
+    .user-role { font-size:11px; opacity:.8; margin-top:2px; }
+    .menu-title { font-size:10.5px; font-weight:600; letter-spacing:1.2px; opacity:.6; padding:0 12px; margin-bottom:10px; }
+    .menu { list-style:none; padding:0; margin:0; }
+    .menu li { margin-bottom:5px; }
+    .menu-link,.logout-link { display:flex; align-items:center; gap:13px; padding:12px 13px; border-radius:10px; color:rgba(255,255,255,.85); font-size:13.5px; font-weight:500; transition:.2s; }
+    .menu-link i,.logout-link i { width:19px; text-align:center; font-size:14px; }
+    .menu-link:hover,.logout-link:hover { color:#fff; background:rgba(255,255,255,.12); }
+    .menu-link.active { background:#fff; color:var(--blue); font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,.12); }
+    .sidebar-bottom { position:absolute; left:18px; right:18px; bottom:22px; }
+
+    /* MAIN & TOPBAR */
+    .main-content { margin-left:255px; min-height:100vh; padding:0 32px 40px; }
+    .topbar { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line-soft); margin-bottom:28px; }
+    .page-title h1 { margin:0; font-size:24px; font-weight:700; color:var(--dark); }
+    .page-title p { margin:4px 0 0; font-size:13px; font-weight:400; color:var(--muted); }
+    .topbar-right { display:flex; align-items:center; gap:16px; }
+    .notification-wrapper { position:relative; }
+    .notification { position:relative; width:40px; height:40px; display:grid; place-items:center; border:1px solid #dde6f0; background:#fff; color:#475569; border-radius:11px; cursor:pointer; }
+    .notification:hover { color:var(--primary); border-color:#bfdbfe; }
+    .notification-badge { position:absolute; right:-4px; top:-4px; width:17px; height:17px; display:grid; place-items:center; background:var(--primary); color:#fff; border-radius:50%; font-size:9px; font-weight:700; border:2px solid #fff; }
+    .notification-panel { position:absolute; right:0; top:50px; width:340px; background:#fff; border:1px solid var(--line-soft); border-radius:14px; box-shadow:0 15px 40px rgba(15,23,42,.14); display:none; z-index:2000; }
+    .notification-panel.show { display:block; }
+    .notification-header { padding:13px 14px; font-size:13px; font-weight:700; border-bottom:1px solid #eef2f7; }
+    .notification-item { display:flex; gap:10px; padding:12px 14px; border-bottom:1px solid #f1f5f9; }
+    .notification-item i { color:var(--primary); margin-top:2px; }
+    .notification-item strong { display:block; font-size:12px; }
+    .notification-item span { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+    .profile-mini { display:flex; align-items:center; gap:9px; }
+    .profile-avatar { width:38px; height:38px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--primary)); color:#fff; border-radius:50%; font-size:13px; font-weight:700; }
+    .profile-info strong { display:block; font-size:13px; }
+    .profile-info span { display:block; font-size:11px; color:var(--soft); }
+
+    /* SECTION */
+    .section-card { background:#fff; border:1px solid var(--line-soft); border-radius:16px; overflow:hidden; box-shadow:0 5px 18px rgba(15,23,42,.045); margin-bottom:24px; }
+    .section-header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:18px 20px; border-bottom:1px solid #eef2f7; }
+    .section-title { font-size:14px; font-weight:700; }
+    /* kartu Packing List: upload (kiri: tarik file, kanan: form) + isi folder */
+    .pl-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .pl-actions .pick-btns { margin-top:0; }
+    .pf-tools { border-top:1px solid #e3ebf5; background:#f8fbff; }
+    .pl-note { display:flex; gap:8px; align-items:flex-start; margin-top:6px; padding:7px 10px; border-radius:9px; background:#fff8e6; border:1px solid #fde7b0; color:#5b4300; font-size:12px; line-height:1.45; white-space:normal; max-width:520px; }
+    .pl-note > i { color:#d48a00; margin-top:2px; }
+    .pl-note small { display:block; font-size:9.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:#a16a00; }
+    /* jendela catatan saat mengirim */
+    /* Report Packing List QC: kartu file + tabel isian FINISH */
+    .pq-item { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0; border-top:1px solid #eef2f7; }
+    .pq-item:first-child { border-top:0; padding-top:0; }
+    .pq-name { font-size:13px; font-weight:700; color:var(--dark); word-break:break-word; }
+    .pq-meta { font-size:11.5px; color:var(--soft); margin-top:3px; }
+    .pq-pct { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#05854e; background:#e4f8ee; border-radius:20px; padding:3px 10px; }
+    .pq-bar { height:6px; border-radius:6px; background:#eef2f7; overflow:hidden; margin-top:7px; max-width:320px; }
+    .pq-bar i { display:block; height:100%; background:#10b981; }
+    .pq-acts { display:flex; gap:8px; flex-wrap:wrap; }
+    .pq-ov { position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:4000; }
+    .pq-ov[hidden] { display:none; }
+    .pq-box { background:#fff; border-radius:16px; width:100%; max-width:1050px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 25px 60px rgba(15,23,42,.35); }
+    .pq-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 18px; border-bottom:1px solid #eef2f7; }
+    .pq-x { border:0; background:#f1f5f9; border-radius:10px; width:36px; height:36px; font-size:20px; color:#475569; cursor:pointer; flex:none; }
+    .pq-grid { flex:1; overflow:auto; }
+    .pq-grid table th { position:sticky; top:0; z-index:1; }
+    .pq-grid td { padding:7px 12px; }
+    .pq-grid input { width:90px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; font-size:12.5px; text-align:right; }
+    .pq-grid input:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(4,102,200,.12); }
+    .pq-grid input.done { background:#ecfdf3; border-color:#a7e5c4; }
+    .pq-grid .minus-neg { color:#d92d20; font-weight:600; }
+    .pq-grid .minus-ok { color:#05854e; font-weight:600; }
+    .pq-foot { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 18px; border-top:1px solid #eef2f7; }
+    .pq-foot .sp { flex:1; }
+    @media (max-width:700px) { .pq-ov { padding:0; } .pq-box { max-height:100%; border-radius:0; } }
+    .note-ov { position:fixed; inset:0; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:4500; }
+    .note-box { width:100%; max-width:440px; background:#fff; border-radius:16px; padding:20px; box-shadow:0 20px 50px rgba(15,23,42,.25); }
+    .note-hd { display:flex; gap:12px; align-items:center; margin-bottom:16px; }
+    .note-hd > i { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:11px; background:#e8f1fd; color:var(--primary); }
+    .note-hd b { display:block; font-size:14px; color:var(--dark); }
+    .note-hd span { display:block; font-size:11.5px; color:var(--soft); margin-top:2px; }
+    .note-box label { display:block; font-size:11.5px; color:var(--soft); margin-bottom:5px; }
+    .note-box textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13px; outline:none; resize:vertical; font-family:inherit; }
+    .note-box textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(4,102,200,.12); }
+    .note-ft { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+    .note-ft .btn-soft { padding:9px 16px; font-size:13px; }
+    .pl-label { display:flex; align-items:center; gap:10px; }
+    .pl-label > i { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:#e8f1fd; color:var(--primary); font-size:14px; }
+    .pl-label b { display:block; font-size:13.5px; color:var(--dark); }
+    .pl-label span { display:block; font-size:11px; color:var(--soft); margin-top:1px; }
+    @media (max-width:900px) {
+      .pl-actions .btn-main { width:100%; }
+      .pf-tools .sp { display:none; }
+      .pl-label { width:100%; }
+      .pf-tools .tabs,.pf-tools .search-input,.pf-tools .btn-main { width:100%; max-width:none; }
+      .pf-tools .tabs button { flex:1; }
+    }
+    .section-title i { color:var(--primary); margin-right:8px; }
+    .section-subtitle { margin-top:4px; color:var(--muted); font-size:11.5px; }
+    .section-body { padding:20px; }
+
+    /* UPLOAD */
+    .drop { border:2px dashed #b6c7dc; border-radius:12px; padding:26px 16px; text-align:center; color:var(--muted); background:#f8fbff; cursor:pointer; transition:.2s; }
+    .drop:hover,.drop.over { border-color:var(--primary); background:#eef5ff; }
+    .drop i { font-size:28px; color:var(--primary); margin-bottom:8px; display:block; }
+    .drop small { color:var(--soft); }
+    .picked { margin-top:10px; font-size:12px; color:var(--muted2); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+    .form-grid .full { grid-column:1/-1; }
+    .form-grid label { display:block; font-size:11.5px; color:var(--soft); margin-bottom:5px; }
+    .form-grid input,.form-grid textarea,.form-grid select,.search-input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13px; outline:none; background:#fff; color:var(--dark); }
+    .form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus,.search-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(4,102,200,.12); }
+    .progress-bar-wrap { height:8px; background:var(--line-soft); border-radius:99px; overflow:hidden; margin-top:14px; display:none; }
+    .progress-bar-wrap i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--primary)); transition:width .2s; }
+
+    /* BUTTONS */
+    .btn-main { border:0; border-radius:10px; padding:10px 18px; font-size:13px; font-weight:600; color:#fff; cursor:pointer; background:linear-gradient(135deg,var(--blue),var(--primary)); box-shadow:0 4px 12px rgba(4,102,200,.22); }
+    .btn-main:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
+    .btn-soft { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; color:var(--blue); background:#f8fbff; cursor:pointer; }
+    .btn-soft:hover { background:#e8f1fd; }
+    .btn-del { border:1px solid #fecaca; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; color:var(--err); background:#fff5f5; cursor:pointer; }
+    .btn-del:hover { background:#fee2e2; }
+
+    /* TABLE */
+    .tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 20px; border-bottom:1px solid #eef2f7; }
+    .tools .sp { flex:1; }
+    .tabs { display:inline-flex; }
+    .tabs button { border:1px solid var(--line); background:#fff; padding:7px 15px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .tabs button:first-child { border-radius:9px 0 0 9px; } .tabs button:last-child { border-radius:0 9px 9px 0; }
+    .tabs button.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .search-input { max-width:250px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th { padding:12px 14px; font-size:10.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--soft); background:#f8fbff; text-align:left; white-space:nowrap; }
+    td { padding:13px 14px; border-top:1px solid #eef2f7; font-size:12.5px; vertical-align:middle; }
+    .doc-title { font-weight:700; color:var(--dark); }
+    .doc-meta { margin-top:3px; font-size:11px; color:var(--soft); }
+    .ext { display:inline-block; min-width:44px; text-align:center; padding:4px 7px; border-radius:7px; font-size:10.5px; font-weight:700; color:#fff; font-family:'Inter',sans-serif; }
+    .ext.pdf { background:#dc2626; } .ext.xls,.ext.xlsx { background:#16a34a; }
+    .badge-st { display:inline-flex; padding:5px 11px; border-radius:20px; font-size:10.5px; font-weight:700; }
+    .badge-st.TERSIMPAN { background:#fff4d6; color:#9a6200; }
+    .badge-st.TERKIRIM { background:#e4f8ee; color:var(--ok); }
+    .act { display:flex; gap:6px; flex-wrap:wrap; }
+    .po-sel { min-width:210px; max-width:270px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; font-size:12px; background:#fff; color:var(--dark); }
+    .po-sel.empty { border-color:#f59e0b; background:#fffbeb; }
+    .pick-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .up-info { display:none; margin-top:8px; font-size:12px; color:var(--muted2); }
+    tr.folder-row td { background:#f3f8ff; border-top:1px solid var(--line); }
+    tr.folder-row .doc-title i { color:#f59e0b; }
+    tr.child td.docs { padding-left:40px; }
+    tr.sec-row td { background:#f8fbff; padding:9px 14px; font-size:11px; font-weight:700; letter-spacing:.5px; color:var(--soft); text-transform:uppercase; white-space:nowrap; }
+    .ext.folder { background:#f59e0b; }
+    .chev { border:0; background:transparent; color:var(--muted); padding:0 8px 0 0; cursor:pointer; font-size:12px; }
+    .empty { text-align:center; padding:34px; color:var(--soft); }
+
+    /* DETAIL PROJECT, PETI, FOTO */
+    .back-link { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--blue); margin-bottom:14px; }
+    .back-link:hover { color:var(--primary); }
+    .proj-head { display:flex; align-items:center; gap:14px; padding:18px 20px; }
+    .proj-head .ico { width:46px; height:46px; display:grid; place-items:center; border-radius:13px; background:#e8f1fd; color:var(--primary); font-size:19px; }
+    .proj-head .po { font-size:16px; font-weight:700; color:var(--dark); }
+    .proj-head .nm { font-size:12.5px; color:var(--muted); }
+    .peti-grid { display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end; }
+    .peti-grid label { display:block; font-size:11.5px; color:var(--soft); margin-bottom:5px; }
+    .peti-grid input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13px; outline:none; background:#fff; color:var(--dark); }
+    .peti-grid input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(4,102,200,.12); }
+    .peti-info { margin-top:10px; font-size:11.5px; color:var(--soft); }
+    .orphan-bar { display:none; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; padding:13px 18px; border:1px solid #fcd9a0; background:#fffbeb; border-radius:12px; font-size:12.5px; color:#8a5a00; }
+    .orphan-bar span { flex:1; min-width:220px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:16px; }
+    .photo-item { position:relative; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#f8fbff; }
+    .photo-item img { display:block; width:100%; height:120px; object-fit:cover; cursor:pointer; }
+    .photo-item .cap { padding:6px 8px; font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .photo-item .x { position:absolute; top:6px; right:6px; width:26px; height:26px; border:0; border-radius:8px; background:rgba(255,255,255,.92); color:var(--err); cursor:pointer; font-size:12px; }
+    .photo-item.pending { border-style:dashed; }
+    .photo-item.pending .x { color:#475569; }
+    #lightbox { position:fixed; inset:0; background:rgba(15,23,42,.88); display:none; align-items:center; justify-content:center; z-index:4000; padding:24px; }
+    #lightbox img { max-width:100%; max-height:100%; border-radius:10px; }
+    #lightbox .lb-close { position:absolute; top:18px; right:22px; border:0; background:transparent; color:#fff; font-size:28px; cursor:pointer; }
+    @media (max-width:768px) { .peti-grid { grid-template-columns:1fr; } }
+    @media (max-width:992px) { .sidebar { width:220px; } .main-content { margin-left:220px; padding-left:22px; padding-right:22px; } }
+    @media (max-width:768px) {
+      .sidebar { width:72px; padding:20px 10px; }
+      .brand { justify-content:center; }
+      .brand-text,.user-box,.menu-title,.menu-link span,.logout-link span { display:none; }
+      .menu-link,.logout-link { justify-content:center; }
+      .sidebar-bottom { left:10px; right:10px; }
+      .main-content { margin-left:72px; padding:0 16px 30px; }
+      .profile-info { display:none; }
+      .form-grid { grid-template-columns:1fr; }
+      .hide-m { display:none; }
+    }
+    @media (max-width:576px) { .notification-panel { right:-100px; width:300px; } }
+  </style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+    <div class="brand-text">
+      <div class="brand-title">SIMDOTEK</div>
+      <div class="brand-subtitle">Document &amp; Drawing Management</div>
+    </div>
+  </div>
+
+  <div class="user-box">
+    <div class="user-avatar">QA</div>
+    <div>
+      <div class="user-name">Quality Assurance</div>
+      <div class="user-role">Tim QA (QC &amp; PC)</div>
+    </div>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <ul class="menu">
+    <li><a href="qc-dashboard.html" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="qc-project.html" class="menu-link"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+    <li><a href="revisi-desain.html" class="menu-link"><i class="fa-solid fa-file-pen"></i><span>Revisi Desain</span></a></li>
+    <li><a href="qc-folder.html" class="menu-link active"><i class="fa-solid fa-folder-tree"></i><span>Packing List</span></a></li>
+    <li><a href="qc-profile.html" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <a href="#" class="logout-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <div class="page-title">
+      <h1>Detail Packing List</h1>
+      <p>No. Peti, dokumen Packing List (Excel &amp; PDF), foto peti, dan pengiriman ke Engineer</p>
+    </div>
+    <div class="topbar-right">
+      <div class="notification-wrapper">
+        <button class="notification" id="notificationButton" type="button">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge"></span>
+        </button>
+        <div class="notification-panel" id="notificationPanel">
+          <div class="notification-header">Notifikasi</div>
+          <div class="notification-list-body" id="notificationList"></div>
+        </div>
+      </div>
+      <div class="profile-mini">
+        <div class="profile-avatar">QA</div>
+        <div class="profile-info"><strong>Quality Assurance</strong><span>Tim QA</span></div>
+      </div>
+    </div>
+  </header>
+
+  <a href="qc-folder.html" class="back-link"><i class="fa-solid fa-arrow-left"></i>Kembali ke daftar project</a>
+
+  <!-- PROJECT + PETI -->
+  <section class="section-card">
+    <div class="proj-head">
+      <div class="ico"><i class="fa-solid fa-box-open"></i></div>
+      <div>
+        <div class="po" id="projPo">-</div>
+        <div class="nm" id="projName">Memuat project…</div>
+      </div>
+    </div>
+    <div class="section-body" style="border-top:1px solid #eef2f7">
+      <div class="peti-grid">
+        <div><label for="noPeti">No. Peti</label><input type="text" id="noPeti" maxlength="150" placeholder="Contoh: PETI-01"></div>
+        <div><label for="noSeri">No. Seri Peti</label><input type="text" id="noSeri" maxlength="150" placeholder="Contoh: SN-2026-0001"></div>
+        <div><button class="btn-main" id="btnPeti" type="button" onclick="savePeti()"><i class="fa-solid fa-floppy-disk me-2"></i>Simpan</button></div>
+      </div>
+      <div class="peti-info" id="petiInfo"></div>
+    </div>
+  </section>
+
+  <div class="orphan-bar" id="orphanBar">
+    <span id="orphanTxt"></span>
+    <button class="btn-soft" type="button" onclick="adoptOrphans()"><i class="fa-solid fa-arrow-right-to-bracket"></i>Masukkan ke project ini</button>
+  </div>
+
+  <!-- REPORT PACKING LIST QC dari Drafter: isi FINISH -> FINISH % -> garis hijau S-Curve; Export PDF -> Folder Packing List -->
+  <section class="section-card">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><i class="fa-solid fa-list-check"></i>Report Packing List QC (dari Drafter)</div>
+        <div class="section-subtitle">Isi kolom FINISH tiap komponen. FINISH % (total FINISH ÷ total NEED) otomatis masuk ke garis hijau S-Curve. Kalau sudah selesai, Export PDF masuk ke Folder Packing List di bawah.</div>
+      </div>
+    </div>
+    <div class="section-body" id="pqList"><div class="empty" style="padding:14px">Memuat…</div></div>
+  </section>
+
+  <!-- PACKING LIST: upload + isi folder dalam satu kartu -->
+  <section class="section-card">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><i class="fa-solid fa-folder-tree"></i>Packing List</div>
+        <div class="section-subtitle">Upload Excel (XLS, XLSX) atau PDF, maksimal 200 MB per file, lalu centang yang Tersimpan dan kirim ke Engineer</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="drop" id="drop">
+        <i class="fa-solid fa-file-arrow-up"></i>
+        Tarik file atau folder ke sini<br>
+        <small>PDF, XLS, XLSX — folder beserta subfolder ikut terbaca</small>
+      </div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.xls,.xlsx" hidden>
+      <input type="file" id="dirInput" webkitdirectory multiple hidden>
+      <input type="file" id="addInput" multiple accept=".pdf,.xls,.xlsx" hidden>
+      <div class="picked" id="picked"></div>
+      <div class="progress-bar-wrap" id="bar"><i id="barIn"></i></div>
+      <div class="up-info" id="upInfo"></div>
+      <div class="pl-actions">
+        <div class="pick-btns">
+          <button class="btn-soft" type="button" id="btnPickFiles"><i class="fa-regular fa-file"></i>Pilih File</button>
+          <button class="btn-soft" type="button" id="btnPickDir"><i class="fa-regular fa-folder-open"></i>Pilih Folder</button>
+        </div>
+        <button class="btn-main" id="btnUp" type="button" onclick="uploadFiles()"><i class="fa-solid fa-upload me-2"></i>Upload ke Folder Packing List</button>
+      </div>
+    </div>
+    <div class="tools pf-tools">
+      <div class="pl-label"><i class="fa-regular fa-folder-open"></i><b>Isi Folder</b></div>
+      <span class="sp"></span>
+      <div class="tabs" id="tabs">
+        <button data-f="ALL" class="on" type="button">Semua</button>
+        <button data-f="TERSIMPAN" type="button">Tersimpan</button>
+        <button data-f="TERKIRIM" type="button">Terkirim</button>
+      </div>
+      <input type="text" class="search-input" id="q" placeholder="Cari judul / PO / nama file…">
+      <button class="btn-main" id="btnSend" type="button" onclick="sendSelected()" disabled><i class="fa-solid fa-paper-plane me-2"></i>Kirim ke Engineer</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:40px"><input type="checkbox" id="chkAll"></th>
+          <th>Tipe</th><th>Dokumen</th><th class="hide-m">Ukuran</th><th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="6" class="empty">Memuat…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOTO PETI -->
+  <section class="section-card">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><i class="fa-solid fa-camera"></i>Upload Foto</div>
+        <div class="section-subtitle">Foto peti (JPG, PNG, WEBP), maksimal 25 MB per foto</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="drop" id="photoDrop">
+        <i class="fa-solid fa-image"></i>
+        Tarik foto ke sini atau klik untuk memilih<br>
+        <small>Boleh banyak foto sekaligus</small>
+      </div>
+      <input type="file" id="photoInput" multiple accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="photo-grid" id="photoPending"></div>
+      <div class="progress-bar-wrap" id="photoBar"><i id="photoBarIn"></i></div>
+      <div class="up-info" id="photoInfo"></div>
+      <div style="margin-top:16px">
+        <button class="btn-main" id="btnPhotoUp" type="button" onclick="uploadPhotos()" disabled><i class="fa-solid fa-upload me-2"></i>Upload Foto</button>
+      </div>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="lightbox"><button class="lb-close" type="button" id="lbClose">&times;</button><img id="lbImg" alt=""></div>
+
+<!-- tabel isian FINISH (Report Packing List QC) -->
+<div class="pq-ov" id="pqOv" hidden>
+  <div class="pq-box" role="dialog" aria-modal="true" aria-labelledby="pqTitle">
+    <div class="pq-head">
+      <div style="min-width:0"><div class="pq-name" id="pqTitle">Isi FINISH</div>
+        <div class="pq-meta">Ketik jumlah yang sudah selesai (FINISH) per komponen. MINUS = FINISH − NEED. Kosong = belum dikerjakan.</div></div>
+      <button type="button" class="pq-x" aria-label="Tutup" onclick="closeFinish()">&times;</button>
+    </div>
+    <div class="pq-grid"><table>
+      <thead><tr><th>No</th><th>Description</th><th class="hide-m">Dimension</th><th style="text-align:right">NEED</th><th style="text-align:right">FINISH</th><th style="text-align:right">MINUS</th></tr></thead>
+      <tbody id="pqRows"><tr><td colspan="6" class="empty">Memuat…</td></tr></tbody>
+    </table></div>
+    <div class="pq-foot">
+      <span class="pq-pct" id="pqLivePct"><i class="fa-solid fa-chart-line"></i> FINISH 0.00%</span>
+      <span class="pq-meta" id="pqLiveSum" style="margin:0"></span>
+      <span class="sp"></span>
+      <button type="button" class="btn-soft" onclick="closeFinish()">Batal</button>
+      <button type="button" class="btn-main" id="pqSave" onclick="saveFinish()"><i class="fa-solid fa-floppy-disk me-2"></i>Simpan &amp; Perbarui S-Curve</button>
+    </div>
+  </div>
+</div>
+<!-- tempat menggambar halaman PDF (di luar layar) -->
+<div id="pqPdfStage" style="position:fixed;left:-12000px;top:0;width:1100px;background:#fff"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* Proteksi login */
+  const loggedIn = sessionStorage.getItem("trd_logged_in");
+  const role = sessionStorage.getItem("trd_user_role");
+  if (loggedIn !== "true" || role !== "qc") {
+    window.location.replace("index.html");
+  }
+  const email = sessionStorage.getItem("trd_user_email") || "";
+
+  /* Notifikasi */
+  const notificationButton = document.getElementById("notificationButton");
+  const notificationPanel  = document.getElementById("notificationPanel");
+  // buka/tutup panel notifikasi diatur notifications/notification-manager.js (handler ganda membuat panel langsung tertutup lagi)
+
+  /* Logout */
+  document.getElementById("logoutBtn").addEventListener("click", function (event) {
+    event.preventDefault();
+    sessionStorage.removeItem("trd_logged_in");
+    sessionStorage.removeItem("trd_user_role");
+    sessionStorage.removeItem("trd_user_email");
+    sessionStorage.removeItem("qc_selected_project");
+    window.location.replace("index.html");
+  });
+
+  /* ================= FOLDER PACKING LIST ================= */
+  const API = 'qc/API.php';
+  const AUTH = 'trd_role=' + encodeURIComponent(role || '') + '&trd_email=' + encodeURIComponent(email);
+  const U = (action, extra = '') => `${API}?action=${action}&${AUTH}${extra}`;
+  const ALLOWED = ['pdf', 'xls', 'xlsx'], MAX = 200 * 1024 * 1024;
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  if (!PO) window.location.replace('qc-folder.html');
+  let files = [], allFiles = [], filter = 'ALL', picked = [], projects = [], filesLoaded = false, addTarget = '', uploading = false;
+  let photoPending = [], photoBusy = false;
+  const collapsed = new Set();
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  const fmtDate = d => d ? new Date(d.replace(' ', 'T')).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'}) : '-';
+  const key = s => String(s || '').toLowerCase();
+  const subOf = f => (f.rel_path || '').split('/').slice(0, -1).join('/');
+  const inFolder = (f, name) => !!f.folder_name && key(f.folder_name) === key(name);
+
+  function toast(msg, type) {
+    TRDToast.show({ type: type === 'err' ? 'error' : (type || 'success'), message: msg });   // toast.js
+  }
+  async function api(action, body) {
+    const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {};
+    const r = await fetch(U(action), opt);
+    try { return await r.json(); } catch (e) { return {success:false, message:'Respon server tidak valid'}; }
+  }
+
+  /* ---------- header project ---------- */
+  async function loadProject() {
+    $('projPo').textContent = PO;
+    try {
+      const r = await fetch('project/list.php', {credentials:'same-origin', cache:'no-store'});
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message || 'Gagal memuat project');
+      const p = (j.data || []).find(x => String(x.po_number) === PO);
+      $('projName').textContent = p ? ((p.project_name || '-') + (p.so_number ? ' · SO ' + p.so_number : '')) : 'Project tidak ditemukan di daftar';
+    } catch (e) { $('projName').textContent = '-'; toast(e.message || 'Gagal memuat project', 'err'); }
+  }
+
+  /* ---------- No. Peti & No. Seri Peti ---------- */
+  async function loadPeti() {
+    const r = await fetch(U('peti_get', '&po=' + encodeURIComponent(PO)));
+    let j; try { j = await r.json(); } catch (e) { return; }
+    if (!j.success) return;
+    const d = j.data || {};
+    $('noPeti').value = d.no_peti || ''; $('noSeri').value = d.no_seri || '';
+    $('petiInfo').textContent = d.updated_at ? `Terakhir disimpan ${fmtDate(d.updated_at)}${d.updated_by_name ? ' oleh ' + d.updated_by_name : ''}` : 'Belum diisi.';
+  }
+  async function savePeti() {
+    const b = $('btnPeti'); b.disabled = true;
+    const j = await api('peti_save', {po_no: PO, no_peti: $('noPeti').value, no_seri: $('noSeri').value});
+    b.disabled = false;
+    toast(j.message || (j.success ? 'Tersimpan' : 'Gagal menyimpan'), j.success ? 'ok' : 'err');
+    if (j.success) loadPeti();
+  }
+
+  /* ---------- muat & tampilkan isi folder ---------- */
+  async function load() {
+    const j = await api('list');
+    if (!j.success) { $('rows').innerHTML = `<tr><td colspan="6" class="empty">${esc(j.message || 'Gagal memuat')}</td></tr>`; return; }
+    allFiles = j.data;
+    files = allFiles.filter(f => f.po_no === PO);
+    filesLoaded = true; render();
+    const orphan = allFiles.filter(f => !f.po_no).length;
+    $('orphanBar').style.display = orphan ? 'flex' : 'none';
+    if (orphan) $('orphanTxt').textContent = `Ada ${orphan} file lama di Folder Packing List yang belum punya project. Mau dimasukkan ke project ini?`;
+  }
+  function fileRow(f, child) {
+    const sub = subOf(f);
+    return `
+      <tr class="${child ? 'child' : ''}">
+        <td>${f.status === 'TERSIMPAN' ? `<input type="checkbox" class="chk" value="${f.id}" data-folder="${esc(f.folder_name || '')}">` : ''}</td>
+        <td><span class="ext ${esc(f.file_ext)}">${esc(f.file_ext.toUpperCase())}</span></td>
+        <td class="docs"><div class="doc-title">${esc(f.title)}</div>
+          <div class="doc-meta">${sub ? `<i class="fa-regular fa-folder me-1"></i>${esc(sub)} · ` : ''}${esc(f.original_name)} · ${esc(f.uploaded_by_name || '')} · ${fmtDate(f.created_at)}</div>
+          ${noteBox([f.sent_note, f.note].filter(Boolean).join(' · '))}</td>
+        <td class="hide-m">${fmtSize(+f.file_size)}</td>
+        <td><span class="badge-st ${f.status}">${f.status === 'TERKIRIM' ? 'Terkirim' : 'Tersimpan'}</span>
+          ${f.sent_at ? `<div class="doc-meta">${fmtDate(f.sent_at)}</div>` : ''}</td>
+        <td><div class="act">
+          ${f.file_ext === 'pdf' ? `<a class="btn-soft" target="_blank" href="${U('download', '&id=' + f.id + '&inline=1')}"><i class="fa-regular fa-eye"></i>Lihat</a>` : ''}
+          <a class="btn-soft" href="${U('download', '&id=' + f.id)}"><i class="fa-solid fa-download"></i>Unduh</a>
+          <button class="btn-soft" type="button" data-act="renamefile" data-id="${f.id}" title="Ganti nama file"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn-del" type="button" data-act="delfile" data-id="${f.id}" title="Hapus file"><i class="fa-regular fa-trash-can"></i></button>
+        </div></td>
+      </tr>`;
+  }
+  function folderRows(name, arr) {
+    const all = files.filter(f => inFolder(f, name));
+    const saved = all.filter(f => f.status === 'TERSIMPAN'), sent = all.length - saved.length;
+    const size = all.reduce((t, f) => t + (+f.file_size || 0), 0);
+    const closed = collapsed.has(key(name)), nm = esc(name);
+    let h = `
+      <tr class="folder-row">
+        <td>${saved.length ? `<input type="checkbox" class="chk-folder" data-folder="${nm}">` : ''}</td>
+        <td><span class="ext folder"><i class="fa-solid fa-folder"></i></span></td>
+        <td class="docs"><div class="doc-title"><button type="button" class="chev" data-act="toggle" data-folder="${nm}"><i class="fa-solid fa-chevron-${closed ? 'right' : 'down'}"></i></button>${nm}</div>
+          <div class="doc-meta">${all.length} file</div></td>
+        <td class="hide-m">${fmtSize(size)}</td>
+        <td>${saved.length ? `<span class="badge-st TERSIMPAN">${saved.length} Tersimpan</span> ` : ''}${sent ? `<span class="badge-st TERKIRIM">${sent} Terkirim</span>` : ''}</td>
+        <td><div class="act">
+          <button class="btn-soft" type="button" data-act="addfiles" data-folder="${nm}"><i class="fa-solid fa-plus"></i>Tambah</button>
+          ${saved.length ? `<button class="btn-soft" type="button" data-act="sendfolder" data-folder="${nm}"><i class="fa-solid fa-paper-plane"></i>Kirim</button>` : ''}
+          <button class="btn-soft" type="button" data-act="renamefolder" data-folder="${nm}"><i class="fa-solid fa-pen"></i>Nama</button>
+          <button class="btn-del" type="button" data-act="delfolder" data-folder="${nm}" title="Hapus folder"><i class="fa-regular fa-trash-can"></i></button>
+        </div></td>
+      </tr>`;
+    if (!closed) h += arr.map(f => fileRow(f, true)).join('');
+    return h;
+  }
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const list = files.filter(f => (filter === 'ALL' || f.status === filter) &&
+      (!q || [f.title, f.po_no, f.original_name, f.folder_name, f.rel_path].join(' ').toLowerCase().includes(q)));
+    if (!list.length) { $('rows').innerHTML = '<tr><td colspan="6" class="empty">Belum ada dokumen.</td></tr>'; updateSend(); return; }
+    const folders = new Map(), loose = [];
+    list.forEach(f => {
+      if (f.folder_name) {
+        const k = key(f.folder_name);
+        if (!folders.has(k)) folders.set(k, {name: f.folder_name, arr: []});
+        folders.get(k).arr.push(f);
+      } else loose.push(f);
+    });
+    let html = '';
+    folders.forEach(g => html += folderRows(g.name, g.arr));
+    if (loose.length) {
+      if (folders.size) html += '<tr class="sec-row"><td></td><td></td><td class="docs"><i class="fa-regular fa-file me-1"></i>File tanpa folder</td><td class="hide-m"></td><td></td><td></td></tr>';
+      html += loose.map(f => fileRow(f, false)).join('');
+    }
+    $('rows').innerHTML = html;
+    updateSend();
+  }
+  function renderKeep() {
+    const keep = new Set(selectedIds());
+    render();
+    document.querySelectorAll('.chk').forEach(c => c.checked = keep.has(+c.value));
+    updateSend();
+  }
+  function selectedIds() { return [...document.querySelectorAll('.chk:checked')].map(c => +c.value); }
+  function updateSend() {
+    const n = selectedIds().length, b = $('btnSend');
+    b.disabled = !n;
+    b.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i>' + (n ? `Kirim ke Engineer (${n})` : 'Kirim ke Engineer');
+  }
+
+  /* ---------- memilih file / folder ---------- */
+  $('drop').onclick = () => $('fileInput').click();
+  $('btnPickFiles').onclick = () => $('fileInput').click();
+  $('btnPickDir').onclick = () => $('dirInput').click();
+  $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+  $('drop').ondragleave = () => $('drop').classList.remove('over');
+  $('drop').ondrop = async e => { e.preventDefault(); $('drop').classList.remove('over'); setPicked(await collectDropped(e.dataTransfer)); };
+  $('fileInput').onchange = e => { setPicked([...e.target.files].map(f => ({file: f, path: f.name}))); e.target.value = ''; };
+  $('dirInput').onchange  = e => { setPicked([...e.target.files].map(f => ({file: f, path: f.webkitRelativePath || f.name}))); e.target.value = ''; };
+  $('addInput').onchange  = e => {
+    const items = [...e.target.files].map(f => ({file: f, path: f.name})); e.target.value = '';
+    const r = filterItems(items);
+    if (r.msg) toast(r.msg, 'err');
+    if (r.ok.length) uploadItems(r.ok, addTarget);
+  };
+
+  /* baca drag & drop (termasuk isi folder & subfolder) */
+  async function collectDropped(dt) {
+    const out = [];
+    const entries = [...(dt.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);  // harus sinkron
+    const walk = async (entry, path) => {
+      if (entry.isFile) {
+        const file = await new Promise((res, rej) => entry.file(res, rej));
+        out.push({file, path: path + entry.name});
+      } else if (entry.isDirectory) {
+        const rd = entry.createReader(); let batch;
+        do {
+          batch = await new Promise((res, rej) => rd.readEntries(res, rej));
+          for (const e of batch) await walk(e, path + entry.name + '/');
+        } while (batch.length);
+      }
+    };
+    if (entries.length) { for (const e of entries) await walk(e, ''); }
+    else { [...dt.files].forEach(f => out.push({file: f, path: f.name})); }
+    return out;
+  }
+
+  /* saring: hanya PDF/XLS/XLSX, buang file sistem/temporary, batas 200 MB */
+  function filterItems(items) {
+    const ok = []; let sys = 0, ext = 0, big = 0;
+    items.forEach(it => {
+      const n = it.file.name, x = n.split('.').pop().toLowerCase();
+      if (n.startsWith('.') || n.startsWith('~$')) sys++;
+      else if (!ALLOWED.includes(x)) ext++;
+      else if (it.file.size > MAX) big++;
+      else ok.push(it);
+    });
+    const parts = [];
+    if (ext) parts.push(`${ext} file dilewati (bukan PDF/XLS/XLSX)`);
+    if (big) parts.push(`${big} file dilewati (lebih dari 200 MB)`);
+    if (sys) parts.push(`${sys} file sistem/temporary dilewati`);
+    return {ok, msg: parts.join(', '), parts};
+  }
+  function setPicked(items) {
+    const r = filterItems(items);
+    picked = r.ok;
+    const groups = new Map(), loose = [];
+    picked.forEach(it => {
+      const i = it.path.indexOf('/');
+      if (i > 0) { const n = it.path.slice(0, i); groups.set(n, (groups.get(n) || 0) + 1); } else loose.push(it);
+    });
+    const lines = [...groups].map(([n, c]) => `<i class="fa-regular fa-folder me-1"></i><b>${esc(n)}</b> — ${c} file`);
+    loose.slice(0, 10).forEach(it => lines.push(`<i class="fa-regular fa-file me-1"></i>${esc(it.file.name)} (${fmtSize(it.file.size)})`));
+    if (loose.length > 10) lines.push(`… dan ${loose.length - 10} file lainnya`);
+    r.parts.forEach(p => lines.push(`<span style="color:#9a6200"><i class="fa-solid fa-triangle-exclamation me-1"></i>${esc(p)}</span>`));
+    $('picked').innerHTML = lines.join('<br>');
+  }
+
+  /* ---------- upload: satu file per request (aman untuk folder besar) ---------- */
+  function sendOne(fd, onProg) {
+    return new Promise(resolve => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', U('upload'));
+      xhr.upload.onprogress = e => { if (e.lengthComputable) onProg(e.loaded); };
+      xhr.onload = () => {
+        let j; try { j = JSON.parse(xhr.responseText); } catch (e) { j = {success:false, message:'Respon server tidak valid'}; }
+        if (xhr.status === 401 || xhr.status === 403) j.fatal = true;
+        resolve(j);
+      };
+      xhr.onerror = () => resolve({success:false, fatal:true, message:'Koneksi gagal'});
+      xhr.send(fd);
+    });
+  }
+  function uploadFiles() { uploadItems(picked, ''); }
+  async function uploadItems(items, forcedFolder) {
+    if (!items.length) return toast('Pilih file atau folder dulu', 'err');
+    if (uploading) return toast('Masih ada upload yang berjalan', 'err');
+    uploading = true; $('btnUp').disabled = true;
+    $('bar').style.display = 'block'; $('upInfo').style.display = 'block';
+    const total = items.reduce((t, it) => t + it.file.size, 0) || 1;
+    let done = 0, saved = 0; const errors = [];
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i], slash = it.path.indexOf('/');
+      let folder = '', rel = '';
+      if (forcedFolder) { folder = forcedFolder; rel = it.file.name; }
+      else if (slash > 0) { folder = it.path.slice(0, slash); rel = it.path.slice(slash + 1); }
+      $('upInfo').textContent = `Mengunggah ${i + 1} dari ${items.length}: ${it.file.name}`;
+      const fd = new FormData();
+      fd.append('files[]', it.file);
+      fd.append('po_no', PO);
+      if (folder) { fd.append('folder_name', folder); fd.append('rel_path', rel); }
+      const j = await sendOne(fd, p => { $('barIn').style.width = ((done + p) / total * 100) + '%'; });
+      done += it.file.size;
+      if (j.success) saved++;
+      else errors.push(...(j.errors && j.errors.length ? j.errors : [`${it.file.name}: ${j.message || 'gagal'}`]));
+      if (j.fatal) { errors.push('Upload dihentikan.'); break; }
+    }
+
+    uploading = false; $('btnUp').disabled = false;
+    $('bar').style.display = 'none'; $('barIn').style.width = '0'; $('upInfo').style.display = 'none';
+    if (errors.length) alert(errors.slice(0, 12).join('\n') + (errors.length > 12 ? `\n… dan ${errors.length - 12} pesan lain` : ''));
+    toast(`${saved} dari ${items.length} file tersimpan`, saved ? 'ok' : 'err');
+    if (saved && !forcedFolder) { picked = []; $('picked').innerHTML = ''; }
+    load();
+  }
+
+  /* ---------- project, kirim, ganti nama, hapus ---------- */
+  /* catatan kiriman tampil sebagai kotak tersendiri (sama seperti di Engineer & Customer) */
+  const noteBox = t => t ? `<div class="pl-note"><i class="fa-regular fa-comment-dots"></i><div><small>Catatan</small>${esc(t)}</div></div>` : '';
+  /* jendela catatan saat mengirim: resolve teks catatan (boleh kosong), null = batal */
+  function askNote(title, sub) {
+    return new Promise(resolve => {
+      const ov = document.createElement('div');
+      ov.className = 'note-ov';
+      ov.innerHTML = `<div class="note-box" role="dialog" aria-modal="true">
+        <div class="note-hd"><i class="fa-solid fa-paper-plane"></i><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>
+        <label for="noteAsk">Catatan untuk penerima (opsional)</label>
+        <textarea id="noteAsk" rows="4" maxlength="500" placeholder="Boleh dikosongkan"></textarea>
+        <div class="note-ft"><button type="button" class="btn-soft" data-x>Batal</button>
+          <button type="button" class="btn-main" data-ok><i class="fa-solid fa-paper-plane me-2"></i>Kirim</button></div></div>`;
+      const key = e => { if (e.key === 'Escape') done(null); };
+      const done = v => { ov.remove(); document.removeEventListener('keydown', key); resolve(v); };
+      ov.addEventListener('click', e => {
+        if (e.target === ov || e.target.closest('[data-x]')) done(null);
+        else if (e.target.closest('[data-ok]')) done(ov.querySelector('textarea').value.trim());
+      });
+      document.addEventListener('keydown', key);
+      document.body.appendChild(ov);
+      ov.querySelector('textarea').focus();
+    });
+  }
+  async function sendIds(ids) {
+    if (!ids.length) return;
+    const note = await askNote('Kirim ke Engineer', `${ids.length} file Packing List akan dikirim ke Engineer`);
+    if (note === null) return;
+    const j = await api('send', {ids, note});
+    toast(j.message || (j.success ? 'Terkirim' : 'Gagal'), j.success ? 'ok' : 'err');
+    load();
+  }
+  function sendSelected() { sendIds(selectedIds()); }
+  async function delIds(ids, msg) {
+    if (!await simConfirm(msg)) return;
+    const j = await api('delete', {ids});
+    toast(j.success ? 'Dihapus' : (j.message || 'Gagal'), j.success ? 'ok' : 'err');
+    load();
+  }
+
+  $('rows').onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act, name = b.dataset.folder, id = +b.dataset.id;
+    if (act === 'toggle') { const k = key(name); collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k); renderKeep(); }
+    else if (act === 'addfiles') { addTarget = name; $('addInput').click(); }
+    else if (act === 'sendfolder') sendIds(files.filter(f => inFolder(f, name) && f.status === 'TERSIMPAN').map(f => +f.id));
+    else if (act === 'renamefolder') {
+      const nn = prompt('Nama folder baru:', name); if (nn === null) return;
+      const n = nn.trim(); if (!n || n === name) return;
+      const exists = files.some(f => f.folder_name && key(f.folder_name) === key(n) && key(n) !== key(name));
+      if (exists && !await simConfirm(`Folder "${n}" sudah ada. Gabungkan isi kedua folder?`)) return;
+      const j = await api('rename_folder', {old: name, new: n, po: PO});
+      toast(j.success ? 'Nama folder diganti' : (j.message || 'Gagal'), j.success ? 'ok' : 'err');
+      load();
+    }
+    else if (act === 'delfolder') {
+      const all = files.filter(f => inFolder(f, name)), sent = all.filter(f => f.status === 'TERKIRIM').length;
+      delIds(all.map(f => +f.id), `Hapus folder "${name}" beserta ${all.length} file di dalamnya?` + (sent ? `\n${sent} file SUDAH dikirim ke Engineer dan ikut terhapus dari Engineer.` : ''));
+    }
+    else if (act === 'renamefile') {
+      const f = files.find(x => +x.id === id); if (!f) return;
+      const nn = prompt('Nama file baru (tanpa ekstensi):', f.title); if (nn === null) return;
+      const n = nn.trim(); if (!n || n === f.title) return;
+      const j = await api('rename_file', {id, name: n});
+      toast(j.success ? 'Nama file diganti' : (j.message || 'Gagal'), j.success ? 'ok' : 'err');
+      load();
+    }
+    else if (act === 'delfile') {
+      const f = files.find(x => +x.id === id); if (!f) return;
+      delIds([id], f.status === 'TERKIRIM' ? 'File ini SUDAH dikirim ke Engineer. Hapus juga dari Engineer?' : 'Hapus file ini dari Folder Packing List?');
+    }
+  };
+  $('rows').onchange = e => {
+    const t = e.target;
+    if (t.classList.contains('chk-folder')) {
+      document.querySelectorAll('.chk').forEach(c => { if (c.dataset.folder === t.dataset.folder) c.checked = t.checked; });
+      updateSend();
+    } else if (t.classList.contains('chk')) updateSend();
+  };
+
+  /* filter & cari */
+  $('tabs').onclick = e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    filter = e.target.dataset.f;
+    [...$('tabs').children].forEach(b => b.classList.toggle('on', b === e.target));
+    render();
+  };
+  $('q').oninput = render;
+  $('chkAll').onchange = e => { document.querySelectorAll('.chk, .chk-folder').forEach(c => c.checked = e.target.checked); updateSend(); };
+
+  async function adoptOrphans() {
+    if (!await simConfirm('Masukkan semua file lama tanpa project ke project ' + PO + '?')) return;
+    const j = await api('adopt_orphans', {po_no: PO});
+    toast(j.success ? `${j.moved} file dimasukkan ke project ini` : (j.message || 'Gagal'), j.success ? 'ok' : 'err');
+    load();
+  }
+
+  /* ================= FOTO PETI ================= */
+  const IMG_OK = ['jpg', 'jpeg', 'png', 'webp'], IMG_MAX = 25 * 1024 * 1024;
+  let photos = [];
+
+  async function loadPhotos() {
+    const r = await fetch(U('photo_list', '&po=' + encodeURIComponent(PO)));
+    let j; try { j = await r.json(); } catch (e) { return; }
+    if (!j.success) { $('photoGrid').innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(j.message || 'Gagal memuat foto')}</div>`; return; }
+    photos = j.data;
+    $('photoGrid').innerHTML = photos.length ? photos.map(p => `
+      <div class="photo-item">
+        <img src="${U('photo', '&id=' + p.id)}" alt="${esc(p.original_name)}" loading="lazy" data-view="${p.id}">
+        <button class="x" type="button" data-delphoto="${p.id}" title="Hapus foto"><i class="fa-regular fa-trash-can"></i></button>
+        <div class="cap" title="${esc(p.original_name)}">${esc(p.original_name)}</div>
+      </div>`).join('') : '<div class="empty" style="grid-column:1/-1">Belum ada foto.</div>';
+  }
+  function renderPending() {
+    $('photoPending').innerHTML = photoPending.map((it, i) => `
+      <div class="photo-item pending">
+        <img src="${it.url}" alt="">
+        <button class="x" type="button" data-rmpending="${i}" title="Batalkan"><i class="fa-solid fa-xmark"></i></button>
+        <div class="cap">${esc(it.file.name)} · ${fmtSize(it.file.size)}</div>
+      </div>`).join('');
+    $('btnPhotoUp').disabled = !photoPending.length || photoBusy;
+  }
+  function addPhotos(list) {
+    let skip = 0;
+    [...list].forEach(f => {
+      const x = f.name.split('.').pop().toLowerCase();
+      if (!IMG_OK.includes(x) || f.size > IMG_MAX) { skip++; return; }
+      photoPending.push({file: f, url: URL.createObjectURL(f)});
+    });
+    if (skip) toast(`${skip} file dilewati (bukan JPG/PNG/WEBP atau lebih dari 25 MB)`, 'err');
+    renderPending();
+  }
+  function sendPhoto(fd, onProg) {
+    return new Promise(resolve => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', U('photo_upload'));
+      xhr.upload.onprogress = e => { if (e.lengthComputable) onProg(e.loaded); };
+      xhr.onload = () => { let j; try { j = JSON.parse(xhr.responseText); } catch (e) { j = {success:false, message:'Respon server tidak valid'}; } resolve(j); };
+      xhr.onerror = () => resolve({success:false, message:'Koneksi gagal'});
+      xhr.send(fd);
+    });
+  }
+  async function uploadPhotos() {
+    if (!photoPending.length || photoBusy) return;
+    photoBusy = true; $('btnPhotoUp').disabled = true;
+    $('photoBar').style.display = 'block'; $('photoInfo').style.display = 'block';
+    const total = photoPending.reduce((t, it) => t + it.file.size, 0) || 1;
+    let done = 0, saved = 0; const errors = [];
+    for (let i = 0; i < photoPending.length; i++) {
+      const it = photoPending[i];
+      $('photoInfo').textContent = `Mengunggah ${i + 1} dari ${photoPending.length}: ${it.file.name}`;
+      const fd = new FormData(); fd.append('photos[]', it.file); fd.append('po_no', PO);
+      const j = await sendPhoto(fd, p => { $('photoBarIn').style.width = ((done + p) / total * 100) + '%'; });
+      done += it.file.size;
+      if (j.success) saved++; else errors.push(...(j.errors && j.errors.length ? j.errors : [`${it.file.name}: ${j.message || 'gagal'}`]));
+    }
+    photoPending.forEach(it => URL.revokeObjectURL(it.url));
+    photoPending = []; photoBusy = false;
+    $('photoBar').style.display = 'none'; $('photoBarIn').style.width = '0'; $('photoInfo').style.display = 'none';
+    if (errors.length) alert(errors.slice(0, 12).join('\n'));
+    toast(`${saved} foto tersimpan`, saved ? 'ok' : 'err');
+    renderPending(); loadPhotos();
+  }
+  $('photoDrop').onclick = () => $('photoInput').click();
+  $('photoDrop').ondragover = e => { e.preventDefault(); $('photoDrop').classList.add('over'); };
+  $('photoDrop').ondragleave = () => $('photoDrop').classList.remove('over');
+  $('photoDrop').ondrop = e => { e.preventDefault(); $('photoDrop').classList.remove('over'); addPhotos(e.dataTransfer.files); };
+  $('photoInput').onchange = e => { addPhotos(e.target.files); e.target.value = ''; };
+  $('photoPending').onclick = e => {
+    const b = e.target.closest('[data-rmpending]'); if (!b) return;
+    const [it] = photoPending.splice(+b.dataset.rmpending, 1); URL.revokeObjectURL(it.url); renderPending();
+  };
+  $('photoGrid').onclick = async e => {
+    const del = e.target.closest('[data-delphoto]');
+    if (del) {
+      if (!await simConfirm('Hapus foto ini?')) return;
+      const j = await api('photo_delete', {ids: [+del.dataset.delphoto]});
+      toast(j.success ? 'Foto dihapus' : (j.message || 'Gagal'), j.success ? 'ok' : 'err');
+      return loadPhotos();
+    }
+    const img = e.target.closest('[data-view]');
+    if (img) { $('lbImg').src = U('photo', '&id=' + img.dataset.view); $('lightbox').style.display = 'flex'; }
+  };
+  $('lightbox').onclick = e => { if (e.target.id !== 'lbImg') { $('lightbox').style.display = 'none'; $('lbImg').src = ''; } };
+
+  /* ================= REPORT PACKING LIST QC (packing_progress/API.php) =================
+     Drafter mengirim packing list Excel; QC/PC mengisi FINISH -> FINISH % masuk ke garis hijau S-Curve.
+     Export PDF digambar di browser lalu masuk ke Folder Packing List project ini (siap dikirim ke Customer/Engineer). */
+  const PQ = 'packing_progress/API.php';
+  let pqList = [], pqCur = null, pqRows = [], pqBusy = false;
+  const pqNum = v => (v === null || v === undefined || v === '') ? '' : (Math.round(Number(v) * 1000) / 1000).toString();
+
+  async function loadPackingQc() {
+    let j = null;
+    try { j = await (await fetch(PQ + '?action=list&po=' + encodeURIComponent(PO), {cache:'no-store'})).json(); } catch (e) {}
+    pqList = j && j.success ? (j.data || []) : [];
+    const box = $('pqList');
+    if (!j || !j.success) { box.innerHTML = '<div class="empty" style="padding:14px">' + esc((j && j.message) || 'Gagal memuat.') + '</div>'; return; }
+    if (!pqList.length) { box.innerHTML = '<div class="empty" style="padding:14px">Belum ada packing list dari Drafter untuk project ini.</div>'; return; }
+    box.innerHTML = pqList.map(r => {
+      const pct = Number(r.finish_pct) || 0;
+      const who = Number(r.rev_no) > 0 ? 'Terakhir diisi ' + esc(r.updated_by_name || 'QC/PC') + ' • ' + fmtDate(r.updated_at) : 'Dikirim ' + esc(r.uploaded_by_name || 'Drafter') + ' • ' + fmtDate(r.uploaded_at) + ' • belum diisi';
+      return '<div class="pq-item"><div style="min-width:0;flex:1">' +
+        '<div class="pq-name"><i class="fa-solid fa-file-excel me-2" style="color:#16a34a"></i>' + esc(r.file_name) + '</div>' +
+        '<div class="pq-meta">' + who + (r.scurve_week ? ' • masuk S-Curve <b>' + esc(r.scurve_week) + '</b>' : '') + '</div>' +
+        '<div style="margin-top:7px"><span class="pq-pct"><i class="fa-solid fa-circle-check"></i> FINISH ' + pct.toFixed(2) + '%</span></div>' +
+        '<div class="pq-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div></div>' +
+        '<div class="pq-acts">' +
+          '<button class="btn-main" type="button" onclick="openFinish(' + r.id + ')"><i class="fa-solid fa-pen-to-square me-2"></i>Isi FINISH</button>' +
+          '<a class="btn-soft" href="' + PQ + '?action=file&id=' + r.id + '"><i class="fa-solid fa-download"></i>Excel</a>' +
+          '<button class="btn-soft" type="button" id="pqPdf' + r.id + '" onclick="exportPackingPdf(' + r.id + ')"><i class="fa-solid fa-file-pdf"></i>Export PDF</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  async function openFinish(id) {
+    pqCur = pqList.find(x => Number(x.id) === Number(id)); if (!pqCur) return;
+    $('pqTitle').textContent = 'Isi FINISH — ' + pqCur.file_name;
+    $('pqRows').innerHTML = '<tr><td colspan="6" class="empty">Memuat…</td></tr>';
+    $('pqOv').hidden = false; document.body.style.overflow = 'hidden';
+    let j = null;
+    try { j = await (await fetch(PQ + '?action=rows&id=' + id, {cache:'no-store'})).json(); } catch (e) {}
+    if (!j || !j.success) { $('pqRows').innerHTML = '<tr><td colspan="6" class="empty">' + esc((j && j.message) || 'Gagal memuat.') + '</td></tr>'; return; }
+    pqRows = j.data.rows || [];
+    let sec = null, html = '';
+    pqRows.forEach((r, i) => {
+      if (r.section !== sec) {
+        sec = r.section;
+        html += '<tr class="sec-row"><td colspan="5">' + esc(sec || 'Komponen') + '</td>' +
+          '<td style="text-align:right"><button type="button" class="btn-soft" style="padding:3px 8px;font-size:11px" onclick="fillSection(' + JSON.stringify(sec).replace(/"/g, '&quot;') + ')"><i class="fa-solid fa-check-double"></i>Semua selesai</button></td></tr>';
+      }
+      html += '<tr><td>' + esc(r.no) + '</td><td>' + esc(r.desc) + '</td><td class="hide-m">' + esc(r.dim) + '</td>' +
+        '<td style="text-align:right">' + pqNum(r.need) + ' <span class="pq-meta">' + esc(r.unit) + '</span></td>' +
+        '<td style="text-align:right"><input type="number" min="0" step="any" data-i="' + i + '" value="' + pqNum(r.finish) + '"></td>' +
+        '<td style="text-align:right" id="pqMin' + i + '"></td></tr>';
+    });
+    $('pqRows').innerHTML = html || '<tr><td colspan="6" class="empty">Tidak ada komponen.</td></tr>';
+    $('pqRows').querySelectorAll('input[data-i]').forEach(inp => inp.addEventListener('input', pqLive));
+    pqLive();
+  }
+  function fillSection(sec) {
+    $('pqRows').querySelectorAll('input[data-i]').forEach(inp => { const r = pqRows[+inp.dataset.i]; if (r.section === sec) inp.value = pqNum(r.need); });
+    pqLive();
+  }
+  function pqLive() {
+    let tn = 0, tf = 0;
+    $('pqRows').querySelectorAll('input[data-i]').forEach(inp => {
+      const i = +inp.dataset.i, r = pqRows[i], f = inp.value === '' ? 0 : Math.max(0, Number(inp.value) || 0), m = f - r.need;
+      tn += r.need; tf += f;
+      inp.classList.toggle('done', inp.value !== '' && f >= r.need);
+      const cell = $('pqMin' + i);
+      cell.textContent = pqNum(m); cell.className = m < 0 ? 'minus-neg' : 'minus-ok';
+    });
+    const pct = tn > 0 ? tf / tn * 100 : 0;
+    $('pqLivePct').innerHTML = '<i class="fa-solid fa-chart-line"></i> FINISH ' + pct.toFixed(2) + '%';
+    $('pqLiveSum').textContent = 'Total NEED ' + pqNum(tn) + ' • FINISH ' + pqNum(tf) + ' • MINUS ' + pqNum(tf - tn);
+  }
+  async function closeFinish(force) {
+    if (!force && pqRows.some((r, i) => { const inp = $('pqRows').querySelector('input[data-i="' + i + '"]'); return inp && inp.value !== pqNum(r.finish); })
+        && !await simConfirm('Isian FINISH belum disimpan. Tutup tanpa menyimpan?')) return;
+    $('pqOv').hidden = true; document.body.style.overflow = '';
+  }
+  async function saveFinish() {
+    if (!pqCur || pqBusy) return;
+    const finish = {};
+    $('pqRows').querySelectorAll('input[data-i]').forEach(inp => { finish[pqRows[+inp.dataset.i].row] = inp.value === '' ? null : Number(inp.value); });
+    pqBusy = true;
+    const btn = $('pqSave'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Menyimpan…';
+    try {
+      const fd = new FormData();
+      fd.append('action', 'save'); fd.append('id', pqCur.id); fd.append('finish', JSON.stringify(finish));
+      const j = await (await fetch(PQ, {method:'POST', body:fd})).json();
+      if (!j.success) throw new Error(j.message || 'Gagal menyimpan.');
+      toast(j.message, 'ok');
+      const sc = j.data && j.data.scurve;
+      if (sc && sc.message) setTimeout(() => TRDToast.show({type: sc.ok ? 'success' : 'warning', message: sc.message}), 700);
+      closeFinish(true);
+      await loadPackingQc();
+    } catch (e) { toast(e.message, 'err'); }
+    pqBusy = false; btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-floppy-disk me-2"></i>Simpan &amp; Perbarui S-Curve';
+  }
+
+  /* ---------- Export PDF: tabel packing list (dengan gambar drawing & kolom REPORT) per halaman A4 ---------- */
+  function pqLoadImages(root) {
+    return Promise.all([...root.querySelectorAll('img')].map(im => im.complete ? null : new Promise(res => { im.onload = im.onerror = res; })));
+  }
+  async function exportPackingPdf(id) {
+    const r = pqList.find(x => Number(x.id) === Number(id)); if (!r || pqBusy) return;
+    if (typeof html2canvas === 'undefined' || !window.jspdf) { toast('Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.', 'err'); return; }
+    if (!await simConfirm('Export "' + r.file_name + '" ke PDF?\nPDF masuk ke Folder Packing List project ini, lalu bisa dikirim ke Customer / Engineer.')) return;
+    pqBusy = true;
+    const btn = $('pqPdf' + id); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>Membuat PDF…'; }
+    const stage = $('pqPdfStage');
+    try {
+      const j = await (await fetch(PQ + '?action=sheet&id=' + id, {cache:'no-store'})).json();
+      if (!j.success) throw new Error(j.message || 'Data packing list gagal dimuat.');
+      const d = j.data, nCol = d.head[0].length, rf = d.report_from;
+      const cs = 'border:1px solid #333;padding:4px 6px;font-size:11px;vertical-align:middle;';
+      // judul kolom (dengan sel gabungan)
+      const covered = new Set(); let thead = '';
+      d.head.forEach((line, ri) => {
+        thead += '<tr>';
+        line.forEach((txt, ci) => {
+          if (covered.has(ri + ':' + ci)) return;
+          const m = d.merges.find(x => x.r === ri && x.c === ci);
+          if (m) for (let a = 0; a < m.rs; a++) for (let b = 0; b < m.cs; b++) if (a || b) covered.add((ri + a) + ':' + (ci + b));
+          const bg = ci >= rf ? '#cfe8d0' : '#00e58f';
+          thead += '<th ' + (m ? 'rowspan="' + m.rs + '" colspan="' + m.cs + '" ' : '') + 'style="' + cs + 'background:' + bg + ';color:#000;font-weight:700;letter-spacing:0;text-transform:none;text-align:center;white-space:normal">' + esc(txt) + '</th>';
+        });
+        thead += '</tr>';
+      });
+      const rowHtml = b => b.section
+        ? '<tr><td colspan="' + nCol + '" style="' + cs + 'background:#ffff00;font-weight:700">' + esc(b.cells.find(x => x) || '') + '</td></tr>'
+        : '<tr>' + b.cells.map((t, ci) => {
+            let inner = esc(t);
+            if (d.img_col && ci === d.img_col - 1 && b.images.length)
+              inner = b.images.map(n => '<img src="' + PQ + '?action=image&id=' + id + '&n=' + n + '" style="max-width:150px;max-height:70px;display:block;margin:auto">').join('');
+            const right = ci >= rf || /^-?\d+(\.\d+)?%?$/.test(t);
+            const bg = ci === rf + 1 ? 'background:#c6e5b3;' : '';
+            return '<td style="' + cs + bg + 'text-align:' + (right ? 'center' : 'left') + '">' + inner + '</td>';
+          }).join('') + '</tr>';
+      const sumHtml = d.summary.map(line => '<tr>' + line.map((t, ci) => '<td style="border:0;padding:4px 6px;font-size:11px;font-weight:700;text-align:' + (ci >= rf ? 'center' : 'left') + (ci === rf + 1 && t ? ';background:#c6e5b3' : '') + '">' + esc(t) + '</td>').join('') + '</tr>').join('');
+      const titleHtml = '<div style="border:1px solid #333;border-bottom:0;padding:8px;text-align:center;font-weight:700;font-size:13px">' + esc(d.title || r.file_name) + '</div>';
+      // gambar semua baris dulu untuk mengukur tinggi, lalu dipecah per halaman A4
+      stage.innerHTML = '<div style="padding:24px;font-family:Arial,Helvetica,sans-serif;color:#000">' + titleHtml +
+        '<table style="width:100%;border-collapse:collapse"><thead>' + thead + '</thead><tbody>' + d.body.map(rowHtml).join('') + '</tbody></table></div>';
+      await pqLoadImages(stage);
+      const pageH = Math.floor(1100 * 297 / 210) - 48;
+      const headH = stage.querySelector('thead').offsetHeight + stage.firstChild.firstChild.offsetHeight;
+      const heights = [...stage.querySelectorAll('tbody tr')].map(tr => tr.offsetHeight);
+      const pages = []; let cur = [], h = headH;
+      d.body.forEach((b, i) => { if (h + heights[i] > pageH && cur.length) { pages.push(cur); cur = []; h = headH; } cur.push(b); h += heights[i]; });
+      if (cur.length) pages.push(cur);
+      const pdf = new window.jspdf.jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
+      for (let p = 0; p < pages.length; p++) {
+        const last = p === pages.length - 1;
+        stage.innerHTML = '<div style="padding:24px;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff">' + (p === 0 ? titleHtml : '') +
+          '<table style="width:100%;border-collapse:collapse"><thead>' + thead + '</thead><tbody>' + pages[p].map(rowHtml).join('') + (last ? sumHtml : '') + '</tbody></table>' +
+          '<div style="margin-top:8px;font-size:10px;color:#555;text-align:right">' + esc((d.po_number || PO) + ' • halaman ' + (p + 1) + ' dari ' + pages.length) + '</div></div>';
+        await pqLoadImages(stage);
+        const canvas = await html2canvas(stage.firstChild, {scale: 2, backgroundColor: '#ffffff'});
+        const w = 200, hmm = Math.min(287, canvas.height * w / canvas.width);
+        if (p) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 5, 5, hmm < 287 ? w : canvas.width * 287 / canvas.height, hmm);
+      }
+      stage.innerHTML = '';
+      const blob = pdf.output('blob');
+      const name = r.file_name.replace(/\.xlsx$/i, '') + ' - FINISH ' + (Number(r.finish_pct) || 0).toFixed(2) + '%.pdf';
+      const fd = new FormData();
+      fd.append('files[]', blob, name); fd.append('po_no', PO);
+      const up = await (await fetch(U('upload'), {method:'POST', body:fd})).json();
+      if (!up.success) throw new Error(up.message || 'PDF gagal disimpan ke Folder Packing List.');
+      toast('PDF "' + name + '" masuk ke Folder Packing List. Centang lalu kirim ke Customer / Engineer.', 'ok');
+      load();
+    } catch (e) { stage.innerHTML = ''; toast(e.message || 'Export PDF gagal.', 'err'); }
+    pqBusy = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i>Export PDF'; }
+  }
+  $('pqOv').addEventListener('keydown', e => { if (e.key === 'Escape') closeFinish(); });
+
+  loadProject();
+  loadPeti();
+  load();
+  loadPhotos();
+  loadPackingQc();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMDOTEK | Profil Drafter &amp; Electrical</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Poppins & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================== ROOT ===================== */
+        :root {
+            --navy: #001B48;
+            --blue: #023E8A;
+            --primary: #0466C8;
+            --dark: #0f172a;
+            --text: #1e293b;
+            --muted: #56637a;
+            --muted2: #3b4759;
+            --soft: #8493a8;
+            --line: #d5e0ec;
+            --line-soft: #e4eaf2;
+            --bg: #f4f7fb;
+            --white: #ffffff;
+        }
+
+        /* ===================== GLOBAL ===================== */
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; }
+
+        /* ===================== SIDEBAR ===================== */
+        .sidebar {
+            position: fixed; inset: 0 auto 0 0; width: 255px; padding: 28px 18px;
+            background: linear-gradient(180deg, #001B48 0%, #023E8A 60%, #0466C8 100%);
+            color: white; box-shadow: 5px 0 25px rgba(0,27,72,.14); z-index: 1000;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 25px; border-bottom: 1px solid rgba(255,255,255,.16); margin-bottom: 25px; }
+        .brand-icon { width: 42px; height: 42px; display: grid; place-items: center; background: rgba(255,255,255,.16); border-radius: 12px; font-size: 18px; }
+        .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; }
+        .brand-subtitle { font-size: 11px; font-weight: 500; opacity: .8; margin-top: 3px; }
+        .user-box { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 22px; background: rgba(255,255,255,.10); border-radius: 12px; }
+        .user-avatar { width: 38px; height: 38px; display: grid; place-items: center; background: white; color: var(--blue); border-radius: 50%; font-size: 14px; font-weight: 700; }
+        .user-name { font-size: 13px; font-weight: 600; }
+        .user-role { font-size: 11px; font-weight: 400; opacity: .8; margin-top: 2px; }
+        .menu-title { font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; opacity: .6; padding: 0 12px; margin-bottom: 10px; }
+        .menu { list-style: none; padding: 0; margin: 0; }
+        .menu li { margin-bottom: 5px; }
+        .menu-link { display: flex; align-items: center; gap: 13px; padding: 12px 13px; border-radius: 10px; color: rgba(255,255,255,.85); font-size: 13.5px; font-weight: 500; transition: .2s; }
+        .menu-link i { width: 19px; text-align: center; font-size: 14px; }
+        .menu-link:hover { color: white; background: rgba(255,255,255,.12); }
+        .menu-link.active { background: white; color: var(--blue); font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+        .sidebar-bottom { position: absolute; left: 18px; right: 18px; bottom: 22px; }
+        .logout-link { display: flex; align-items: center; gap: 13px; padding: 12px 13px; color: rgba(255,255,255,.8); font-size: 13.5px; font-weight: 500; border-radius: 10px; }
+        .logout-link:hover { background: rgba(255,255,255,.12); color: white; }
+
+        /* ===================== MAIN ===================== */
+        .main-content { margin-left: 255px; min-height: 100vh; padding: 0 32px 40px; }
+
+        /* ===================== TOPBAR ===================== */
+        .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line-soft); margin-bottom: 28px; }
+        .page-title h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--dark); }
+        .page-title p { margin: 4px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+        .topbar-right { display: flex; align-items: center; gap: 16px; }
+
+        /* ===================== NOTIFICATION ===================== */
+        .notification-wrapper { position: relative; }
+        .notification { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #dde6f0; background: white; color: #475569; border-radius: 11px; cursor: pointer; }
+        .notification:hover { color: var(--primary); border-color: #bfdbfe; }
+        .notification-badge { position: absolute; right: -4px; top: -4px; width: 17px; height: 17px; display: grid; place-items: center; background: var(--primary); color: white; border-radius: 50%; font-size: 9px; font-weight: 700; border: 2px solid white; }
+        .notification-panel { position: absolute; right: 0; top: 50px; width: 340px; background: white; border: 1px solid var(--line-soft); border-radius: 14px; box-shadow: 0 15px 40px rgba(15,23,42,.14); display: none; z-index: 2000; }
+        .notification-panel.show { display: block; }
+        .notification-header { padding: 13px 14px; font-size: 13px; font-weight: 700; border-bottom: 1px solid #eef2f7; }
+        .notification-item { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+        .notification-item i { color: var(--primary); margin-top: 2px; }
+        .notification-item strong { display: block; font-size: 12px; }
+        .notification-item span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+        /* ===================== PROFILE MINI ===================== */
+        .profile-mini { display: flex; align-items: center; gap: 9px; }
+        .profile-avatar { width: 38px; height: 38px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--primary)); color: white; border-radius: 50%; font-size: 13px; font-weight: 700; }
+        .profile-info strong { display: block; font-size: 13px; }
+        .profile-info span { display: block; font-size: 11px; color: var(--soft); }
+
+        /* ===================== PROFILE CARD ===================== */
+        .profile-card { background: white; border: 1px solid var(--line-soft); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 18px rgba(15,23,42,.045); }
+        .profile-cover { height: 115px; background: linear-gradient(135deg, #001B48, #023E8A, #0466C8); position: relative; }
+        .profile-main { position: relative; padding: 0 25px 25px; }
+        .profile-photo { width: 86px; height: 86px; display: grid; place-items: center; position: relative; margin-top: -43px; background: white; color: var(--blue); border: 5px solid white; border-radius: 50%; box-shadow: 0 5px 15px rgba(15,23,42,.14); font-size: 28px; font-weight: 700; }
+        .profile-name { margin-top: 13px; color: var(--dark); font-size: 20px; font-weight: 700; }
+        .profile-role { margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+        .profile-badge { display: inline-flex; align-items: center; margin-top: 11px; padding: 6px 11px; background: #e4f8ee; color: #05854e; border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+
+        /* ===================== SECTION ===================== */
+        .section-card { background: white; border: 1px solid var(--line-soft); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 18px rgba(15,23,42,.045); }
+        .section-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid #eef2f7; }
+        .section-title { font-size: 14px; font-weight: 700; }
+        .section-title i { color: var(--primary); margin-right: 8px; }
+        .section-subtitle { margin-top: 4px; color: var(--muted); font-size: 11.5px; }
+
+        /* ===================== ACCOUNT INFO ===================== */
+        .account-body { padding: 22px; }
+        .info-item { padding: 14px 0; border-bottom: 1px solid #eef2f7; }
+        .info-item:last-child { border-bottom: 0; }
+        .info-label { color: var(--soft); font-size: 11.5px; margin-bottom: 5px; }
+        .info-value { color: var(--dark); font-size: 13.5px; font-weight: 600; }
+        .role-badge { display: inline-flex; padding: 6px 11px; background: #e8f1fd; color: var(--primary); border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+
+        /* ===================== ACCESS ===================== */
+        .access-item { display: flex; align-items: center; gap: 12px; padding: 13px; margin-bottom: 10px; background: #f8fbff; border: 1px solid #e2ecf7; border-radius: 11px; }
+        .access-item:last-child { margin-bottom: 0; }
+        .access-icon { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; background: #e8f1fd; color: var(--primary); border-radius: 9px; font-size: 13px; }
+        .access-name { color: var(--dark); font-size: 12.5px; font-weight: 700; }
+        .access-desc { margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+
+        /* ===================== GUIDE ===================== */
+        .guide-body { padding: 22px; }
+        .guide-item { display: flex; gap: 14px; position: relative; padding-bottom: 22px; margin-bottom: 20px; }
+        .guide-item:last-child { margin-bottom: 0; padding-bottom: 0; }
+        .guide-item:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 37px; bottom: 0; width: 1px; background: #d5e0ec; }
+        .guide-number { position: relative; z-index: 2; width: 35px; height: 35px; flex-shrink: 0; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--primary)); color: white; border-radius: 10px; font-size: 11px; font-weight: 700; font-family: 'Inter', sans-serif; box-shadow: 0 4px 10px rgba(4,102,200,.2); }
+        .guide-title { color: var(--dark); font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+        .guide-text { color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+
+        /* ===================== SETTINGS ===================== */
+        .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #eef2f7; }
+        .setting-row:last-child { border-bottom: 0; }
+        .setting-title { color: var(--dark); font-size: 12.5px; font-weight: 600; }
+        .setting-desc { margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+        .btn-outline-custom { padding: 8px 13px; border: 1px solid #d3e4fa; background: #f8fbff; color: var(--primary); border-radius: 8px; font-size: 10.5px; font-weight: 700; }
+        .btn-outline-custom:hover { background: var(--primary); color: white; }
+
+        /* ===================== TOGGLE ===================== */
+        .switch { position: relative; display: inline-block; width: 40px; height: 21px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 30px; transition: .2s; }
+        .slider::before { content: ""; position: absolute; width: 15px; height: 15px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: .2s; }
+        .switch input:checked + .slider { background: var(--primary); }
+        .switch input:checked + .slider::before { transform: translateX(19px); }
+
+        /* ===================== MODAL ===================== */
+        .modal-content { border: 0; border-radius: 17px; box-shadow: 0 20px 50px rgba(15,23,42,.16); }
+        .form-label { font-size: 12.5px; font-weight: 600; color: var(--muted2); }
+        .form-control { height: 44px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(4,102,200,.09); }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 992px) {
+            .sidebar { width: 220px; }
+            .main-content { margin-left: 220px; padding-left: 22px; padding-right: 22px; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; padding: 20px 10px; }
+            .brand { justify-content: center; }
+            .brand-text, .user-box, .menu-title, .menu-link span, .logout-link span { display: none; }
+            .menu-link, .logout-link { justify-content: center; }
+            .main-content { margin-left: 72px; padding: 0 16px 30px; }
+            .profile-info { display: none; }
+        }
+        @media (max-width: 576px) {
+            .notification-panel { right: -100px; width: 300px; }
+            .profile-main { padding-left: 18px; padding-right: 18px; }
+        }
+    </style>
+
+    <link rel="stylesheet" href="notifications/notification-style.css">
+    <!-- TEMA SIMDOTEK: harus paling akhir supaya menimpa style di atas -->
+    <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <!-- akun Electrical: tulisan 'Folder Drafter' -> 'Folder Electrical' -->
+  <script src="folder-space.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+
+<body>
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="brand-text">
+            <div class="brand-title">SIMDOTEK</div>
+            <div class="brand-subtitle">Document &amp; Drawing Management</div>
+        </div>
+    </div>
+
+    <div class="user-box">
+        <div class="user-avatar" data-pf="initial">D&E</div>
+        <div>
+            <div class="user-name" data-pf="name">Drafter &amp; Electrical</div>
+            <div class="user-role">Technical Drawing</div>
+        </div>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <ul class="menu">
+        <li>
+            <a href="drafter-dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="drafter-workorder.html" class="menu-link">
+                <i class="fa-solid fa-file-signature"></i><span>Work Order</span>
+            </a>
+        </li>
+        <li>
+            <a href="drafter-project.html" class="menu-link">
+                <i class="fa-solid fa-folder-open"></i><span>Project</span>
+            </a>
+        </li>
+        <li>
+            <a href="drafter-folder.html" class="menu-link">
+                <i class="fa-solid fa-folder-tree"></i><span>Folder Drafter</span>
+            </a>
+        </li>
+        <li>
+            <a href="drafter-monitoring.html" class="menu-link">
+                <i class="fa-solid fa-chart-column"></i><span>Monitoring</span>
+            </a>
+        </li>
+        <li>
+            <a href="drafter-profile.html" class="menu-link active">
+                <i class="fa-solid fa-user"></i><span>Profil</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-bottom">
+        <a href="index.html" class="logout-link" onclick="sessionStorage.clear()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar</span>
+        </a>
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+<main class="main-content">
+
+    <!-- ===================== TOPBAR ===================== -->
+    <header class="topbar">
+
+        <div class="page-title">
+            <h1>Profil</h1>
+            <p>Informasi akun dan panduan penggunaan sistem</p>
+        </div>
+
+        <div class="topbar-right">
+
+            <!-- NOTIFICATION -->
+            <div class="notification-wrapper">
+                <button class="notification" id="notificationButton" type="button">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge">2</span>
+                </button>
+
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-header">Notifikasi</div>
+                    <div class="notification-list-body" id="notificationList"></div>
+                </div>
+            </div>
+
+            <!-- PROFILE MINI -->
+            <div class="profile-mini">
+                <div class="profile-avatar" data-pf="initial">D&E</div>
+                <div class="profile-info">
+                    <strong data-pf="name">Drafter &amp; Electrical</strong>
+                    <span>Technical Drawing</span>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ===================== PROFILE HEADER ===================== -->
+    <section class="profile-card mb-4">
+
+        <div class="profile-cover"></div>
+
+        <div class="profile-main">
+            <div class="profile-photo" data-pf="initial">D&E</div>
+            <div class="profile-name" data-pf="name">Drafter & Electrical</div>
+            <div class="profile-role">Technical Drawing</div>
+            <div class="profile-badge">
+                <i class="fa-solid fa-circle me-1"></i>
+                Akun Aktif
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ===================== INFORMATION + ACCESS ===================== -->
+    <section class="mb-4">
+
+        <div class="row g-4">
+
+            <!-- INFORMASI AKUN -->
+            <div class="col-lg-7">
+                <div class="section-card h-100">
+
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                <i class="fa-solid fa-user"></i>
+                                Informasi Akun
+                            </div>
+                            <div class="section-subtitle">
+                                Informasi pengguna yang sedang login
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="account-body">
+
+                        <div class="info-item">
+                            <div class="info-label">Nama Pengguna</div>
+                            <div class="info-value" data-pf="name">Tim Drawing</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Username</div>
+                            <div class="info-value">
+                                <span id="pfUsername" data-pf="username">Drafter&Electrical</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Role</div>
+                            <div class="info-value">
+                                <span class="role-badge">
+                                    <span id="pfRole" data-pf="role">Drafter</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Departemen</div>
+                            <div class="info-value">Technical Drawing</div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- HAK AKSES -->
+            <div class="col-lg-5">
+                <div class="section-card h-100">
+
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Hak Akses
+                            </div>
+
+                            <div class="section-subtitle">Hak akses Drafter dan Electrical sama (satu divisi, memakai menu Drafter)</div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-body">
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-file-signature"></i></div><div><div class="access-name">Work Order</div><div class="access-desc">Melihat work order yang sudah disetujui Engineer beserta dokumen customer (PDF), mengubah status (Sedang Dikerjakan / Selesai), serta mengunggah dan menghapus drawing penawaran (hapus hanya selama work order belum selesai)</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-folder-open"></i></div><div><div class="access-name">Project</div><div class="access-desc">Melihat KOK, Time Schedule, dan berkas dari Engineer (hanya baca). Mengunggah Drawing (PDF + DWG) beserta revisinya, mengatur status drawing, membuat / mengganti nama / menghapus folder dan file, mengunduh file / folder (ZIP), serta membuat pintasan. Dapat membaca komentar Engineer dan Riwayat Revisi. Upload drawing baru terbuka setelah Engineer mengunggah dokumen customer</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-folder-tree"></i></div><div><div class="access-name">Folder Drafter</div><div class="access-desc">Ruang kerja khusus Drafter &amp; Electrical: unggah, ganti nama, hapus, unduh file / folder, serta tautan dan pintasan. Tidak dapat dibuka oleh divisi lain</div></div></div>
+  <div class="access-item"><div class="access-icon"><i class="fa-solid fa-chart-column"></i></div><div><div class="access-name">Monitoring</div><div class="access-desc">Memantau status pekerjaan drawing di seluruh project (hanya lihat)</div></div></div>
+  <div class="access-item"><div class="access-icon" style="background:#fdecec;color:#c0392b"><i class="fa-solid fa-ban"></i></div><div><div class="access-name">Tidak Dapat Diakses</div><div class="access-desc">Membuat / mengubah / menghapus project, mengunggah KOK dan Time Schedule, menulis komentar drawing, mereview work order, serta menu PPIC, Engineer, Produksi, Nesting, QC, Warehouse, dan Panel Admin. Password hanya dapat diganti oleh Administrator</div></div></div>
+</div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== TATA CARA ===================== -->
+    <section class="section-card mb-4">
+
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Tata Cara Penggunaan
+                </div>
+                <div class="section-subtitle">
+                    Alur penggunaan sistem untuk Drafter dan Electrical
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-body">
+
+            <!-- STEP 1 -->
+            <div class="guide-item">
+                <div class="guide-number">01</div>
+                <div>
+                    <div class="guide-title">Terima Project</div>
+                    <div class="guide-text">
+                        Project baru yang diinput PPIC otomatis
+                        muncul di menu
+                        <strong>Project</strong>,
+                        disertai notifikasi di header.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="guide-item">
+                <div class="guide-number">02</div>
+                <div>
+                    <div class="guide-title">Lihat Informasi Project & KOK</div>
+                    <div class="guide-text">
+                        Buka
+                        <strong>Lihat Detail</strong>
+                        pada project untuk melihat No. PO, nama
+                        project, dan Kartu Order Kerja (KOK)
+                        sebagai acuan pengerjaan. Time Schedule dan berkas dari
+                        Engineer hanya dapat dilihat, tidak dapat diubah.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="guide-item">
+                <div class="guide-number">03</div>
+                <div>
+                    <div class="guide-title">Buat Folder & Upload Drawing</div>
+                    <div class="guide-text">
+                        Klik <strong>Tambah Folder</strong> untuk membuat folder (boleh kosong, boleh subfolder),
+                        lalu unggah file <strong>PDF/gambar</strong> dan <strong>DWG</strong>
+                        atau satu folder penuh lewat <strong>Upload Folder</strong>.
+                        Nama file tampil persis seperti yang diunggah.
+                        Upload drawing baru terbuka setelah Engineer mengunggah dokumen customer di project tersebut.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="guide-item">
+                <div class="guide-number">04</div>
+                <div>
+                    <div class="guide-title">Upload Revisi</div>
+                    <div class="guide-text">
+                        Jika ada perubahan, unggah drawing baru
+                        sebagai revisi. Versi sebelumnya otomatis
+                        terkunci dan tersimpan di Riwayat Revisi.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="guide-item">
+                <div class="guide-number">05</div>
+                <div>
+                    <div class="guide-title">Kelola File & Folder</div>
+                    <div class="guide-text">
+                        Klik titik tiga (<strong>&#8942;</strong>) pada file untuk
+                        <strong>Download</strong>, <strong>Hapus file</strong>,
+                        Upload Revisi, atau Tambah Pintasan. Titik tiga pada folder:
+                        ganti nama, download folder (ZIP), dan tambah pintasan.
+                        Pintasan hanya referensi, file aslinya tidak digandakan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6 -->
+            <div class="guide-item">
+                <div class="guide-number">06</div>
+                <div>
+                    <div class="guide-title">Cek Monitoring</div>
+                    <div class="guide-text">
+                        Gunakan menu
+                        <strong>Monitoring</strong>
+                        untuk memantau project mana yang masih
+                        menunggu drawing, sedang diproses, atau
+                        sudah siap produksi. Halaman ini hanya untuk
+                        melihat status, tanpa mengubah data.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== SETTINGS ===================== -->
+    <section class="section-card">
+
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <i class="fa-solid fa-gear"></i>
+                    Pengaturan Akun
+                </div>
+                <div class="section-subtitle">
+                    Pengaturan sederhana untuk akun pengguna
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTIFICATION -->
+        <div class="setting-row">
+            <div>
+                <div class="setting-title">Notifikasi</div>
+                <div class="setting-desc">Terima informasi project & revisi drawing</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LANGUAGE -->
+        <div class="setting-row">
+            <div>
+                <div class="setting-title">Bahasa</div>
+                <div class="setting-desc">Bahasa yang digunakan pada sistem</div>
+            </div>
+            <span style="font-size:12.5px;font-weight:600;color:#3b4759;">Indonesia</span>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    /* ===================== NOTIFICATION ===================== */
+    const notificationButton = document.getElementById("notificationButton");
+    const notificationPanel  = document.getElementById("notificationPanel");
+
+    /* Lonceng ditangani notifications/notification-manager.js */
+
+    
+
+    /* ===================== DATA AKUN (ikut akun yang login) ===================== */
+    /* identitas diisi oleh profile-account.js */
+</script>
+
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+<script src="profile-account.js"></script>
+<script>
+if (SimdotekProfile.init("drafter", { logout: true })) {
+    /* Halaman Profil mengikuti akun yang login: akun Drafter tampil "D" / nama akunnya,
+       akun Electrical "E" (diatur profile-account.js), Admin yang berperan tampil sebagai Administrator.
+       (Halaman Drafter lain memakai identitas bersama "D&E / Drafter & Electrical".) */
+    var division = sessionStorage.getItem("trd_user_division") || "drafter";
+    if (division === "drafter") {
+        document.querySelectorAll('[data-pf="initial"]').forEach(function (el) { el.textContent = "D"; });
+        document.querySelectorAll('[data-pf="role"]').forEach(function (el) { el.textContent = "Drafter"; });
+    }
+}
+</script>
+</body>
+</html>

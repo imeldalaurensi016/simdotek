@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SIMDOTEK | Berita Acara PPIC</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBAL (sama dengan halaman PPIC lain) */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { min-height: 100vh; background: #f4f7fb; color: #1e293b; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; }
+
+    /* SIDEBAR */
+    .sidebar { position: fixed; top: 0; left: 0; width: 255px; height: 100vh; background: linear-gradient(180deg, #001B48 0%, #023E8A 60%, #0466C8 100%); padding: 28px 18px; color: #fff; z-index: 1000; box-shadow: 5px 0 25px rgba(0, 27, 72, 0.14); }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); margin-bottom: 25px; }
+    .brand-icon { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.16); border-radius: 12px; font-size: 18px; }
+    .brand-text { line-height: 1.25; }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; }
+    .brand-subtitle { font-size: 11px; font-weight: 500; opacity: 0.8; margin-top: 3px; }
+    .user-box { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 22px; background: rgba(255, 255, 255, 0.10); border-radius: 12px; }
+    .user-avatar { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: #fff; color: #023E8A; border-radius: 50%; font-size: 14px; font-weight: 700; }
+    .user-name { font-size: 13px; font-weight: 600; }
+    .user-role { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .menu-title { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; opacity: 0.6; padding: 0 12px; margin-bottom: 10px; }
+    .menu { list-style: none; padding: 0; margin: 0; }
+    .menu li { margin-bottom: 5px; }
+    .menu-link { display: flex; align-items: center; gap: 13px; padding: 12px 13px; border-radius: 10px; color: rgba(255, 255, 255, 0.85); font-size: 13.5px; font-weight: 500; transition: all 0.25s ease; }
+    .menu-link i { width: 19px; text-align: center; font-size: 14px; }
+    .menu-link:hover { color: #fff; background: rgba(255, 255, 255, 0.12); transform: translateX(2px); }
+    .menu-link.active { color: #023E8A; background: #fff; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+    .sidebar-bottom { position: absolute; bottom: 22px; left: 18px; right: 18px; }
+    .logout-link { display: flex; align-items: center; gap: 13px; padding: 12px 13px; color: rgba(255, 255, 255, 0.8); font-size: 13.5px; font-weight: 500; border-radius: 10px; transition: all 0.25s ease; }
+    .logout-link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+    /* MAIN + TOPBAR */
+    .main-content { margin-left: 255px; min-height: 100vh; padding: 0 32px 35px; }
+    .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4eaf2; margin-bottom: 28px; }
+    .page-title h1 { font-size: 24px; font-weight: 600; color: #0f172a; margin: 0; }
+    .page-title p { font-size: 13px; color: #56637a; margin: 4px 0 0; }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .notification { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #dde6f0; background: #fff; color: #475569; border-radius: 11px; cursor: pointer; transition: all 0.25s ease; }
+    .notification:hover { color: #0466C8; border-color: #bfdbfe; background: #f8fbff; }
+    .notification-badge { position: absolute; top: -4px; right: -4px; width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; background: #0466C8; color: #fff; border-radius: 50%; font-size: 9px; font-weight: 700; border: 2px solid #fff; }
+    .profile-mini { display: flex; align-items: center; gap: 9px; }
+    .profile-avatar { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #023E8A, #0466C8); color: #fff; border-radius: 50%; font-size: 13px; font-weight: 700; }
+    .profile-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .profile-info span { display: block; font-size: 11px; color: #8493a8; margin-top: 1px; }
+
+    /* SECTION */
+    .section-card { background: #fff; border: 1px solid #e4eaf2; border-radius: 16px; box-shadow: 0 5px 18px rgba(15, 23, 42, 0.045); overflow: hidden; margin-bottom: 18px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid #edf1f7; }
+    .section-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .section-title i { color: #0466C8; font-size: 13px; }
+    .section-body { padding: 20px; }
+
+    /* TOMBOL */
+    .btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 10px; background: #0466C8; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
+    .btn-main:hover { background: #023E8A; }
+    .btn-main:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-soft { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #d3e4fa; background: #f8fbff; color: #0466C8; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
+    .btn-soft:hover { background: #0466C8; color: #fff; }
+    .btn-soft.danger { border-color: #f7d4d4; background: #fff7f7; color: #dc2626; }
+    .btn-soft.danger:hover { background: #dc2626; color: #fff; }
+
+    /* TABEL DAFTAR */
+    .table-wrapper { overflow-x: auto; }
+    .ba-table { width: 100%; border-collapse: collapse; }
+    .ba-table th { padding: 12px 16px; background: #f8fafc; color: #56637a; font-size: 10.5px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; border-bottom: 1px solid #e4eaf2; text-align: left; }
+    .ba-table td { padding: 12px 16px; color: #3b4759; font-size: 12.5px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+    .ba-table tbody tr:hover { background: #fbfdff; }
+    .doc-no { font-family: 'Inter', sans-serif; font-weight: 700; color: #023E8A; white-space: nowrap; }
+    .jenis-chip { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+    .jenis-BA { background: #e8f1fd; color: #0466C8; }
+    .jenis-BAK { background: #fff4e5; color: #b45309; }
+    .jenis-SP { background: #e4f8ee; color: #05854e; }
+    .empty-row { text-align: center; color: #8493a8; padding: 28px 16px !important; }
+    .search { height: 40px; min-width: 260px; border: 1px solid #d5e0ec; border-radius: 11px; padding: 0 14px; font-size: 13px; outline: none; }
+    .search:focus { border-color: #0466C8; box-shadow: 0 0 0 3px rgba(4,102,200,.09); }
+
+    /* FORM */
+    .fld label { display: block; font-size: 12px; font-weight: 600; color: #56637a; margin-bottom: 6px; }
+    .fld input, .fld textarea, .fld select { width: 100%; padding: 10px 12px; border: 1px solid #dde6f0; border-radius: 10px; background: #f8fbff; color: #0f172a; font-size: 13px; outline: none; }
+    .fld input:focus, .fld textarea:focus { border-color: #0466C8; background: #fff; box-shadow: 0 0 0 3px rgba(4,102,200,.12); }
+    .fld .hint { font-size: 11px; color: #8493a8; margin-top: 4px; }
+    .jenis-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .jenis-opt input { display: none; }
+    .jenis-card { display: block; height: 100%; padding: 13px 14px; border: 2px solid #e4eaf2; border-radius: 13px; background: #fff; cursor: pointer; transition: all .2s ease; }
+    .jenis-card b { display: block; font-size: 13px; color: #0f172a; }
+    .jenis-card span { display: block; font-size: 11px; color: #64748b; margin-top: 3px; line-height: 1.45; }
+    .jenis-opt input:checked + .jenis-card { border-color: #0466C8; background: #f0f7ff; box-shadow: 0 6px 16px rgba(4,102,200,.12); }
+    .mat-table { width: 100%; border-collapse: collapse; }
+    .mat-table th { font-size: 10.5px; font-weight: 600; color: #56637a; text-transform: uppercase; padding: 8px; background: #f8fafc; border: 1px solid #e4eaf2; text-align: center; }
+    .mat-table td { border: 1px solid #e4eaf2; padding: 6px; vertical-align: top; }
+    .mat-table textarea { width: 100%; min-height: 58px; border: 0; background: transparent; font-size: 12.5px; resize: vertical; outline: none; }
+    .mat-table td.act { width: 44px; text-align: center; vertical-align: middle; }
+    .sig-grid { display: flex; flex-direction: column; gap: 12px; }
+    .sig-row { display: grid; gap: 10px; padding: 12px; border: 1px dashed #d3e4fa; border-radius: 12px; background: #fbfdff; position: relative; }
+    .sig-slot input { width: 100%; padding: 7px 10px; border: 1px solid #dde6f0; border-radius: 8px; font-size: 12px; margin-bottom: 5px; background: #fff; outline: none; }
+    .sig-slot input:focus { border-color: #0466C8; }
+    .sig-slot small { display: block; font-size: 10px; color: #8493a8; margin: 0 0 2px 2px; }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* TAB: Berita Acara | Permintaan Barang */
+    .form-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .form-tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid #dde6f0; background: #fff; color: #475569; border-radius: 11px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .form-tab:hover { border-color: #bfdbfe; color: #0466C8; }
+    .form-tab.active { background: #023E8A; border-color: #023E8A; color: #fff; box-shadow: 0 6px 16px rgba(2,62,138,.22); }
+    .pick-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pick-row label { margin: 0; }
+    .pick-row input { display: none; }
+    .pick-row span { display: inline-block; padding: 9px 16px; border: 2px solid #e4eaf2; border-radius: 10px; background: #fff; font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer; transition: all .2s ease; }
+    .pick-row input:checked + span { border-color: #0466C8; background: #f0f7ff; color: #023E8A; }
+    .pick-row input[value="URGENT"]:checked + span { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
+    .urg-chip { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+    .urg-URGENT { background: #fdeeee; color: #b91c1c; }
+    .urg-NORMAL { background: #eef2f7; color: #475569; }
+    .fpb-table input { width: 100%; border: 0; background: transparent; font-size: 12.5px; outline: none; padding: 6px 4px; }
+    .fpb-table td.no { width: 46px; text-align: center; color: #8493a8; font-weight: 600; vertical-align: middle; }
+
+    @media (max-width: 992px) {
+      .sidebar { width: 220px; }
+      .main-content { margin-left: 220px; padding-left: 22px; padding-right: 22px; }
+      .profile-info { display: none; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { width: 72px; padding: 20px 10px; }
+      .brand { justify-content: center; padding-left: 0; padding-right: 0; }
+      .brand-text, .user-box, .menu-title, .menu-link span, .logout-link span { display: none; }
+      .menu-link, .logout-link { justify-content: center; padding: 12px; }
+      .sidebar-bottom { left: 10px; right: 10px; }
+      .main-content { margin-left: 72px; padding: 0 16px 25px; }
+      .jenis-pick { grid-template-columns: 1fr; }
+      .sig-row { grid-template-columns: 1fr !important; }
+      .search { min-width: 0; width: 100%; }
+    }
+  </style>
+  <link rel="stylesheet" href="notifications/notification-style.css">
+  <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+  <script src="toast.js"></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+      <div class="brand-text">
+        <div class="brand-title">SIMDOTEK</div>
+        <div class="brand-subtitle">Document &amp; Drawing Management</div>
+      </div>
+    </div>
+
+    <div class="user-box">
+      <div class="user-avatar">P</div>
+      <div>
+        <div class="user-name">PPIC</div>
+        <div class="user-role">Production Planning</div>
+      </div>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <ul class="menu">
+      <li><a href="ppic-dashboard.html?v=3" class="menu-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+      <li><a href="ppic-workorder.html?v=3" class="menu-link"><i class="fa-solid fa-file-signature"></i><span>Work Order &amp; PO/SO</span></a></li>
+      <li><a href="ppic-project.html?v=3" class="menu-link"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+      <li><a href="ppic-stock.html?v=3" class="menu-link"><i class="fa-solid fa-boxes-stacked"></i><span>Stok Barang</span></a></li>
+      <li><a href="ppic-berita-acara.html?v=3" class="menu-link active"><i class="fa-solid fa-file-pen"></i><span>Form Permintaan</span></a></li>
+      <li><a href="ppic-monitoring.html?v=3" class="menu-link"><i class="fa-solid fa-chart-column"></i><span>Monitoring</span></a></li>
+      <li><a href="ppic-profile.html?v=3" class="menu-link"><i class="fa-solid fa-user"></i><span>Profil</span></a></li>
+    </ul>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="logout-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Form Permintaan</h1>
+        <p>Berita Acara (BA, BAK, SP) dan Form Permintaan Barang</p>
+      </div>
+      <div class="topbar-right">
+        <div class="notification-wrapper">
+          <div class="notification" id="notificationButton">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge"></span>
+          </div>
+          <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">Notifikasi</div>
+            <div class="notification-list-body" id="notificationList"></div>
+          </div>
+        </div>
+        <div class="profile-mini">
+          <div class="profile-avatar">P</div>
+          <div class="profile-info"><strong>PPIC</strong><span>Production Planning</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= TAB ================= -->
+    <div class="form-tabs" id="formTabs">
+      <button type="button" class="form-tab active" data-tab="ba"><i class="fa-solid fa-file-contract"></i> Berita Acara</button>
+      <button type="button" class="form-tab" data-tab="fpb"><i class="fa-solid fa-cart-flatbed"></i> Permintaan Barang</button>
+    </div>
+
+    <div id="tabBA">
+    <!-- ================= DAFTAR BERITA ACARA ================= -->
+    <div id="listView">
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title"><i class="fa-solid fa-file-contract"></i>Daftar Berita Acara</div>
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <input type="search" id="q" class="search" placeholder="Cari nomor, project, section...">
+            <button type="button" class="btn-main" id="btnNew"><i class="fa-solid fa-plus"></i> Buat Berita Acara</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="ba-table">
+            <thead><tr><th>No. Dokumen</th><th>Tanggal</th><th>Jenis</th><th>Nama Project</th><th>Section</th><th>Dibuat oleh</th><th>Aksi</th></tr></thead>
+            <tbody id="listBody"><tr><td colspan="7" class="empty-row">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= FORM (selebar halaman) ================= -->
+    <div id="formView" class="d-none">
+      <a href="#" class="back-to-project" id="btnBack"><i class="fa-solid fa-arrow-left"></i> Kembali ke daftar Berita Acara</a>
+
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title"><i class="fa-solid fa-pen-to-square"></i><span id="formTitle">Buat Berita Acara</span></div>
+          <span id="formNo" class="doc-no"></span>
+        </div>
+        <div class="section-body">
+          <div class="fld mb-3">
+            <label>Jenis dokumen <span class="text-danger">*</span></label>
+            <div class="jenis-pick">
+              <label class="jenis-opt"><input type="radio" name="jenis" value="BA"><span class="jenis-card"><b>Berita Acara (BA)</b><span>Penambahan dan pengurangan komponen material dari design.</span></span></label>
+              <label class="jenis-opt"><input type="radio" name="jenis" value="BAK"><span class="jenis-card"><b>Berita Acara Khusus (BAK)</b><span>Perubahan design dari Rutan, perubahan komponen material dari design dengan produksi, pemakaian komponen untuk lain project.</span></span></label>
+              <label class="jenis-opt"><input type="radio" name="jenis" value="SP"><span class="jenis-card"><b>Surat Pernyataan (SP)</b><span>Barang tiba dan telah dikirim (ada bukti surat jalan) namun masih ada kekurangan pemakaian di produksi.</span></span></label>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-8 fld"><label for="fHal">Hal <span class="text-danger">*</span></label><input id="fHal" maxlength="255"></div>
+            <div class="col-md-4 fld"><label for="fTanggal">Tanggal <span class="text-danger">*</span></label><input id="fTanggal" type="date"></div>
+            <div class="col-md-6 fld"><label for="fProject">Nama Project <span class="text-danger">*</span></label><input id="fProject" maxlength="255" placeholder="mis. Panda Coffee Huller"></div>
+            <div class="col-md-6 fld"><label for="fSection">Section</label><input id="fSection" maxlength="255" placeholder="mis. Pulley B1 9in"></div>
+            <div class="col-12 fld"><label for="fAlasan">Alasan</label><input id="fAlasan" maxlength="2000"></div>
+          </div>
+
+          <div class="fld mb-2"><label>Rincian material <span class="text-danger">*</span></label></div>
+          <div class="table-wrapper mb-2">
+            <table class="mat-table">
+              <thead><tr><th style="width:34%">Material sebelumnya</th><th style="width:34%">Penambahan / perubahan / penggantian &amp; penambahan kesalahan pemotongan</th><th>Keterangan</th><th></th></tr></thead>
+              <tbody id="matBody"></tbody>
+            </table>
+          </div>
+          <button type="button" class="btn-soft mb-4" id="btnAddRow"><i class="fa-solid fa-plus"></i> Tambah baris</button>
+
+          <div class="fld mb-4"><label for="fPenutup">Kalimat penutup</label><textarea id="fPenutup" rows="3" maxlength="3000"></textarea>
+            <div class="hint">Tampil di bawah tabel pada halaman 1. Satu baris = satu paragraf.</div></div>
+
+          <div class="row g-3 mb-2">
+            <div class="col-md-5 fld"><label for="fRequestor">Nama Requestor</label><input id="fRequestor" maxlength="80" placeholder="Kosongkan bila ditulis tangan">
+              <div class="hint">Penanda tangan lain sudah tetap di PDF: Rahadimas Giyan S (PPC), Sugito (Deputi Manager), Gede Gowinda (Manager Engineering), Nur Aji (GM Manufacture), Ronny Tengker (Direktur Utama), Sri Rahayu (Direktur FAT).</div></div>
+            <div class="col-md-3 fld"><label for="fKota">Kota (di atas tanda tangan)</label><input id="fKota" maxlength="80"></div>
+          </div>
+          <div class="mb-4"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-soft" id="btnCancel"><i class="fa-solid fa-xmark"></i> Batal</button>
+            <button type="button" class="btn-soft" id="btnSave"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+            <button type="button" class="btn-main" id="btnSavePdf"><i class="fa-solid fa-file-pdf"></i> Simpan &amp; Cetak PDF</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    </div><!-- /tabBA -->
+
+    <!-- ================= TAB FORM PERMINTAAN BARANG ================= -->
+    <div id="tabFPB" class="d-none">
+      <div id="fpbListView">
+        <section class="section-card">
+          <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-cart-flatbed"></i>Daftar Form Permintaan Barang</div>
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+              <input type="search" id="fq" class="search" placeholder="Cari nomor, project, barang...">
+              <button type="button" class="btn-main" id="fpbNew"><i class="fa-solid fa-plus"></i> Buat Permintaan Barang</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="ba-table">
+              <thead><tr><th>No. Surat</th><th>Tanggal Form</th><th>Kategori</th><th>Urgensi</th><th>Departemen</th><th>Nama Project</th><th>Barang</th><th>ETA Supply</th><th>Aksi</th></tr></thead>
+              <tbody id="fpbBody"><tr><td colspan="9" class="empty-row">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div id="fpbFormView" class="d-none">
+        <a href="#" class="back-to-project" id="fpbBack"><i class="fa-solid fa-arrow-left"></i> Kembali ke daftar Permintaan Barang</a>
+        <section class="section-card">
+          <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-pen-to-square"></i><span id="fpbTitle">Buat Form Permintaan Barang</span></div>
+            <span id="fpbNo" class="doc-no"></span>
+          </div>
+          <div class="section-body">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 fld">
+                <label>Kategori <span class="text-danger">*</span></label>
+                <div class="pick-row">
+                  <label><input type="radio" name="fKategori" value="PROJECT"><span>Project</span></label>
+                  <label><input type="radio" name="fKategori" value="NON PROJECT"><span>Non Project</span></label>
+                </div>
+              </div>
+              <div class="col-md-6 fld">
+                <label>Status Urgensi <span class="text-danger">*</span></label>
+                <div class="pick-row">
+                  <label><input type="radio" name="fUrgensi" value="NORMAL"><span>Normal</span></label>
+                  <label><input type="radio" name="fUrgensi" value="URGENT"><span>Urgent</span></label>
+                </div>
+              </div>
+              <div class="col-md-4 fld"><label for="pDept">Departemen <span class="text-danger">*</span></label><input id="pDept" maxlength="120" list="deptList" placeholder="mis. ENGINEERING">
+                <datalist id="deptList"><option value="ENGINEERING"><option value="PPIC"><option value="PRODUKSI"><option value="WAREHOUSE"><option value="QC"><option value="DRAFTER"></datalist></div>
+              <div class="col-md-5 fld"><label for="pProject">Nama Project <span id="pProjectReq" class="text-danger">*</span></label><input id="pProject" maxlength="255" placeholder="Kosongkan / '-' untuk Non Project"></div>
+              <div class="col-md-3 fld"><label for="pTglForm">Tanggal Form <span class="text-danger">*</span></label><input id="pTglForm" type="date"></div>
+            </div>
+
+            <div class="fld mb-2"><label>Daftar barang <span class="text-danger">*</span></label></div>
+            <div class="table-wrapper mb-2">
+              <table class="mat-table fpb-table">
+                <thead><tr><th>No</th><th style="width:110px">Jumlah</th><th>Nama Barang</th><th>Spesifikasi / Tipe</th><th>Keterangan</th><th></th></tr></thead>
+                <tbody id="fpbItems"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn-soft mb-4" id="fpbAddRow"><i class="fa-solid fa-plus"></i> Tambah barang</button>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4 fld"><label for="pTglMinta">Tanggal Permintaan</label><input id="pTglMinta" type="date"></div>
+              <div class="col-md-4 fld"><label for="pEta">ETA Supply (Target)</label><input id="pEta" type="date"></div>
+            </div>
+            <div class="fld mb-4"><div class="hint">Kotak tanda tangan di PDF (Requestor, PPC / Warehouse, SPV Prod / SPV Eng, Dept. Prod, Purchasing) diisi tangan setelah dicetak.</div></div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-soft" id="fpbCancel"><i class="fa-solid fa-xmark"></i> Batal</button>
+              <button type="button" class="btn-soft" id="fpbSave"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+              <button type="button" class="btn-main" id="fpbSavePdf"><i class="fa-solid fa-file-pdf"></i> Simpan &amp; Cetak PDF</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div><!-- /tabFPB -->
+
+  </main>
+
+
+  <script src="api-client.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="kop-surat.js"></script>
+  <script src="berita-acara-pdf.js"></script>
+  <script src="form-barang-pdf.js"></script>
+  <script>
+trdRequireRole("ppic");
+var esc = escapeHtmlTRD;
+var API = "berita_acara/API.php";
+var DEF_HAL = "PERUBAHAN DAN ATAU PENAMBAHAN MATERIAL";
+var DEF_ALASAN = "TERDAPAT PENGGANTIAN KEBUTUHAN MATERIAL DARI:";
+var DEF_PENUTUP = "Dengan adanya Berita Acara ini bermaksud meminta pengajuan penggantian seperti yang telah dijelaskan diatas.\nDemikian Berita Acara ini dibuat untuk dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerjasamanya, kami ucapkan terima kasih.";
+
+function $(id){ return document.getElementById(id); }
+function toast(msg, kind){ TRDToast.show({ type: kind, message: msg }); }
+function api(action, params, post){
+  var opt = { credentials: "same-origin", cache: "no-store" }, url = API;
+  if(post){
+    var fd = new FormData(); fd.append("action", action);
+    Object.keys(params || {}).forEach(function(k){ fd.append(k, params[k]); });
+    opt.method = "POST"; opt.body = fd;
+  } else {
+    var qs = new URLSearchParams(params || {}); qs.set("action", action); url += "?" + qs.toString();
+  }
+  return fetch(url, opt).then(function(r){
+    return r.json().catch(function(){ return { success:false, message:"Respons server tidak valid (HTTP " + r.status + ")." }; });
+  });
+}
+function today(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+
+/* ---------- DAFTAR ---------- */
+var rows = [];
+function renderList(){
+  var tb = $("listBody");
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="7" class="empty-row">' + ($("q").value.trim() ? "Tidak ada Berita Acara yang cocok." : "Belum ada Berita Acara. Klik \"Buat Berita Acara\".") + '</td></tr>'; return; }
+  tb.innerHTML = rows.map(function(r){
+    return '<tr>' +
+      '<td><span class="doc-no">' + esc(r.doc_no) + '</span></td>' +
+      '<td style="white-space:nowrap">' + esc(BAPDF.tglPanjang(r.tanggal)) + '</td>' +
+      '<td><span class="jenis-chip jenis-' + esc(r.jenis) + '">' + esc(r.jenis) + '</span></td>' +
+      '<td><b>' + esc(r.nama_project) + '</b></td>' +
+      '<td>' + esc(r.section_name || "-") + '</td>' +
+      '<td>' + esc(r.created_by_name || "-") + '</td>' +
+      '<td style="white-space:nowrap">' +
+        '<button type="button" class="btn-soft" data-pdf="' + r.id + '"><i class="fa-solid fa-file-pdf"></i> PDF</button> ' +
+        '<button type="button" class="btn-soft" data-edit="' + r.id + '"><i class="fa-solid fa-pen"></i> Ubah</button> ' +
+        '<button type="button" class="btn-soft danger" data-del="' + r.id + '" title="Hapus"><i class="fa-solid fa-trash"></i></button>' +
+      '</td></tr>';
+  }).join("");
+}
+function loadList(){
+  return api("list", { q: $("q").value.trim() }).then(function(res){
+    if(!res.success){ $("listBody").innerHTML = '<tr><td colspan="7" class="empty-row text-danger">' + esc(res.message || "Gagal memuat.") + '</td></tr>'; return; }
+    rows = res.data || []; renderList();
+  });
+}
+var qTimer = null;
+$("q").addEventListener("input", function(){ clearTimeout(qTimer); qTimer = setTimeout(loadList, 250); });
+
+$("listBody").addEventListener("click", async function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.pdf) openPdf(b.dataset.pdf, b);
+  if(b.dataset.edit) api("detail", { id: b.dataset.edit }).then(function(res){
+    if(!res.success){ toast(res.message, "bad"); return; }
+    openForm(res.data);
+  });
+  if(b.dataset.del){
+    var r = rows.filter(function(x){ return String(x.id) === b.dataset.del; })[0];
+    if(!r || !await simConfirm("Hapus Berita Acara " + r.doc_no + " (" + r.nama_project + ")?\n\nData yang dihapus tidak bisa dikembalikan.")) return;
+    api("delete", { id: r.id }, true).then(function(res){
+      toast(res.message || (res.success ? "Dihapus." : "Gagal menghapus."), res.success ? "ok" : "bad");
+      if(res.success) loadList();
+    });
+  }
+});
+
+/* ---------- PDF ---------- */
+async function openPdf(id, btn){
+  var win = window.open("", "_blank");   // dibuka dulu supaya tidak diblokir pop-up
+  var old = btn ? btn.innerHTML : "";
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>'; }
+  try{
+    var res = await api("detail", { id: id });
+    if(!res.success) throw new Error(res.message || "Gagal memuat data.");
+    var doc = await BAPDF.make(res.data);
+    var url = doc.output("bloburl");
+    if(win) win.location.href = url; else window.open(url, "_blank");
+  }catch(e){
+    if(win) win.close();
+    toast(e.message || "Gagal membuat PDF.", "bad");
+  }finally{
+    if(btn){ btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
+/* Penanda tangan Berita Acara sudah tetap di PDF (berita-acara-pdf.js); per form hanya nama Requestor. */
+
+/* ---------- FORM ---------- */
+var editId = 0;
+function matRow(it){
+  it = it || {};
+  return '<tr><td><textarea data-k="sebelum" maxlength="1000" placeholder="mis. PULLEY B1 9IN (10 PCS)">' + esc(it.sebelum || "") + '</textarea></td>' +
+    '<td><textarea data-k="perubahan" maxlength="1000" placeholder="mis. PULLEY B1 9IN (2 PCS) -> 2 PCS PENGGANTIAN">' + esc(it.perubahan || "") + '</textarea></td>' +
+    '<td><textarea data-k="keterangan" maxlength="1000" placeholder="mis. KEBUTUHAN UNTUK 2 UNIT">' + esc(it.keterangan || "") + '</textarea></td>' +
+    '<td class="act"><button type="button" class="btn-soft danger" data-rm title="Hapus baris"><i class="fa-solid fa-xmark"></i></button></td></tr>';
+}
+$("btnAddRow").addEventListener("click", function(){ $("matBody").insertAdjacentHTML("beforeend", matRow()); });
+$("matBody").addEventListener("click", function(e){
+  var b = e.target.closest("[data-rm]"); if(!b) return;
+  if($("matBody").rows.length <= 1){ b.closest("tr").querySelectorAll("textarea").forEach(function(t){ t.value = ""; }); return; }
+  b.closest("tr").remove();
+});
+
+async function openForm(d){
+  d = d || {};
+  editId = d.id || 0;
+  $("formTitle").textContent = editId ? "Ubah Berita Acara" : "Buat Berita Acara";
+  $("formNo").textContent = d.doc_no || "Nomor dibuat otomatis saat disimpan";
+  document.querySelectorAll('input[name="jenis"]').forEach(function(r){ r.checked = r.value === (d.jenis || "BA"); });
+  $("fHal").value = d.hal || DEF_HAL;
+  $("fTanggal").value = d.tanggal || today();
+  $("fProject").value = d.nama_project || "";
+  $("fSection").value = d.section_name || "";
+  $("fAlasan").value = d.alasan != null ? d.alasan : DEF_ALASAN;
+  $("fPenutup").value = d.penutup != null ? d.penutup : DEF_PENUTUP;
+  $("fKota").value = d.kota || "Gresik";
+  // tampilkan lagi baris kosong yang dulu dibuat (jumlah baris tersimpan di "baris")
+  var items = (d.items || []).slice(), want = Math.max(items.length, Number(d.baris) || 0, 3);
+  while (items.length < want) items.push({});
+  $("matBody").innerHTML = items.map(matRow).join("");
+  $("fRequestor").value = (d.signers && !Array.isArray(d.signers) && d.signers.requestor) || "";
+  $("listView").classList.add("d-none");
+  $("formView").classList.remove("d-none");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function closeForm(){
+  $("formView").classList.add("d-none");
+  $("listView").classList.remove("d-none");
+}
+$("btnNew").addEventListener("click", function(){ openForm(null); });
+$("btnBack").addEventListener("click", function(e){ e.preventDefault(); closeForm(); });
+$("btnCancel").addEventListener("click", closeForm);
+
+function readForm(){
+  var j = document.querySelector('input[name="jenis"]:checked');
+  return {
+    jenis: j ? j.value : "",
+    hal: $("fHal").value.trim(),
+    tanggal: $("fTanggal").value,
+    nama_project: $("fProject").value.trim(),
+    section_name: $("fSection").value.trim(),
+    alasan: $("fAlasan").value.trim(),
+    penutup: $("fPenutup").value,
+    kota: $("fKota").value.trim(),
+    baris: $("matBody").rows.length,   // termasuk baris kosong -> PDF menampilkan baris sebanyak ini
+    items: Array.prototype.map.call($("matBody").rows, function(tr){
+      var o = {}; tr.querySelectorAll("textarea[data-k]").forEach(function(t){ o[t.dataset.k] = t.value.trim(); }); return o;
+    }),
+    requestor: $("fRequestor").value.trim()
+  };
+}
+async function save(withPdf, btn){
+  var data = readForm();
+  if(!data.nama_project){ toast("Nama Project wajib diisi.", "bad"); $("fProject").focus(); return; }
+  if(!data.items.some(function(i){ return i.sebelum || i.perubahan || i.keterangan; })){ toast("Isi minimal satu baris material.", "bad"); return; }
+  var win = withPdf ? window.open("", "_blank") : null;
+  btn.disabled = true;
+  try{
+    var p = { data: JSON.stringify(data) }; if(editId) p.id = editId;
+    var res = await api("save", p, true);
+    if(!res.success) throw new Error(res.message || "Gagal menyimpan.");
+    toast(res.message, "ok");
+    if(withPdf){
+      var det = await api("detail", { id: res.data.id });
+      if(!det.success) throw new Error(det.message || "Gagal memuat data untuk PDF.");
+      var doc = await BAPDF.make(det.data);
+      var url = doc.output("bloburl");
+      if(win) win.location.href = url; else window.open(url, "_blank");
+    }
+    closeForm(); loadList();
+  }catch(e){
+    if(win) win.close();
+    toast(e.message, "bad");
+  }finally{ btn.disabled = false; }
+}
+$("btnSave").addEventListener("click", function(){ save(false, this); });
+$("btnSavePdf").addEventListener("click", function(){ save(true, this); });
+
+/* =====================================================
+   TAB: Berita Acara | Permintaan Barang  (#barang = langsung buka tab Permintaan Barang)
+===================================================== */
+function showTab(tab){
+  document.querySelectorAll(".form-tab").forEach(function(b){ b.classList.toggle("active", b.dataset.tab === tab); });
+  $("tabBA").classList.toggle("d-none", tab !== "ba");
+  $("tabFPB").classList.toggle("d-none", tab !== "fpb");
+  history.replaceState(null, "", location.pathname + location.search + (tab === "fpb" ? "#barang" : ""));
+  if(tab === "fpb" && !fpbLoaded) fpbLoad();
+}
+document.querySelectorAll(".form-tab").forEach(function(b){ b.addEventListener("click", function(){ showTab(b.dataset.tab); }); });
+
+/* =====================================================
+   FORM PERMINTAAN BARANG (FPB)
+===================================================== */
+var FPB_API = "form_barang/API.php";
+function fpbApi(action, params, post){
+  var opt = { credentials: "same-origin", cache: "no-store" }, url = FPB_API;
+  if(post){
+    var fd = new FormData(); fd.append("action", action);
+    Object.keys(params || {}).forEach(function(k){ fd.append(k, params[k]); });
+    opt.method = "POST"; opt.body = fd;
+  } else {
+    var qs = new URLSearchParams(params || {}); qs.set("action", action); url += "?" + qs.toString();
+  }
+  return fetch(url, opt).then(function(r){
+    return r.json().catch(function(){ return { success:false, message:"Respons server tidak valid (HTTP " + r.status + ")." }; });
+  });
+}
+
+var fpbRows = [], fpbLoaded = false, fpbEditId = 0;
+function fpbRenderList(){
+  var tb = $("fpbBody");
+  if(!fpbRows.length){ tb.innerHTML = '<tr><td colspan="9" class="empty-row">' + ($("fq").value.trim() ? "Tidak ada Form Permintaan Barang yang cocok." : "Belum ada Form Permintaan Barang. Klik \"Buat Permintaan Barang\".") + '</td></tr>'; return; }
+  tb.innerHTML = fpbRows.map(function(r){
+    return '<tr>' +
+      '<td><span class="doc-no">' + esc(r.doc_no) + '</span></td>' +
+      '<td style="white-space:nowrap">' + esc(r.tanggal_form) + '</td>' +
+      '<td>' + esc(r.kategori) + '</td>' +
+      '<td><span class="urg-chip urg-' + esc(r.urgensi) + '">' + esc(r.urgensi) + '</span></td>' +
+      '<td>' + esc(r.departemen) + '</td>' +
+      '<td>' + esc(r.nama_project || "-") + '</td>' +
+      '<td>' + esc(r.first_item || "-") + (r.item_count > 1 ? ' <span style="color:#8493a8;font-size:11px">+' + (r.item_count - 1) + ' lainnya</span>' : '') + '</td>' +
+      '<td style="white-space:nowrap">' + esc(r.eta_supply || "-") + '</td>' +
+      '<td style="white-space:nowrap">' +
+        '<button type="button" class="btn-soft" data-fpdf="' + r.id + '"><i class="fa-solid fa-file-pdf"></i> PDF</button> ' +
+        '<button type="button" class="btn-soft" data-fedit="' + r.id + '"><i class="fa-solid fa-pen"></i> Ubah</button> ' +
+        '<button type="button" class="btn-soft danger" data-fdel="' + r.id + '" title="Hapus"><i class="fa-solid fa-trash"></i></button>' +
+      '</td></tr>';
+  }).join("");
+}
+function fpbLoad(){
+  fpbLoaded = true;
+  return fpbApi("list", { q: $("fq").value.trim() }).then(function(res){
+    if(!res.success){ $("fpbBody").innerHTML = '<tr><td colspan="9" class="empty-row text-danger">' + esc(res.message || "Gagal memuat.") + '</td></tr>'; return; }
+    fpbRows = res.data || []; fpbRenderList();
+  });
+}
+var fqTimer = null;
+$("fq").addEventListener("input", function(){ clearTimeout(fqTimer); fqTimer = setTimeout(fpbLoad, 250); });
+
+async function fpbOpenPdf(id, btn){
+  var win = window.open("", "_blank");
+  var old = btn ? btn.innerHTML : "";
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>'; }
+  try{
+    var res = await fpbApi("detail", { id: id });
+    if(!res.success) throw new Error(res.message || "Gagal memuat data.");
+    var url = (await FPBPDF.make(res.data)).output("bloburl");
+    if(win) win.location.href = url; else window.open(url, "_blank");
+  }catch(e){ if(win) win.close(); toast(e.message || "Gagal membuat PDF.", "bad"); }
+  finally{ if(btn){ btn.disabled = false; btn.innerHTML = old; } }
+}
+$("fpbBody").addEventListener("click", async function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.fpdf) fpbOpenPdf(b.dataset.fpdf, b);
+  if(b.dataset.fedit) fpbApi("detail", { id: b.dataset.fedit }).then(function(res){
+    if(!res.success){ toast(res.message, "bad"); return; }
+    fpbOpenForm(res.data);
+  });
+  if(b.dataset.fdel){
+    var r = fpbRows.filter(function(x){ return String(x.id) === b.dataset.fdel; })[0];
+    if(!r || !await simConfirm("Hapus Form Permintaan Barang " + r.doc_no + "?\n\nData yang dihapus tidak bisa dikembalikan.")) return;
+    fpbApi("delete", { id: r.id }, true).then(function(res){
+      toast(res.message || (res.success ? "Dihapus." : "Gagal menghapus."), res.success ? "ok" : "bad");
+      if(res.success) fpbLoad();
+    });
+  }
+});
+
+function fpbRenumber(){ Array.prototype.forEach.call($("fpbItems").rows, function(tr, i){ tr.cells[0].textContent = (i + 1) + "."; }); }
+function fpbRow(it){
+  it = it || {};
+  return '<tr><td class="no"></td>' +
+    '<td><input data-k="jumlah" maxlength="40" placeholder="mis. 2" value="' + esc(it.jumlah || "") + '"></td>' +
+    '<td><input data-k="nama" maxlength="300" placeholder="mis. UCP 212 2RS" value="' + esc(it.nama || "") + '"></td>' +
+    '<td><input data-k="spesifikasi" maxlength="300" placeholder="Spesifikasi / tipe" value="' + esc(it.spesifikasi || "") + '"></td>' +
+    '<td><input data-k="keterangan" maxlength="300" placeholder="mis. DPPC-FBJ7" value="' + esc(it.keterangan || "") + '"></td>' +
+    '<td class="act"><button type="button" class="btn-soft danger" data-frm title="Hapus baris"><i class="fa-solid fa-xmark"></i></button></td></tr>';
+}
+$("fpbAddRow").addEventListener("click", function(){ $("fpbItems").insertAdjacentHTML("beforeend", fpbRow()); fpbRenumber(); });
+$("fpbItems").addEventListener("click", function(e){
+  var b = e.target.closest("[data-frm]"); if(!b) return;
+  if($("fpbItems").rows.length <= 1){ b.closest("tr").querySelectorAll("input").forEach(function(i){ i.value = ""; }); return; }
+  b.closest("tr").remove(); fpbRenumber();
+});
+function fpbSyncProject(){
+  var proj = (document.querySelector('input[name="fKategori"]:checked') || {}).value === "PROJECT";
+  $("pProjectReq").style.display = proj ? "" : "none";
+}
+document.querySelectorAll('input[name="fKategori"]').forEach(function(r){ r.addEventListener("change", fpbSyncProject); });
+
+function fpbOpenForm(d){
+  d = d || {};
+  fpbEditId = d.id || 0;
+  $("fpbTitle").textContent = fpbEditId ? "Ubah Form Permintaan Barang" : "Buat Form Permintaan Barang";
+  $("fpbNo").textContent = d.doc_no || "No. Surat dibuat otomatis saat disimpan";
+  document.querySelectorAll('input[name="fKategori"]').forEach(function(r){ r.checked = r.value === (d.kategori || "PROJECT"); });
+  document.querySelectorAll('input[name="fUrgensi"]').forEach(function(r){ r.checked = r.value === (d.urgensi || "NORMAL"); });
+  $("pDept").value = d.departemen || "";
+  $("pProject").value = (d.nama_project && d.nama_project !== "-") ? d.nama_project : "";
+  $("pTglForm").value = d.tanggal_form || today();
+  $("pTglMinta").value = d.tanggal_permintaan || today();
+  $("pEta").value = d.eta_supply || "";
+  // tampilkan lagi baris kosong yang dulu dibuat (jumlah baris tersimpan di "baris")
+  var items = (d.items || []).slice(), want = Math.max(items.length, Number(d.baris) || 0, 3);
+  while (items.length < want) items.push({});
+  $("fpbItems").innerHTML = items.map(fpbRow).join("");
+  fpbRenumber(); fpbSyncProject();
+  $("fpbListView").classList.add("d-none");
+  $("fpbFormView").classList.remove("d-none");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function fpbCloseForm(){ $("fpbFormView").classList.add("d-none"); $("fpbListView").classList.remove("d-none"); }
+$("fpbNew").addEventListener("click", function(){ fpbOpenForm(null); });
+$("fpbBack").addEventListener("click", function(e){ e.preventDefault(); fpbCloseForm(); });
+$("fpbCancel").addEventListener("click", fpbCloseForm);
+
+function fpbReadForm(){
+  return {
+    kategori: (document.querySelector('input[name="fKategori"]:checked') || {}).value || "",
+    urgensi: (document.querySelector('input[name="fUrgensi"]:checked') || {}).value || "",
+    departemen: $("pDept").value.trim(),
+    nama_project: $("pProject").value.trim(),
+    tanggal_form: $("pTglForm").value,
+    tanggal_permintaan: $("pTglMinta").value,
+    eta_supply: $("pEta").value,
+    baris: $("fpbItems").rows.length,   // termasuk baris kosong -> PDF menampilkan baris sebanyak ini
+    items: Array.prototype.map.call($("fpbItems").rows, function(tr){
+      var o = {}; tr.querySelectorAll("input[data-k]").forEach(function(i){ o[i.dataset.k] = i.value.trim(); }); return o;
+    })
+  };
+}
+async function fpbSave(withPdf, btn){
+  var data = fpbReadForm();
+  if(!data.departemen){ toast("Departemen wajib diisi.", "bad"); $("pDept").focus(); return; }
+  if(data.kategori === "PROJECT" && !data.nama_project){ toast("Nama Project wajib diisi untuk kategori Project.", "bad"); $("pProject").focus(); return; }
+  if(!data.items.some(function(i){ return i.nama; })){ toast("Isi minimal satu Nama Barang.", "bad"); return; }
+  var win = withPdf ? window.open("", "_blank") : null;
+  btn.disabled = true;
+  try{
+    var p = { data: JSON.stringify(data) }; if(fpbEditId) p.id = fpbEditId;
+    var res = await fpbApi("save", p, true);
+    if(!res.success) throw new Error(res.message || "Gagal menyimpan.");
+    toast(res.message, "ok");
+    if(withPdf){
+      var det = await fpbApi("detail", { id: res.data.id });
+      if(!det.success) throw new Error(det.message || "Gagal memuat data untuk PDF.");
+      var url = (await FPBPDF.make(det.data)).output("bloburl");
+      if(win) win.location.href = url; else window.open(url, "_blank");
+    }
+    fpbCloseForm(); fpbLoad();
+  }catch(e){ if(win) win.close(); toast(e.message, "bad"); }
+  finally{ btn.disabled = false; }
+}
+$("fpbSave").addEventListener("click", function(){ fpbSave(false, this); });
+$("fpbSavePdf").addEventListener("click", function(){ fpbSave(true, this); });
+
+$("logoutBtn").addEventListener("click", function(e){ e.preventDefault(); trdLogout(); });
+
+loadList();
+if(location.hash === "#barang") showTab("fpb");
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="notifications/notification-manager.js"></script>
+  <script src="datetime.js"></script>
+</body>
+
+</html>

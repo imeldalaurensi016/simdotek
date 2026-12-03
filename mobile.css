@@ -1,0 +1,157 @@
+/* =====================================================
+   TAMPILAN HP (layar <= 768px) — dipakai bersama oleh halaman role lapangan
+   (Produksi dulu; nanti QC, PC, Warehouse). Muat SETELAH theme.css + mobile.js.
+   - Menu samping jadi laci (drawer) yang dibuka tombol ☰ di bilah judul
+   - Isi halaman selebar layar, tanpa geser ke samping
+   - Tombol & isian lebih besar supaya mudah ditekan jari
+===================================================== */
+.m-nav-toggle,.m-nav-close,.m-nav-backdrop{display:none}
+
+@media (max-width:768px){
+  html,body{overflow-x:hidden;max-width:100%}
+
+  /* ---- menu samping -> laci ---- */
+  .sidebar{position:fixed !important;top:0 !important;bottom:0 !important;left:0 !important;height:100% !important;
+    width:272px !important;max-width:84vw;padding:20px 16px 16px !important;
+    transform:translateX(-105%);transition:transform .25s ease;z-index:1200 !important;box-shadow:none}
+  body.m-nav-open .sidebar{transform:none;box-shadow:12px 0 40px rgba(0,27,72,.35)}
+  body.m-nav-open{overflow:hidden}
+  /* tampilkan lagi tulisan menu yang disembunyikan aturan lama halaman (mode ikon) */
+  .sidebar .brand{justify-content:flex-start !important;padding:0 6px 16px !important;margin-bottom:16px !important}
+  .sidebar .brand-text,.sidebar .menu-title{display:block !important}
+  .sidebar .user-box{display:flex !important}
+  .sidebar .menu-link span,.sidebar .logout-link span{display:inline !important}
+  .sidebar .menu-link,.sidebar .logout-link{justify-content:flex-start !important;padding:13px 14px !important;font-size:14px !important}
+  .sidebar .menu-link i,.sidebar .logout-link i{margin:0 !important}
+  .m-nav-close{display:grid;place-items:center;position:absolute;top:16px;right:12px;width:36px;height:36px;
+    border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer}
+  .m-nav-backdrop{display:block;position:fixed;inset:0;z-index:1150;background:rgba(2,12,32,.45);
+    opacity:0;pointer-events:none;transition:opacity .25s ease}
+  body.m-nav-open .m-nav-backdrop{opacity:1;pointer-events:auto}
+
+  /* ---- isi halaman selebar layar ---- */
+  .main-content,.main{margin-left:0 !important;padding:0 14px 28px !important;max-width:100%;min-width:0}
+
+  /* ---- bilah judul: ☰ | judul | jam + lonceng ---- */
+  .topbar{height:auto !important;min-height:0 !important;flex-wrap:nowrap !important;gap:10px !important;
+    padding:12px 12px !important;margin-top:10px !important;margin-bottom:16px !important}
+  .m-nav-toggle{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;border:1px solid #d5e0ec;
+    border-radius:12px;background:#fff;color:#023E8A;font-size:17px;cursor:pointer}
+  .topbar .page-title{flex:1 1 auto;min-width:0}
+  .topbar .page-title h1{font-size:18px !important;line-height:1.25;margin:0}
+  .topbar .page-title p{font-size:11px !important;margin-top:2px !important;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .topbar-right{gap:8px !important;flex:0 0 auto}
+  .topbar .profile-mini{display:none !important}   /* akun ada di menu Profil */
+  .notification-panel{position:fixed !important;left:12px !important;right:12px !important;top:76px !important;width:auto !important;max-height:70vh}
+
+  /* ---- kartu, tombol, isian ---- */
+  .welcome-box{padding:18px !important}
+  .welcome-box h2{font-size:18px !important}
+  /* kartu angka ringkasan: 3 berdampingan, ringkas (keterangan & ikon disembunyikan) */
+  .row:has(> [class*="col-"] > .stat-card){--bs-gutter-x:8px;--bs-gutter-y:8px}
+  [class*="col-"]:has(> .stat-card){flex:0 0 33.3333%;max-width:33.3333%}
+  /* 4 kartu (mis. QC): 2 x 2 supaya tidak ada kartu sendirian di baris kedua */
+  .row:has(> [class*="col-"]:nth-child(4) > .stat-card) > [class*="col-"]:has(> .stat-card){flex:0 0 50%;max-width:50%}
+  .stat-card{padding:12px 10px !important;min-height:0 !important;height:100%;text-align:center}
+  .stat-card .stat-top{justify-content:center !important}
+  .stat-card .stat-icon,.stat-card .stat-desc{display:none !important}
+  .stat-card .stat-label{font-size:10.5px !important;line-height:1.3}
+  .stat-card .stat-number{font-size:24px !important;margin-top:4px}
+
+  /* filter: pencarian selebar layar, sisanya 2 kolom */
+  .page-toolbar .toolbar-left{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .page-toolbar .search-box{grid-column:1 / -1}
+  .page-toolbar .search-box,.page-toolbar .filter-select,.page-toolbar .btn-reset{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important}
+  .page-toolbar input,.page-toolbar select,.page-toolbar .btn-reset{height:46px !important;font-size:14px !important}
+  .form-control,.form-select{font-size:14px !important}   /* >=14px: iPhone tidak zoom otomatis saat mengetik */
+  .btn-custom,.btn-history,.back-to-project{min-height:40px}
+  .card-header,.section-header{flex-wrap:wrap;gap:10px}
+  .card-body{padding:16px !important}
+  .table-responsive,.excel-table-wrapper{-webkit-overflow-scrolling:touch}
+  .pagination-wrapper{flex-direction:column;align-items:center;gap:10px;text-align:center}
+  /* filter Packing List (qc-folder): pencarian & urutan selebar layar, sisanya 2 kolom */
+  .pl-tools{display:grid !important;grid-template-columns:1fr 1fr;gap:8px !important}
+  .pl-tools > .search-input,.pl-tools > select:last-of-type,.pl-tools > .pl-count{grid-column:1 / -1}
+  .pl-tools > .search-input,.pl-tools > .pl-filter{width:100% !important;max-width:100% !important;min-width:0;height:46px;font-size:14px !important;margin:0 !important}
+  .pl-tools > .pl-count{text-align:right}
+
+  /* ---- tab (mis. Stok: Scan | Daftar Barang | Riwayat): sama lebar dalam 1 baris ---- */
+  .tabs:has(> .tab-btn){display:grid !important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px !important}
+  .tabs > .tab-btn{justify-content:center;padding:11px 6px !important;font-size:12.5px !important;gap:6px !important;white-space:nowrap}
+
+  /* tombol aksi di kepala kartu: 2 kolom rapi */
+  .section-header .header-actions{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .section-header .header-actions > *{display:block !important;width:100%;text-align:center;white-space:normal;margin:0 !important;
+    min-height:40px;padding:10px 8px !important;line-height:1.3}
+  .section-header .header-actions > * i{margin-right:5px}
+  /* baris filter: 2 kolom, kolom pencarian teks selebar layar */
+  .filter-row{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;padding:14px !important}
+  .filter-row > .field{min-width:0 !important;width:100%}
+  .filter-row > .field:has(input[type="text"]),.filter-row > .field:has(input[type="search"]){grid-column:1 / -1}
+  .filter-row input,.filter-row select{width:100%;min-width:0;font-size:14px !important}
+
+  /* ---- TABEL -> KARTU (table.m-cards, label kolom diisi mobile.js) ---- */
+  table.m-cards,table.m-cards tbody{display:block;width:100%}
+  table.m-cards thead tr{display:flex;align-items:center;padding:4px 12px}
+  table.m-cards thead th{display:none}
+  table.m-cards thead th.chk-col{display:flex !important;align-items:center;gap:8px;width:auto;padding:6px 4px !important;background:none;border:0}
+  table.m-cards thead th.chk-col::after{content:"Pilih semua";font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:#56637a}
+  table.m-cards tbody tr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 12px;padding:12px 14px;
+    background:#fff !important;border:1px solid #e4eaf2;border-radius:14px;box-shadow:0 3px 10px rgba(15,23,42,.04)}
+  table.m-cards tbody td{background:transparent !important}
+  table.m-cards tbody td{display:block;padding:0 !important;border:0 !important;text-align:left !important;min-width:0;word-break:break-word}
+  table.m-cards tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:600;letter-spacing:.3px;
+    text-transform:uppercase;color:#8493a8;margin-bottom:2px}
+  table.m-cards tbody td[data-label=""]::before{display:none}
+  table.m-cards{min-width:0 !important}
+  /* yang panjang dibuat selebar kartu (judul kolom boleh huruf besar/kecil) */
+  table.m-cards tbody td[data-label="Nama Barang" i],table.m-cards tbody td[data-label="Project" i],
+  table.m-cards tbody td[data-label="Pekerjaan" i],table.m-cards tbody td[data-label="Project (PO)" i],
+  table.m-cards tbody td[data-label="Aksi" i],table.m-cards tbody td[colspan]{grid-column:1 / -1}
+  table.m-cards tbody td[data-label="Nama Barang" i],table.m-cards tbody td[data-label="Pekerjaan" i]{font-weight:600;color:#0f172a;font-size:13.5px}
+  table.m-cards tbody td[data-label="Aksi" i]{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:8px !important;border-top:1px solid #f1f5f9 !important}
+  table.m-cards tbody td[data-label="Aksi" i]::before{display:none}
+  table.m-cards tbody td[colspan]{text-align:center !important}
+  table.m-cards tbody td[colspan]::before{display:none}
+  table.m-cards tbody tr:has(> td[colspan]){display:block;background:none;border:0;box-shadow:none}
+  /* centang pilih: pojok kanan atas kartu */
+  table.m-cards tbody tr:has(> td.chk-col){padding-right:44px}
+  table.m-cards tbody td.chk-col{position:absolute;top:12px;right:12px;width:auto}
+  table.m-cards tbody td.chk-col::before{display:none}
+  table.m-cards input[type="checkbox"]{width:20px !important;height:20px !important}
+  /* gambar barcode tidak perlu di HP (cetak barcode dari komputer) */
+  table.m-cards tbody td.bc-cell{display:none}
+
+  /* pencarian + filter Work Order (Engineer / Drafter): selebar layar */
+  .wo-toolbar{display:grid !important;grid-template-columns:1fr;gap:8px !important;width:100%}
+  .wo-toolbar > .wo-search,.wo-toolbar > .wo-select{width:100% !important;max-width:100% !important;min-width:0 !important;height:44px !important;font-size:14px !important;margin:0 !important}
+
+  /* isian alat bantu di kepala kartu (cari / filter drawing) selebar layar */
+  .card-header .d-flex > .form-control,.card-header .d-flex > .form-select{flex:1 1 100%;width:100% !important;height:44px !important}
+
+  /* ---- detail project ---- */
+  .info-grid{grid-template-columns:1fr !important}
+  .info-grid .info-item{border-left:none !important;border-top:none !important;padding:12px 14px !important}
+  .info-grid .info-item + .info-item{border-top:1px solid #e4eaf2 !important}
+  .project-head{padding:18px !important}
+  .project-head h2{font-size:19px !important}
+  .doc-row{flex-wrap:wrap}
+  .doc-actions{flex-wrap:wrap}
+  /* pratinjau Time Schedule / S-Curve: bingkai berlapis dibuat tipis supaya grafik tidak sempit */
+  .preview-card{padding:10px !important}
+  [id$="PreviewContent"]{padding:6px !important}
+  /* (.scp-* = scurve-preview.js, .scurve-* = versi bawaan halaman detail) */
+  .scp-chart,.scurve-chart-card{padding:10px 8px !important}
+  .scp-chart > .d-flex,.scurve-chart-card > .d-flex{flex-wrap:wrap;gap:6px}
+  .scp-kpis,.scurve-kpi-container{grid-template-columns:repeat(3,1fr) !important;gap:6px !important}
+  .scp-kpi,.scurve-kpi-card{padding:10px 4px !important}
+  .scp-kpi-label,.scurve-kpi-label{font-size:8.5px !important;letter-spacing:.2px !important}
+  .scp-kpi-label i,.scurve-kpi-label i{display:none}
+  .scp-kpi-val,.scurve-kpi-val{font-size:16px !important}
+  .scp-kpi-val > *,.scurve-kpi-val > *{display:table !important;margin:5px auto 0 !important;font-size:9px !important}
+}
+
+@media (max-width:420px){
+  .topbar .header-clock{display:none !important}   /* layar sempit: jam disembunyikan, judul lebih lega */
+}

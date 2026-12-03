@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMDOTEK | Monitoring PPIC</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<!-- Poppins & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===================== ROOT ===================== */
+:root {
+    --navy: #001B48;
+    --blue: #023E8A;
+    --primary: #0466C8;
+    --dark: #0f172a;
+    --text: #1e293b;
+    --muted: #56637a;
+    --muted2: #3b4759;
+    --soft: #8493a8;
+    --line: #d5e0ec;
+    --line-soft: #e4eaf2;
+    --bg: #f4f7fb;
+    --white: #ffffff;
+}
+
+/* ===================== GLOBAL ===================== */
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; }
+
+.po-number, .date-text, .monitoring-table, .doc-status,
+.overall-status, .progress-text, .summary-number {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 255px;
+    padding: 28px 18px;
+    background: linear-gradient(180deg, #001B48 0%, #023E8A 60%, #0466C8 100%);
+    color: white;
+    box-shadow: 5px 0 25px rgba(0,27,72,.14);
+    z-index: 1000;
+}
+
+.brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 10px 25px;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.16);
+    border-radius: 12px; font-size: 18px;
+}
+
+.brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; }
+.brand-subtitle { font-size: 11px; font-weight: 500; opacity: .8; margin-top: 3px; }
+
+.user-box {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; margin-bottom: 22px;
+    background: rgba(255,255,255,.10);
+    border-radius: 12px;
+}
+
+.user-avatar {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    background: white; color: var(--blue);
+    border-radius: 50%; font-size: 14px; font-weight: 700;
+}
+
+.user-name { font-size: 13px; font-weight: 600; }
+.user-role { font-size: 11px; font-weight: 400; opacity: .8; margin-top: 2px; }
+
+.menu-title {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px;
+    opacity: .6; padding: 0 12px; margin-bottom: 10px;
+}
+
+.menu { list-style: none; padding: 0; margin: 0; }
+.menu li { margin-bottom: 5px; }
+
+.menu-link {
+    display: flex; align-items: center; gap: 13px;
+    padding: 12px 13px; border-radius: 10px;
+    color: rgba(255,255,255,.85);
+    font-size: 13.5px; font-weight: 500;
+    transition: .2s;
+}
+
+.menu-link i { width: 19px; text-align: center; font-size: 14px; }
+.menu-link:hover { color: white; background: rgba(255,255,255,.12); }
+
+.menu-link.active {
+    background: white; color: var(--blue); font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+.sidebar-bottom { position: absolute; left: 18px; right: 18px; bottom: 22px; }
+
+.logout-link {
+    display: flex; align-items: center; gap: 13px;
+    padding: 12px 13px;
+    color: rgba(255,255,255,.8);
+    font-size: 13.5px; font-weight: 500;
+    border-radius: 10px;
+}
+
+.logout-link:hover { background: rgba(255,255,255,.12); color: white; }
+
+/* ===================== MAIN ===================== */
+.main-content { margin-left: 255px; min-height: 100vh; padding: 0 32px 35px; }
+
+/* ===================== TOPBAR ===================== */
+.topbar {
+    height: 78px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 28px;
+}
+
+.page-title h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--dark); }
+.page-title p { margin: 4px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+
+/* ===================== NOTIFICATION ===================== */
+.notification-wrapper { position: relative; }
+
+.notification {
+    position: relative;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border: 1px solid #dde6f0;
+    background: white; color: #475569;
+    border-radius: 11px; cursor: pointer;
+}
+
+.notification:hover { color: var(--primary); border-color: #bfdbfe; }
+
+.notification-badge {
+    position: absolute; right: -4px; top: -4px;
+    width: 17px; height: 17px;
+    display: grid; place-items: center;
+    background: var(--primary); color: white;
+    border-radius: 50%; font-size: 9px; font-weight: 700;
+    border: 2px solid white;
+}
+
+.notification-panel {
+    position: absolute; right: 0; top: 50px;
+    width: 340px;
+    background: white;
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(15,23,42,.14);
+    display: none; z-index: 2000;
+}
+
+.notification-panel.show { display: block; }
+
+.notification-header {
+    padding: 13px 14px; font-size: 13px; font-weight: 700;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.notification-item {
+    display: flex; gap: 10px; padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.notification-item i { color: var(--primary); margin-top: 2px; }
+.notification-item strong { display: block; font-size: 12px; }
+.notification-item span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+/* ===================== PROFILE ===================== */
+.profile-mini { display: flex; align-items: center; gap: 9px; }
+
+.profile-avatar {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--blue), var(--primary));
+    color: white; border-radius: 50%;
+    font-size: 13px; font-weight: 700;
+}
+
+.profile-info strong { display: block; font-size: 13px; }
+.profile-info span { display: block; font-size: 11px; color: var(--soft); }
+
+/* ===================== SUMMARY ===================== */
+.summary-card {
+    background: white;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px; padding: 20px;
+    box-shadow: 0 5px 18px rgba(15,23,42,.045);
+    height: 100%;
+}
+
+.summary-top { display: flex; justify-content: space-between; align-items: center; }
+.summary-label { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.summary-number { margin-top: 4px; color: var(--dark); font-size: 27px; font-weight: 700; }
+
+.summary-icon {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    background: #e8f1fd; color: var(--primary);
+    border-radius: 11px; font-size: 15px;
+}
+
+.summary-note { margin-top: 10px; color: var(--soft); font-size: 11.5px; }
+
+/* ===================== TOOLBAR ===================== */
+.toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 15px; margin: 25px 0 20px;
+}
+
+.toolbar-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+
+.search-box { position: relative; max-width: 370px; width: 100%; }
+
+.search-box i {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--soft); font-size: 13px;
+}
+
+.search-box input, .filter-select {
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: white; color: var(--dark);
+    font-size: 13px; outline: none;
+}
+
+.search-box input { width: 100%; padding: 0 14px 0 40px; }
+.search-box input::placeholder { color: #94a3b8; }
+
+.search-box input:focus, .filter-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(4,102,200,.09);
+}
+
+.filter-select { min-width: 155px; padding: 0 12px; color: var(--muted2); font-weight: 500; }
+
+/* ===================== MONITORING CARD ===================== */
+.monitoring-card {
+    background: white;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 5px 18px rgba(15,23,42,.045);
+}
+
+.monitoring-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.monitoring-title { font-size: 14px; font-weight: 700; }
+.monitoring-title i { color: var(--primary); margin-right: 8px; }
+.monitoring-info { color: var(--muted); font-size: 11.5px; }
+
+/* ===================== TABLE ===================== */
+.table-wrapper { overflow-x: auto; }
+
+.monitoring-table { width: 100%; border-collapse: collapse; min-width: 1050px; }
+
+.monitoring-table th {
+    padding: 12px 18px;
+    background: #f8fafc; color: #56637a;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px;
+    text-align: left; white-space: nowrap;
+}
+
+.monitoring-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #eef2f7;
+    color: #3b4759; font-size: 12px; font-weight: 400;
+    vertical-align: middle;
+}
+
+.monitoring-table tr:hover { background: #fbfdff; }
+
+.po-number { color: var(--blue); font-size: 12.5px; font-weight: 700; }
+
+.project-name {
+    color: var(--dark); font-weight: 600; font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.date-text { color: var(--soft); font-size: 10.5px; }
+
+/* ===================== DOCUMENT STATUS ===================== */
+.doc-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 20px;
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+
+.doc-status i { font-size: 9.5px; }
+
+.doc-ready    { background: #e4f8ee; color: #05854e; }
+.doc-process  { background: #fff1e6; color: #c2410c; }
+.doc-empty    { background: #f1f5f9; color: #56637a; }
+.doc-revision { background: #f2edfd; color: #7c3aed; }
+
+/* ===================== OVERALL STATUS ===================== */
+.overall-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 11px; border-radius: 20px;
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+
+.overall-process { background: #fff1e6; color: #c2410c; }
+.overall-done    { background: #e0ecff; color: #1d4ed8; }
+.late-note { margin-top: 5px; color: #b42318; font-size: 10.5px; font-weight: 600; }
+.done-note { margin-top: 5px; color: var(--soft); font-size: 10.5px; }
+.action-group { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.btn-finish {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #1d4ed8; background: #1d4ed8; color: white;
+    border-radius: 8px; padding: 7px 11px;
+    font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.btn-finish:hover { background: #1e40af; border-color: #1e40af; }
+.btn-finish.undo { background: white; color: #b42318; border-color: #fecaca; }
+.btn-finish.undo:hover { background: #b42318; color: white; border-color: #b42318; }
+
+/* ===================== DETAIL BUTTON ===================== */
+.btn-detail {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #d3e4fa;
+    background: #f8fbff; color: var(--primary);
+    border-radius: 8px; padding: 7px 11px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+
+.btn-detail:hover { background: var(--primary); color: white; }
+
+/* ===================== LEGEND ===================== */
+.legend {
+    display: flex; align-items: center; gap: 18px;
+    padding: 16px 20px;
+    border-top: 1px solid #edf1f7;
+    color: var(--muted); font-size: 11px;
+}
+
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.legend-green  { background: #10b981; }
+.legend-orange { background: #f97316; }
+.legend-gray   { background: #94a3b8; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 992px) {
+    .sidebar { width: 220px; }
+    .main-content { margin-left: 220px; padding-left: 22px; padding-right: 22px; }
+    .profile-info { display: none; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 72px; padding: 20px 10px; }
+    .brand { justify-content: center; }
+    .brand-text, .user-box, .menu-title, .menu-link span, .logout-link span { display: none; }
+    .menu-link, .logout-link { justify-content: center; }
+    .main-content { margin-left: 72px; padding: 0 16px 25px; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toolbar-left { width: 100%; }
+    .search-box { max-width: none; }
+}
+
+@media (max-width: 576px) {
+    .toolbar-left { flex-direction: column; }
+    .filter-select { width: 100%; }
+    .notification-panel { right: -100px; width: 300px; }
+}
+
+</style>
+
+<link rel="stylesheet" href="notifications/notification-style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+<link rel="icon" type="image/png" href="logo-menu.png">
+<link rel="apple-touch-icon" href="logo-menu.png">
+</head>
+
+
+<body>
+
+<!-- ========================= SIDEBAR ========================= -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="brand-text">
+            <div class="brand-title">SIMDOTEK</div>
+            <div class="brand-subtitle">Document &amp; Drawing Management</div>
+        </div>
+    </div>
+
+    <div class="user-box">
+        <div class="user-avatar">P</div>
+        <div>
+            <div class="user-name">PPIC</div>
+            <div class="user-role">Production Planning</div>
+        </div>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <ul class="menu">
+        <li>
+            <a href="ppic-dashboard.html?v=3" class="menu-link">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+          <a href="ppic-workorder.html?v=3" class="menu-link">
+            <i class="fa-solid fa-file-signature"></i>
+            <span>Work Order &amp; PO/SO</span>
+          </a>
+        </li>
+
+        <li>
+            <a href="ppic-project.html?v=3" class="menu-link">
+                <i class="fa-solid fa-folder-open"></i><span>Project</span>
+            </a>
+        </li>
+         <li>
+        <a href="ppic-stock.html?v=3" class="menu-link">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Stok Barang</span>
+        </a>
+      </li>
+         <li>
+        <a href="ppic-berita-acara.html?v=3" class="menu-link">
+          <i class="fa-solid fa-file-pen"></i>
+          <span>Form Permintaan</span>
+        </a>
+      </li>
+        <li>
+            <a href="ppic-monitoring.html?v=3" class="menu-link active">
+                <i class="fa-solid fa-chart-column"></i><span>Monitoring</span>
+            </a>
+        </li>
+        <li>
+            <a href="ppic-profile.html?v=3" class="menu-link">
+                <i class="fa-solid fa-user"></i><span>Profil</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-bottom">
+        <a href="index.html" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span>
+        </a>
+    </div>
+
+</aside>
+
+
+<!-- ========================= MAIN ========================= -->
+<main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="page-title">
+            <h1>Monitoring</h1>
+            <p>Pantau perkembangan dan kelengkapan setiap project</p>
+        </div>
+
+        <div class="topbar-right">
+
+            <!-- NOTIFICATION -->
+            <div class="notification-wrapper">
+                <button type="button" class="notification" id="notificationButton">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-header">Notifikasi</div>
+                    <div class="notification-list-body" id="notificationList"></div>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile-mini">
+                <div class="profile-avatar">P</div>
+                <div class="profile-info">
+                    <strong>PPIC</strong>
+                    <span>Production Planning</span>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SUMMARY -->
+    <section>
+        <div class="row g-3">
+
+            <div class="col-xl col-md-6">
+                <div class="summary-card">
+                    <div class="summary-top">
+                        <div>
+                            <div class="summary-label">Total Project</div>
+                            <div class="summary-number" id="sumTotal">0</div>
+                        </div>
+                        <div class="summary-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    </div>
+                    <div class="summary-note">Seluruh project aktif</div>
+                </div>
+            </div>
+
+            <div class="col-xl col-md-6">
+                <div class="summary-card">
+                    <div class="summary-top">
+                        <div>
+                            <div class="summary-label">On Process</div>
+                            <div class="summary-number" id="sumProcess">0</div>
+                        </div>
+                        <div class="summary-icon"><i class="fa-solid fa-spinner"></i></div>
+                    </div>
+                    <div class="summary-note">Project masih berjalan</div>
+                </div>
+            </div>
+
+            <div class="col-xl col-md-6">
+                <div class="summary-card">
+                    <div class="summary-top">
+                        <div>
+                            <div class="summary-label">Selesai</div>
+                            <div class="summary-number" id="sumDone">0</div>
+                        </div>
+                        <div class="summary-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                    </div>
+                    <div class="summary-note">Dikonfirmasi PPIC</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TOOLBAR -->
+    <section class="toolbar">
+        <div class="toolbar-left">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchProject" placeholder="Cari nomor PO atau project...">
+            </div>
+
+            <select class="filter-select" id="statusFilter">
+                <option value="all">Semua Status</option>
+                <option value="process">On Process</option>
+                <option value="done">Selesai</option>
+                <option value="late">Terlambat (lewat target)</option>
+            </select>
+
+            <select class="filter-select" id="drawingFilter">
+                <option value="all">Semua Drawing</option>
+                <option value="complete">Lengkap</option>
+                <option value="incomplete">Belum Lengkap / Belum Ada</option>
+            </select>
+
+        </div>
+    </section>
+
+
+    <!-- MONITORING TABLE -->
+    <section class="monitoring-card">
+
+        <div class="monitoring-header">
+            <div class="monitoring-title">
+                <i class="fa-solid fa-chart-column"></i>
+                Monitoring Project
+            </div>
+            <div class="monitoring-info">
+                Update terakhir: <span id="lastUpdate">-</span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="monitoring-table">
+
+                <thead>
+                    <tr>
+                        <th>PO / PROJECT</th>
+                        <th>TIME SCHEDULE</th>
+                        <th>DRAWING</th>
+                        <th>KOK</th>
+                        <th>NESTING</th>
+                        <th>REPORT</th>
+                        <th>STATUS</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monitoringBody"></tbody>
+
+            </table>
+        </div>
+
+        <!-- LEGEND -->
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-dot legend-green"></span>
+                Tersedia / Lengkap
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot legend-orange"></span>
+                On Process / Tidak lengkap
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot legend-gray"></span>
+                Belum tersedia
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ========================= JAVASCRIPT ========================= -->
+<script>
+
+
+
+/* ================= HELPER ================= */
+
+function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+}
+
+function formatDateID(dateStr) {
+    if (!dateStr || dateStr === "0000-00-00") return "-";
+    const bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    const p = String(dateStr).split(" ")[0].split("-");
+    if (p.length !== 3) return dateStr;
+    return parseInt(p[2], 10) + " " + (bulan[parseInt(p[1], 10) - 1] || p[1]) + " " + p[0];
+}
+
+async function getJson(url) {
+    const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status + " (" + url + ")");
+    const json = await res.json();
+    if (!json.success) throw new Error(json.message || "Gagal memuat " + url);
+    return json.data;
+}
+
+// Ambil baris yang AKTIF dari berbagai bentuk data
+// (array grup {active,history}, objek {active,history}, atau array baris biasa)
+function activeRows(data) {
+    if (!data) return [];
+    if (Array.isArray(data)) {
+        const out = [];
+        data.forEach(function (item) {
+            if (!item) return;
+            if (item.active) out.push(item.active);
+            else if (item.is_active !== undefined) {
+                if (Number(item.is_active) === 1) out.push(item);
+            } else if (item.active === undefined && item.history === undefined && item.id !== undefined) {
+                out.push(item);
+            }
+        });
+        return out;
+    }
+    if (typeof data === "object") return data.active ? [data.active] : [];
+    return [];
+}
+
+async function safeGet(url) {
+    try { return await getJson(url); }
+    catch (e) { console.warn(e); return null; }
+}
+
+
+/* ================= TENGGAT (TARGET PRODUKSI) ================= */
+
+// true jika target produksi sudah TERLEWATI (mulai hari setelah tanggal target).
+function isPastTarget(dateStr, now) {
+    return daysLate(dateStr, now) > 0;
+}
+
+// jumlah hari keterlambatan; 0 jika belum lewat / tanggal kosong
+function daysLate(dateStr, now) {
+    if (!dateStr || dateStr === "0000-00-00") return 0;
+    const p = String(dateStr).split(" ")[0].split("-");
+    if (p.length !== 3) return 0;
+    const target = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    if (isNaN(target.getTime())) return 0;
+    const today = now ? new Date(now) : new Date();
+    today.setHours(0, 0, 0, 0);
+    const diff = Math.round((today.getTime() - target.getTime()) / 86400000);
+    return diff > 0 ? diff : 0;
+}
+
+/* ================= BADGE ================= */
+
+function badge(cls, icon, text) {
+    return '<span class="doc-status ' + cls + '"><i class="fa-solid ' + icon + '"></i>' + text + '</span>';
+}
+
+
+/* ================= DRAWING LENGKAP / TIDAK LENGKAP =================
+   Lengkap = ada minimal 1 drawing aktif DAN setiap drawing aktif
+             sudah punya file PDF/gambar + file DWG.
+   (aturan sama dengan Dashboard PPIC)
+==================================================================== */
+function isDrawingComplete(drActive) {
+    if (!drActive.length) return false;
+
+    return drActive.every(function (a) {
+        const hasPdf = !!(a.pdf_path || a.pdf_url);
+        const hasDwg = !!(a.dwg_path || a.dwg_url);
+        return hasPdf && hasDwg;
+    });
+}
+
+
+/* ================= LOAD DATA ================= */
+
+async function loadMonitoring() {
+
+    const body = document.getElementById("monitoringBody");
+    body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Memuat...</td></tr>';
+
+    try {
+
+        let projects = await getJson("project/list.php");
+        projects = Array.isArray(projects) ? projects : [];
+        projects.sort((a, b) => Number(b.id) - Number(a.id));
+
+        const rows = await Promise.all(projects.map(async function (p) {
+
+            const id = encodeURIComponent(p.id);
+
+            // Drawing & KOK sudah ikut di project/list.php (sama seperti dashboard PPIC),
+            // jadi tidak perlu memanggil endpoint lain. Kalau tidak ada, baru dipanggil.
+            const embeddedDr  = Array.isArray(p.drawings) ? p.drawings : null;
+            const embeddedKok = Array.isArray(p.kok) ? p.kok : null;
+
+            // Jumlah report: pakai report_count dari project/list.php bila ada,
+            // kalau tidak ambil dari warehouse_report/list.php
+            const hasEmbeddedReport = p.report_count !== undefined && p.report_count !== null &&
+                p.report_count !== "" && Number.isFinite(Number(p.report_count));
+
+            const [ts, dr, kk, ns, rp] = await Promise.all([
+                safeGet("time_schedule/list.php?project_id=" + id),
+                embeddedDr  !== null ? Promise.resolve(embeddedDr)  : safeGet("drawing/list.php?project_id=" + id),
+                embeddedKok !== null ? Promise.resolve(embeddedKok) : safeGet("KOK/list.php?project_id=" + id),
+                safeGet("nesting/list.php?project_id=" + id),
+                hasEmbeddedReport ? Promise.resolve(null) : safeGet("warehouse_report/list.php?project_id=" + id)
+            ]);
+
+            const tsActive = activeRows(ts);
+            const drActive = activeRows(dr);
+            let   kkActive = activeRows(kk);
+            const nsActive = activeRows(ns);
+
+            // sama seperti dashboard: kalau tidak ada yang bertanda aktif, pakai KOK pertama
+            if (!kkActive.length && Array.isArray(kk) && kk.length) kkActive = [kk[0]];
+
+            // null = report belum bisa dimuat
+            let reportCount = null;
+            if (hasEmbeddedReport) reportCount = Number(p.report_count);
+            else if (Array.isArray(rp)) reportCount = rp.length;
+
+            const nsStatus = nsActive.length ? String(nsActive[0].status || "").toUpperCase() : "";
+
+            // Selesai hanya jika PPIC sudah menekan Konfirmasi Selesai (bukan otomatis dari tanggal)
+            const finished = !!p.finished_at;
+
+            // Status hanya On Process atau Selesai
+            const status = finished ? "done" : "process";
+
+            // Lewat target produksi tapi belum dikonfirmasi selesai => Terlambat
+            const lateDays = finished ? 0 : daysLate(p.target_production);
+
+            // drawing = upload + file pintasan Folder Drafter; Lengkap = Drafter sudah menekan "Gambar Selesai"
+            // (bisa berisi pintasan saja), atau semua drawing upload punya PDF + DWG
+            const drCount = drActive.length + (Number(p.shortcut_drawing_count) || 0);
+            const drComplete = p.drawing_status === "SELESAI" || isDrawingComplete(drActive);
+
+            return {
+                project: p,
+                hasTs: tsActive.length > 0,
+                hasDr: drCount > 0,
+                drComplete: drComplete,
+                hasKok: kkActive.length > 0,
+                hasNs: nsActive.length > 0,
+                nsStatus: nsStatus,
+                reportCount: reportCount,
+                finished: finished,
+                lateDays: lateDays,
+                status: status,
+                drawingFilter: drComplete ? "complete" : "incomplete"
+            };
+        }));
+
+        monRows = rows;
+
+        /* ---------- RINGKASAN ---------- */
+
+        document.getElementById("sumTotal").textContent   = rows.length;
+        document.getElementById("sumProcess").textContent = rows.filter(r => r.status === "process").length;
+        document.getElementById("sumDone").textContent    = rows.filter(r => r.status === "done").length;
+
+        document.getElementById("lastUpdate").textContent =
+            new Date().toLocaleString("id-ID", {
+                day: "numeric", month: "long", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            });
+
+        /* ---------- TABEL ---------- */
+
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada project.</td></tr>';
+            return;
+        }
+
+        body.innerHTML = rows.map(function (r) {
+
+            const p = r.project;
+
+            const tsHtml = r.hasTs
+                ? badge("doc-ready", "fa-circle-check", "Aktif")
+                : badge("doc-empty", "fa-minus", "Belum Ada");
+
+            const drHtml = r.drComplete
+                ? badge("doc-ready", "fa-circle-check", "Lengkap")
+                : r.hasDr
+                    ? badge("doc-process", "fa-triangle-exclamation", "Belum Lengkap")
+                    : badge("doc-empty", "fa-minus", "Belum Ada");
+
+            const kokHtml = r.hasKok
+                ? badge("doc-ready", "fa-circle-check", "Tersedia")
+                : badge("doc-empty", "fa-minus", "Belum Ada");
+
+            let nsHtml = badge("doc-empty", "fa-minus", "Belum Ada");
+            if (r.hasNs) {
+                if (r.nsStatus === "SELESAI")               nsHtml = badge("doc-ready", "fa-circle-check", "Selesai");
+                else if (r.nsStatus === "PROSES")           nsHtml = badge("doc-process", "fa-spinner", "On Process");
+                else if (r.nsStatus === "BELUM_DIKERJAKAN") nsHtml = badge("doc-ready", "fa-circle-check", "Tersedia");
+                else                                        nsHtml = badge("doc-ready", "fa-circle-check", "Tersedia");
+            }
+
+            let reportHtml;
+            if (r.reportCount === null)  reportHtml = badge("doc-empty", "fa-minus", "-");
+            else if (r.reportCount > 0)  reportHtml = badge("doc-ready", "fa-paper-plane", r.reportCount + " report");
+            else                         reportHtml = badge("doc-empty", "fa-minus", "Belum Ada");
+
+            let overall = '<span class="overall-status overall-process"><i class="fa-solid fa-spinner"></i>On Process</span>';
+
+            if (r.status === "done") {
+                overall = '<span class="overall-status overall-done"><i class="fa-solid fa-flag-checkered"></i>Selesai</span>' +
+                    '<div class="done-note">Dikonfirmasi ' + escapeHtml(p.finished_by_name || "PPIC") +
+                    (p.finished_at ? ' • ' + formatDateID(p.finished_at) : '') + '</div>';
+            } else if (r.lateDays > 0) {
+                overall += '<div class="late-note"><i class="fa-solid fa-triangle-exclamation"></i> Terlambat ' + r.lateDays + ' hari</div>';
+            }
+
+            return `
+            <tr class="project-row"
+                data-project="${escapeHtml((p.po_number || "") + " " + (p.project_name || ""))}"
+                data-status="${r.status}"
+                data-drawing="${r.drawingFilter}"
+                data-late="${r.lateDays > 0 ? 1 : 0}">
+
+                <td>
+                    <div class="po-number">${escapeHtml(p.po_number)}</div>
+                    <div class="project-name">${escapeHtml(p.project_name)}</div>
+                    <div class="date-text">Target: ${formatDateID(p.target_production)}</div>
+                </td>
+
+                <td>${tsHtml}</td>
+                <td>${drHtml}</td>
+                <td>${kokHtml}</td>
+                <td>${nsHtml}</td>
+                <td>${reportHtml}</td>
+
+                <td>${overall}</td>
+
+                <td>
+                    <div class="action-group">
+                        <a href="#" class="btn-detail" onclick="openDetail(${Number(p.id)}); return false;">
+                            Detail <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        ${r.finished
+                            ? `<button type="button" class="btn-finish undo" onclick="setFinished(${Number(p.id)}, false)"><i class="fa-solid fa-rotate-left"></i> Batalkan Selesai</button>`
+                            : `<button type="button" class="btn-finish" onclick="setFinished(${Number(p.id)}, true)"><i class="fa-solid fa-flag-checkered"></i> Konfirmasi Selesai</button>`}
+                    </div>
+                </td>
+            </tr>`;
+
+        }).join("");
+
+        filterProjects();
+
+    } catch (error) {
+        console.error("loadMonitoring error:", error);
+        body.innerHTML =
+            '<tr><td colspan="8"><div class="alert alert-danger m-3">' +
+            escapeHtml(error.message) + '</div></td></tr>';
+    }
+}
+
+
+/* ================= SEARCH + FILTER ================= */
+
+const searchProject = document.getElementById("searchProject");
+const statusFilter  = document.getElementById("statusFilter");
+const drawingFilter = document.getElementById("drawingFilter");
+
+function filterProjects() {
+
+    const keyword = searchProject.value.toLowerCase().trim();
+
+    document.querySelectorAll(".project-row").forEach(function (row) {
+
+        const matchSearch  = row.dataset.project.toLowerCase().includes(keyword);
+        const matchStatus  = statusFilter.value === "all"
+            || (statusFilter.value === "late" ? row.dataset.late === "1" : row.dataset.status === statusFilter.value);
+        const matchDrawing = drawingFilter.value === "all" || row.dataset.drawing === drawingFilter.value;
+
+        row.style.display = (matchSearch && matchStatus && matchDrawing) ? "" : "none";
+    });
+}
+
+searchProject.addEventListener("input", filterProjects);
+statusFilter.addEventListener("change", filterProjects);
+drawingFilter.addEventListener("change", filterProjects);
+
+
+/* ================= KONFIRMASI SELESAI (PPIC) ================= */
+
+let monRows = [];
+
+async function setFinished(projectId, finished) {
+
+    const r = monRows.find(x => Number(x.project.id) === Number(projectId));
+    if (!r) return;
+
+    const p = r.project;
+    const label = (p.po_number || "") + " — " + (p.project_name || "");
+    let msg;
+
+    if (finished) {
+        msg = 'Konfirmasi project "' + label + '" sudah SELESAI?\nDivisi lain akan diberi tahu.';
+        const miss = [];
+        if (!r.hasTs)  miss.push("Time Schedule");
+        if (!r.hasDr)  miss.push("Drawing");
+        if (!r.hasKok) miss.push("KOK");
+        if (!r.hasNs)  miss.push("Nesting");
+        if (miss.length) msg += "\n\nPerhatian: belum tersedia: " + miss.join(", ") + ".";
+    } else {
+        msg = 'Batalkan status SELESAI untuk project "' + label + '"?\nStatus kembali menjadi On Process.';
+    }
+
+    if (!await simConfirm(msg)) return;
+
+    try {
+        const fd = new FormData();
+        fd.append("project_id", p.id);
+        fd.append("finished", finished ? "1" : "0");
+
+        const res = await fetch("project/set_finished.php", {
+            method: "POST", body: fd, credentials: "same-origin"
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message || "Gagal menyimpan status.");
+
+        await loadMonitoring();
+
+    } catch (err) {
+        alert("Gagal menyimpan status: " + err.message);
+    }
+}
+
+
+/* ================= DETAIL ================= */
+
+function openDetail(id) {
+    window.location.href = "ppic-project-detail.html?id=" + encodeURIComponent(id);
+}
+
+
+loadMonitoring();
+
+</script>
+
+<script src="notifications/notification-manager.js"></script>
+<script src="datetime.js"></script>
+</body>
+
+</html>
