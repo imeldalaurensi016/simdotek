@@ -1,10 +1,8 @@
-# SIMDOTEK — browser selalu memeriksa versi terbaru halaman & script.
-# Tanpa ini browser boleh memakai salinan lama dari cache, sehingga perubahan
-# (mis. label "Folder Electrical") tidak langsung terlihat di beberapa halaman.
-# "no-cache" BUKAN berarti tidak disimpan: browser tetap menyimpan, hanya bertanya dulu
-# ke server; kalau file tidak berubah server cukup menjawab 304 (tanpa mengirim isi).
-<IfModule mod_headers.c>
-    <FilesMatch "\.(html?|js|css)$">
-        Header set Cache-Control "no-cache, must-revalidate"
-    </FilesMatch>
+# File backup SIMDOTEK: tidak boleh dibuka lewat browser.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
 </IfModule>
